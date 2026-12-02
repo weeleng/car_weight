@@ -5,16 +5,16 @@
 | Task ID / Status | ENG-GOV-001 / IN_PROGRESS |
 | Repository | weeleng/car_weight |
 | Target Branch / Task Branch | master-jdk17 / engineering/eng-gov-001-persistence |
-| Base SHA / Last Verified SHA | `920295206cd143cf56f55d1241119410ec606271` |
-| Previous Checkpoint SHA | N/A |
-| Checkpoint ID / Updated At | CP-000 / 2026-12-02 Asia/Shanghai |
-| Authorization Reference | [原始任务授权](TASK.md)，附件逐字归档 |
-| Completed Subtasks | 初始化 |
-| Incomplete Subtasks | GOV-001-A 至 GOV-001-I |
-| Working Tree State / Staged Changes | 本提交范围为任务目录五份 Markdown。初始化前暂存区无变更 |
-| Untracked Files / User-Owned Changes | 原有 `docs/engineering/repository-baseline.md` 保留，排除在提交外 |
-| Validation State / Evidence References | [启动证据](EVIDENCE.md)，历史 CI 与本轮测试分列 |
-| Environment Requirements | Git、可访问 GitHub 的独立工作区、Markdown 编辑环境 |
-| Open Decisions / Blockers | 技术决策与生产阻断沿项目正式登记。下一步实施以 CP-000 远程核实为前置 |
-| Next Action / Required Revalidation | 远程核对本文件所在提交，再执行 GOV-001-A。恢复时复查目标、任务远程 HEAD 和工作区 |
-| Remote Persistence State | PUSH_PENDING at commit。以 Git 远程 ref 和可读该文件为准 |
+| Base SHA | `920295206cd143cf56f55d1241119410ec606271` |
+| Last Verified SHA / Previous Checkpoint SHA | `5810fd7eda173e17be9ed855218d29744781806b`，前一任务提交已与远端核对 |
+| Checkpoint ID / Updated At | CP-A / 2026-12-02 10:47:35 CST |
+| Authorization Reference | [完整原始指令](TASK.md) |
+| Completed / Incomplete Subtasks | 查阅[子任务台账及检查点历史](PROGRESS.md)。本次完成 完成现状审计 |
+| Working Tree State / Staged Changes | 本次保存 治理审计与基线盘点。Git 当前检查点提交的差异是本批文件清单 |
+| Untracked Files / User-Owned Changes | 原有 `docs/engineering/repository-baseline.md` 保留并排除。先核对实际工作区 |
+| Validation State / Evidence References | 查阅[实际验证及待验证](EVIDENCE.md) |
+| Environment Requirements | Git、Python 3、GitHub HTTPS、隔离 Markdown 工作区 |
+| Open Decisions / Blockers | 按[开放决策](../../../architecture/reviews/open-decision-register.md)和[生产门槛](../../../architecture/reviews/production-gate-approval-matrix.md)处理，技术审批独立于治理进度 |
+| Next Action | 执行 GOV-001-B，建立项目入口与台账 |
+| Required Revalidation | 重新核查 Git 远程、基线关系、工作区、授权及证据可访问性 |
+| Remote Persistence State | PUSH_PENDING at commit。以 `git ls-remote origin refs/heads/engineering/eng-gov-001-persistence`、含本检查点的远端提交和远端可读文件验证，随后可记 REMOTE_CONFIRMED |
