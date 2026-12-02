@@ -46,3 +46,7 @@ Git 2.56.1、Python 3.12.14、gh 2.46.0。时间见 CP-C。验证版本 `6434fb7
 在基线与 CP-G 之后的实际交付树上检查 `git status --short --branch`、暂存差异、`git log`、`git diff --name-status`、`git diff --stat`、路径白名单、两份原件直接比对、旧授权、原交付表追加保留、审批及生产范围、凭证模式、文档链接锚点和 38 个唯一任务的依赖图。使用 Python 3 复用原治理脚本的链接与模板函数，按本任务检查新基线与状态。原脚本完整入口绑定旧 28 路径范围及 37/33 历史计数，适配结果不作为原脚本整套复验。原 ChatGPT 附件自带 EOF 空行，分支范围 diff --check 仅在该路径报此提示；逐字节归档优先，其他路径复查通过。原任务会话指令从本对话可见文本转录，未取得独立导出。[证据索引](evidence/README.md)
 
 业务构建、业务单元/集成回归、硬件及生产验证未执行。Run 46803367776 已独立复核的范围见 [CI 摘要](chatgpt-recovery-validation-report.md#ci-job-143195150799-独立复核)。
+
+## EV-FINAL 交付回执
+
+CP-FINAL 初次交付 `de9a1f4e55929f44e1fef04ba776c2fa3142d9b8` 的推送与远端 ref 查询成功。执行 `gh pr create --base master-jdk17 --head engineering/eng-gov-001a-closure --draft` 并带标题与正文，退出 0，返回 [PR #25](https://github.com/weeleng/car_weight/pull/25)。`gh pr view 25` 查询返回 OPEN、Draft、正确基线和该初次 HEAD。包含本回执的最终交付版本由后续实际远端 ref 与 PR headRefOid 核对，GitHub Actions 合并后核查待人工合并后另行进行。

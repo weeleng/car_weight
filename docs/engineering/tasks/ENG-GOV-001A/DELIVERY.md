@@ -87,10 +87,10 @@ ENG-GOV-001A 等待人工审核。Base `6434fb7ad74bb90331aadeff12e9decece877f2b
 | AC-A25 | PASS | 路径、原件、敏感模式和 Git 范围检查通过。 |
 | AC-A26 | PASS | 两份原件、证据摘要和最终交付均在 Git 持久化范围。 |
 | AC-A27 | PASS | 原任务分支持续推送，最终目标须通过 ref 与读回确认。 |
-| AC-A28 | NOT_RUN | 此提交冻结时将执行 Draft PR 创建，以随后 GitHub 回执为准。 |
+| AC-A28 | PASS | 创建并读回 [Draft PR #25](https://github.com/weeleng/car_weight/pull/25)，目标 master-jdk17。 |
 | AC-A29 | PASS | ENG-002G-03 为 PLANNED。 |
 
-提交时统计 28 PASS、1 NOT_RUN、0 FAIL、0 BLOCKED、0 N/A。人工 CLOSED、旧审核原文、技术签署与原始临时日志的保留项见上文。
+最终统计 29 PASS、0 NOT_RUN、0 FAIL、0 BLOCKED、0 N/A。人工 CLOSED、旧审核原文、技术签署与原始临时日志的保留项见上文。
 
 ### 第二阶段远端检查点
 
@@ -102,4 +102,5 @@ ENG-GOV-001A 等待人工审核。Base `6434fb7ad74bb90331aadeff12e9decece877f2b
 | CP-F | `2caed78832f50073bf4b3568810a9abb6ce21deb` |
 | CP-G | `b49fa0fdd26d8e5967eb6729b86bf11a36c2d5ae` |
 | CP-H | `d37b637e51b4546b5627927ba2cce36f4dc5f265` |
-| CP-FINAL | 由最终远端 ref、Git 对象及 Draft PR 回执核实。 |
+| CP-FINAL 初次交付 | `de9a1f4e55929f44e1fef04ba776c2fa3142d9b8`，Draft PR #25 创建时 GitHub 确认该 HEAD。 |
+| CP-FINAL 交付回执 | 最终远端 ref 与 Draft PR #25 的 headRefOid 确认包含本回执的提交。 |
