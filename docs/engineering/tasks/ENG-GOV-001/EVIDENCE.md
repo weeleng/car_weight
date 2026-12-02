@@ -34,3 +34,7 @@ PR #23 为已合并，远端目标 HEAD 等于合并提交，第二父等于历�
 | `delivery/junit.log` | `71f25ba0d420957b87805bf199cb7c24ee84862d77698d264c33500193eb1e88` |
 | `delivery/vectors.log` | `cd5fadbe8abfccb7fc004fdee178c48cde451a87fab3c664c2ce4c69d0dc35ed` |
 | `nor-budget.log` | `ada5267fe5f1d4c88048948197cd01309d4027b2ab4c2a45218389d6e0eca399` |
+
+## EV-H01 仓库级远程恢复
+
+2026-12-02 Asia/Shanghai，Git 2.56.1、Python 3 标准库。两个从 GitHub HTTPS 独立取回 SHA 及 H-01～09 的实际命令、结果、验证对象见[恢复演练报告](../../ENG-GOV-001-recovery-validation-report.md)。9 个场景断言通过。H-05 脚本退出 2 为预期拒绝，外层校验退出 0。夹具校验与恢复入口随提交持久化，临时日志可由复验重建。真实独立会话未执行。
