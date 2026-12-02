@@ -36,3 +36,7 @@ Git 2.56.1、Python 3.12.14、gh 2.46.0。时间见 CP-C。验证版本 `6434fb7
 ## EV-B2 第二阶段恢复与原件补录
 
 目标 head/原 Base `6434fb7ad74bb90331aadeff12e9decece877f2b`，任务 ref/隔离检出 `42d8cc5177f8d0e4c31739de6bc5bef91c349ddd`。Git fetch、ls-remote、merge-base、rev-parse 和差异核查一致；任务分支领先 5、落后 0，暂存区、用户改动和未跟踪项为空。原 TASK.md SHA-256 仍为 EV-000 值。两个附件用 wc、sha256sum 核对字节与授权，Codex 归档另用 cmp 比对，退出 0。标准凭证模式扫描无匹配。[追加授权](authorization-phase-2.md) · [原件处置](ac39-codex-recovery-report.md)
+
+## EV-E 独立会话和远端交接核查
+
+31 个已列 blob 通过 Python 3 调用 `git rev-parse SHA:path` 逐项一致。GitHub Contents API 从 CP-D-HANDOFF 读取五份任务文件，与 Git 对象 `cmp` 5/5 一致，补足 AC-A14。ChatGPT 归档同样通过 cmp、字节数和 SHA-256 核对。18 项逐条复核、CI 原日志读取命令和脱敏结果见 [复核报告](chatgpt-recovery-validation-report.md)。
