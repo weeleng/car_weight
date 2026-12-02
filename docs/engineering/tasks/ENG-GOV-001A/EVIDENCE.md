@@ -16,3 +16,7 @@
 - `git show -s --format='%H %P' origin/master-jdk17`、`git merge-base --is-ancestor 6434fb7ad74bb90331aadeff12e9decece877f2b origin/master-jdk17`、`git rev-list --count 6434fb7ad74bb90331aadeff12e9decece877f2b..origin/master-jdk17`、`git show origin/master-jdk17:.github/workflows/maven.yml` 均退出 0。
 - `gh api repos/weeleng/car_weight/actions/runs/46803367776` 及其 `/jobs`、`/artifacts`，最终均退出 0。CI 运行一次、1 Job 成功、9 Steps 成功。日志查询退出码及限制见上报，测试未运行。
 - 一级持久化为本节与核查报告，GitHub 原入口在报告末端各条对应位置。日志服务保留期限未知，复验使用同 SHA 和 Run ID。临时 API 数据只用于本轮核查。
+
+## EV-B AC-39 原件访问
+
+`find /workspace/attachments /workspace/library-files -type f` 退出 0，仅找到本轮授权附件。[AC-39 缺失登记](ac39-codex-recovery-report.md)为一级 Git 记录。未取得独立会话及审核原件，无原始 SHA、命令、退出码或校验值可归档。EVIDENCE_PARTIAL，其他不依赖原件的核查继续。
