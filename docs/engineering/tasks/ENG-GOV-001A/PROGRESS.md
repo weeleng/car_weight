@@ -26,3 +26,5 @@ CP-000 · 2026-12-02T15:50:35+08:00 · IN_PROGRESS。已核查正式基线、空
 - CP-B-SUPPLEMENT · 从 CP-D-HANDOFF 恢复。追加授权已保存，AC-39 Codex 原报告完成逐字节归档，历史证据包仍部分缺件。下一步核对独立 ChatGPT 报告。
 
 - CP-E · GOV-001A-E 完成。原始 ChatGPT 报告 17 PASS/1 BLOCKED 原样入库，复核 31 个 Handoff/目标 blob 和 18 项，CI 日志独立读出。补足 AC-A14，继续关闭条件核查。
+
+- CP-F · GOV-001A-F 完成。综合 AC-39 PASS，原交付矩阵保留。关闭条件核查完成，ENG-GOV-001 保持 MERGED，待负责人批准 CLOSED。项目状态与台账已更新。
