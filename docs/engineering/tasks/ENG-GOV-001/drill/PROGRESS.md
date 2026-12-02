@@ -3,5 +3,5 @@
 | 子任务 | 状态 | 证据 |
 | --- | --- | --- |
 | DEMO-A | DONE | [结果](result.txt) |
-| DEMO-B | TODO | 待起草与重新验证 |
+| DEMO-B | WIP | 已持久化草稿，待复验 |
 | DEMO-C | BLOCKED | DEMO-DEC 为 PENDING |
