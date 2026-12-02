@@ -40,3 +40,9 @@ Git 2.56.1、Python 3.12.14、gh 2.46.0。时间见 CP-C。验证版本 `6434fb7
 ## EV-E 独立会话和远端交接核查
 
 31 个已列 blob 通过 Python 3 调用 `git rev-parse SHA:path` 逐项一致。GitHub Contents API 从 CP-D-HANDOFF 读取五份任务文件，与 Git 对象 `cmp` 5/5 一致，补足 AC-A14。ChatGPT 归档同样通过 cmp、字节数和 SHA-256 核对。18 项逐条复核、CI 原日志读取命令和脱敏结果见 [复核报告](chatgpt-recovery-validation-report.md)。
+
+## EV-H 最终治理核查
+
+在基线与 CP-G 之后的实际交付树上检查 `git status --short --branch`、暂存差异、`git log`、`git diff --name-status`、`git diff --stat`、路径白名单、两份原件直接比对、旧授权、原交付表追加保留、审批及生产范围、凭证模式、文档链接锚点和 38 个唯一任务的依赖图。使用 Python 3 复用原治理脚本的链接与模板函数，按本任务检查新基线与状态。原脚本完整入口绑定旧 28 路径范围及 37/33 历史计数，适配结果不作为原脚本整套复验。原 ChatGPT 附件自带 EOF 空行，分支范围 diff --check 仅在该路径报此提示；逐字节归档优先，其他路径复查通过。原任务会话指令从本对话可见文本转录，未取得独立导出。[证据索引](evidence/README.md)
+
+业务构建、业务单元/集成回归、硬件及生产验证未执行。Run 46803367776 已独立复核的范围见 [CI 摘要](chatgpt-recovery-validation-report.md#ci-job-143195150799-独立复核)。

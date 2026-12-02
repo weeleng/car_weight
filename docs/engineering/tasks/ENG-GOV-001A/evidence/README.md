@@ -8,3 +8,5 @@
 | ENG-GOV-001A-ChatGPT-Recovery-Acceptance-2026-12-02.md | [ChatGPT 原报告](ENG-GOV-001A-ChatGPT-Recovery-Acceptance-2026-12-02.md) | 18477 | `0622194153e93d64fde6685ec78827933fec54bbff6dc9913770bc506219f847` | 合并后，正式目标 `6434fb7ad74bb90331aadeff12e9decece877f2b`，阶段一交接 `42d8cc5177f8d0e4c31739de6bc5bef91c349ddd` |
 
 [Codex 证据核查](../ac39-codex-recovery-report.md) · [ChatGPT 证据及 CI 摘要](../chatgpt-recovery-validation-report.md)
+
+[AC-39 验证指令的会话转录](ac39-codex-instruction-transcript.md)保留当前可见的用户文本。独立原始导出及历史审核全文仍缺。
