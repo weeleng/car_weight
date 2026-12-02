@@ -1,0 +1,140 @@
+## A. 实际恢复的项目背景和开发基线
+
+本次确实在一个新的 Codex 会话中执行。我从 GitHub 实时查询 `weeleng/car_weight`，并在新建的隔离检出中恢复任务。原会话、原工作区和历史附件均未作为本次恢复的前提。
+
+项目是服务环卫清运、设备计量和运营对账的车载称重系统。后端采用 RuoYi-Vue-Pro 模块化单体，IoT Gateway 独立部署。C-01 规定 OpenJDK 21 用于构建和运行，Java 编译目标暂为 17，Maven 3.9.12、Spring Boot 3.5.16，MySQL 8.4 为配置声明。现有 Maven CI 使用 JDK 17，并跳过测试。项目处于工程底座、VWCP 候选协议和设备可靠性隔离验证后的治理交接阶段。 [项目状态](https://github.com/weeleng/car_weight/blob/1c0a7c1c5f7bea41232f971598ac6ebd81c2f131/docs/engineering/PROJECT_STATUS.md) · [技术基线](https://github.com/weeleng/car_weight/blob/920295206cd143cf56f55d1241119410ec606271/docs/architecture/standards/technology-baseline.md)
+
+当前开发目标 `master-jdk17` 的实际远端 HEAD 是 `920295206cd143cf56f55d1241119410ec606271`，与 ENG-GOV-001 的起始基线一致。该提交是 ENG-002G-02 的 PR #23 合并提交，其第二父为 G-02 的交付 SHA `b0bf6d29ab254cb209d08209bd47bf3cc20ee185`。Git 提交对象与 GitHub 的合并记录一致。 [PR #23](https://github.com/weeleng/car_weight/pull/23)
+
+## B. ENG-GOV-001 完整任务恢复结果
+
+原任务要求为既有工程流程补齐跨会话连续性。新 Codex 会话或新 ChatGPT 对话应能仅凭 GitHub、任务分支、正式工程文档和持久化检查点，恢复项目背景、完整授权、执行进度、证据、审批边界和下一步。
+
+授权覆盖九项治理工作，包括审计现状、建立项目状态和台账、归档任务原文与阶段检查点、建立两类会话的恢复流程、接入现有工程规则、补录历史任务和决策来源、分级保存测试证据、执行隔离恢复演练，以及完成一致性检查和 Draft PR 交付。任务要求先保存并核实 `CP-000`，分阶段提交和核实远端，最终等待人工审核及合并。授权限于治理文档与隔离验证夹具，不包含正式业务、数据库、协议、固件、生产装配或审批状态变更，也不包含启动 ENG-002G-03。
+
+`TASK.md` 在 `CP-000` 即已入库，与当前交付版本内容一致，Git blob 为 `4fa9f81ac3483c745fdf8910a9b835e4dba1b184`。提交历史未显示该文件后续变更，实际交付路径与授权范围一致。原交付记录了附件 `cmp` 成功，本次独立核实的是 Git 中的授权内容及其连续性。 [原任务授权](https://github.com/weeleng/car_weight/blob/1c0a7c1c5f7bea41232f971598ac6ebd81c2f131/docs/engineering/tasks/ENG-GOV-001/TASK.md)
+
+## C. 各子任务与检查点恢复结果
+
+| 子任务 | 检查点及提交前缀 | 恢复到的结果 |
+|---|---|---|
+| GOV-001-A | `CP-A` · `9fb727dde1` | 审计工程规范、Git/PR 历史、审批来源与证据留存缺口。 |
+| GOV-001-B | `CP-B` · `3cc8765e90` | 建立项目状态入口、任务台账、状态定义与并行更新规则。 |
+| GOV-001-C | `CP-C` · `d8fad85fa9` | 建立五类任务记录、检查点及证据模板，规定保存、推送和远端核实方式。 |
+| GOV-001-D | `CP-D` · `6695800aef` | 建立 Codex 与 ChatGPT 恢复流程、冲突处理和交接指令。 |
+| GOV-001-E | `CP-E` · `64d475bd5d` | 将持久化规则接入 `AGENTS.md`、Codex 工作流及架构入口。 |
+| GOV-001-F | `CP-F` · `6a71e5291b` | 登记 35 条历史或已规划记录，其中 33 条有 Git/PR 合并证据，33 条有可读原指令，34 条有重建摘要。归档 G-02 原文并登记审批来源缺口。 |
+| GOV-001-G | `CP-G` · `3716d8a90d` | 建立证据分级、校验、保留和复验规范，保存 G-02 原始结果的校验索引。 |
+| GOV-001-H | `CP-H` · `7c961aa95a` | 完成 H-01～H-09 仓库级隔离演练，保留初始、WIP、审批阻断与证据冲突夹具。 |
+| GOV-001-I | `CP-I` · `74baa1f66a` | 完成治理一致性与范围检查，随后完成最终交付和 Draft PR 交接。 |
+
+**最新有效检查点是 `CP-FINAL`**，对应 `1c0a7c1c5f7bea41232f971598ac6ebd81c2f131`，时间为 2026-12-02 10:57:34（UTC+8），任务状态为 `REVIEW_PENDING`。其直接父提交 `74baa1f66ac7c8cc160f485170912e42c8ee4a69` 正是检查点记录的上一版已核实 SHA。Git 的 13 个任务提交与进度、交付记录相符，包括 `CP-000`、两个演练检查点和 `CP-FINAL`。最终提交和 PR 的 HEAD 已独立核实，检查点足以恢复到人工审核阶段。 [进度](https://github.com/weeleng/car_weight/blob/1c0a7c1c5f7bea41232f971598ac6ebd81c2f131/docs/engineering/tasks/ENG-GOV-001/PROGRESS.md) · [最终检查点](https://github.com/weeleng/car_weight/blob/1c0a7c1c5f7bea41232f971598ac6ebd81c2f131/docs/engineering/tasks/ENG-GOV-001/CHECKPOINT.md)
+
+## D. 测试证据恢复结果
+
+| 证据 | 核实结果 |
+|---|---|
+| `EV-000` 前置合并和 CI | 独立确认 PR #23 已合并。Actions Run `46393240495` 对 `920295206…` 的 `push` 构建成功。工作流使用 `-Dmaven.test.skip=true`，运行的可下载 Artifact 数为 0。 |
+| `EV-G01` 历史 G-02 测试 | 原治理任务记载核读六份 JUnit XML，合计 108 项通过、0 失败、0 错误、0 跳过。本次恢复了报告、校验索引和受版本控制的复现入口。原 XML 与日志在记录路径上缺失，本次无法重新核对其 SHA-256。 |
+| `EV-H01` 仓库级恢复 | 原任务记录两次 GitHub HTTPS 独立检出，H-01～H-09 均符合预期。H-05 的退出码 2 是冲突负例的预期结果。本次重新计算演练 `result.txt` 的 SHA-256，与索引完全一致。 |
+| `EV-I01` 治理检查 | 本次针对最终 SHA 重跑 `check-governance.py`，退出 0。通过 28 个授权路径、205 处本地链接及锚点、37 个唯一任务条目，以及只追加规则、模板、依赖、审批和阻断路径范围、凭证模式检查。交付前证据记录的是 183 处链接，本次统计对象是最终交付树。 |
+| `EV-I02` Draft PR | 重新确认 PR #24 的状态、目标分支及 HEAD，均与最终交付一致。 |
+
+原 `DELIVERY.md` 记录 **39 PASS、1 NOT_RUN**，未执行项是 AC-39。本报告补充本次真实新 Codex 会话的验证结果。新 ChatGPT 对话仍未实测。本次未重跑业务测试、项目构建、硬件或生产验证。真实设备与双终端、SPI NOR、掉电和时序、正式协议及部署验收仍待专项验证。PR #24 尚未合并，合并后 CI 与关闭核查尚未发生。 [证据索引](https://github.com/weeleng/car_weight/blob/1c0a7c1c5f7bea41232f971598ac6ebd81c2f131/docs/engineering/tasks/ENG-GOV-001/EVIDENCE.md) · [恢复演练](https://github.com/weeleng/car_weight/blob/1c0a7c1c5f7bea41232f971598ac6ebd81c2f131/docs/engineering/ENG-GOV-001-recovery-validation-report.md) · [历史 CI](https://github.com/weeleng/car_weight/actions/runs/46393240495)
+
+## E. ADR/ACR/DEC/BLOCK 状态恢复结果
+
+**ADR-001～040** 均为 `Proposed`，历史批准原文、编号映射及签署仍待核实。**ACR-001** 待导入已批准正文，现有材料是核对记录。C-01～06 继续作为现行工程约束。Git 差异确认，任务分支未变更 ADR、ACR、开放决策及生产门槛的正式登记路径。 [ADR 索引](https://github.com/weeleng/car_weight/blob/920295206cd143cf56f55d1241119410ec606271/docs/architecture/adr/README.md) · [ACR 核对](https://github.com/weeleng/car_weight/blob/920295206cd143cf56f55d1241119410ec606271/docs/architecture/acr/ACR-001-reconciliation.md)
+
+| 决策 | 当前审批状态 | 范围 |
+|---|---|---|
+| DEC-001 | 开放，`P0-DESIGN`，待人工批准 | VWCP 正式协议详细设计及跨端兼容。 |
+| DEC-002 | 开放，`P0-DESIGN`，待人工批准 | 设备认证、事件身份及历史事件接收。 |
+| DEC-003 | 开放，`P0-DESIGN`，待人工批准 | L2 ACK 编码、安全与控制板释放条件。 |
+| DEC-004 | 开放，`P0-DESIGN`，待人工批准 | 离线容量、回收及满载保护。 |
+
+[开放决策登记](https://github.com/weeleng/car_weight/blob/920295206cd143cf56f55d1241119410ec606271/docs/architecture/reviews/open-decision-register.md)
+
+| 生产门槛 | 当前状态及适用范围 |
+|---|---|
+| BLOCK-001 | 既有阻断，开放。适用于 RabbitMQ + Gateway 暂存生产配置。 |
+| BLOCK-002 | 候选门槛，开放。适用于正式设备接入、ACK 和未确认事件释放。 |
+| BLOCK-003 | 候选门槛，开放。适用于原始称重和业务副作用的可靠事务闭环。 |
+| BLOCK-004 | 候选门槛，开放。适用于高风险操作、监管及依赖会话撤销的入口。 |
+| BLOCK-005 | 候选门槛，开放。适用于私有附件、财务证明和统计导出授权。 |
+| BLOCK-006 | 候选门槛，开放。适用于自动计费、对外全电发票及红冲。 |
+| BLOCK-007 | 候选门槛，开放。适用于高可用、容灾及 S0/S1 对外承诺。 |
+
+BLOCK-002～007 的适用性与关闭均待人工确认。 [生产门槛审批矩阵](https://github.com/weeleng/car_weight/blob/920295206cd143cf56f55d1241119410ec606271/docs/architecture/reviews/production-gate-approval-matrix.md)
+
+## F. 当前 GitHub 分支及 PR 状态
+
+| 核查项 | 实际值 |
+|---|---|
+| 远端仓库 | `https://github.com/weeleng/car_weight.git` |
+| 任务分支 actual HEAD | `1c0a7c1c5f7bea41232f971598ac6ebd81c2f131`，与预期 SHA 一致 |
+| 目标分支 actual HEAD | `920295206cd143cf56f55d1241119410ec606271` |
+| 分支关系 | merge-base 等于当前目标 HEAD，也等于原始基线。任务分支领先 13、落后 0。 |
+| PR #24 | `OPEN`、Draft、未合并。目标和 HEAD 与实际远端一致。GitHub 报告 `MERGEABLE`，无已提交评审，无返回的状态检查，无自动合并请求。 |
+| 实际变更 | 新增 24、修改 4、删除 0。范围为治理规则、文档及隔离验证夹具。 |
+
+本地 `HEAD`、远端跟踪引用、实时 `git ls-remote` 和 PR 元数据相符。验收使用隔离目录 `/workspace/work/ac39` 的 detached HEAD，工作区和暂存区清洁。 [PR #24](https://github.com/weeleng/car_weight/pull/24) · [分支比较](https://github.com/weeleng/car_weight/compare/master-jdk17...engineering/eng-gov-001-persistence)
+
+## G. 发现的上下文缺失、冲突及风险
+
+| 发现 | 证据与影响 | 建议 |
+|---|---|---|
+| 检查点内嵌状态停留在提交时 | `CP-FINAL` 写有 `PUSH_PENDING at commit`，`Last Verified SHA` 指向 `CP-I`。本次实际远端、最终 Git 对象和 PR #24 已共同证明 `CP-FINAL` 远程可读。这是记录时点差异。 | 人工审核时随验收记录引用完整最终 SHA 和本次远端核查。 |
+| G-02 原始证据部分缺失 | `EV-G01` 指向 `/workspace/eng002g02/` 的临时文件，新会话中未找到，关联 CI Artifact 数为 0。报告、哈希索引和复现入口已恢复，原始结果为 `EVIDENCE_PARTIAL`。 | 负责人提供原件并按登记哈希核验，或在 G-03 授权后针对其依赖的结论做最小复验。 |
+| 历史批准及个别任务原文缺失 | 历史来源审计登记了 ADR/ACR 签署、ENG-002B-01 独立原指令、ENV-001 正式交付等缺口。原工作区未跟踪的 `docs/engineering/repository-baseline.md` 未纳入交付。 | 按涉及的任务和决策向负责人补取原件或书面处置决定。 |
+| 仓库矩阵与本次验收处于不同时间点 | 交付树、演练报告和 PR 正文记录 AC-39 待人工触发。本次会话已完成 Codex 侧独立恢复，新 ChatGPT 对话仍待验证。 | 将本报告作为 AC-39 的人工审核证据，保留原交付时点的记录。 |
+
+本次未发现阻止 ENG-GOV-001 恢复到人工审核阶段的授权、进度、Git 或审批冲突。历史证据缺口仍影响依赖这些证据的后续工作。 [交付矩阵](https://github.com/weeleng/car_weight/blob/1c0a7c1c5f7bea41232f971598ac6ebd81c2f131/docs/engineering/tasks/ENG-GOV-001/DELIVERY.md) · [历史来源审计](https://github.com/weeleng/car_weight/blob/1c0a7c1c5f7bea41232f971598ac6ebd81c2f131/docs/engineering/historical/source-audit.md)
+
+## H. AC-39 验收结论
+
+**PASS。** 本次真实独立 Codex 会话从实际远端恢复了任务授权、开发基线、九个子任务、最终检查点、证据范围、审批和生产门槛，以及下一项可执行工作。Git 对象、远端引用和 GitHub PR 元数据完成了交叉核对。结论适用于本次 Codex 恢复验收。
+
+实际读取的仓库文件如下。恢复文件固定在交付 SHA `1c0a7c1c5f7bea41232f971598ac6ebd81c2f131`，架构审批和 CI 路径通过 Git 差异与目标 SHA 核对。
+
+- `AGENTS.md`，以及 `docs/engineering/` 下的 `session-recovery.md`、`PROJECT_STATUS.md`、`TASK_REGISTER.md`、`codex-workflow.md`、`validation-matrix.md`。
+- `docs/engineering/tasks/ENG-GOV-001/` 下的 `TASK.md`、`PROGRESS.md`、`CHECKPOINT.md`、`EVIDENCE.md`、`DELIVERY.md`，以及 `drill/EVIDENCE.md`、`drill/result.txt`、`drill/check-governance.py`。
+- `docs/engineering/` 下的 `ENG-GOV-001-governance-audit.md`、`ENG-GOV-001-recovery-validation-report.md`、`ENG-002G-vwcp-validation-report.md` 和 `historical/source-audit.md`。另核实 `script/vwcp/validation/README.md` 与 `scripts/run.sh` 在版本控制中。
+- `docs/architecture/` 下的 `README.md`、`standards/technology-baseline.md`、`adr/README.md`、`acr/README.md`、`acr/ACR-001-reconciliation.md`、`reviews/open-decision-register.md`、`reviews/production-gate-approval-matrix.md`，以及 `.github/workflows/maven.yml`。
+
+实际执行的主要命令如下，长 SHA 以本报告列出的完整值为准。
+
+```text
+git status --short --branch
+git remote -v
+git ls-remote https://github.com/weeleng/car_weight.git refs/heads/master-jdk17 refs/heads/engineering/eng-gov-001-persistence
+git clone --no-checkout https://github.com/weeleng/car_weight.git /workspace/work/ac39
+git switch --detach 1c0a7c1c5f7bea41232f971598ac6ebd81c2f131
+git rev-parse HEAD origin/master-jdk17 origin/engineering/eng-gov-001-persistence
+git merge-base origin/master-jdk17 HEAD
+git merge-base --is-ancestor origin/master-jdk17 HEAD
+git rev-list --left-right --count origin/master-jdk17...HEAD
+git log --oneline origin/master-jdk17..HEAD
+git show -s --format='%H %P %ci' HEAD origin/master-jdk17
+git diff --check origin/master-jdk17...HEAD
+git diff --cached --check
+git diff --name-status origin/master-jdk17...HEAD
+git diff --exit-code 5810fd7eda173e17be9ed855218d29744781806b HEAD -- docs/engineering/tasks/ENG-GOV-001/TASK.md
+git diff --exit-code origin/master-jdk17 HEAD -- docs/architecture/adr docs/architecture/acr docs/architecture/reviews .github/workflows
+sha256sum docs/engineering/tasks/ENG-GOV-001/drill/result.txt
+python3 docs/engineering/tasks/ENG-GOV-001/drill/check-governance.py 920295206cd143cf56f55d1241119410ec606271
+gh pr view 24 -R weeleng/car_weight --json state,isDraft,mergedAt,headRefOid,headRefName,baseRefName,mergeable,mergeStateStatus,reviewDecision,statusCheckRollup,autoMergeRequest
+gh pr view 23 -R weeleng/car_weight --json state,mergeCommit,headRefOid
+gh run view 46393240495 -R weeleng/car_weight --json status,conclusion,headSha,event
+gh api repos/weeleng/car_weight/actions/runs/46393240495/artifacts --jq .total_count
+```
+
+另通过 GitHub 只读接口查阅固定 SHA 文件、PR 审查列表、分支比较及提交父节点。初次 PR CLI 查询包含当前版本不支持的 `baseRefOid`，随后用支持的字段复查，并通过 `gh api repos/weeleng/car_weight/pulls/24` 确认完整 base SHA。
+
+## I. 是否具备继续现有任务及启动下一阶段的条件
+
+**ENG-GOV-001 可以从 `CP-FINAL` 恢复到人工审核。** 下一步由负责人审核 PR #24 和本次 AC-39 证据。人工合并后，另行核实实际合并状态、目标 SHA、CI 与测试开关、治理入口、正式决策与生产门槛，以及规定的关闭条件。
+
+**ENG-002G-03 仍为 `PLANNED`，不能立即实施。** 仍需 GOV-001 人工审核和合并、完成合并后核查、由负责人审核本次恢复结果、处理影响 G-03 的历史授权和关键证据缺口，并明确授权 G-03 的具体范围。 [后续任务门槛](https://github.com/weeleng/car_weight/blob/1c0a7c1c5f7bea41232f971598ac6ebd81c2f131/docs/engineering/tasks/ENG-GOV-001/TASK.md#21-合并后核查及后续任务门槛)
+
+只读验收已结束。仓库文件、远程分支、PR 和审批状态均未修改。等待人工审核。

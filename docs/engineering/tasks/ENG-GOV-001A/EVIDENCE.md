@@ -32,3 +32,7 @@ Git 2.56.1、Python 3.12.14、gh 2.46.0。时间见 CP-C。验证版本 `6434fb7
 目标 ref `6434fb7ad74bb90331aadeff12e9decece877f2b` 经 `git ls-remote origin refs/heads/master-jdk17` 再确认。GitHub Contents API 在该 SHA 读取 11 份正式恢复入口及原任务记录，与 `git show origin/master-jdk17:<path>` 逐份用 `cmp` 比对，退出 0。原 G-02 临时目录 `/workspace/eng002g02/delivery` 在本环境不存在，保留历史摘要及校验索引。未执行真实新 ChatGPT 验证。当前交接保留在 Git，见[报告](chatgpt-recovery-handoff.md)。
 
 本阶段无项目台账变更，正式目标树的台账、项目状态、原任务验收、架构和审批文件均未修改。已复核 `git diff --exit-code origin/master-jdk17 HEAD -- docs/architecture docs/engineering/PROJECT_STATUS.md docs/engineering/TASK_REGISTER.md docs/engineering/tasks/ENG-GOV-001`，退出 0。阶段范围限制在当前任务目录，证据复验用 Git、gh 和 Python 3。本检查点的最终远端确认通过同 SHA 的 ref 及文件读回取得，提交内保留 PUSH_PENDING 字段。
+
+## EV-B2 第二阶段恢复与原件补录
+
+目标 head/原 Base `6434fb7ad74bb90331aadeff12e9decece877f2b`，任务 ref/隔离检出 `42d8cc5177f8d0e4c31739de6bc5bef91c349ddd`。Git fetch、ls-remote、merge-base、rev-parse 和差异核查一致；任务分支领先 5、落后 0，暂存区、用户改动和未跟踪项为空。原 TASK.md SHA-256 仍为 EV-000 值。两个附件用 wc、sha256sum 核对字节与授权，Codex 归档另用 cmp 比对，退出 0。标准凭证模式扫描无匹配。[追加授权](authorization-phase-2.md) · [原件处置](ac39-codex-recovery-report.md)
