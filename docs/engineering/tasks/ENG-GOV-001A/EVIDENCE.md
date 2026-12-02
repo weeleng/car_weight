@@ -20,3 +20,9 @@
 ## EV-B AC-39 原件访问
 
 `find /workspace/attachments /workspace/library-files -type f` 退出 0，仅找到本轮授权附件。[AC-39 缺失登记](ac39-codex-recovery-report.md)为一级 Git 记录。未取得独立会话及审核原件，无原始 SHA、命令、退出码或校验值可归档。EVIDENCE_PARTIAL，其他不依赖原件的核查继续。
+
+## EV-C 原检查点和历史脚本
+
+Git 2.56.1、Python 3.12.14、gh 2.46.0。时间见 CP-C。验证版本 `6434fb7ad74bb90331aadeff12e9decece877f2b`。原任务分支 `git ls-remote origin refs/heads/engineering/eng-gov-001-persistence`、目标路径 `git log -1 --format=%H origin/master-jdk17 -- docs/engineering/tasks/ENG-GOV-001/CHECKPOINT.md`、两树 blob 的 `git rev-parse`、GitHub Contents API 及 `cmp` 均退出 0。
+
+在匹配版本隔离 worktree 运行 `python3 docs/engineering/tasks/ENG-GOV-001/drill/check-governance.py 920295206cd143cf56f55d1241119410ec606271`，退出 0。计数、复现条件与证据位置见[原验收复核](prior-acceptance-review.md)。业务构建、业务回归及硬件测试均未运行。CI 日志补充尝试 `gh api repos/weeleng/car_weight/actions/runs/46803367776/logs` 退出 1，HTTP 503。
