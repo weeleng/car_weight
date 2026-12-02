@@ -2,19 +2,19 @@
 
 | 字段 | 值 |
 | --- | --- |
-| Task ID / Status | ENG-GOV-001 / IN_PROGRESS |
+| Task ID / Status | ENG-GOV-001 / VALIDATING |
 | Repository | weeleng/car_weight |
 | Target Branch / Task Branch | master-jdk17 / engineering/eng-gov-001-persistence |
 | Base SHA | `920295206cd143cf56f55d1241119410ec606271` |
-| Last Verified SHA / Previous Checkpoint SHA | `64d475bd5d6e1bc65c75231984f874d0afdb056f`，前一任务提交已与远端核对 |
-| Checkpoint ID / Updated At | CP-F / 2026-12-02 10:52:17 CST |
+| Last Verified SHA / Previous Checkpoint SHA | `6a71e5291be45f8c708cc9cfcfabd945ec5936d2`，前一任务提交已与远端核对 |
+| Checkpoint ID / Updated At | CP-G / 2026-12-02 10:52:49 CST |
 | Authorization Reference | [完整原始指令](TASK.md) |
-| Completed / Incomplete Subtasks | 查阅[子任务台账及检查点历史](PROGRESS.md)。本次完成 完成历史任务与决策证据补录 |
-| Working Tree State / Staged Changes | 本次保存 35 条历史记录、G-02 完整授权及逐项审批来源。Git 当前检查点提交的差异是本批文件清单 |
+| Completed / Incomplete Subtasks | 查阅[子任务台账及检查点历史](PROGRESS.md)。本次完成 完成测试证据分级和复现规则 |
+| Working Tree State / Staged Changes | 本次保存 验证矩阵、历史 G-02 原件的可访问性和校验索引。Git 当前检查点提交的差异是本批文件清单 |
 | Untracked Files / User-Owned Changes | 原有 `docs/engineering/repository-baseline.md` 保留并排除。先核对实际工作区 |
 | Validation State / Evidence References | 查阅[实际验证及待验证](EVIDENCE.md) |
 | Environment Requirements | Git、Python 3、GitHub HTTPS、隔离 Markdown 工作区 |
 | Open Decisions / Blockers | 按[开放决策](../../../architecture/reviews/open-decision-register.md)和[生产门槛](../../../architecture/reviews/production-gate-approval-matrix.md)处理，技术审批独立于治理进度 |
-| Next Action | 执行 GOV-001-G，确认证据持久化 |
+| Next Action | 执行 GOV-001-H，从远端新检出演练 |
 | Required Revalidation | 重新核查 Git 远程、基线关系、工作区、授权及证据可访问性 |
 | Remote Persistence State | PUSH_PENDING at commit。以 `git ls-remote origin refs/heads/engineering/eng-gov-001-persistence`、含本检查点的远端提交和远端可读文件验证，随后可记 REMOTE_CONFIRMED |
