@@ -22,3 +22,5 @@ ADR 索引链接到候选草案和证据矩阵。历史批准原文由任务负�
 [ENG-001B-02D 全局一致性审核](reviews/ENG-001B-02D-consistency-review.md)记录逐项结论、待决策事项、实施差距与依赖路线。
 
 [ENG-001B-03 ACR-001 核对及审批准备](acr/ACR-001-reconciliation.md#当前核对eng-001b-03)记录当前证据、人工决策入口、生产门槛与工程启动条件。
+
+任务状态、工程证据和会话交接统一从[项目状态](../engineering/PROJECT_STATUS.md)、[工程任务台账](../engineering/TASK_REGISTER.md)和[跨会话恢复](../engineering/session-recovery.md)进入。
