@@ -42,3 +42,7 @@ PR #23 为已合并，远端目标 HEAD 等于合并提交，第二父等于历�
 ## EV-I01 治理验收核查
 
 2026-12-02 Asia/Shanghai，Git 2.56.1、Python 3 标准库。本轮对基线 `920295206cd143cf56f55d1241119410ec606271` 运行 `python3 docs/engineering/tasks/ENG-GOV-001/drill/check-governance.py 920295206cd143cf56f55d1241119410ec606271`。检查 28 个获准路径、183 个本地链接与锚点、37 个唯一任务条目、依赖无环、模板字段，以及四个既有文件只追加。扫描变更文本凭证模式，未命中。原始授权按附件 SHA/逐字校验，历史插图路径与占位符排除出 Markdown 导航验收。执行 `git diff --check <base>...HEAD`、`git diff --cached --check`、`git diff --stat <base>...HEAD`、`git diff --name-status <base>...HEAD`、`git status --short --branch`、`git log --oneline <base>..HEAD`，退出 0。原有未跟踪文档仍在工作区。需在最终提交后复扫并核实实际远程。业务构建和业务回归本轮未运行。
+
+## EV-I02 Draft PR 状态
+
+`gh pr create --repo weeleng/car_weight --base master-jdk17 --head engineering/eng-gov-001-persistence --draft --title <任务标题> --body-file <PR正文>` 实际退出 0，返回 PR #24。CLI 提示有 1 项未提交工作，源于本任务排除的既有未跟踪文档。`gh pr view 24 --repo weeleng/car_weight --json number,isDraft,state,url,baseRefName,headRefName,headRefOid` 返回 OPEN、isDraft=true、正确目标和任务分支。比较页 HTTP 200。最终提交后按同一命令和 `git ls-remote` 复核 PR head。[Draft PR #24](https://github.com/weeleng/car_weight/pull/24)
