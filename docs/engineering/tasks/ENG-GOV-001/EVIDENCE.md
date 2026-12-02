@@ -38,3 +38,7 @@ PR #23 为已合并，远端目标 HEAD 等于合并提交，第二父等于历�
 ## EV-H01 仓库级远程恢复
 
 2026-12-02 Asia/Shanghai，Git 2.56.1、Python 3 标准库。两个从 GitHub HTTPS 独立取回 SHA 及 H-01～09 的实际命令、结果、验证对象见[恢复演练报告](../../ENG-GOV-001-recovery-validation-report.md)。9 个场景断言通过。H-05 脚本退出 2 为预期拒绝，外层校验退出 0。夹具校验与恢复入口随提交持久化，临时日志可由复验重建。真实独立会话未执行。
+
+## EV-I01 治理验收核查
+
+2026-12-02 Asia/Shanghai，Git 2.56.1、Python 3 标准库。本轮对基线 `920295206cd143cf56f55d1241119410ec606271` 运行 `python3 docs/engineering/tasks/ENG-GOV-001/drill/check-governance.py 920295206cd143cf56f55d1241119410ec606271`。检查 28 个获准路径、183 个本地链接与锚点、37 个唯一任务条目、依赖无环、模板字段，以及四个既有文件只追加。扫描变更文本凭证模式，未命中。原始授权按附件 SHA/逐字校验，历史插图路径与占位符排除出 Markdown 导航验收。执行 `git diff --check <base>...HEAD`、`git diff --cached --check`、`git diff --stat <base>...HEAD`、`git diff --name-status <base>...HEAD`、`git status --short --branch`、`git log --oneline <base>..HEAD`，退出 0。原有未跟踪文档仍在工作区。需在最终提交后复扫并核实实际远程。业务构建和业务回归本轮未运行。
