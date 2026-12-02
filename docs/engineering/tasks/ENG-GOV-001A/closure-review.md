@@ -7,7 +7,7 @@
 | 原授权、检查点、仓库级演练 | 原 TASK 入库；CP-FINAL 的 PR、远端与 blob 证据一致；H-01～H-09 通过见[演练报告](../../ENG-GOV-001-recovery-validation-report.md)。 |
 | 真实新 Codex 与新 ChatGPT、验收证据已归档 | 两类能力通过，报告原字节及后续核查已归档。[证据索引](evidence/README.md) |
 | 技术决策与生产阻断未改变 | 架构审批和门槛路径 Git 差异为空，40 ADR Proposed、ACR-001 待导入、DEC-001～004 开放、BLOCK-001～007 门槛开放。 |
-| 历史缺失资料明确分类 | AC-39 两报告可读；独立指令原始导出和历史审核原文未取得；G-02 临时 XML/日志、批准正文和签署仍待补。见[历史来源](../../historical/source-audit.md)及后续 G-03 门槛。 |
+| 历史缺失资料明确分类 | AC-39 两报告可读；独立指令原始导出和历史审核原文未取得；G-02 临时 XML/日志、批准正文和签署仍待补。见[历史来源](../../historical/source-audit.md)及 [G-03 门槛](ENG-002G-03-readiness.md)。 |
 | 项目负责人批准关闭 | PENDING。追加授权明确保留负责人单独批准。 |
 
 ## 原 AC-39 综合结论

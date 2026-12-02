@@ -8,7 +8,7 @@
 | 已核实基线 | `6434fb7ad74bb90331aadeff12e9decece877f2b`，2026-12-02 Asia/Shanghai，经实际远端和 PR #24 复核。恢复时重新查询远端 HEAD |
 | 最近合并 | ENG-GOV-001，PR #24 已人工合并；Run 46803367776 默认 Reactor 跳测构建成功。[核查](tasks/ENG-GOV-001A/post-merge-verification.md) |
 | 当前任务 | ENG-GOV-001 为 MERGED，AC-39 后续综合 PASS，等待负责人批准 CLOSED；ENG-GOV-001A 正在追加核查，[任务检查点](tasks/ENG-GOV-001A/CHECKPOINT.md) |
-| 下一阶段 | ENG-002G-03 为 PLANNED。等待负责人决定关键历史证据处置、适用设计门槛和单独实施授权。 |
+| 下一阶段 | ENG-002G-03 为 PLANNED。等待负责人决定关键历史证据处置、适用设计门槛和单独实施授权。[启动清单](tasks/ENG-GOV-001A/ENG-002G-03-readiness.md) |
 | 已确认约束与审批 | C-01～06 提供工程约束。正式批准来源按架构及决策索引核验。[架构](../architecture/README.md) · [ACR 状态](../architecture/acr/README.md) |
 | 待批决策 | ADR 草案、待补批准原文及开放 DEC。[ADR 索引](../architecture/adr/README.md) · [开放决策](../architecture/reviews/open-decision-register.md) |
 | 生产阻断 | BLOCK-001～007 按正式门槛分别核查适用与关闭条件。[生产门槛](../architecture/reviews/production-gate-approval-matrix.md) |

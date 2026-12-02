@@ -28,3 +28,5 @@ CP-000 · 2026-12-02T15:50:35+08:00 · IN_PROGRESS。已核查正式基线、空
 - CP-E · GOV-001A-E 完成。原始 ChatGPT 报告 17 PASS/1 BLOCKED 原样入库，复核 31 个 Handoff/目标 blob 和 18 项，CI 日志独立读出。补足 AC-A14，继续关闭条件核查。
 
 - CP-F · GOV-001A-F 完成。综合 AC-39 PASS，原交付矩阵保留。关闭条件核查完成，ENG-GOV-001 保持 MERGED，待负责人批准 CLOSED。项目状态与台账已更新。
+
+- CP-G · GOV-001A-G 完成。梳理四阶段门槛、17 项审批输入、缺失历史证据与最小复验范围；ENG-002G-03 保持 PLANNED。[启动清单](ENG-002G-03-readiness.md)
