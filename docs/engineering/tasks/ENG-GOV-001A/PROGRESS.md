@@ -20,3 +20,5 @@ CP-000 · 2026-12-02T15:50:35+08:00 · IN_PROGRESS。已核查正式基线、空
 - CP-B · GOV-001A-B 已登记缺失。AC-A10 受阻，等待原始独立报告、原始指令和审核来源。[AC-39 登记](ac39-codex-recovery-report.md)
 
 - CP-C · GOV-001A-C 完成。保留历史 39 PASS、1 NOT_RUN，补足原 CP-FINAL 远端证据。历史脚本在匹配基线复验 PASS。[原验收与脚本核查](prior-acceptance-review.md)
+
+- CP-D-HANDOFF · PAUSED。GOV-001A-D 完成入口和标准准备。真实新 ChatGPT 验证等待负责人执行。B 等待原件或明确处置，E～H 未启动。[第一阶段交接](chatgpt-recovery-handoff.md)
