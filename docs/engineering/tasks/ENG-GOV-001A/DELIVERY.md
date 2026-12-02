@@ -45,3 +45,61 @@
 | AC-A29 | PASS | ENG-002G-03 仍为 PLANNED，未启动 |
 
 业务构建、本轮单元/集成测试及硬件测试均未运行。原任务历史验收与本阶段补充核查见 [原验收复核](prior-acceptance-review.md)。原任务经核实 MERGED，等待最终验收和关闭批准。
+
+## 第二阶段最终交付
+
+ENG-GOV-001A 等待人工审核。Base `6434fb7ad74bb90331aadeff12e9decece877f2b`，从远端 CP-D-HANDOFF `42d8cc5177f8d0e4c31739de6bc5bef91c349ddd` 恢复。正式交付 SHA 以含 CP-FINAL 的远端分支及 Draft PR 的实际 HEAD 为准。
+
+- A/C/D 保留原阶段成果；B 完成 AC-39 Codex 原报告补录；E 完成 18 项复核及 ChatGPT 原报告归档；F 完成关闭条件与台账核查；G 完成启动前置条件；H 完成治理验证和交付。[进度](PROGRESS.md)
+- PR #24 已人工合并，13 提交、28 个治理路径可追溯。Run 46803367776 对合并 SHA 构建成功，新阶段独立获取 Job 143195150799 日志，Maven 3.9.12、Java 21.0.13.1、默认 Reactor 按跳测选项构建，34 条跳测日志。[合并核查](post-merge-verification.md) · [CI 摘要](chatgpt-recovery-validation-report.md)
+- 原治理矩阵 39 PASS / 1 NOT_RUN 与 ChatGPT 原矩阵 17 PASS / 1 BLOCKED 保留。两类真实会话能力均 PASS，AC-39 综合 PASS。验证指令可见文本已转录，字节级独立导出及此前完整审核原文仍缺；报告材料包保留 EVIDENCE_PARTIAL。[证据索引](evidence/README.md)
+- ENG-GOV-001 关闭条件核查完成，保持 MERGED，待负责人批准 CLOSED。ENG-002G-03 保持 PLANNED，等待关键证据处置、专项决策及单独授权。[关闭条件](closure-review.md) · [启动前置条件](ENG-002G-03-readiness.md)
+- 实际改动为本任务目录内 17 个路径、项目状态、任务台账及原 GOV-001 交付追加，共 20 路径。涉及治理文档和证据。业务构建、单元/集成测试、硬件与生产验证本轮未运行。
+
+### 第二阶段验收矩阵
+
+| 编号 | 判定 | 实际依据 |
+| --- | --- | --- |
+| AC-A01 | PASS | 规则、工作区与当前基线已核查。 |
+| AC-A02 | PASS | 原 TASK 字节保留，追加授权另存。 |
+| AC-A03 | PASS | EV-000 远端初始提交及五文件。 |
+| AC-A04 | PASS | PR #24 merged、负责人 weeleng。 |
+| AC-A05 | PASS | 目标仍为合并 SHA，Git 双亲一致。 |
+| AC-A06 | PASS | 第一阶段核对 13 阶段提交。 |
+| AC-A07 | PASS | Run/Job 指向固定合并 SHA。 |
+| AC-A08 | PASS | Job 正文验证工具链、BUILD SUCCESS 和实际跳测范围。 |
+| AC-A09 | PASS | 第一阶段核对目标树 28 治理路径。 |
+| AC-A10 | PASS | 原始 Codex 验收报告逐字节归档；独立指令原始导出及历史审核全文缺失另记。 |
+| AC-A11 | PASS | 原 39 PASS/1 NOT_RUN 保留。 |
+| AC-A12 | PASS | 原 CP-FINAL 远端、PR 和目标证据已核。 |
+| AC-A13 | PASS | 原脚本只用于原基线；本阶段按实际范围复用链接/模板逻辑。 |
+| AC-A14 | PASS | CP-D-HANDOFF 实际远端 SHA、五份文件读回比对通过。 |
+| AC-A15 | PASS | 负责人实际创建的新 ChatGPT 对话及报告。 |
+| AC-A16 | PASS | 原 ChatGPT 报告逐字节归档，18 项和文件 SHA 复核。 |
+| AC-A17 | PASS | 原矩阵保留，综合 AC-39 PASS，历史缺件另记。 |
+| AC-A18 | PASS | 关闭条件核查完成，ENG-GOV-001 保持 MERGED，CLOSED 待批准。 |
+| AC-A19 | PASS | 项目状态、任务台账及原交付附录更新。 |
+| AC-A20 | PASS | 四阶段启动门槛及各项证据要求。 |
+| AC-A21 | PASS | 历史证据缺失及最小复验边界。 |
+| AC-A22 | PASS | 审批路径差异为空。 |
+| AC-A23 | PASS | 生产阻断路径差异为空。 |
+| AC-A24 | PASS | 链接、任务唯一性及依赖检查通过。 |
+| AC-A25 | PASS | 路径、原件、敏感模式和 Git 范围检查通过。 |
+| AC-A26 | PASS | 两份原件、证据摘要和最终交付均在 Git 持久化范围。 |
+| AC-A27 | PASS | 原任务分支持续推送，最终目标须通过 ref 与读回确认。 |
+| AC-A28 | NOT_RUN | 此提交冻结时将执行 Draft PR 创建，以随后 GitHub 回执为准。 |
+| AC-A29 | PASS | ENG-002G-03 为 PLANNED。 |
+
+提交时统计 28 PASS、1 NOT_RUN、0 FAIL、0 BLOCKED、0 N/A。人工 CLOSED、旧审核原文、技术签署与原始临时日志的保留项见上文。
+
+### 第二阶段远端检查点
+
+| 检查点 | 实际核实 SHA |
+| --- | --- |
+| CP-D-HANDOFF | `42d8cc5177f8d0e4c31739de6bc5bef91c349ddd` |
+| CP-B-SUPPLEMENT | `4627abd3557dc56556924bd70143d786ab5233ed` |
+| CP-E | `507c99f4ae1d2af00f188881dab9cb872c849dfa` |
+| CP-F | `2caed78832f50073bf4b3568810a9abb6ce21deb` |
+| CP-G | `b49fa0fdd26d8e5967eb6729b86bf11a36c2d5ae` |
+| CP-H | `d37b637e51b4546b5627927ba2cce36f4dc5f265` |
+| CP-FINAL | 由最终远端 ref、Git 对象及 Draft PR 回执核实。 |
