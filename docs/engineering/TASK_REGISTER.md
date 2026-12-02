@@ -22,8 +22,9 @@ CHECKPOINTED 属检查点事件。实施阶段、PR 状态、技术批准、生�
 
 | Task ID | Parent Task | Title | Dependencies | Status | Base SHA | Task Branch | Checkpoint | Delivery SHA | PR | Approval | Evidence | Blockers | Next Task | Source |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ENG-GOV-001 | — | 工程任务持久化与历史补录 | ENG-002G-02 | 见任务分支 | `920295206cd143cf56f55d1241119410ec606271` | `engineering/eng-gov-001-persistence` | [当前](tasks/ENG-GOV-001/CHECKPOINT.md) | 查任务分支 | 查交付记录 | 人工评审 | [证据](tasks/ENG-GOV-001/EVIDENCE.md) | 查当前检查点 | ENG-002G-03 | [完整指令](tasks/ENG-GOV-001/TASK.md) |
-| ENG-002G-03 | — | 下一阶段任务，正式题名待授权 | ENG-GOV-001、ENG-002G-02 | PLANNED | — | — | — | — | — | 未授权 | [项目状态](PROJECT_STATUS.md) | 治理合并/复核、会话验证和证据门槛 | — | [任务第 21 节](tasks/ENG-GOV-001/TASK.md#21-合并后核查及后续任务门槛) |
+| ENG-GOV-001 | — | 工程任务持久化与历史补录 | ENG-002G-02 | MERGED | `920295206cd143cf56f55d1241119410ec606271` | `engineering/eng-gov-001-persistence` | [CP-FINAL](tasks/ENG-GOV-001/CHECKPOINT.md) | `1c0a7c1c5f7bea41232f971598ac6ebd81c2f131` | [#24](https://github.com/weeleng/car_weight/pull/24) | 待负责人批准 CLOSED | [综合验收](tasks/ENG-GOV-001A/closure-review.md) | 历史资料缺件已登记 | ENG-002G-03 | [完整指令](tasks/ENG-GOV-001/TASK.md) |
+| ENG-GOV-001A | ENG-GOV-001 | 合并后核查、AC-39 归档与治理闭环 | ENG-GOV-001 | REVIEW_PENDING | `6434fb7ad74bb90331aadeff12e9decece877f2b` | `engineering/eng-gov-001a-closure` | [当前](tasks/ENG-GOV-001A/CHECKPOINT.md) | 查任务分支 | [#25](https://github.com/weeleng/car_weight/pull/25) | 人工审查 | [证据](tasks/ENG-GOV-001A/EVIDENCE.md) | 负责人关闭批准和历史补件仍待办 | — | [任务授权](tasks/ENG-GOV-001A/TASK.md) |
+| ENG-002G-03 | — | 下一阶段任务，正式题名待授权 | ENG-GOV-001、ENG-002G-02 | PLANNED | — | — | — | — | — | 未授权 | [项目状态](PROJECT_STATUS.md) | 关键历史证据处置、适用设计门槛和独立授权 | — | [任务第 21 节](tasks/ENG-GOV-001/TASK.md#21-合并后核查及后续任务门槛) |
 
 
 ## 历史任务
