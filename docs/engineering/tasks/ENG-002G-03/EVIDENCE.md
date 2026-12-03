@@ -16,3 +16,7 @@ EV-G03-00：核查对象 e51025c9082cfaa0cea57a9f731875342fad4a9b。执行环境
 ## EV-G03-02
 
 [V1 执行报告](targeted-validation-report.md)记录被测 SHA、工具、完整命令、退出码、前置环境失败及结果。[V1 SHA-256 清单](evidence/v1/SHA256SUMS)索引原始 XML 和日志。本轮 35 项 JUnit 与历史 108 项独立。
+
+## EV-G03-03
+
+[V2 原始结果与命令](targeted-validation-v2-report.md) · [V2 SHA-256](evidence/v2/SHA256SUMS)。本轮原件与 G-02 历史结果及 V1 证据分开。主控独立审核确认 CP-02 的 18 项文件和清单可读；V1 下载后逐项校验记录由 Codex 执行，复核可在固定提交的 evidence/v1 下运行 `sha256sum -c SHA256SUMS`。

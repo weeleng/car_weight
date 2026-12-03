@@ -25,3 +25,13 @@ CP-01 为文档与证据核查阶段。正式验证及最终 Draft PR 待后续�
 | AC-G03-13 | PASS | [V1 定向报告](targeted-validation-report.md)，35 项 JUnit 与独立向量核查。 |
 
 两项 PASS 适用于候选文档和宿主验证。实机、正式云契约及 T1 仍待验收；DEC-001 保持 PENDING。
+
+## G03-03 阶段验收
+
+| 条目 | 状态 | 依据 |
+| --- | --- | --- |
+| AC-G03-14 | PASS | [身份及凭据生命周期候选](DEC-002-candidate-identity-and-security.md) |
+| AC-G03-15 | PASS | [V2 宿主旧镜像与身份风险复验](targeted-validation-v2-report.md)；实板防回滚保证另记 BLOCKED |
+| AC-G03-16 | PASS | [历史接收与撤销候选](DEC-002-candidate-identity-and-security.md)及 V2 历史授权夹具；正式授权与持久性尚待验证 |
+
+DEC-002 为 PENDING，阶段提交后等待独立审核。

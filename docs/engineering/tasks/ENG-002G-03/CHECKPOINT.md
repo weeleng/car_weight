@@ -30,3 +30,10 @@
 - [DEC-001 候选契约](DEC-001-candidate-contract.md)与 [V1 报告](targeted-validation-report.md)完成。原始 XML、日志和校验索引入 Git。此前测试环境失败保留并在独立目录恢复；无候选测试断言失败。
 - DEC-001 保持 PENDING。真实链路、四端、BLE 时限及正式云接入待验证。后续恢复入口为 G03-03 / DEC-002。
 - 提交时 PUSH_PENDING，以实际远端 ref 及任务文件和证据 blob 回读确认。
+
+## CP-03
+
+- 2026-12-03 Asia/Shanghai，状态 IN_PROGRESS。前序远端 `a11dd9116bc7ed43b09eb24a93a04137ffc2ac48`，目标 `e51025c9082cfaa0cea57a9f731875342fad4a9b`，启动时工作树与暂存区干净。
+- [DEC-002 候选](DEC-002-candidate-identity-and-security.md)与 [V2 报告](targeted-validation-v2-report.md)入 Git。V2 共 14 PASS，保留旧镜像身份复用反例。实板防回滚保证 BLOCKED，正式历史验证待办。
+- DEC-002 保持 PENDING。等待本阶段独立审核，后续入口 G03-04 / DEC-003。
+- 提交时 PUSH_PENDING，以远端 ref 及固定提交回读记录、证据和 SHA-256 确认。
