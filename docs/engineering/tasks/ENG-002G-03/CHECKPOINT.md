@@ -23,3 +23,10 @@
 - 完成项目基线修正、[历史证据基线](evidence-baseline.md)、[17 项追踪](approval-traceability-matrix.md)和[定向复验计划](targeted-validation-plan.md)。历史证据 EVIDENCE_PARTIAL。定向实验、真实硬件和正式集成待执行。
 - 首个后续阶段为 G03-02 的 DEC-001 候选契约与针对性验证。DEC 均待负责人逐项批准。
 - 提交时 PUSH_PENDING。以任务分支 ref 和 GitHub 对应文件 blob 回读确认；恢复入口为本目录五份任务记录。
+
+## CP-02
+
+- 2026-12-03 Asia/Shanghai，状态 IN_PROGRESS，前序已核实 SHA `316c7ad9c8f2a83a40419e22c5df6578190c1bf9`。开始时任务和目标 ref 匹配前序，工作区及暂存区为空。
+- [DEC-001 候选契约](DEC-001-candidate-contract.md)与 [V1 报告](targeted-validation-report.md)完成。原始 XML、日志和校验索引入 Git。此前测试环境失败保留并在独立目录恢复；无候选测试断言失败。
+- DEC-001 保持 PENDING。真实链路、四端、BLE 时限及正式云接入待验证。后续恢复入口为 G03-03 / DEC-002。
+- 提交时 PUSH_PENDING，以实际远端 ref 及任务文件和证据 blob 回读确认。

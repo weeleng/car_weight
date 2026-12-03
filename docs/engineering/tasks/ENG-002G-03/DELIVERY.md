@@ -16,3 +16,12 @@
 | AC-G03-11 | PASS | [按决定分阶段的最小复验及证据计划](targeted-validation-plan.md)。 |
 
 CP-01 为文档与证据核查阶段。正式验证及最终 Draft PR 待后续阶段；旧镜像、签发证明、NOR 容量风险均已登记。断电、四端真机及正式 T1 仍待验收。
+
+## G03-02 阶段验收
+
+| 条目 | 结果 | 依据 |
+| --- | --- | --- |
+| AC-G03-12 | PASS | [候选协议契约](DEC-001-candidate-contract.md)，参数、传输与数据边界及人工审批问题。 |
+| AC-G03-13 | PASS | [V1 定向报告](targeted-validation-report.md)，35 项 JUnit 与独立向量核查。 |
+
+两项 PASS 适用于候选文档和宿主验证。实机、正式云契约及 T1 仍待验收；DEC-001 保持 PENDING。

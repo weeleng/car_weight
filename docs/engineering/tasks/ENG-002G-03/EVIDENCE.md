@@ -12,3 +12,7 @@ EV-G03-00：核查对象 e51025c9082cfaa0cea57a9f731875342fad4a9b。执行环境
 ## EV-G03-01
 
 [基线与原件查找](evidence-baseline.md) · [17 项矩阵](approval-traceability-matrix.md) · [定向计划](targeted-validation-plan.md)。2026-12-03 Asia/Shanghai，Cloud Linux，复核对象为任务恢复 SHA 及原基线。执行 `git status --short --branch`、`git diff --cached --name-only`、`git ls-remote origin refs/heads/master-jdk17 refs/heads/engineering/eng-002g-03-decision-preparation`、`git rev-list --left-right --count e51025c..HEAD`（0/2）、`git rev-parse b0bf6d29:script/vwcp/validation HEAD:script/vwcp/validation`、`git ls-files '*TEST-lab.vwcp.*.xml' '*nor-budget.log' '*junit.log' '*vectors.log'`、`gh api 'repos/weeleng/car_weight/actions/artifacts?per_page=100' --paginate --jq '.total_count'`（0）。以上退出 0。另 `find /workspace` 按原件文件名查找退出 0、匹配 0；扩至 `/tmp` 时有一处访问限制。JUnit、实机和正式集成均为 NOT_RUN。
+
+## EV-G03-02
+
+[V1 执行报告](targeted-validation-report.md)记录被测 SHA、工具、完整命令、退出码、前置环境失败及结果。[V1 SHA-256 清单](evidence/v1/SHA256SUMS)索引原始 XML 和日志。本轮 35 项 JUnit 与历史 108 项独立。
