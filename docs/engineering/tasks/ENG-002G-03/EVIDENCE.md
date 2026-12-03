@@ -28,3 +28,7 @@ EV-G03-00：核查对象 e51025c9082cfaa0cea57a9f731875342fad4a9b。执行环境
 ## EV-G03-05
 
 [V4 报告](targeted-validation-v4-report.md)记录被测 SHA、实际复验命令、退出码、环境、容量及资源。[证据哈希](evidence/v4/SHA256SUMS)包含宿主原始 XML 和日志，独立于历史原件。CP-04 独立审核确认 V3 五项证据可读，哈希逐项复算由执行方完成。真实器件、终端和生产验证仍待执行。
+
+## EV-G03-06
+
+[V5 执行报告](targeted-validation-v5-report.md)记录被测 SHA、命令、环境、退出码和缺口。[证据清单](evidence/v5/SHA256SUMS)可逐文件核对。CP-05 主控审核确认 V4 九项原件与清单可读，逐字节哈希匹配由执行方核算。

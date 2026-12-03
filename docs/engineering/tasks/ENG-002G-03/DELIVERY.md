@@ -54,3 +54,12 @@ DEC-001～004 保持 PENDING。CP-04 交付后暂停等待独立审核。
 | AC-G03-21 | PASS | [V4](targeted-validation-v4-report.md)的满载、未确认保护、隔离与确认后回收用例。 |
 
 PASS 范围为候选设计和宿主测试。实物实现、两端配额和离线运营目标待验证。CP-05 推送后暂停待审核。
+
+## G03-06 阶段验收
+
+| 条目 | 状态 | 依据 |
+| --- | --- | --- |
+| AC-G03-22 | PASS | [四端候选契约矩阵](cross-end-contract-matrix.md)覆盖字段、职责及 DEC 依赖。 |
+| AC-G03-23 | PASS | [兼容与故障验收计划](cross-end-contract-matrix.md)及[V5 复验](targeted-validation-v5-report.md)，实机和正式系统另行验收。 |
+
+DEC-001～004 均保持 PENDING，CP-06 推送后暂停待审核。

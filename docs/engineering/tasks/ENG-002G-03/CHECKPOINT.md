@@ -50,3 +50,9 @@
 - [DEC-004 候选](DEC-004-candidate-offline-storage.md)、[容量表](nor-capacity-model.md)和 [V4 报告](targeted-validation-v4-report.md)完成。关键受保护数据、满载拒收及恢复边界随证据保留。
 - DEC-001～004 PENDING，正式器件、终端和运营验收待办。阶段 PAUSED 等待主控独立审核，后续恢复入口 G03-06。
 - 提交时 PUSH_PENDING，以远端 ref、固定提交内容回读与证据清单校验确认。
+
+## CP-06
+
+- 2026-12-03 Asia/Shanghai。前序远端 `78d4538670ab7da4ec06fb41212fda9c35982ae5`，目标 `e51025c9082cfaa0cea57a9f731875342fad4a9b`，起始差异 0/8，工作树与暂存区干净。
+- [四端候选矩阵](cross-end-contract-matrix.md)与 [V5 结果](targeted-validation-v5-report.md)已记录。宿主 18 PASS；正式硬件、业务和兼容性验收缺口保留。阶段 PAUSED 等待主控独立审核，后续入口 G03-07。
+- 提交时 PUSH_PENDING，以远端 ref、固定提交内容及 SHA-256 核实。
