@@ -78,7 +78,7 @@ DEC-001～004 均保持 PENDING，CP-06 推送后暂停待审核。
 
 ## A. 总体结论
 
-任务分支候选契约、治理关闭记录、定向验证和四份审批材料已交付，目标为 `master-jdk17`。DEC-001～004 均 PENDING，供项目负责人逐项裁定。正式协议冻结、业务实施和生产准入各有独立流程。
+状态 REVIEW_PENDING。任务分支候选契约、治理关闭记录、定向验证和四份审批材料已交付，目标为 `master-jdk17`。DEC-001～004 均 PENDING，供项目负责人逐项裁定。正式协议冻结、业务实施和生产准入各有独立流程。
 
 ## B. APR-GOV-001
 
@@ -153,12 +153,13 @@ DEC-001～004 均保持 PENDING，CP-06 推送后暂停待审核。
 | CP-05 | `78d4538670ab7da4ec06fb41212fda9c35982ae5` |
 | CP-06 | `b1c660c5abc433405b8ae01e9ed84c687e217b30` |
 | CP-07 | `79fbe81c6a3de091a201d3211dd899b2318ab8df` |
+| CP-FINAL | `1aeff0d00c1ef5c6f6ef8a7fdf21fab426a836ae` |
 
 CP-FINAL 与交接提交见[检查点](CHECKPOINT.md#cp-final)。最终交接提交自身由 Git 和 Draft PR 的实际 HEAD 定位。
 
 ## O. Draft PR
 
-待最终内容、远端和证据核查后创建。
+[Draft PR #26](https://github.com/weeleng/car_weight/pull/26) 已创建，目标 `master-jdk17`，任务分支 `engineering/eng-002g-03-decision-preparation`。创建时 head `1aeff0d00c1ef5c6f6ef8a7fdf21fab426a836ae`，本次追加交接记录后以 PR 的实时 head 和任务远端 ref 核实。等待主控独立审核与负责人批准。
 
 ## P. 负责人待审批事项
 

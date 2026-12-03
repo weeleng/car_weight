@@ -20,3 +20,5 @@
 - G03-07 / CP-07：完成四份专项审批材料、17 项映射和汇总审批包。本阶段限文档与证据核查，暂停待主控独立审核。
 
 - CP-FINAL：候选、证据及最终验收资料汇编完成，待远端复核与 Draft PR 人工交接。
+
+- 发起人工评审 [Draft PR #26](https://github.com/weeleng/car_weight/pull/26)。任务 REVIEW_PENDING，等待主控独立审核及负责人逐项决定。

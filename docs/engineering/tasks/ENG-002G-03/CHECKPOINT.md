@@ -68,3 +68,8 @@
 - 2026-12-03 Asia/Shanghai。基线 `e51025c9082cfaa0cea57a9f731875342fad4a9b`。从已审核 CP-07 `79fbe81c6a3de091a201d3211dd899b2318ab8df` 恢复。
 - [最终报告](DELIVERY.md#eng-002g-03-最终交付)、[验收矩阵](final-acceptance-matrix.md)、[最终校验](final-verification.md)。当前先持久化内容，随后复核远端并创建 Draft PR。
 - 提交时 PUSH_PENDING。预定交接状态 REVIEW_PENDING，不自动合并。
+
+### Draft PR 交接
+
+- CP-FINAL 内容已远端核实于 `1aeff0d00c1ef5c6f6ef8a7fdf21fab426a836ae`，父为 CP-07。已创建 [Draft PR #26](https://github.com/weeleng/car_weight/pull/26)，目标 master-jdk17，阶段 REVIEW_PENDING。
+- 本交接提交的父为 CP-FINAL；用远端 ref、PR head、固定提交内容及证据 blob 逐项核实。下一步为主控独立审核和负责人逐项审批。

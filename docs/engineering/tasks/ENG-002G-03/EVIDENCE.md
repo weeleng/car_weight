@@ -44,3 +44,5 @@ EV-G03-00：核查对象 e51025c9082cfaa0cea57a9f731875342fad4a9b。执行环境
 ## EV-G03-FINAL
 
 [最终校验](final-verification.md)记录 Git 查询、文档、范围、敏感信息及 47 项证据校验。正式硬件及生产验证另有待办。
+
+[Draft PR #26](https://github.com/weeleng/car_weight/pull/26)创建时 head 为 `1aeff0d00c1ef5c6f6ef8a7fdf21fab426a836ae`。初次 `gh pr view --json baseRefOid` 因该 CLI 字段不可用退出 1，随后使用 `gh api repos/weeleng/car_weight/pulls/26` 验证 head/base SHA、草稿状态和空自动合并设置，文件路径通过分页 PR API 核查。

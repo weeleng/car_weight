@@ -32,7 +32,7 @@ PASS 适用于授权中的工程交付、候选材料及宿主验证范围。正
 | AC-G03-26 | BLOCK-001～007 | PASS | 正式登记逐字节相同。 [证据](https://github.com/weeleng/car_weight/blob/e51025c9082cfaa0cea57a9f731875342fad4a9b/docs/architecture/reviews/production-gate-approval-matrix.md) |
 | AC-G03-27 | 实机缺口登记 | PASS | 真实链路、终端、读卡器、物理 NOR、可信状态及正式接入均有验收缺口。 [证据](https://github.com/weeleng/car_weight/blob/b1c660c5abc433405b8ae01e9ed84c687e217b30/docs/engineering/tasks/ENG-002G-03/cross-end-contract-matrix.md) |
 | AC-G03-28 | 范围和敏感信息 | PASS | 全分支仅授权路径；原始证据检查通过。 [证据](https://github.com/weeleng/car_weight/blob/79fbe81c6a3de091a201d3211dd899b2318ab8df/docs/engineering/tasks/ENG-002G-03/EVIDENCE.md) · [最终核查](final-verification.md) |
-| AC-G03-29 | 检查点及远端持久化 | NOT_RUN | 阶段链及最终报告待最终远端回读。 [证据](https://github.com/weeleng/car_weight/blob/79fbe81c6a3de091a201d3211dd899b2318ab8df/docs/engineering/tasks/ENG-002G-03/CHECKPOINT.md) |
-| AC-G03-30 | Draft PR 和人工交接 | NOT_RUN | 阶段报告提交后创建并回读。 [证据](https://github.com/weeleng/car_weight/blob/79fbe81c6a3de091a201d3211dd899b2318ab8df/docs/engineering/tasks/ENG-002G-03/CHECKPOINT.md#cp-07) |
+| AC-G03-29 | 检查点及远端持久化 | PASS | 已推送并回读 CP-FINAL、最终报告与证据清单，追加 PR 交接。 [CP-FINAL 固定证据](https://github.com/weeleng/car_weight/blob/1aeff0d00c1ef5c6f6ef8a7fdf21fab426a836ae/docs/engineering/tasks/ENG-002G-03/CHECKPOINT.md#cp-final) |
+| AC-G03-30 | Draft PR 和人工交接 | PASS | Draft PR #26 已创建，核对正式目标、任务 head、草稿和文件范围。 [送审报告固定版](https://github.com/weeleng/car_weight/blob/1aeff0d00c1ef5c6f6ef8a7fdf21fab426a836ae/docs/engineering/tasks/ENG-002G-03/DELIVERY.md) · [PR #26](https://github.com/weeleng/car_weight/pull/26) |
 
-统计：28 PASS、0 FAIL、0 BLOCKED、2 NOT_RUN、0 N/A。
+统计：30 PASS、0 FAIL、0 BLOCKED、0 NOT_RUN、0 N/A。
