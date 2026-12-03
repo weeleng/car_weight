@@ -6,3 +6,5 @@
 | EV-G03-000B | cmp 上传件与 TASK.md；sha256sum TASK.md | 成功。完整授权 SHA-256 6a6716e242f2144f77185edfcd7a2b5ff3ed3f6a58f66ea4362d09dce2255966。 |
 
 证据保存在 Git。业务、硬件、定向 JUnit 均未执行。
+
+EV-G03-00：核查对象 e51025c9082cfaa0cea57a9f731875342fad4a9b。执行环境 Cloud Linux，工具 git version 2.56.1，gh version 2.46.0 (2025-01-13 Debian 2.46.0-3)。实际命令、结果、证据范围和可恢复入口见[合并后核查](governance-closure-verification.md)及[校验索引](evidence/SHA256SUMS)。CP-000 GitHub 回读确认 8c07044e6c5baeb21adfed804cec61c046db208f。

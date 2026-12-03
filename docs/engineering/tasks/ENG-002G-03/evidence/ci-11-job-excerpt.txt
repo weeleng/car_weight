@@ -1,0 +1,39 @@
+2026-12-02T08:53:51.7015398Z openjdk version "21.0.13.1" 2026-11-17 LTS
+2026-12-02T08:53:53.2804687Z Apache Maven 3.9.12 (848fbb4bf2d427b72bdb2471c22fced7ebd9a7a1)
+2026-12-02T08:53:53.2852740Z ##[group]Run mvn -B -ntp -C package --file pom.xml -Dmaven.test.skip=true
+2026-12-02T08:53:53.2853129Z mvn -B -ntp -C package --file pom.xml -Dmaven.test.skip=true
+2026-12-02T08:53:58.8968374Z [INFO] Tests are skipped.
+2026-12-02T08:54:00.2403594Z [INFO] Tests are skipped.
+2026-12-02T08:54:01.0498514Z [INFO] Tests are skipped.
+2026-12-02T08:54:02.3957763Z [INFO] Tests are skipped.
+2026-12-02T08:54:02.7898399Z [INFO] Tests are skipped.
+2026-12-02T08:54:03.0471749Z [INFO] Tests are skipped.
+2026-12-02T08:54:03.6103386Z [INFO] Tests are skipped.
+2026-12-02T08:54:04.0144176Z [INFO] Tests are skipped.
+2026-12-02T08:54:04.4117373Z [INFO] Tests are skipped.
+2026-12-02T08:54:05.0751547Z [INFO] Tests are skipped.
+2026-12-02T08:54:05.9217574Z [INFO] Tests are skipped.
+2026-12-02T08:54:06.2444599Z [INFO] Tests are skipped.
+2026-12-02T08:54:06.5572315Z [INFO] Tests are skipped.
+2026-12-02T08:54:06.8771051Z [INFO] Tests are skipped.
+2026-12-02T08:54:07.4031619Z [INFO] Tests are skipped.
+2026-12-02T08:54:07.7343118Z [INFO] Tests are skipped.
+2026-12-02T08:54:11.0170831Z [INFO] Tests are skipped.
+2026-12-02T08:54:15.2507417Z [INFO] Tests are skipped.
+2026-12-02T08:54:15.6200904Z [INFO] Tests are skipped.
+2026-12-02T08:54:16.0262089Z [INFO] Tests are skipped.
+2026-12-02T08:54:16.1002436Z [INFO] Tests are skipped.
+2026-12-02T08:54:16.1409415Z [INFO] Tests are skipped.
+2026-12-02T08:54:16.2540241Z [INFO] Tests are skipped.
+2026-12-02T08:54:16.2961013Z [INFO] Tests are skipped.
+2026-12-02T08:54:16.3708111Z [INFO] Tests are skipped.
+2026-12-02T08:54:16.4083515Z [INFO] Tests are skipped.
+2026-12-02T08:54:16.5189118Z [INFO] Tests are skipped.
+2026-12-02T08:54:16.5660837Z [INFO] Tests are skipped.
+2026-12-02T08:54:16.6449960Z [INFO] Tests are skipped.
+2026-12-02T08:54:16.7170308Z [INFO] Tests are skipped.
+2026-12-02T08:54:16.7591615Z [INFO] Tests are skipped.
+2026-12-02T08:54:16.8284087Z [INFO] Tests are skipped.
+2026-12-02T08:54:16.9031111Z [INFO] Tests are skipped.
+2026-12-02T08:54:17.0067983Z [INFO] Tests are skipped.
+2026-12-02T08:54:17.0144173Z [INFO] BUILD SUCCESS

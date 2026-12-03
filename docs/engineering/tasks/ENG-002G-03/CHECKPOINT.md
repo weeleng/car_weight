@@ -9,3 +9,10 @@
 - 使用独立新检出。切分支前工作树和暂存区干净，无未跟踪文件和用户改动。目标树仅存在 PLANNED 占位，远端任务 ref 和同头 PR 均缺失。
 - 环境须有 Git 和 GitHub 读取及独立任务分支写入权限。实质核查待执行；参见[证据](EVIDENCE.md)。
 - 提交时 PUSH_PENDING。以远端 ref、当前文件提交和 GitHub 内容回读确定远端状态。
+
+## CP-00-GOV-CLOSED
+
+- 状态 IN_PROGRESS，记录日期 2026-12-03（Asia/Shanghai）。前序 CP-000 已远端核实，SHA 8c07044e6c5baeb21adfed804cec61c046db208f，五份任务文件均从 GitHub 内容 API 回读。
+- 本批为治理记录与证据，详见[核查](governance-closure-verification.md)。后续首步为 G03-01 历史证据基线和定向复验计划。
+- 工作树及暂存区仅含本批治理文件。历史证据保留 EVIDENCE_PARTIAL，候选设计与验证待开展。
+- 推送前 PUSH_PENDING；以远端 ref 及 GitHub 文件回读确认。通过本目录五份任务文件恢复。

@@ -1,0 +1,78 @@
+{
+  "run": {
+    "id": 46845558645,
+    "run_number": 11,
+    "head_sha": "e51025c9082cfaa0cea57a9f731875342fad4a9b",
+    "head_branch": "master-jdk17",
+    "status": "completed",
+    "conclusion": "success",
+    "updated_at": "2026-12-02T08:54:19Z",
+    "path": ".github/workflows/maven.yml",
+    "event": "push"
+  },
+  "jobs": [
+    {
+      "id": 143336808795,
+      "head_sha": "e51025c9082cfaa0cea57a9f731875342fad4a9b",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "number": 1,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v7",
+          "number": 2,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Set up JDK 21",
+          "number": 3,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install Maven 3.9.12",
+          "number": 4,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify build toolchain",
+          "number": 5,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build with Maven",
+          "number": 6,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Set up JDK 21",
+          "number": 11,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v7",
+          "number": 12,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "number": 13,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "artifact_count": 0
+}

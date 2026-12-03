@@ -101,3 +101,7 @@
 ## 合并后补充验收
 
 PR #24 已人工合并至 `6434fb7ad74bb90331aadeff12e9decece877f2b`。后续 AC-39 综合核查为 PASS，原交付矩阵保留。任务保持 MERGED，关闭条件核查完成，待负责人批准 CLOSED。[后续核查与原件入口](../ENG-GOV-001A/closure-review.md)
+
+## APR-GOV-001 正式关闭补记
+
+负责人批准 CLOSED。原交付 39 PASS、1 NOT_RUN；后续 AC-39 综合 PASS。 历史证据保留 EVIDENCE_PARTIAL。来源、日期和批准基线见 [APR-GOV-001](../../approvals/APR-GOV-001.md)，验收依据见 [G03-00 核查](../ENG-002G-03/governance-closure-verification.md)。本记录随 ENG-002G-03 PR 合并进入正式目标树。

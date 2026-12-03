@@ -104,3 +104,7 @@ ENG-GOV-001A 等待人工审核。Base `6434fb7ad74bb90331aadeff12e9decece877f2b
 | CP-H | `d37b637e51b4546b5627927ba2cce36f4dc5f265` |
 | CP-FINAL 初次交付 | `de9a1f4e55929f44e1fef04ba776c2fa3142d9b8`，Draft PR #25 创建时 GitHub 确认该 HEAD。 |
 | CP-FINAL 交付回执 | 最终远端 ref 与 Draft PR #25 的 headRefOid 确认包含本回执的提交。 |
+
+## APR-GOV-001 正式关闭补记
+
+负责人批准 CLOSED。独立 ChatGPT 原矩阵 17 PASS、1 BLOCKED；本任务原交付 29 PASS。 历史证据保留 EVIDENCE_PARTIAL。来源、日期和批准基线见 [APR-GOV-001](../../approvals/APR-GOV-001.md)，验收依据见 [G03-00 核查](../ENG-002G-03/governance-closure-verification.md)。本记录随 ENG-002G-03 PR 合并进入正式目标树。
