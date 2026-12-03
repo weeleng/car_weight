@@ -1,0 +1,9 @@
+Error: Could not find or load main class lab.vwcp.Reference
+Caused by: java.lang.ClassNotFoundException: lab.vwcp.Reference
+Traceback (most recent call last):
+  File "/workspace/work/g0302/script/vwcp/validation/scripts/vectors.py", line 155, in <module>
+    main()
+  File "/workspace/work/g0302/script/vwcp/validation/scripts/vectors.py", line 123, in main
+    assert j.returncode == native.returncode == 0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
