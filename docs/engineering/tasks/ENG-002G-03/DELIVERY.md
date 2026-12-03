@@ -63,3 +63,13 @@ PASS 范围为候选设计和宿主测试。实物实现、两端配额和离线
 | AC-G03-23 | PASS | [兼容与故障验收计划](cross-end-contract-matrix.md)及[V5 复验](targeted-validation-v5-report.md)，实机和正式系统另行验收。 |
 
 DEC-001～004 均保持 PENDING，CP-06 推送后暂停待审核。
+
+## G03-07 阶段验收
+
+| 条目 | 状态 | 依据 |
+| --- | --- | --- |
+| AC-G03-24 | PASS | [审批包](G03-decision-approval-package.md)链接 4 份专项材料，每份包含授权规定的 18 项；17 项历史映射逐项闭合至审查输入。 |
+| AC-G03-25 | PASS | 正式 ADR、ACR、DEC 路径差异核查；待批与 ACR_REQUIRED 条件已登记。 |
+| AC-G03-26 | PASS | BLOCK-001～007 的正式登记与基线一致。 |
+
+本批 10 份文档：四份 DEC 专项材料、汇总审批包、追踪矩阵以及 DELIVERY、EVIDENCE、PROGRESS、CHECKPOINT。原 TASK 仍为完整授权。硬件、正式 T1、签发权限隔离及其他实机测试未执行。CP-FINAL 待汇总 30 项总体验收及 A～P 交付、最终范围/链接/证据/Git 审计、最终检查点、人工审批交接和 Draft PR。当前暂停等待独立审核。

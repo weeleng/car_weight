@@ -32,3 +32,11 @@ EV-G03-00：核查对象 e51025c9082cfaa0cea57a9f731875342fad4a9b。执行环境
 ## EV-G03-06
 
 [V5 执行报告](targeted-validation-v5-report.md)记录被测 SHA、命令、环境、退出码和缺口。[证据清单](evidence/v5/SHA256SUMS)可逐文件核对。CP-05 主控审核确认 V4 九项原件与清单可读，逐字节哈希匹配由执行方核算。
+
+## EV-G03-07
+
+2026-12-03 Asia/Shanghai，源任务树 `b1c660c5abc433405b8ae01e9ed84c687e217b30`、正式目标 `e51025c9082cfaa0cea57a9f731875342fad4a9b`。以 `git ls-remote origin` 精确查询目标及任务 ref，`git status --short --branch`、`git diff --cached --name-only` 与 `git rev-list --left-right --count e51025c..HEAD` 核查起始状态。CP-06 主控确认 V5 六项文件可读，原哈希匹配由执行方计算。
+
+- Python 3 校验四份专项材料各 18 节、三条可选审批路径、17 项新映射逐项且唯一、材料自身链接完整。提交前执行 `git diff --check` 与 `git diff --cached --check`。
+- 在 `evidence/` 和 `evidence/v1` 至 `v5` 验证各目录 `sha256sum -c SHA256SUMS`，共 47 项校验匹配。文档期未新增运行测试。
+- `git diff --exit-code <目标> <CP-06> -- docs/architecture` 及 `git diff --exit-code <CP-06> -- docs/engineering/approvals` 均退出 0。CP-06 相对目标的批准目录差异只有经授权归档的 APR-GOV-001；本批变更限定审批包、追踪和任务记录。正式登记与历史来源均沿既有状态。

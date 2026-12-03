@@ -21,3 +21,27 @@
 | 15 双终端切换 | 004；001/002/003 接口 | G-01 §15/16；G-02 §6/8 | 主上传切换、独立缓存与重复上行 | 真机断链、撤销与末端收讫 | V5 切换和重复事件一次 T1 | 主端租约、重试与保真交接 |
 | 16 RFID 冲突 | 001；007 业务依赖 | G-01 §8/9；G-02 §6 | 保存 8 B UID、窗口和冲突原始证据 | 缓存时序及错误桶归属 | V5 原始 UID 和冲突保全 | 线格式与质量标记；归属由 DEC-007 审批 |
 | 17 升级兼容 | 001/002/004；003 接口 | G-01 §20；G-02 §3/4/7 | 未知版本隔离及旧镜像反例 | 跨版本未确认原件和旧 ACK | V1/V2/V4 未知版本、回滚、保全 | 兼容矩阵和迁移/回退条件 |
+
+## G03-07 审批包映射
+
+以上保留 G03-01 历史映射。下表列出后续取得的独立宿主证据。材料编号链接至专项审批材料，各项为 PENDING。
+
+| 原编号 | 专项材料 | 正式约束 | 本任务证据 | 未解决事项 |
+| --- | --- | --- | --- | --- |
+| 1 | [001](DEC-001-approval-brief.md) | C-01/02/04 | [V1](targeted-validation-report.md) 帧与云边界 | 四端 ABI 和发布版本 |
+| 2 | [001](DEC-001-approval-brief.md) | C-04 | [V1](targeted-validation-report.md) CRC 向量 | 正式变体、版本与设备互通 |
+| 3 | [001](DEC-001-approval-brief.md) | C-02/03 | [V1](targeted-validation-report.md) u64、重量与 UID | 读卡器线序及独立云编码 |
+| 4 | [001](DEC-001-approval-brief.md) / [004](DEC-004-approval-brief.md) | C-01/04 | [V1](targeted-validation-report.md) MTU / [V4](targeted-validation-v4-report.md) 布局 | RAM、MTU 23、时限和真实原件长尾 |
+| 5 | [001](DEC-001-approval-brief.md) | C-04/06 | [V1](targeted-validation-report.md) 引导与非法类型 | 能力协商及类型权限 |
+| 6 | [002](DEC-002-approval-brief.md) | C-04/06 | [V2](targeted-validation-v2-report.md) 稳定身份夹具 | 制造 UID 登记、换板和租户迁移 |
+| 7 | [002](DEC-002-approval-brief.md) | C-04/05 | [V2](targeted-validation-v2-report.md) 快照反例及耗尽 | 可信硬件状态 BLOCKED |
+| 8 | [002](DEC-002-approval-brief.md) | C-01/04/06 | [V2](targeted-validation-v2-report.md) 域/版本 | 算法、硬件注入、资源及轮换 |
+| 9 | [002](DEC-002-approval-brief.md) | C-02/04/06 | [V2](targeted-validation-v2-report.md) 历史授权 | 耐久承诺及实际撤销传播 |
+| 10 | [003](DEC-003-approval-brief.md) | C-04/05/06 | [V3](targeted-validation-v3-report.md) 签发反例 | 真实 T1 及权限隔离 BLOCKED |
+| 11 | [003](DEC-003-approval-brief.md) / [004](DEC-004-approval-brief.md) | C-04/05 | [V3](targeted-validation-v3-report.md) 收讫 / [V4](targeted-validation-v4-report.md) 回收 | 实机掉电；签发后发送前故障点 NOT_RUN |
+| 12 | [004](DEC-004-approval-brief.md) | C-01/04 | [V4](targeted-validation-v4-report.md) 页/坏段夹具 | 物理介质、寿命与升级 |
+| 13 | [004](DEC-004-approval-brief.md) | C-01/04 | [V4](targeted-validation-v4-report.md) 3275 模型 | 板和两端保底配额与运营窗 |
+| 14 | [004](DEC-004-approval-brief.md) | C-04/06 | [V4](targeted-validation-v4-report.md) 满载保护 | 运营停收、人工补录与对账 |
+| 15 | [001](DEC-001-approval-brief.md) / [002](DEC-002-approval-brief.md) / [003](DEC-003-approval-brief.md) / [004](DEC-004-approval-brief.md) | C-04/05/06 | [V5](targeted-validation-v5-report.md) 双端 | 真机接管、授权与独立缓存 |
+| 16 | [001](DEC-001-approval-brief.md) | C-02/03/06 | [V5](targeted-validation-v5-report.md) RFID | 真实读卡与左右归属（DEC-007） |
+| 17 | [001](DEC-001-approval-brief.md) / [002](DEC-002-approval-brief.md) / [003](DEC-003-approval-brief.md) / [004](DEC-004-approval-brief.md) | C-01/04/05 | [兼容矩阵](cross-end-contract-matrix.md) / [V5](targeted-validation-v5-report.md) | 跨版本原件、独立锚、旧回执和升级联调 |

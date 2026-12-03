@@ -56,3 +56,9 @@
 - 2026-12-03 Asia/Shanghai。前序远端 `78d4538670ab7da4ec06fb41212fda9c35982ae5`，目标 `e51025c9082cfaa0cea57a9f731875342fad4a9b`，起始差异 0/8，工作树与暂存区干净。
 - [四端候选矩阵](cross-end-contract-matrix.md)与 [V5 结果](targeted-validation-v5-report.md)已记录。宿主 18 PASS；正式硬件、业务和兼容性验收缺口保留。阶段 PAUSED 等待主控独立审核，后续入口 G03-07。
 - 提交时 PUSH_PENDING，以远端 ref、固定提交内容及 SHA-256 核实。
+
+## CP-07
+
+- 2026-12-03 Asia/Shanghai。恢复来源 `b1c660c5abc433405b8ae01e9ed84c687e217b30`，目标 `e51025c9082cfaa0cea57a9f731875342fad4a9b`。起始 ahead 9 / behind 0，工作树与暂存区干净。
+- [审批包](G03-decision-approval-package.md)、四份独立材料及[17 项映射](approval-traceability-matrix.md)已完成，所有选择保留 PENDING。
+- 提交时 PUSH_PENDING。用实际远端 ref 与固定提交逐文件回读核实。阶段 PAUSED 等主控独立审核。后续入口 CP-FINAL，并在授权继续后处理最终检查及 Draft PR。
