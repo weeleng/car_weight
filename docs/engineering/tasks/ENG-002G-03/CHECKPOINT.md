@@ -37,3 +37,9 @@
 - [DEC-002 候选](DEC-002-candidate-identity-and-security.md)与 [V2 报告](targeted-validation-v2-report.md)入 Git。V2 共 14 PASS，保留旧镜像身份复用反例。实板防回滚保证 BLOCKED，正式历史验证待办。
 - DEC-002 保持 PENDING。等待本阶段独立审核，后续入口 G03-04 / DEC-003。
 - 提交时 PUSH_PENDING，以远端 ref 及固定提交回读记录、证据和 SHA-256 确认。
+
+## CP-04
+
+- 2026-12-03 Asia/Shanghai，任务 IN_PROGRESS，阶段交付后暂停待独立审核。恢复点 `6d25f9b643030b75fd7b61152568e172b9e271ad`，目标 `e51025c9082cfaa0cea57a9f731875342fad4a9b`；远端匹配，起始工作区和暂存干净。
+- [DEC-003 候选](DEC-003-candidate-ack-and-durability.md)、[V3 结果](targeted-validation-v3-report.md)及[故障矩阵](DEC-003-fault-injection-matrix.md)归档。宿主 43 PASS，签发信任反例保留。真实 T1、签发权限验收与实机仍待执行。
+- 提交时 PUSH_PENDING，远端 ref、固定提交回读和 SHA-256 用于核实。独立审核后恢复 G03-05。

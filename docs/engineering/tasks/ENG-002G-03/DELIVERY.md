@@ -35,3 +35,13 @@ CP-01 为文档与证据核查阶段。正式验证及最终 Draft PR 待后续�
 | AC-G03-16 | PASS | [历史接收与撤销候选](DEC-002-candidate-identity-and-security.md)及 V2 历史授权夹具；正式授权与持久性尚待验证 |
 
 DEC-002 为 PENDING，阶段提交后等待独立审核。
+
+## G03-04 阶段验收
+
+| 条目 | 状态 | 依据 |
+| --- | --- | --- |
+| AC-G03-17 | PASS | [ACK 候选契约](DEC-003-candidate-ack-and-durability.md) |
+| AC-G03-18 | PASS | 候选明确真实 T1 与签发证明边界；正式实施验收 BLOCKED |
+| AC-G03-19 | PASS | [V3 宿主结果](targeted-validation-v3-report.md)及[故障注入矩阵](DEC-003-fault-injection-matrix.md) |
+
+DEC-001～004 保持 PENDING。CP-04 交付后暂停等待独立审核。

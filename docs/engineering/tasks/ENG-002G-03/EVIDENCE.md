@@ -20,3 +20,7 @@ EV-G03-00：核查对象 e51025c9082cfaa0cea57a9f731875342fad4a9b。执行环境
 ## EV-G03-03
 
 [V2 原始结果与命令](targeted-validation-v2-report.md) · [V2 SHA-256](evidence/v2/SHA256SUMS)。本轮原件与 G-02 历史结果及 V1 证据分开。主控独立审核确认 CP-02 的 18 项文件和清单可读；V1 下载后逐项校验记录由 Codex 执行，复核可在固定提交的 evidence/v1 下运行 `sha256sum -c SHA256SUMS`。
+
+## EV-G03-04
+
+[V3 报告](targeted-validation-v3-report.md)及[原件索引](evidence/v3/SHA256SUMS)。执行 43 项，保留签发反例；宿主与正式 T1 验收分列。

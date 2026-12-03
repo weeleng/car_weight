@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="lab.vwcp.HandoffTest" time="1.71" tests="28" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="21"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="/workspace/work/g0304/script/vwcp/validation/target/test-classes:/workspace/work/g0304/script/vwcp/validation/target/classes:/workspace/work/g0302/m2/org/xerial/sqlite-jdbc/3.49.1.0/sqlite-jdbc-3.49.1.0.jar:/workspace/work/g0302/m2/org/junit/jupiter/junit-jupiter/5.12.2/junit-jupiter-5.12.2.jar:/workspace/work/g0302/m2/org/junit/jupiter/junit-jupiter-api/5.12.2/junit-jupiter-api-5.12.2.jar:/workspace/work/g0302/m2/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/workspace/work/g0302/m2/org/junit/platform/junit-platform-commons/1.12.2/junit-platform-commons-1.12.2.jar:/workspace/work/g0302/m2/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/workspace/work/g0302/m2/org/junit/jupiter/junit-jupiter-params/5.12.2/junit-jupiter-params-5.12.2.jar:/workspace/work/g0302/m2/org/junit/jupiter/junit-jupiter-engine/5.12.2/junit-jupiter-engine-5.12.2.jar:/workspace/work/g0302/m2/org/junit/platform/junit-platform-engine/1.12.2/junit-platform-engine-1.12.2.jar:"/>
+    <property name="java.vm.vendor" value="Debian"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="java.vendor.url" value="https://tracker.debian.org/openjdk-21"/>
+    <property name="user.timezone" value="Asia/Shanghai"/>
+    <property name="os.name" value="Linux"/>
+    <property name="java.vm.specification.version" value="21"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="sun.boot.library.path" value="/workspace/work/g0302/jdk/java-21-openjdk-amd64/lib"/>
+    <property name="sun.java.command" value="/workspace/work/g0304/script/vwcp/validation/target/surefire/surefirebooter-20261203164436569_3.jar /workspace/work/g0304/script/vwcp/validation/target/surefire 2026-12-03T16-44-36_430-jvmRun1 surefire-20261203164436569_1tmp surefire_0-20261203164436569_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="test" value="HandoffTest,ScenariosTest"/>
+    <property name="surefire.test.class.path" value="/workspace/work/g0304/script/vwcp/validation/target/test-classes:/workspace/work/g0304/script/vwcp/validation/target/classes:/workspace/work/g0302/m2/org/xerial/sqlite-jdbc/3.49.1.0/sqlite-jdbc-3.49.1.0.jar:/workspace/work/g0302/m2/org/junit/jupiter/junit-jupiter/5.12.2/junit-jupiter-5.12.2.jar:/workspace/work/g0302/m2/org/junit/jupiter/junit-jupiter-api/5.12.2/junit-jupiter-api-5.12.2.jar:/workspace/work/g0302/m2/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/workspace/work/g0302/m2/org/junit/platform/junit-platform-commons/1.12.2/junit-platform-commons-1.12.2.jar:/workspace/work/g0302/m2/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/workspace/work/g0302/m2/org/junit/jupiter/junit-jupiter-params/5.12.2/junit-jupiter-params-5.12.2.jar:/workspace/work/g0302/m2/org/junit/jupiter/junit-jupiter-engine/5.12.2/junit-jupiter-engine-5.12.2.jar:/workspace/work/g0302/m2/org/junit/platform/junit-platform-engine/1.12.2/junit-platform-engine-1.12.2.jar:"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="/home/agent"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2026-10-20"/>
+    <property name="java.home" value="/workspace/work/g0302/jdk/java-21-openjdk-amd64"/>
+    <property name="file.separator" value="/"/>
+    <property name="basedir" value="/workspace/work/g0304/script/vwcp/validation"/>
+    <property name="java.vm.compressedOopsMode" value="32-bit"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="surefire.real.class.path" value="/workspace/work/g0304/script/vwcp/validation/target/surefire/surefirebooter-20261203164436569_3.jar"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="21.0.13+9-1-deb13u2-Debian"/>
+    <property name="user.name" value="agent"/>
+    <property name="stdout.encoding" value="UTF-8"/>
+    <property name="path.separator" value=":"/>
+    <property name="os.version" value="6.18.64"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="localRepository" value="/workspace/work/g0302/m2"/>
+    <property name="java.vendor.url.bug" value="https://bugs.debian.org/openjdk-21"/>
+    <property name="java.io.tmpdir" value="/tmp"/>
+    <property name="java.version" value="21.0.13"/>
+    <property name="user.dir" value="/workspace/work/g0304/script/vwcp/validation"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="native.encoding" value="UTF-8"/>
+    <property name="java.library.path" value="/usr/java/packages/lib:/usr/lib/x86_64-linux-gnu/jni:/lib/x86_64-linux-gnu:/usr/lib/x86_64-linux-gnu:/usr/lib/jni:/lib:/usr/lib"/>
+    <property name="stderr.encoding" value="UTF-8"/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="java.vendor" value="Debian"/>
+    <property name="java.vm.version" value="21.0.13+9-1-deb13u2-Debian"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="maven.repo.local" value="/workspace/work/g0302/m2"/>
+    <property name="java.class.version" value="65.0"/>
+  </properties>
+  <testcase name="authorityRotationOldRelayAndTerminalLosingCache" classname="lab.vwcp.HandoffTest" time="0.599"/>
+  <testcase name="failedSigningAfterDurableCommitLeavesPendingAndCanBeReissued" classname="lab.vwcp.HandoffTest" time="0.165"/>
+  <testcase name="retainCounterexampleAuthorizedSignerCanAttestFalseNonzeroProof" classname="lab.vwcp.HandoffTest" time="0.027"/>
+  <testcase name="completeWireNorTerminalAndT1ChainReconciles(int)[1]" classname="lab.vwcp.HandoffTest" time="0.065">
+    <system-out><![CDATA[chain intents=1 issued=1 committed=1 pending=0 cache=1 uploads=1 ingest=1 outbox=1 ack=1 receipt=1 reclaimed=1 isolated=0 digest=9a4e2180523def6ae6e55394a76c0abd53fd38c5c402cc48564f15e118229987
+]]></system-out>
+  </testcase>
+  <testcase name="completeWireNorTerminalAndT1ChainReconciles(int)[2]" classname="lab.vwcp.HandoffTest" time="0.047">
+    <system-out><![CDATA[chain intents=2 issued=1 committed=1 pending=0 cache=1 uploads=1 ingest=1 outbox=2 ack=1 receipt=1 reclaimed=1 isolated=0 digest=a6ff70fe7dc9acb0406a74e19e756063324e9eb989b87e645a5f751753da4fba
+]]></system-out>
+  </testcase>
+  <testcase name="completeIntentSetRequiredEvenWhenOneRowRemains" classname="lab.vwcp.HandoffTest" time="0.032"/>
+  <testcase name="ackBeforeAndAfterDurableReceiptAcrossRestartAndReordering" classname="lab.vwcp.HandoffTest" time="0.075"/>
+  <testcase name="mutatedAckCannotReleaseOriginal(int)[1]" classname="lab.vwcp.HandoffTest" time="0.028"/>
+  <testcase name="mutatedAckCannotReleaseOriginal(int)[2]" classname="lab.vwcp.HandoffTest" time="0.024"/>
+  <testcase name="mutatedAckCannotReleaseOriginal(int)[3]" classname="lab.vwcp.HandoffTest" time="0.021"/>
+  <testcase name="mutatedAckCannotReleaseOriginal(int)[4]" classname="lab.vwcp.HandoffTest" time="0.03"/>
+  <testcase name="mutatedAckCannotReleaseOriginal(int)[5]" classname="lab.vwcp.HandoffTest" time="0.025"/>
+  <testcase name="mutatedAckCannotReleaseOriginal(int)[6]" classname="lab.vwcp.HandoffTest" time="0.025"/>
+  <testcase name="mutatedAckCannotReleaseOriginal(int)[7]" classname="lab.vwcp.HandoffTest" time="0.026"/>
+  <testcase name="mutatedAckCannotReleaseOriginal(int)[8]" classname="lab.vwcp.HandoffTest" time="0.021"/>
+  <testcase name="mutatedAckCannotReleaseOriginal(int)[9]" classname="lab.vwcp.HandoffTest" time="0.042"/>
+  <testcase name="mutatedAckCannotReleaseOriginal(int)[10]" classname="lab.vwcp.HandoffTest" time="0.058"/>
+  <testcase name="mutatedAckCannotReleaseOriginal(int)[11]" classname="lab.vwcp.HandoffTest" time="0.025"/>
+  <testcase name="mutatedAckCannotReleaseOriginal(int)[12]" classname="lab.vwcp.HandoffTest" time="0.022"/>
+  <testcase name="mutatedAckCannotReleaseOriginal(int)[13]" classname="lab.vwcp.HandoffTest" time="0.021"/>
+  <testcase name="mutatedAckCannotReleaseOriginal(int)[14]" classname="lab.vwcp.HandoffTest" time="0.022"/>
+  <testcase name="validSignaturesForNonSuccessOrWrongProofShapeCannotRelease" classname="lab.vwcp.HandoffTest" time="0.027"/>
+  <testcase name="ackLossAndUnknownCommitReconcileFromPersistedEvidence" classname="lab.vwcp.HandoffTest" time="0.031"/>
+  <testcase name="conflictingRawBytesQuarantineAndSameBytesDifferentIdentityRemainDistinct" classname="lab.vwcp.HandoffTest" time="0.024"/>
+  <testcase name="partialLocalTransactionRollsBackAndCannotIssue(String)[1]" classname="lab.vwcp.HandoffTest" time="0.022"/>
+  <testcase name="partialLocalTransactionRollsBackAndCannotIssue(String)[2]" classname="lab.vwcp.HandoffTest" time="0.025"/>
+  <testcase name="partialLocalTransactionRollsBackAndCannotIssue(String)[3]" classname="lab.vwcp.HandoffTest" time="0.016"/>
+  <testcase name="partialLocalTransactionRollsBackAndCannotIssue(String)[4]" classname="lab.vwcp.HandoffTest" time="0.017"/>
+</testsuite>
