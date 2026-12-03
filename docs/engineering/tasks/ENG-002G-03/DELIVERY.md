@@ -6,3 +6,13 @@
 ## G03-00 阶段交付
 
 [批准](../../approvals/APR-GOV-001.md)及[合并后核查](governance-closure-verification.md)已归档。AC-G03-01～08 有本阶段证据。专项设计、定向复验、硬件验收和最终评审交接待后续阶段。
+
+## G03-01 阶段验收
+
+| 条目 | 结果 | 依据 |
+| --- | --- | --- |
+| AC-G03-09 | PASS | [设计、授权、工程树、报告及索引已定位](evidence-baseline.md)；历史运行 REPORTED，证据 EVIDENCE_PARTIAL。 |
+| AC-G03-10 | PASS | [17 项逐项映射](approval-traceability-matrix.md)。 |
+| AC-G03-11 | PASS | [按决定分阶段的最小复验及证据计划](targeted-validation-plan.md)。 |
+
+CP-01 为文档与证据核查阶段。正式验证及最终 Draft PR 待后续阶段；旧镜像、签发证明、NOR 容量风险均已登记。断电、四端真机及正式 T1 仍待验收。

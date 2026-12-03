@@ -16,3 +16,10 @@
 - 本批为治理记录与证据，详见[核查](governance-closure-verification.md)。后续首步为 G03-01 历史证据基线和定向复验计划。
 - 工作树及暂存区仅含本批治理文件。历史证据保留 EVIDENCE_PARTIAL，候选设计与验证待开展。
 - 推送前 PUSH_PENDING；以远端 ref 及 GitHub 文件回读确认。通过本目录五份任务文件恢复。
+
+## CP-01
+
+- 2026-12-03（Asia/Shanghai），状态 IN_PROGRESS。上一已核实检查点 `747ce71eb88193947f92bcbc3eadbad7caa47735`，原基线 `e51025c9082cfaa0cea57a9f731875342fad4a9b`。恢复时本地与远端任务分支一致，暂存和工作区为空。
+- 完成项目基线修正、[历史证据基线](evidence-baseline.md)、[17 项追踪](approval-traceability-matrix.md)和[定向复验计划](targeted-validation-plan.md)。历史证据 EVIDENCE_PARTIAL。定向实验、真实硬件和正式集成待执行。
+- 首个后续阶段为 G03-02 的 DEC-001 候选契约与针对性验证。DEC 均待负责人逐项批准。
+- 提交时 PUSH_PENDING。以任务分支 ref 和 GitHub 对应文件 blob 回读确认；恢复入口为本目录五份任务记录。

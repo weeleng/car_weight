@@ -5,7 +5,7 @@
 | 项目 | 最近一次核实的记录 |
 | --- | --- |
 | 仓库与开发目标 | `weeleng/car_weight` · `master-jdk17` |
-| 已核实基线 | `6434fb7ad74bb90331aadeff12e9decece877f2b`，2026-12-02 Asia/Shanghai，经实际远端和 PR #24 复核。恢复时重新查询远端 HEAD |
+| 已核实基线 | `e51025c9082cfaa0cea57a9f731875342fad4a9b`，2026-12-03 Asia/Shanghai，经实际远端和 PR #25 复核。PR #25 于 2026-12-02 合并。恢复时重新查询远端 HEAD。[G03-00 核查](tasks/ENG-002G-03/governance-closure-verification.md) · [2026-12-02 PR #24 历史核查](tasks/ENG-GOV-001A/post-merge-verification.md) |
 | 最近合并 | ENG-GOV-001A，PR #25 已合并；CI #11 默认 Reactor 跳测构建成功。[核查](tasks/ENG-002G-03/governance-closure-verification.md) |
 | 当前任务 | ENG-GOV-001 与 ENG-GOV-001A 经 [APR-GOV-001](approvals/APR-GOV-001.md) 批准 CLOSED；历史证据保留 EVIDENCE_PARTIAL。本关闭记录待 ENG-002G-03 PR 合并进入正式目标树。 |
 | 下一阶段 | ENG-002G-03 为 IN_PROGRESS，DEC-001～004 审批准备。[检查点](tasks/ENG-002G-03/CHECKPOINT.md) |

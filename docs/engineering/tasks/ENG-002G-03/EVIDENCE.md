@@ -8,3 +8,7 @@
 证据保存在 Git。业务、硬件、定向 JUnit 均未执行。
 
 EV-G03-00：核查对象 e51025c9082cfaa0cea57a9f731875342fad4a9b。执行环境 Cloud Linux，工具 git version 2.56.1，gh version 2.46.0 (2025-01-13 Debian 2.46.0-3)。实际命令、结果、证据范围和可恢复入口见[合并后核查](governance-closure-verification.md)及[校验索引](evidence/SHA256SUMS)。CP-000 GitHub 回读确认 8c07044e6c5baeb21adfed804cec61c046db208f。
+
+## EV-G03-01
+
+[基线与原件查找](evidence-baseline.md) · [17 项矩阵](approval-traceability-matrix.md) · [定向计划](targeted-validation-plan.md)。2026-12-03 Asia/Shanghai，Cloud Linux，复核对象为任务恢复 SHA 及原基线。执行 `git status --short --branch`、`git diff --cached --name-only`、`git ls-remote origin refs/heads/master-jdk17 refs/heads/engineering/eng-002g-03-decision-preparation`、`git rev-list --left-right --count e51025c..HEAD`（0/2）、`git rev-parse b0bf6d29:script/vwcp/validation HEAD:script/vwcp/validation`、`git ls-files '*TEST-lab.vwcp.*.xml' '*nor-budget.log' '*junit.log' '*vectors.log'`、`gh api 'repos/weeleng/car_weight/actions/artifacts?per_page=100' --paginate --jq '.total_count'`（0）。以上退出 0。另 `find /workspace` 按原件文件名查找退出 0、匹配 0；扩至 `/tmp` 时有一处访问限制。JUnit、实机和正式集成均为 NOT_RUN。
