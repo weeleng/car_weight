@@ -62,3 +62,9 @@
 - 2026-12-03 Asia/Shanghai。恢复来源 `b1c660c5abc433405b8ae01e9ed84c687e217b30`，目标 `e51025c9082cfaa0cea57a9f731875342fad4a9b`。起始 ahead 9 / behind 0，工作树与暂存区干净。
 - [审批包](G03-decision-approval-package.md)、四份独立材料及[17 项映射](approval-traceability-matrix.md)已完成，所有选择保留 PENDING。
 - 提交时 PUSH_PENDING。用实际远端 ref 与固定提交逐文件回读核实。阶段 PAUSED 等主控独立审核。后续入口 CP-FINAL，并在授权继续后处理最终检查及 Draft PR。
+
+## CP-FINAL
+
+- 2026-12-03 Asia/Shanghai。基线 `e51025c9082cfaa0cea57a9f731875342fad4a9b`。从已审核 CP-07 `79fbe81c6a3de091a201d3211dd899b2318ab8df` 恢复。
+- [最终报告](DELIVERY.md#eng-002g-03-最终交付)、[验收矩阵](final-acceptance-matrix.md)、[最终校验](final-verification.md)。当前先持久化内容，随后复核远端并创建 Draft PR。
+- 提交时 PUSH_PENDING。预定交接状态 REVIEW_PENDING，不自动合并。

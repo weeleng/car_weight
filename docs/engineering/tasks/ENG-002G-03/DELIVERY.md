@@ -73,3 +73,93 @@ DEC-001～004 均保持 PENDING，CP-06 推送后暂停待审核。
 | AC-G03-26 | PASS | BLOCK-001～007 的正式登记与基线一致。 |
 
 本批 10 份文档：四份 DEC 专项材料、汇总审批包、追踪矩阵以及 DELIVERY、EVIDENCE、PROGRESS、CHECKPOINT。原 TASK 仍为完整授权。硬件、正式 T1、签发权限隔离及其他实机测试未执行。CP-FINAL 待汇总 30 项总体验收及 A～P 交付、最终范围/链接/证据/Git 审计、最终检查点、人工审批交接和 Draft PR。当前暂停等待独立审核。
+
+# ENG-002G-03 最终交付
+
+## A. 总体结论
+
+任务分支候选契约、治理关闭记录、定向验证和四份审批材料已交付，目标为 `master-jdk17`。DEC-001～004 均 PENDING，供项目负责人逐项裁定。正式协议冻结、业务实施和生产准入各有独立流程。
+
+## B. APR-GOV-001
+
+[批准原文](../../approvals/APR-GOV-001.md)对应负责人 2026-12-02 正式治理关闭批准，基线 `e51025c9082cfaa0cea57a9f731875342fad4a9b`。
+
+## C. PR #25 合并后核查
+
+2026-12-02T08:53:30Z 合并至目标基线。两父、12 个提交及 20 个变更路径已核查。CI #11 同 SHA，9 步成功、34 条跳测提示、0 Artifact，仅为默认 Reactor 跳测构建。[治理核查](governance-closure-verification.md)
+
+## D. GOV-001/GOV-001A 关闭
+
+两项均经负责人批准 CLOSED，任务分支已登记。原 GOV-001 39 PASS、1 NOT_RUN；综合 AC-39 PASS；ChatGPT 原矩阵 17 PASS、1 BLOCKED；GOV-001A 原交付 29 PASS。历史 EVIDENCE_PARTIAL 保留，关闭记录待人工合并进入目标树。
+
+## E. 历史证据与 V1～V5
+
+| 阶段 | 实际运行 / PASS / FAIL / ERROR / SKIPPED | 范围 |
+| --- | --- | --- |
+| [V1](targeted-validation-report.md) | 35 / 35 / 0 / 0 / 0 | 帧、向量、BLE 及测量；另有 C/Python 交叉向量 |
+| [V2](targeted-validation-v2-report.md) | 14 / 14 / 0 / 0 / 0 | 身份、旧镜像、历史授权 |
+| [V3](targeted-validation-v3-report.md) | 43 / 43 / 0 / 0 / 0 | SQLite 交接、签发反例及场景 |
+| [V4](targeted-validation-v4-report.md) | 15 / 15 / 0 / 0 / 0 | NOR 满载、恢复、回收；另有容量模型执行 |
+| [V5](targeted-validation-v5-report.md) | 18 / 18 / 0 / 0 / 0 | 双端切换、历史授权、RFID |
+| 定向执行记录合计 | 125 / 125 / 0 / 0 / 0 | 含跨阶段重复用例 |
+
+历史 108 项为 REPORTED，六份原始 XML 与三份日志 MISSING，整体保留 EVIDENCE_PARTIAL。当前证据另行校验。[证据基线](evidence-baseline.md) · [最终核查](final-verification.md)
+
+## F. DEC-001
+
+建议 AA55 固定布局、小端和 MODBUS，按实测决定 MTU、超时、最大帧及云 ABI。MTU 23 下 4096 B 需 512 片，实机时限未验证。[审批材料](DEC-001-approval-brief.md)
+
+## G. DEC-002
+
+建议逐板凭据、稳定身份、优先比较非对称封印。双副本 CRC 无法阻止整镜像回滚，硬件防回滚 BLOCKED。需选制造标识绑定、可信锚或隔离恢复、算法和历史授权。[审批材料](DEC-002-approval-brief.md)
+
+## H. DEC-003
+
+建议权威 T1 查证、逐事件签发及板端持久收讫。签名和非零引用无法证明真实 T1，正式 T1 与签发隔离 BLOCKED。需选引用、签发权限、回执编码及 Release。[审批材料](DEC-003-approval-brief.md)
+
+## I. DEC-004
+
+建议不跨扇区并按布局验证容量。2048 B 档位 6097 理想整除，模型扫描 3275。需批准实际配额、离线目标、阈值、停收和人工补录。[审批材料](DEC-004-approval-brief.md)
+
+## J. 四端契约
+
+矩阵定义 STM32、Android、PDA、Gateway 的数据所有权、传输、持久状态、重试和故障边界；宿主验证与真实四端 ABI 分列。[四端契约矩阵](cross-end-contract-matrix.md)
+
+## K. 30 项验收矩阵
+
+[逐项矩阵](final-acceptance-matrix.md)列状态、固定 SHA 证据与判定范围。
+
+## L. 遗留阻断与实机缺口
+
+- BLOCKED：真实 INGEST/T1、部署签发权限隔离、可信硬件防回滚。BLOCK-001～007 保留原登记。
+- NOT_RUN：实际 STM32 固件和物理掉电、RS485 转向/噪声、Android/PDA BLE/SPP 与原生缓存/配额、ISO15693 多标签和左右读序、物理 NOR 坏区/寿命/升级、正式 Gateway 与可靠交接。已签发但发送前进程退出的独立故障点仍未运行。
+- PENDING：真实跨端 ABI 及迁移、运营负载/离线时长、实际硬件和密钥策略、各专项人工决定。
+
+## M. 文件变更
+
+整个分支限于本任务候选文档与证据，另含授权的项目状态、台账、APR-GOV-001 和两份治理交付追加记录。逐路径见[变更清单](final-changed-paths.txt)。
+
+## N. 检查点及 SHA
+
+| 检查点 | SHA |
+| --- | --- |
+| CP-000 | `8c07044e6c5baeb21adfed804cec61c046db208f` |
+| CP-00-GOV-CLOSED | `747ce71eb88193947f92bcbc3eadbad7caa47735` |
+| CP-01 | `316c7ad9c8f2a83a40419e22c5df6578190c1bf9` |
+| CP-02 | `6aefdd72e0312ce9a56ab132060d396fbb7b62a9` |
+| CP-02 原始日志补录 | `a11dd9116bc7ed43b09eb24a93a04137ffc2ac48` |
+| CP-03 | `6d25f9b643030b75fd7b61152568e172b9e271ad` |
+| CP-04 | `127228178541d23124a1e4553d2ae97d77837cec` |
+| CP-05 | `78d4538670ab7da4ec06fb41212fda9c35982ae5` |
+| CP-06 | `b1c660c5abc433405b8ae01e9ed84c687e217b30` |
+| CP-07 | `79fbe81c6a3de091a201d3211dd899b2318ab8df` |
+
+CP-FINAL 与交接提交见[检查点](CHECKPOINT.md#cp-final)。最终交接提交自身由 Git 和 Draft PR 的实际 HEAD 定位。
+
+## O. Draft PR
+
+待最终内容、远端和证据核查后创建。
+
+## P. 负责人待审批事项
+
+逐项选择 DEC-001 布局和链路/云契约、DEC-002 身份及凭据和回滚规则、DEC-003 T1/签发及 Release、DEC-004 容量和满载策略。每项选择可保持 PENDING 补证、有限接受候选方向，或在触发条件时发起独立 ACR。需另行授权正式接口冻结、实机和业务实施验收。[决策审批包](G03-decision-approval-package.md)

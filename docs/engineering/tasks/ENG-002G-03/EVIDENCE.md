@@ -40,3 +40,7 @@ EV-G03-00：核查对象 e51025c9082cfaa0cea57a9f731875342fad4a9b。执行环境
 - Python 3 校验四份专项材料各 18 节、三条可选审批路径、17 项新映射逐项且唯一、材料自身链接完整。提交前执行 `git diff --check` 与 `git diff --cached --check`。
 - 在 `evidence/` 和 `evidence/v1` 至 `v5` 验证各目录 `sha256sum -c SHA256SUMS`，共 47 项校验匹配。文档期未新增运行测试。
 - `git diff --exit-code <目标> <CP-06> -- docs/architecture` 及 `git diff --exit-code <CP-06> -- docs/engineering/approvals` 均退出 0。CP-06 相对目标的批准目录差异只有经授权归档的 APR-GOV-001；本批变更限定审批包、追踪和任务记录。正式登记与历史来源均沿既有状态。
+
+## EV-G03-FINAL
+
+[最终校验](final-verification.md)记录 Git 查询、文档、范围、敏感信息及 47 项证据校验。正式硬件及生产验证另有待办。
