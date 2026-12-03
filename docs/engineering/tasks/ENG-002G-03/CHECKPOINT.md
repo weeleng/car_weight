@@ -43,3 +43,10 @@
 - 2026-12-03 Asia/Shanghai，任务 IN_PROGRESS，阶段交付后暂停待独立审核。恢复点 `6d25f9b643030b75fd7b61152568e172b9e271ad`，目标 `e51025c9082cfaa0cea57a9f731875342fad4a9b`；远端匹配，起始工作区和暂存干净。
 - [DEC-003 候选](DEC-003-candidate-ack-and-durability.md)、[V3 结果](targeted-validation-v3-report.md)及[故障矩阵](DEC-003-fault-injection-matrix.md)归档。宿主 43 PASS，签发信任反例保留。真实 T1、签发权限验收与实机仍待执行。
 - 提交时 PUSH_PENDING，远端 ref、固定提交回读和 SHA-256 用于核实。独立审核后恢复 G03-05。
+
+## CP-05
+
+- 2026-12-03 Asia/Shanghai，前序远端 `127228178541d23124a1e4553d2ae97d77837cec`，目标 `e51025c9082cfaa0cea57a9f731875342fad4a9b`，起始差异 0/7，工作区与暂存区干净。
+- [DEC-004 候选](DEC-004-candidate-offline-storage.md)、[容量表](nor-capacity-model.md)和 [V4 报告](targeted-validation-v4-report.md)完成。关键受保护数据、满载拒收及恢复边界随证据保留。
+- DEC-001～004 PENDING，正式器件、终端和运营验收待办。阶段 PAUSED 等待主控独立审核，后续恢复入口 G03-06。
+- 提交时 PUSH_PENDING，以远端 ref、固定提交内容回读与证据清单校验确认。

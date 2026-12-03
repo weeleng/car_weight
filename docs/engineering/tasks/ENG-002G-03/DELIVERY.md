@@ -45,3 +45,12 @@ DEC-002 为 PENDING，阶段提交后等待独立审核。
 | AC-G03-19 | PASS | [V3 宿主结果](targeted-validation-v3-report.md)及[故障注入矩阵](DEC-003-fault-injection-matrix.md) |
 
 DEC-001～004 保持 PENDING。CP-04 交付后暂停等待独立审核。
+
+## G03-05 阶段验收
+
+| 条目 | 状态 | 依据 |
+| --- | --- | --- |
+| AC-G03-20 | PASS | [容量表](nor-capacity-model.md)及[V4 宿主跑数](targeted-validation-v4-report.md)，复核 6097 理论、3275 模型。 |
+| AC-G03-21 | PASS | [V4](targeted-validation-v4-report.md)的满载、未确认保护、隔离与确认后回收用例。 |
+
+PASS 范围为候选设计和宿主测试。实物实现、两端配额和离线运营目标待验证。CP-05 推送后暂停待审核。
