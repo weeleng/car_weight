@@ -41,3 +41,5 @@
 2026-12-04（Asia/Shanghai）。负责人以 [APR-GOV-004](../../approvals/APR-GOV-004.md) 接受 15 项治理验收，任务最终状态 CANCELLED，原因 SCOPE_SUPERSEDED。CP-000～02 历史成果保留，CP-03～06 和原技术 CP-FINAL 为 NOT_RUN。批准基线为 `383cc31f8ad7ad9c456a278d6949f1540124024c`，目标 `5196f594336c70b00c62c6ea40574593acf07f48`。任务记录位于独立分支，正式目标树待独立审批合并。
 
 流程状态为 PAUSED，等待主控核对 Draft PR、远端提交、CI 与合并条件。ENG-002G-05 仅原则同意独立规划，启动另行批准。
+
+[Draft PR #28](https://github.com/weeleng/car_weight/pull/28) 已创建，初始送审 SHA 为 `ad719eafe0a1cd24b2e0f1c0e4c56d93e780a99b`。追加交接后以实际 PR head 及任务远端 ref 核对。治理流程 PAUSED，禁止自动合并。

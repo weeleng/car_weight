@@ -26,3 +26,7 @@
 ## 范围治理收尾证据
 
 实际基线与远端查询见[交付报告](scope-closure-report.md)。Git status、ls-remote、log、merge-base、rev-list、gh pr list、diff 与 diff --check 均核查通过；历史原始 Maven 日志/补丁保留字节，分支空白检查对 evidence 原始输出使用现存行尾例外。Git grep 生产引用检索退出 1（无匹配）。[归档来源](hardware-archive-review.md)复算 8+86 项；Python 核对 251 条记录和 219 个固定对象、相对链接/锚点、15 项验收及暂存路径。凭据模式检查无命中。GitHub 固定提交回读用 gh api repos/weeleng/car_weight/contents/<path>?ref=<sha> 与本地字节逐项比对。生产构建、测试及部署 NOT_RUN。
+
+## 治理取消批准及送审核查
+
+以实际 GitHub 目标和任务 ref、已审核起点、工作区和原同头 PR 空列表为准。APR-GOV-004 编号先核实未占用，批准原文同步至 TASK.md。8 项归档、86 项既有证据 SHA-256 校验均通过。批准追加相对已审核 HEAD 无归档、架构、测试代码或证据差异。以 PR API 核对 [Draft PR #28](https://github.com/weeleng/car_weight/pull/28) 的状态、head/base、范围、空自动合并设置；固定提交回读追加文档。CI 以实际 head 检查记录为准，未重跑历史、实机或生产测试。

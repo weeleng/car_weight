@@ -98,3 +98,5 @@
 2026-12-04（Asia/Shanghai），[APR-GOV-004](../../approvals/APR-GOV-004.md) 接受 15 项治理 PASS，批准 ENG-002G-04 为 CANCELLED，原因 SCOPE_SUPERSEDED。CP-000～02 历史交付、归档与批准保留；CP-03～06、原技术 CP-FINAL NOT_RUN。本次批准适用于治理归档和送审，DEC-001～004 仍 PENDING。独立 HTTP 专项仅获规划准备同意。
 
 [评审恢复入口](CHECKPOINT.md#治理取消批准与评审交接)
+
+人工审核入口为 [Draft PR #28](https://github.com/weeleng/car_weight/pull/28)。本次批准追加相对原审核版仅涉及 APR-GOV-004、治理状态与任务恢复文档。以 PR 文件接口为当前完整范围，原[范围清单](merge-scope-paths.tsv)保留历史审查时点。
