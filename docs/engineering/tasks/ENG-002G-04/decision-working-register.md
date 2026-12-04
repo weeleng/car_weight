@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | CP-01 | 基础帧结构、字段、端序、版本、长度 | PENDING |
 | CP-02 | 完整性、认证、类型与权限 | PENDING |
-| CP-03 | RS485 通信契约 | PENDING |
+| CP-03 | RS485 外部通信契约、Android 软件行为及黑盒验收 | PENDING |
 | CP-04 | BLE/SPP 通信契约 | PENDING |
 | CP-05 | 跨端兼容与云接入边界 | PENDING |
 | CP-06 | 硬件接入能力要求及协议符合性验收规范 | PENDING |
@@ -16,3 +16,5 @@
 CP-01 候选方向已获有限接受，详见[批准原文](TASK.md#eng-002g-04--cp-01-正式执行指令)。[布局](CP-01-frame-layout.md)及[待审项](CP-01-review-issues.md)待主控独立审核。所有正式决定仍 PENDING。
 
 CP-02 候选研究已获授权，CP-01 工程验收已获接受。见[批准原文](TASK.md#eng-002g-04--cp-02-正式执行指令)和[待审项](CP-02-review-issues.md)。CP-02 交付后暂停。正式决定保持 PENDING。
+
+后续议题均适用[黑盒接入最终边界](TASK.md#eng-002g-04-研发边界最终补充约束)，设备内部实现由供应商负责。[历史候选差异清单](black-box-scope-review.md)供恢复。

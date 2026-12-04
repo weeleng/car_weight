@@ -19,3 +19,7 @@
 2026-12-04 Asia/Shanghai。起始 `77486c1fd57babf99a85a89f0b005fc28fd03c81`，目标 `5196f594336c70b00c62c6ea40574593acf07f48`。开工远端与本地一致，工作树、暂存区及未跟踪文件核对无异常。
 
 [授权](TASK.md#eng-002g-04--cp-02-正式执行指令) · [交付](DELIVERY.md#cp-02-最终交付) · [宿主证据](CP-02-validation-report.md)。任务 IN_PROGRESS，检查点 PAUSED。提交时 PUSH_PENDING，以实际远端 ref 和固定文件回读确认。下一步须先完成主控审核，再获 CP-03 专项技术决定及执行授权。
+
+### CP-02 后研发边界补记
+
+2026-12-04 Asia/Shanghai，在已核实 CP-02 `38aced1a3e06bcfe0e6138eb2ebab0d07d239902` 后追加[负责人原文](TASK.md#eng-002g-04-研发边界最终补充约束)、[黑盒差异](black-box-scope-review.md)和[工作台账](decision-working-register.md)。CP-02 保持 PAUSED。恢复 CP-03 时核对专项执行指令，按最终补充约束限制设备侧工作为外部契约和黑盒验收；CP-03 完成后暂停待审核。
