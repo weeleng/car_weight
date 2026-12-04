@@ -3,3 +3,7 @@
 2026-12-04 Asia/Shanghai。起始目标与批准基线均为 `5196f594336c70b00c62c6ea40574593acf07f48`，独立分支 `engineering/eng-002g-04-dec-001`。原检出与前置任务 worktree 干净，新任务远端及同头 PR 缺失，任务台账存在唯一 PLANNED 占位，APR-GOV-003 未占用。
 
 [授权](TASK.md) · [证据](EVIDENCE.md) · [交付](DELIVERY.md) · [议题](decision-working-register.md)。提交时 PUSH_PENDING，推送后以实际 ref 与 GitHub 固定版本回读核实。任务 IN_PROGRESS，检查点 PAUSED。恢复后先复核基线和批准，等待主控明确决定及执行指令再进入 CP-01。
+
+## CP-000 研发边界补记
+
+原 CP-000 远端 SHA `00d5c22a737be851d90e3064977c90d35ba0ba1a`，追加[研发边界授权](TASK.md#eng-002g-04项目研发边界补充约束)、[更新后的任务计划](decision-working-register.md)与[正式约束核对](EVIDENCE.md#2026-12-04-研发边界核对)。恢复时按软件与接入规范职责评审；供应商内部实现由供应商负责。检查点仍 PAUSED，先等待主控 CP-01 技术决定及执行指令。
