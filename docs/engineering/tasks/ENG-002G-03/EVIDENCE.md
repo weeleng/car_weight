@@ -46,3 +46,7 @@ EV-G03-00：核查对象 e51025c9082cfaa0cea57a9f731875342fad4a9b。执行环境
 [最终校验](final-verification.md)记录 Git 查询、文档、范围、敏感信息及 47 项证据校验。正式硬件及生产验证另有待办。
 
 [Draft PR #26](https://github.com/weeleng/car_weight/pull/26)创建时 head 为 `1aeff0d00c1ef5c6f6ef8a7fdf21fab426a836ae`。初次 `gh pr view --json baseRefOid` 因该 CLI 字段不可用退出 1，随后使用 `gh api repos/weeleng/car_weight/pulls/26` 验证 head/base SHA、草稿状态和空自动合并设置，文件路径通过分页 PR API 核查。
+
+## 2026-12-04 合并与关闭补记
+
+PR #26 已人工合并，最终原任务 head `a316149500dcc17764a763a5af9a1c89763f7a4e`、合并提交 `50c7f6eef6b4ecd3d687dd3d0bc9531ac1367ce7`。项目负责人通过 [APR-GOV-002](../../approvals/APR-GOV-002.md) 批准 ENG-002G-03 为 CLOSED。CI #12 默认 Reactor 跳测构建成功。历史证据 EVIDENCE_PARTIAL，技术状态保留。合并事实与 CP-FINAL 已在目标树；本关闭补记在 ENG-002G-03A 任务分支等待评审合并。[核查](../ENG-002G-03A/post-merge-verification.md) · [下一阶段审查入口](../ENG-002G-03A/DEC-001-review-handoff.md)

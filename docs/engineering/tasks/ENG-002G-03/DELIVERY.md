@@ -181,3 +181,7 @@ CP-FINAL 与交接提交见[检查点](CHECKPOINT.md#cp-final)。最终交接提
 批准范围仅限 CP-FINAL 工程交付验收。PR 合并、DEC 技术批准、协议冻结、正式实施和生产准入仍须另行审批，既有 BLOCK 继续适用。任务保持 REVIEW_PENDING。
 
 本次 JUnit、实机测试及正式集成测试均为 NOT_RUN，修订范围仅为文档。
+
+## 2026-12-04 合并与关闭补记
+
+PR #26 已人工合并，最终原任务 head `a316149500dcc17764a763a5af9a1c89763f7a4e`、合并提交 `50c7f6eef6b4ecd3d687dd3d0bc9531ac1367ce7`。项目负责人通过 [APR-GOV-002](../../approvals/APR-GOV-002.md) 批准 ENG-002G-03 为 CLOSED。CI #12 默认 Reactor 跳测构建成功。历史证据 EVIDENCE_PARTIAL，技术状态保留。合并事实与 CP-FINAL 已在目标树；本关闭补记在 ENG-002G-03A 任务分支等待评审合并。[核查](../ENG-002G-03A/post-merge-verification.md) · [下一阶段审查入口](../ENG-002G-03A/DEC-001-review-handoff.md)

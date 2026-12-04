@@ -22,3 +22,7 @@
 - CP-FINAL：候选、证据及最终验收资料汇编完成，待远端复核与 Draft PR 人工交接。
 
 - 发起人工评审 [Draft PR #26](https://github.com/weeleng/car_weight/pull/26)。任务 REVIEW_PENDING，等待主控独立审核及负责人逐项决定。
+
+## 2026-12-04 合并与关闭补记
+
+PR #26 已人工合并，最终原任务 head `a316149500dcc17764a763a5af9a1c89763f7a4e`、合并提交 `50c7f6eef6b4ecd3d687dd3d0bc9531ac1367ce7`。项目负责人通过 [APR-GOV-002](../../approvals/APR-GOV-002.md) 批准 ENG-002G-03 为 CLOSED。CI #12 默认 Reactor 跳测构建成功。历史证据 EVIDENCE_PARTIAL，技术状态保留。合并事实与 CP-FINAL 已在目标树；本关闭补记在 ENG-002G-03A 任务分支等待评审合并。[核查](../ENG-002G-03A/post-merge-verification.md) · [下一阶段审查入口](../ENG-002G-03A/DEC-001-review-handoff.md)
