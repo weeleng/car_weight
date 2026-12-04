@@ -31,3 +31,7 @@
 ## 硬件技术资产归档补记
 
 2026-12-04 Asia/Shanghai。起始任务 SHA `db706c93bbe1555fa8872cadda3cc2da1277b883`，正式目标 `5196f594336c70b00c62c6ea40574593acf07f48`。查无 CP-03 成果；历史 CP-000～02 保留。归档材料见[恢复入口](../../../archive/hardware-project/README.md)与[验收记录](../../../archive/hardware-project/ARCHIVE_VERIFICATION.md)。提交前 PUSH_PENDING，按实际任务 ref、固定提交文件回读及 SHA-256 校验确认。任务 PAUSED，等待主控独立审核。
+
+## 范围调整治理收尾
+
+2026-12-04 Asia/Shanghai。起始 `43eb2e8f41ef9f9ae633b648ac1cc84d8acdf13c`，目标 `5196f594336c70b00c62c6ea40574593acf07f48`。旧检查点按[处置](checkpoint-disposition-matrix.md)保留或停止；本次为治理追加，任务 PAUSED。提交前 PUSH_PENDING，以实际任务 ref 与固定回读核实。恢复入口为[收尾报告](scope-closure-report.md)，等待主控审核及负责人另行审批。

@@ -20,3 +20,5 @@ CP-02 候选研究已获授权，CP-01 工程验收已获接受。见[批准原�
 后续议题均适用[黑盒接入最终边界](TASK.md#eng-002g-04-研发边界最终补充约束)，设备内部实现由供应商负责。[历史候选差异清单](black-box-scope-review.md)供恢复。
 
 最新研发边界限于 PAD、车载上位机至平台 HTTP 应用层，旧黑盒接口计划由[范围纠偏指令](TASK.md#eng-002g-04研发边界重大纠偏及暂停指令)替代。HTTP 专项仅有[建议规划](http-scope-impact-and-replan.md)，待主控审核及负责人授权。
+
+范围调整治理收尾已登记。[原检查点处置](checkpoint-disposition-matrix.md)及[结束方式建议](closure-approval-brief.md)待审。ENG-002G-05 仅为暂定专项建议，原议题 PENDING。

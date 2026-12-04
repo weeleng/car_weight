@@ -88,3 +88,7 @@
 ## 范围纠偏交付
 
 [范围影响与 HTTP 重规划报告](http-scope-impact-and-replan.md)覆盖 A～I。CP-000～02 历史交付和判定保留。当前 PAUSED，等待主控审议及负责人批准新计划。原 CP-03 与 CP-04 本轮 NOT_RUN。
+
+## 范围调整治理收尾
+
+[A～N 最终报告与 15 项治理验收](scope-closure-report.md)及[全分支合并范围分类](merge-scope-paths.tsv)供人工独立审查。原技术验收保持原状，任务 PAUSED。

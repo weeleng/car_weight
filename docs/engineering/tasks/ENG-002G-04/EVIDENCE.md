@@ -22,3 +22,7 @@
 ## 范围纠偏核查
 
 [报告 A、B](http-scope-impact-and-replan.md)记录实际远端、工作区与 CP-03 状态。运行 `git diff --name-only 38aced1..b7442eb`，仅发现已交付的五份黑盒治理文档；运行 `git diff --exit-code 5196f59..HEAD -- docs/architecture` 确认正式登记及约束无差异。新提交前检查路径、链接、锚点与 git diff --check。本轮未执行测试或新契约实现。
+
+## 范围治理收尾证据
+
+实际基线与远端查询见[交付报告](scope-closure-report.md)。Git status、ls-remote、log、merge-base、rev-list、gh pr list、diff 与 diff --check 均核查通过；历史原始 Maven 日志/补丁保留字节，分支空白检查对 evidence 原始输出使用现存行尾例外。Git grep 生产引用检索退出 1（无匹配）。[归档来源](hardware-archive-review.md)复算 8+86 项；Python 核对 251 条记录和 219 个固定对象、相对链接/锚点、15 项验收及暂存路径。凭据模式检查无命中。GitHub 固定提交回读用 gh api repos/weeleng/car_weight/contents/<path>?ref=<sha> 与本地字节逐项比对。生产构建、测试及部署 NOT_RUN。
