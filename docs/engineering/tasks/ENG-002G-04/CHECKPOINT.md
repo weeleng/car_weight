@@ -7,3 +7,9 @@
 ## CP-000 研发边界补记
 
 原 CP-000 远端 SHA `00d5c22a737be851d90e3064977c90d35ba0ba1a`，追加[研发边界授权](TASK.md#eng-002g-04项目研发边界补充约束)、[更新后的任务计划](decision-working-register.md)与[正式约束核对](EVIDENCE.md#2026-12-04-研发边界核对)。恢复时按软件与接入规范职责评审；供应商内部实现由供应商负责。检查点仍 PAUSED，先等待主控 CP-01 技术决定及执行指令。
+
+## CP-01
+
+2026-12-04 Asia/Shanghai。恢复 SHA `c87ae316771e8627e356034faa29c7ea61a86acb`，父为 CP-000 `00d5c22a737be851d90e3064977c90d35ba0ba1a`，目标 `5196f594336c70b00c62c6ea40574593acf07f48`。远端一致，开工工作树及暂存区干净。
+
+[批准原文](TASK.md#eng-002g-04--cp-01-正式执行指令) · [交付](DELIVERY.md#cp-01-最终交付) · [验证](CP-01-validation-report.md)。任务 IN_PROGRESS，检查点 PAUSED；推送前 PUSH_PENDING，随后按远端 ref 及固定提交回读。下一步仅为主控独立审核，CP-02 需单独技术决定及执行授权。

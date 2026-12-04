@@ -8,3 +8,9 @@
 - 40 份 ADR 保持 Proposed，ACR-001 待导入。DEC-001～004 继续 PENDING。正式登记 DEC-004 提到硬件设计阶段与 NOR/磨损等候选分析，属于需由主控确认责任归属的用语。提请主控确认以供应商能力与符合性证据落实该条目；保留原登记、模型和实机验收。DEC-002 的硬件能力及 DEC-003 的实机交接仍需供应商配合提供证据。
 - BLOCK-002 的固件、端到端验证及相关设备证据仍适用；本项目定义外部验收，供应商交付设备和符合性证据。BLOCK-001～007、既有 BLOCKED/NOT_RUN 与历史 EVIDENCE_PARTIAL 保持。
 - 复核起点、远端和工作区；`git diff --exit-code 5196f59 HEAD -- docs/architecture` 退出 0。仅任务文档范围，运行 `git diff --check`、暂存及锚点检查。未执行测试或 CP-01。
+
+## CP-01 执行证据
+
+[实际命令、环境及结果](CP-01-validation-report.md) · [原件校验索引](evidence/cp-01/SHA256SUMS)。开工核对 ls-remote、git log、git status，目标和恢复关系一致。范围、git diff --check、文档路径/锚点、凭据模式和证据哈希检查均执行。旧证据及正式登记无差异。
+
+原始 Maven 输出和可重放补丁含行尾空白。常规暂存空白检查对这两份证据报出行尾空格；排除两份原件后检查通过，全范围以 `git -c core.whitespace=-blank-at-eol diff --cached --check` 检查其余空白规则通过。原件字节保持不变。

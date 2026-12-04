@@ -7,8 +7,8 @@
 | 仓库与开发目标 | `weeleng/car_weight` · `master-jdk17` |
 | 已核实基线 | `5196f594336c70b00c62c6ea40574593acf07f48`，2026-12-04 Asia/Shanghai，经远端与 PR #27 复核。[核查](tasks/ENG-002G-04/post-merge-verification.md) |
 | 最近合并 | ENG-002G-03A / [PR #27](https://github.com/weeleng/car_weight/pull/27)。CI #13 默认 Reactor 跳测构建成功。[证据](tasks/ENG-002G-04/post-merge-verification.md) |
-| 当前任务 | ENG-GOV-001、ENG-GOV-001A 与 ENG-002G-03 的 CLOSED 记录已进入目标树。ENG-002G-03A 经 [APR-GOV-003](approvals/APR-GOV-003.md) 批准 CLOSED，本次关闭记录在 ENG-002G-04 任务分支。ENG-002G-04 为 IN_PROGRESS，CP-000 完成后暂停。[检查点](tasks/ENG-002G-04/CHECKPOINT.md) |
-| 下一阶段 | 等待主控审核 CP-000、明确 DEC-001 基础帧结构专项决定并发出 CP-01 执行指令。[议题](tasks/ENG-002G-04/decision-working-register.md) |
+| 当前任务 | ENG-GOV-001、ENG-GOV-001A 与 ENG-002G-03 的 CLOSED 记录已进入目标树。ENG-002G-03A 经 [APR-GOV-003](approvals/APR-GOV-003.md) 批准 CLOSED，本次关闭记录在 ENG-002G-04 任务分支。ENG-002G-04 为 IN_PROGRESS，CP-01 完成后暂停。[检查点](tasks/ENG-002G-04/CHECKPOINT.md) |
+| 下一阶段 | 等待主控独立审核 CP-01，CP-02 待专项决定及执行指令。[议题](tasks/ENG-002G-04/decision-working-register.md) |
 | 已确认约束与审批 | C-01～06 提供工程约束。正式批准来源按架构及决策索引核验。[架构](../architecture/README.md) · [ACR 状态](../architecture/acr/README.md) |
 | 待批决策 | ADR 草案、待补批准原文及开放 DEC。[ADR 索引](../architecture/adr/README.md) · [开放决策](../architecture/reviews/open-decision-register.md) |
 | 生产阻断 | BLOCK-001～007 按正式门槛分别核查适用与关闭条件。[生产门槛](../architecture/reviews/production-gate-approval-matrix.md) |

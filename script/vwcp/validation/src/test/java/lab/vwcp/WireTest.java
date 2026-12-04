@@ -75,6 +75,48 @@ class WireTest {
     }
 
     @Test
+    void rejectsAdjacentSizeBoundariesAndInconsistentPayloadLength() {
+        Wire.Session session = session();
+        byte[] minimum = frame(session, 1, 106);
+        byte[] maximum = frame(session, 1, 4096);
+        assertEquals(0, Wire.decode(minimum, session).payload().length);
+        assertEquals(3990, Wire.decode(maximum, session).payload().length);
+        assertEquals("LENGTH", assertThrows(IllegalArgumentException.class,
+                () -> Wire.decode(Arrays.copyOf(minimum, 105), session)).getMessage());
+        assertEquals("LENGTH", assertThrows(IllegalArgumentException.class,
+                () -> Wire.decode(Arrays.copyOf(maximum, 4097), session)).getMessage());
+
+        Wire.le(minimum).putShort(52, (short) 1);
+        assertEquals("LENGTH", assertThrows(IllegalArgumentException.class,
+                () -> Wire.decode(minimum, session)).getMessage());
+    }
+
+    @Test
+    void rewrappingAnEventPreservesItsSealedEnvelope() throws Exception {
+        var key = Crypto.keys("Ed25519");
+        var identity = new Ledger.Identity(id(3), id(1), 3, 7);
+        var event = Handoff.Event.seal(identity, 0, 0, 1, new byte[]{1, 2}, key);
+        var firstSession = new Wire.Session(secret(), 1, 7, id(2));
+        var nextSession = new Wire.Session(secret(), 1, 8, id(4));
+        byte[] first = Wire.encode(new Wire.Frame(17, 0, 1, id(1), 3, 7,
+                0, 7, firstSession.nonce(), event.envelope()), firstSession);
+        byte[] replay = Wire.encode(new Wire.Frame(33, 2, 2, id(1), 3, 7,
+                0, 8, nextSession.nonce(), event.envelope()), nextSession);
+        assertFalse(Arrays.equals(first, replay));
+        for (Wire.Frame decoded : List.of(Wire.decode(first, firstSession), Wire.decode(replay, nextSession))) {
+            var original = Arrays.copyOf(decoded.payload(), event.original().length);
+            var seal = Arrays.copyOfRange(decoded.payload(), original.length, decoded.payload().length);
+            var received = new Handoff.Event(
+                    new Ledger.Identity(id(3), decoded.board(), decoded.epoch(), decoded.seq()), original, seal);
+            assertEquals(identity.key(), received.id().key());
+            assertArrayEquals(event.original(), received.original());
+            assertArrayEquals(event.sealed(), received.sealed());
+            assertArrayEquals(event.digest(), received.digest());
+            assertTrue(received.verifies(key.getPublic()));
+        }
+    }
+
+    @Test
     void standardCrcAndHistoricalHello() {
         assertEquals(0x4b37, Wire.crc(Crypto.ascii("123456789"), 9));
         byte[] hello = hello();
