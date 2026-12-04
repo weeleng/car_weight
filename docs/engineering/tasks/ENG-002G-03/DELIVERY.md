@@ -1,11 +1,17 @@
 # ENG-002G-03 交付
 
+**当前状态为 REVIEW_PENDING。** CP-FINAL 已完成，[Draft PR #26](https://github.com/weeleng/car_weight/pull/26) 已创建，等待独立复审及负责人另行决定是否合并。当前交付以 [A～P 最终交付报告](#eng-002g-03-最终交付) 为准。
+
+## CP-000 至 CP-07 历史阶段交付记录
+
+以下记录反映各检查点当时的进度。各阶段的待办及审核等待描述均按当时的时点理解。
+
 基线 e51025c9082cfaa0cea57a9f731875342fad4a9b，目标 master-jdk17，任务分支 engineering/eng-002g-03-decision-preparation。
-当前交付为 [CP-000](CHECKPOINT.md) 所列五份初始化记录。完整范围及验收见[授权](TASK.md)。G03-00～07、CP-FINAL 和最终审批交接待完成。
+CP-000 当时的交付为 [CP-000](CHECKPOINT.md) 所列五份初始化记录。完整范围及验收见[授权](TASK.md)。G03-00～07、CP-FINAL 和最终审批交接待完成。
 
 ## G03-00 阶段交付
 
-[批准](../../approvals/APR-GOV-001.md)及[合并后核查](governance-closure-verification.md)已归档。AC-G03-01～08 有本阶段证据。专项设计、定向复验、硬件验收和最终评审交接待后续阶段。
+[批准](../../approvals/APR-GOV-001.md)及[合并后核查](governance-closure-verification.md)已归档。AC-G03-01～08 有本阶段证据。G03-00 时，专项设计、定向复验、硬件验收和最终评审交接待后续阶段。
 
 ## G03-01 阶段验收
 
@@ -15,7 +21,7 @@
 | AC-G03-10 | PASS | [17 项逐项映射](approval-traceability-matrix.md)。 |
 | AC-G03-11 | PASS | [按决定分阶段的最小复验及证据计划](targeted-validation-plan.md)。 |
 
-CP-01 为文档与证据核查阶段。正式验证及最终 Draft PR 待后续阶段；旧镜像、签发证明、NOR 容量风险均已登记。断电、四端真机及正式 T1 仍待验收。
+CP-01 为文档与证据核查阶段。在 CP-01 时，正式验证及最终 Draft PR 待后续阶段；旧镜像、签发证明、NOR 容量风险均已登记。断电、四端真机及正式 T1 仍待验收。
 
 ## G03-02 阶段验收
 
@@ -72,7 +78,7 @@ DEC-001～004 均保持 PENDING，CP-06 推送后暂停待审核。
 | AC-G03-25 | PASS | 正式 ADR、ACR、DEC 路径差异核查；待批与 ACR_REQUIRED 条件已登记。 |
 | AC-G03-26 | PASS | BLOCK-001～007 的正式登记与基线一致。 |
 
-本批 10 份文档：四份 DEC 专项材料、汇总审批包、追踪矩阵以及 DELIVERY、EVIDENCE、PROGRESS、CHECKPOINT。原 TASK 仍为完整授权。硬件、正式 T1、签发权限隔离及其他实机测试未执行。CP-FINAL 待汇总 30 项总体验收及 A～P 交付、最终范围/链接/证据/Git 审计、最终检查点、人工审批交接和 Draft PR。当前暂停等待独立审核。
+本批 10 份文档：四份 DEC 专项材料、汇总审批包、追踪矩阵以及 DELIVERY、EVIDENCE、PROGRESS、CHECKPOINT。原 TASK 仍为完整授权。硬件、正式 T1、签发权限隔离及其他实机测试未执行。在 CP-07 时，CP-FINAL 待汇总 30 项总体验收及 A～P 交付、最终范围/链接/证据/Git 审计、最终检查点、人工审批交接和 Draft PR。该阶段在当时暂停等待独立审核。
 
 # ENG-002G-03 最终交付
 
@@ -164,3 +170,14 @@ CP-FINAL 与交接提交见[检查点](CHECKPOINT.md#cp-final)。最终交接提
 ## P. 负责人待审批事项
 
 逐项选择 DEC-001 布局和链路/云契约、DEC-002 身份及凭据和回滚规则、DEC-003 T1/签发及 Release、DEC-004 容量和满载策略。每项选择可保持 PENDING 补证、有限接受候选方向，或在触发条件时发起独立 ACR。需另行授权正式接口冻结、实机和业务实施验收。[决策审批包](G03-decision-approval-package.md)
+
+
+## 项目负责人接受 CP-FINAL 工程交付验收
+
+批准日期为 2026-12-04（Asia/Shanghai）。以下为项目负责人正式批准原文。
+
+> 我批准接受 ENG-002G-03 CP-FINAL 工程交付验收。先修复你指出的两处文档问题，重新审核 PR #26 后再决定合并。请生成给 Codex 的最小修订指令；不批准合并、DEC、协议冻结或解除 BLOCK。
+
+批准范围仅限 CP-FINAL 工程交付验收。PR 合并、DEC 技术批准、协议冻结、正式实施和生产准入仍须另行审批，既有 BLOCK 继续适用。任务保持 REVIEW_PENDING。
+
+本次 JUnit、实机测试及正式集成测试均为 NOT_RUN，修订范围仅为文档。
