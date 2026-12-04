@@ -23,3 +23,7 @@
 ### CP-02 后研发边界补记
 
 2026-12-04 Asia/Shanghai，在已核实 CP-02 `38aced1a3e06bcfe0e6138eb2ebab0d07d239902` 后追加[负责人原文](TASK.md#eng-002g-04-研发边界最终补充约束)、[黑盒差异](black-box-scope-review.md)和[工作台账](decision-working-register.md)。CP-02 保持 PAUSED。恢复 CP-03 时核对专项执行指令，按最终补充约束限制设备侧工作为外部契约和黑盒验收；CP-03 完成后暂停待审核。
+
+## 研发范围纠偏与暂停
+
+2026-12-04 Asia/Shanghai。目标 `5196f594336c70b00c62c6ea40574593acf07f48`，起始分支 HEAD `b7442ebfd5c2f71ed7e1176da00bd5a50f13a0e4`。原 CP-03 暂停，未发现其提交、工作区改动或验证证据；CP-04 未启动。CP-000～02 保留。任务 PAUSED，恢复先读[负责人最新指令](TASK.md#eng-002g-04研发边界重大纠偏及暂停指令)及[A～I 分析](http-scope-impact-and-replan.md)，等待主控审议和负责人重新批准计划。此记录不登记新的技术检查点。推送及回读以后续实际远端为准。

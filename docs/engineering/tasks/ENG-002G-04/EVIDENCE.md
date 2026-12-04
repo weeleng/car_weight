@@ -18,3 +18,7 @@
 ## CP-02 执行证据
 
 [实际验证](CP-02-validation-report.md)及[证据索引](evidence/cp-02/SHA256SUMS)。开工 git status、ls-remote 与双父链记录核对通过。旧 V1～V5 及 CP-01 校验结果另存。检查范围、文档链接及锚点、凭据模式与受保护目录差异。原始 Maven 日志含行尾空格，常规空白检查排除该文件，再以 core.whitespace=-blank-at-eol 检查完整暂存范围，原字节保留。
+
+## 范围纠偏核查
+
+[报告 A、B](http-scope-impact-and-replan.md)记录实际远端、工作区与 CP-03 状态。运行 `git diff --name-only 38aced1..b7442eb`，仅发现已交付的五份黑盒治理文档；运行 `git diff --exit-code 5196f59..HEAD -- docs/architecture` 确认正式登记及约束无差异。新提交前检查路径、链接、锚点与 git diff --check。本轮未执行测试或新契约实现。

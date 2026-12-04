@@ -84,3 +84,7 @@
 - M/N [实现差异和供应商待审](CP-02-review-issues.md)。DEC-001～004 PENDING，正式登记及既有 BLOCKED、NOT_RUN、EVIDENCE_PARTIAL 保留。
 - O 路径为本任务目录、项目状态/任务台账、独立测试 Cp02ConformityTest.java；[恢复入口](CHECKPOINT.md#cp-02)与实查任务分支 HEAD 定位本版。
 - P CP-03 留主控决定 RS485 流式通信、线参数、错误恢复与保密性责任。
+
+## 范围纠偏交付
+
+[范围影响与 HTTP 重规划报告](http-scope-impact-and-replan.md)覆盖 A～I。CP-000～02 历史交付和判定保留。当前 PAUSED，等待主控审议及负责人批准新计划。原 CP-03 与 CP-04 本轮 NOT_RUN。
