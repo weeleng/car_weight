@@ -1,0 +1,9 @@
+{
+  "merged": true,
+  "merged_at": "2026-12-02T08:53:30Z",
+  "merge_commit_sha": "e51025c9082cfaa0cea57a9f731875342fad4a9b",
+  "commits": 12,
+  "changed_files": 20,
+  "base": "master-jdk17",
+  "head": "3dc06ff39df45062367df62b8ce9adc8cd177b15"
+}

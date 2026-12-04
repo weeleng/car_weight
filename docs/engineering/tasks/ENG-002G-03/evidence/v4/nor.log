@@ -1,0 +1,6 @@
+bytes=128 theoretical=47908 actual=45850 days200=229.250 days900=50.944 originalBytes=5868800 programmed=12156800 writeAmplification=2.0714 occupied=13414400 initializesMs=85.9 writesMs=108388.3 scanMs=44.1 reclaim=0
+bytes=256 theoretical=32878 actual=32750 days200=163.750 days900=36.389 originalBytes=8384000 programmed=12890400 writeAmplification=1.5375 occupied=13414400 initializesMs=71.6 writesMs=80989.4 scanMs=50.7 reclaim=0
+bytes=512 theoretical=20202 actual=19650 days200=98.250 days900=21.833 originalBytes=10060800 programmed=12785600 writeAmplification=1.2708 occupied=13414400 initializesMs=18.3 writesMs=41093.0 scanMs=25.9 reclaim=0
+bytes=1024 theoretical=11406 actual=9825 days200=49.125 days900=10.917 originalBytes=10060800 programmed=11449400 writeAmplification=1.1380 occupied=13414400 initializesMs=18.3 writesMs=26407.3 scanMs=33.1 reclaim=0
+bytes=2048 theoretical=6097 actual=3275 days200=16.375 days900=3.639 originalBytes=6707200 programmed=7205000 writeAmplification=1.0742 occupied=13414400 initializesMs=15.6 writesMs=12682.1 scanMs=17.8 reclaim=0
+reclaimCycles=16 erased=16 distribution=[0, 0, 8, 8] eraseBytesPerOriginalByte=1.3368 totalReclaimMs=17.7
