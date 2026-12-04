@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="lab.vwcp.ScenariosTest" time="0.876" tests="15" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="21"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="/workspace/work/g0402/script/vwcp/validation/target/test-classes:/workspace/work/g0402/script/vwcp/validation/target/classes:/workspace/work/g0302/m2/org/xerial/sqlite-jdbc/3.49.1.0/sqlite-jdbc-3.49.1.0.jar:/workspace/work/g0302/m2/org/junit/jupiter/junit-jupiter/5.12.2/junit-jupiter-5.12.2.jar:/workspace/work/g0302/m2/org/junit/jupiter/junit-jupiter-api/5.12.2/junit-jupiter-api-5.12.2.jar:/workspace/work/g0302/m2/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/workspace/work/g0302/m2/org/junit/platform/junit-platform-commons/1.12.2/junit-platform-commons-1.12.2.jar:/workspace/work/g0302/m2/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/workspace/work/g0302/m2/org/junit/jupiter/junit-jupiter-params/5.12.2/junit-jupiter-params-5.12.2.jar:/workspace/work/g0302/m2/org/junit/jupiter/junit-jupiter-engine/5.12.2/junit-jupiter-engine-5.12.2.jar:/workspace/work/g0302/m2/org/junit/platform/junit-platform-engine/1.12.2/junit-platform-engine-1.12.2.jar:"/>
+    <property name="java.vm.vendor" value="Debian"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="java.vendor.url" value="https://tracker.debian.org/openjdk-21"/>
+    <property name="user.timezone" value="Asia/Shanghai"/>
+    <property name="os.name" value="Linux"/>
+    <property name="java.vm.specification.version" value="21"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="sun.boot.library.path" value="/workspace/work/g0302/jdk/java-21-openjdk-amd64/lib"/>
+    <property name="sun.java.command" value="/workspace/work/g0402/script/vwcp/validation/target/surefire/surefirebooter-20261204161211057_3.jar /workspace/work/g0402/script/vwcp/validation/target/surefire 2026-12-04T16-12-10_929-jvmRun1 surefire-20261204161211057_1tmp surefire_0-20261204161211057_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="test" value="Cp02ConformityTest,WireTest,IdentityAuthTest#handshakeReplayRolesDowngradeCapabilitiesAndDirections+independentEventSealCannotBeReplacedBySessionOrAuthorityKey,HandoffTest,ScenariosTest"/>
+    <property name="surefire.test.class.path" value="/workspace/work/g0402/script/vwcp/validation/target/test-classes:/workspace/work/g0402/script/vwcp/validation/target/classes:/workspace/work/g0302/m2/org/xerial/sqlite-jdbc/3.49.1.0/sqlite-jdbc-3.49.1.0.jar:/workspace/work/g0302/m2/org/junit/jupiter/junit-jupiter/5.12.2/junit-jupiter-5.12.2.jar:/workspace/work/g0302/m2/org/junit/jupiter/junit-jupiter-api/5.12.2/junit-jupiter-api-5.12.2.jar:/workspace/work/g0302/m2/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/workspace/work/g0302/m2/org/junit/platform/junit-platform-commons/1.12.2/junit-platform-commons-1.12.2.jar:/workspace/work/g0302/m2/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/workspace/work/g0302/m2/org/junit/jupiter/junit-jupiter-params/5.12.2/junit-jupiter-params-5.12.2.jar:/workspace/work/g0302/m2/org/junit/jupiter/junit-jupiter-engine/5.12.2/junit-jupiter-engine-5.12.2.jar:/workspace/work/g0302/m2/org/junit/platform/junit-platform-engine/1.12.2/junit-platform-engine-1.12.2.jar:"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="/home/agent"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2026-10-20"/>
+    <property name="java.home" value="/workspace/work/g0302/jdk/java-21-openjdk-amd64"/>
+    <property name="file.separator" value="/"/>
+    <property name="basedir" value="/workspace/work/g0402/script/vwcp/validation"/>
+    <property name="java.vm.compressedOopsMode" value="32-bit"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="surefire.real.class.path" value="/workspace/work/g0402/script/vwcp/validation/target/surefire/surefirebooter-20261204161211057_3.jar"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="21.0.13+9-1-deb13u2-Debian"/>
+    <property name="user.name" value="agent"/>
+    <property name="stdout.encoding" value="UTF-8"/>
+    <property name="path.separator" value=":"/>
+    <property name="os.version" value="6.18.64"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="localRepository" value="/workspace/work/g0302/m2"/>
+    <property name="java.vendor.url.bug" value="https://bugs.debian.org/openjdk-21"/>
+    <property name="java.io.tmpdir" value="/tmp"/>
+    <property name="java.version" value="21.0.13"/>
+    <property name="user.dir" value="/workspace/work/g0402/script/vwcp/validation"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="native.encoding" value="UTF-8"/>
+    <property name="java.library.path" value="/usr/java/packages/lib:/usr/lib/x86_64-linux-gnu/jni:/lib/x86_64-linux-gnu:/usr/lib/x86_64-linux-gnu:/usr/lib/jni:/lib:/usr/lib"/>
+    <property name="stderr.encoding" value="UTF-8"/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="java.vendor" value="Debian"/>
+    <property name="java.vm.version" value="21.0.13+9-1-deb13u2-Debian"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="maven.repo.local" value="/workspace/work/g0302/m2"/>
+    <property name="java.class.version" value="65.0"/>
+  </properties>
+  <testcase name="reconcile(Scenario)[1]" classname="lab.vwcp.ScenariosTest" time="0.056">
+    <system-out><![CDATA[scenario=A_SINGLE initial=0 issued=1 boardCommitted=1 pending=0 caches=1 uploads=1 ingest=1 outbox=1 ack=1 receipt=1 reclaimed=1 isolated=0 digests=[1795bb35d9f4aa57d6c495a7de5c9e5ed5e92ad0db709c7643e935ceb23e94d5]
+]]></system-out>
+  </testcase>
+  <testcase name="reconcile(Scenario)[2]" classname="lab.vwcp.ScenariosTest" time="0.038">
+    <system-out><![CDATA[scenario=B_DUAL initial=0 issued=1 boardCommitted=1 pending=0 caches=1 uploads=1 ingest=1 outbox=2 ack=1 receipt=1 reclaimed=1 isolated=0 digests=[b74126cfa475f2125d08811dc777d3b2b03ac3db957e2f4099df6909c3aad3fb]
+]]></system-out>
+  </testcase>
+  <testcase name="reconcile(Scenario)[3]" classname="lab.vwcp.ScenariosTest" time="0.127">
+    <system-out><![CDATA[scenario=C_BOARD_EXIT initial=0 issued=1 boardCommitted=1 pending=0 caches=1 uploads=1 ingest=1 outbox=1 ack=1 receipt=1 reclaimed=1 isolated=0 digests=[1795bb35d9f4aa57d6c495a7de5c9e5ed5e92ad0db709c7643e935ceb23e94d5]
+]]></system-out>
+  </testcase>
+  <testcase name="reconcile(Scenario)[4]" classname="lab.vwcp.ScenariosTest" time="0.044">
+    <system-out><![CDATA[scenario=D_PDA_TAKEOVER initial=0 issued=1 boardCommitted=1 pending=0 caches=2 uploads=1 ingest=1 outbox=1 ack=1 receipt=1 reclaimed=1 isolated=0 digests=[1795bb35d9f4aa57d6c495a7de5c9e5ed5e92ad0db709c7643e935ceb23e94d5]
+]]></system-out>
+  </testcase>
+  <testcase name="reconcile(Scenario)[5]" classname="lab.vwcp.ScenariosTest" time="0.046">
+    <system-out><![CDATA[scenario=E_DUPLICATE_UPLOAD initial=0 issued=1 boardCommitted=1 pending=0 caches=2 uploads=2 ingest=1 outbox=1 ack=1 receipt=1 reclaimed=1 isolated=0 digests=[1795bb35d9f4aa57d6c495a7de5c9e5ed5e92ad0db709c7643e935ceb23e94d5]
+]]></system-out>
+  </testcase>
+  <testcase name="reconcile(Scenario)[6]" classname="lab.vwcp.ScenariosTest" time="0.041">
+    <system-out><![CDATA[scenario=F_LOST_ACK initial=0 issued=1 boardCommitted=1 pending=0 caches=1 uploads=1 ingest=1 outbox=1 ack=2 receipt=1 reclaimed=1 isolated=0 digests=[1795bb35d9f4aa57d6c495a7de5c9e5ed5e92ad0db709c7643e935ceb23e94d5]
+]]></system-out>
+  </testcase>
+  <testcase name="reconcile(Scenario)[7]" classname="lab.vwcp.ScenariosTest" time="0.044">
+    <system-out><![CDATA[scenario=G_ROLLBACK initial=0 issued=1 boardCommitted=1 pending=0 caches=1 uploads=2 ingest=1 outbox=1 ack=1 receipt=1 reclaimed=1 isolated=0 digests=[1795bb35d9f4aa57d6c495a7de5c9e5ed5e92ad0db709c7643e935ceb23e94d5]
+]]></system-out>
+  </testcase>
+  <testcase name="reconcile(Scenario)[8]" classname="lab.vwcp.ScenariosTest" time="0.176">
+    <system-out><![CDATA[scenario=H_EXIT_BEFORE_RECEIPT initial=0 issued=1 boardCommitted=1 pending=0 caches=1 uploads=1 ingest=1 outbox=1 ack=1 receipt=1 reclaimed=1 isolated=0 digests=[1795bb35d9f4aa57d6c495a7de5c9e5ed5e92ad0db709c7643e935ceb23e94d5]
+]]></system-out>
+  </testcase>
+  <testcase name="reconcile(Scenario)[9]" classname="lab.vwcp.ScenariosTest" time="0.046">
+    <system-out><![CDATA[scenario=I_FULL initial=0 issued=3 boardCommitted=2 pending=1 caches=1 uploads=1 ingest=1 outbox=1 ack=1 receipt=1 reclaimed=1 isolated=0 digests=[3869fe7e5b3a388b87f1f27d91d3e482c921ce2e84000b00a28687aa0afe9adc, 3169151f751ac0a8d4a27c3ed1bc5051a27b0750c716e1e1e02f9ee2cc1fb7ef]
+]]></system-out>
+  </testcase>
+  <testcase name="reconcile(Scenario)[10]" classname="lab.vwcp.ScenariosTest" time="0.032">
+    <system-out><![CDATA[scenario=J_CONFLICT initial=0 issued=1 boardCommitted=1 pending=1 caches=1 uploads=2 ingest=1 outbox=1 ack=0 receipt=0 reclaimed=0 isolated=1 digests=[1795bb35d9f4aa57d6c495a7de5c9e5ed5e92ad0db709c7643e935ceb23e94d5]
+]]></system-out>
+  </testcase>
+  <testcase name="reconcile(Scenario)[11]" classname="lab.vwcp.ScenariosTest" time="0.047">
+    <system-out><![CDATA[scenario=K_ROTATION initial=0 issued=1 boardCommitted=1 pending=0 caches=1 uploads=1 ingest=1 outbox=1 ack=1 receipt=1 reclaimed=1 isolated=0 digests=[1795bb35d9f4aa57d6c495a7de5c9e5ed5e92ad0db709c7643e935ceb23e94d5]
+]]></system-out>
+  </testcase>
+  <testcase name="reconcile(Scenario)[12]" classname="lab.vwcp.ScenariosTest" time="0.027">
+    <system-out><![CDATA[scenario=L_OLD_IMAGE initial=0 issued=1 boardCommitted=1 pending=1 caches=0 uploads=0 ingest=0 outbox=0 ack=0 receipt=0 reclaimed=0 isolated=1 digests=[1795bb35d9f4aa57d6c495a7de5c9e5ed5e92ad0db709c7643e935ceb23e94d5]
+]]></system-out>
+  </testcase>
+  <testcase name="reconcile(Scenario)[13]" classname="lab.vwcp.ScenariosTest" time="0.032">
+    <system-out><![CDATA[scenario=M_BAD_FRAME initial=0 issued=1 boardCommitted=1 pending=0 caches=1 uploads=1 ingest=1 outbox=1 ack=1 receipt=1 reclaimed=1 isolated=0 digests=[1795bb35d9f4aa57d6c495a7de5c9e5ed5e92ad0db709c7643e935ceb23e94d5]
+]]></system-out>
+  </testcase>
+  <testcase name="reconcile(Scenario)[14]" classname="lab.vwcp.ScenariosTest" time="0.027">
+    <system-out><![CDATA[scenario=N_LOST_CACHE initial=0 issued=1 boardCommitted=1 pending=0 caches=1 uploads=1 ingest=1 outbox=1 ack=1 receipt=1 reclaimed=1 isolated=0 digests=[1795bb35d9f4aa57d6c495a7de5c9e5ed5e92ad0db709c7643e935ceb23e94d5]
+]]></system-out>
+  </testcase>
+  <testcase name="reconcile(Scenario)[15]" classname="lab.vwcp.ScenariosTest" time="0.031">
+    <system-out><![CDATA[scenario=O_NO_DOWNGRADE initial=0 issued=1 boardCommitted=1 pending=0 caches=1 uploads=1 ingest=1 outbox=1 ack=1 receipt=1 reclaimed=1 isolated=0 digests=[1795bb35d9f4aa57d6c495a7de5c9e5ed5e92ad0db709c7643e935ceb23e94d5]
+]]></system-out>
+  </testcase>
+</testsuite>

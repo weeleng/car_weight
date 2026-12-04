@@ -47,3 +47,40 @@
 - K 路径：ENG-002G-04 的任务记录、工作台账、CP-01 五份文档和 evidence/cp-01，另含项目状态、任务台账及独立工程的 WireTest.java。
 - L 恢复：以独立任务分支的实查 HEAD 与[检查点](CHECKPOINT.md#cp-01)为准。
 - M 下一次：CRC/HMAC、密钥与覆盖、消息编号及权限留 CP-02。收到主控专项决定及执行授权后进入。
+
+## CP-02 最终交付
+
+- A 总体：完成安全候选契约与宿主验证，任务 IN_PROGRESS，检查点 PAUSED。
+- B 批准：[完整原文](TASK.md#eng-002g-04--cp-02-正式执行指令)已归档，起始 `77486c1fd57babf99a85a89f0b005fc28fd03c81`。
+- C 研发边界：软件与供应商接入规范；仅任务记录、治理入口及一个独立测试文件变化。
+- D/E/F [CRC 与 HMAC 契约](CP-02-integrity-and-authentication.md)覆盖域、方向、偏移、会话和密钥用途。
+- G [19 个 Type 与逐消息约束](CP-02-message-type-register.md)。
+- H/I [状态机、权限、重放与错误](CP-02-session-permissions-and-errors.md)。
+- J [链路、原件和回执信任域](CP-02-integrity-and-authentication.md#信任域)。
+- K [定向验证](CP-02-validation-report.md)，83 次 JUnit 均通过，跨语言向量一致。
+
+### L. 17 项验收
+
+| 编号 | 判定 | 实际依据 |
+| --- | --- | --- |
+| AC-G04-02-01 | PASS | 起点、远端及原文归档。 |
+| AC-G04-02-02 | PASS | 软件范围及独立测试白名单。 |
+| AC-G04-02-03 | PASS | [CRC 参数、范围及线序](CP-02-integrity-and-authentication.md)。 |
+| AC-G04-02-04 | PASS | [HMAC 候选构造和会话绑定](CP-02-integrity-and-authentication.md)。 |
+| AC-G04-02-05 | PASS | [凭据分域](CP-02-integrity-and-authentication.md#信任域)。 |
+| AC-G04-02-06 | PASS | [既有 19 个编号登记](CP-02-message-type-register.md)。 |
+| AC-G04-02-07 | PASS | [字段候选与载荷待定登记](CP-02-message-type-register.md)，正式逐类解析未验。 |
+| AC-G04-02-08 | PASS | [候选状态矩阵](CP-02-session-permissions-and-errors.md)，正式生命周期未验。 |
+| AC-G04-02-09 | PASS | [角色与方向候选](CP-02-session-permissions-and-errors.md)，代表性调度夹具覆盖。 |
+| AC-G04-02-10 | PASS | [会话重放和业务幂等边界](CP-02-session-permissions-and-errors.md)，窗口未定。 |
+| AC-G04-02-11 | PASS | [错误和日志候选](CP-02-session-permissions-and-errors.md)，错误码未批准。 |
+| AC-G04-02-12 | PASS | [独立安全对象](CP-02-integrity-and-authentication.md)，真实 T1 等仍 BLOCKED。 |
+| AC-G04-02-13 | PASS | [V1 向量复跑和标准检查](CP-02-validation-report.md)。 |
+| AC-G04-02-14 | PASS | [候选夹具及受影响宿主回归](CP-02-validation-report.md)，完整生产调度 NOT_RUN。 |
+| AC-G04-02-15 | PASS | [跨 DEC 与设备证据缺口](CP-02-review-issues.md)。 |
+| AC-G04-02-16 | PASS | [SHA-256 及证据记录](EVIDENCE.md)。 |
+| AC-G04-02-17 | PASS | [检查点](CHECKPOINT.md#cp-02)，提交与交接以远端实际回读为准。 |
+
+- M/N [实现差异和供应商待审](CP-02-review-issues.md)。DEC-001～004 PENDING，正式登记及既有 BLOCKED、NOT_RUN、EVIDENCE_PARTIAL 保留。
+- O 路径为本任务目录、项目状态/任务台账、独立测试 Cp02ConformityTest.java；[恢复入口](CHECKPOINT.md#cp-02)与实查任务分支 HEAD 定位本版。
+- P CP-03 留主控决定 RS485 流式通信、线参数、错误恢复与保密性责任。

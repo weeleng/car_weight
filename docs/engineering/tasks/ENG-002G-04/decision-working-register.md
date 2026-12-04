@@ -14,3 +14,5 @@
 [固定来源](source-index.md)供恢复。基线约束或跨决策冲突提交人工决定；每个技术检查点须经主控明确决定及执行指令。
 
 CP-01 候选方向已获有限接受，详见[批准原文](TASK.md#eng-002g-04--cp-01-正式执行指令)。[布局](CP-01-frame-layout.md)及[待审项](CP-01-review-issues.md)待主控独立审核。所有正式决定仍 PENDING。
+
+CP-02 候选研究已获授权，CP-01 工程验收已获接受。见[批准原文](TASK.md#eng-002g-04--cp-02-正式执行指令)和[待审项](CP-02-review-issues.md)。CP-02 交付后暂停。正式决定保持 PENDING。

@@ -13,3 +13,9 @@
 2026-12-04 Asia/Shanghai。恢复 SHA `c87ae316771e8627e356034faa29c7ea61a86acb`，父为 CP-000 `00d5c22a737be851d90e3064977c90d35ba0ba1a`，目标 `5196f594336c70b00c62c6ea40574593acf07f48`。远端一致，开工工作树及暂存区干净。
 
 [批准原文](TASK.md#eng-002g-04--cp-01-正式执行指令) · [交付](DELIVERY.md#cp-01-最终交付) · [验证](CP-01-validation-report.md)。任务 IN_PROGRESS，检查点 PAUSED；推送前 PUSH_PENDING，随后按远端 ref 及固定提交回读。下一步仅为主控独立审核，CP-02 需单独技术决定及执行授权。
+
+## CP-02
+
+2026-12-04 Asia/Shanghai。起始 `77486c1fd57babf99a85a89f0b005fc28fd03c81`，目标 `5196f594336c70b00c62c6ea40574593acf07f48`。开工远端与本地一致，工作树、暂存区及未跟踪文件核对无异常。
+
+[授权](TASK.md#eng-002g-04--cp-02-正式执行指令) · [交付](DELIVERY.md#cp-02-最终交付) · [宿主证据](CP-02-validation-report.md)。任务 IN_PROGRESS，检查点 PAUSED。提交时 PUSH_PENDING，以实际远端 ref 和固定文件回读确认。下一步须先完成主控审核，再获 CP-03 专项技术决定及执行授权。

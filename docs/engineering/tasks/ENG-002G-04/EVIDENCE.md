@@ -14,3 +14,7 @@
 [实际命令、环境及结果](CP-01-validation-report.md) · [原件校验索引](evidence/cp-01/SHA256SUMS)。开工核对 ls-remote、git log、git status，目标和恢复关系一致。范围、git diff --check、文档路径/锚点、凭据模式和证据哈希检查均执行。旧证据及正式登记无差异。
 
 原始 Maven 输出和可重放补丁含行尾空白。常规暂存空白检查对这两份证据报出行尾空格；排除两份原件后检查通过，全范围以 `git -c core.whitespace=-blank-at-eol diff --cached --check` 检查其余空白规则通过。原件字节保持不变。
+
+## CP-02 执行证据
+
+[实际验证](CP-02-validation-report.md)及[证据索引](evidence/cp-02/SHA256SUMS)。开工 git status、ls-remote 与双父链记录核对通过。旧 V1～V5 及 CP-01 校验结果另存。检查范围、文档链接及锚点、凭据模式与受保护目录差异。原始 Maven 日志含行尾空格，常规空白检查排除该文件，再以 core.whitespace=-blank-at-eol 检查完整暂存范围，原字节保留。

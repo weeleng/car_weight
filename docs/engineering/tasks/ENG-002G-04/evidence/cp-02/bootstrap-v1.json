@@ -1,0 +1,100 @@
+[
+  {
+    "id": "V01",
+    "profile": "G02-WIRE-1.0-LAB",
+    "approval": "CANDIDATE / NOT APPROVED / NOT H GOLDEN",
+    "version": "1.0",
+    "original_input": {
+      "source_hex": "aa55010001006e00010000000000000000000000000000000000000000000000000000000000000000000000ffffffffffffffff040000000000000000000000000000000000000000000000"
+    },
+    "frame_hex": "aa55010001006e00010000000000000000000000000000000000000000000000000000000000000000000000ffffffffffffffff040000000000000000000000000000000000000000000000f75f0000000000000000000000000000000000000000000000000000000000000000",
+    "fields": [
+      "1",
+      "0",
+      "1",
+      "0",
+      "110",
+      "00000001",
+      "00000000000000000000000000000000",
+      "0000000000000000",
+      "0000000000000000",
+      "ffffffffffffffff",
+      "4",
+      "0",
+      "5ff7"
+    ],
+    "computed_crc": "5ff7",
+    "embedded_crc": "5ff7",
+    "direction": 1,
+    "authentication_input": "",
+    "authentication": "restricted bootstrap",
+    "error": null,
+    "initial_state": "unidentified",
+    "expected_state": "negotiation only",
+    "allow_persist": false,
+    "allow_release": false
+  },
+  {
+    "id": "V02",
+    "profile": "G02-WIRE-1.0-LAB",
+    "approval": "CANDIDATE / NOT APPROVED / NOT H GOLDEN",
+    "version": "1.0",
+    "original_input": {
+      "source_hex": "aa55010001006e00010000000000000000000000000000000000000000000000000000000000000000000000ffffffffffffffff040000000000000000000000000000000000000000000000"
+    },
+    "frame_hex": "aa55010001006e00010000000000000000000000000000000000000000000000000000000000000000000000ffffffffffffffff040000000000000000000000000000000000000000000000f65f0000000000000000000000000000000000000000000000000000000000000000",
+    "fields": null,
+    "computed_crc": "5ff7",
+    "embedded_crc": "5ff6",
+    "direction": 1,
+    "authentication_input": "",
+    "authentication": "not evaluated",
+    "error": "CRC",
+    "initial_state": "unidentified",
+    "expected_state": "unidentified",
+    "allow_persist": false,
+    "allow_release": false
+  },
+  {
+    "id": "V03-low",
+    "profile": "G02-WIRE-1.0-LAB",
+    "approval": "CANDIDATE / NOT APPROVED / NOT H GOLDEN",
+    "version": "1.0",
+    "original_input": {
+      "source_hex": "aa55010001006900010000000000000000000000000000000000000000000000000000000000000000000000ffffffffffffffff040000000000000000000000000000000000000000000000"
+    },
+    "frame_hex": "aa55010001006900010000000000000000000000000000000000000000000000000000000000000000000000ffffffffffffffff040000000000000000000000000000000000000000000000f75f0000000000000000000000000000000000000000000000000000000000000000",
+    "fields": null,
+    "computed_crc": "8241",
+    "embedded_crc": "5ff7",
+    "direction": 1,
+    "authentication_input": "",
+    "authentication": "not evaluated",
+    "error": "LENGTH",
+    "initial_state": "unidentified",
+    "expected_state": "unidentified",
+    "allow_persist": false,
+    "allow_release": false
+  },
+  {
+    "id": "V03-high",
+    "profile": "G02-WIRE-1.0-LAB",
+    "approval": "CANDIDATE / NOT APPROVED / NOT H GOLDEN",
+    "version": "1.0",
+    "original_input": {
+      "source_hex": "aa55010001000110010000000000000000000000000000000000000000000000000000000000000000000000ffffffffffffffff040000000000000000000000000000000000000000000000"
+    },
+    "frame_hex": "aa55010001000110010000000000000000000000000000000000000000000000000000000000000000000000ffffffffffffffff040000000000000000000000000000000000000000000000f75f0000000000000000000000000000000000000000000000000000000000000000",
+    "fields": null,
+    "computed_crc": "2e59",
+    "embedded_crc": "5ff7",
+    "direction": 1,
+    "authentication_input": "",
+    "authentication": "not evaluated",
+    "error": "LENGTH",
+    "initial_state": "unidentified",
+    "expected_state": "unidentified",
+    "allow_persist": false,
+    "allow_release": false
+  }
+]
