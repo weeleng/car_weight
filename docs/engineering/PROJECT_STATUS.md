@@ -5,10 +5,10 @@
 | 项目 | 最近一次核实的记录 |
 | --- | --- |
 | 仓库与开发目标 | `weeleng/car_weight` · `master-jdk17` |
-| 已核实基线 | `e51025c9082cfaa0cea57a9f731875342fad4a9b`，2026-12-03 Asia/Shanghai，经实际远端和 PR #25 复核。PR #25 于 2026-12-02 合并。恢复时重新查询远端 HEAD。[G03-00 核查](tasks/ENG-002G-03/governance-closure-verification.md) · [2026-12-02 PR #24 历史核查](tasks/ENG-GOV-001A/post-merge-verification.md) |
-| 最近合并 | ENG-GOV-001A，PR #25 已合并；CI #11 默认 Reactor 跳测构建成功。[核查](tasks/ENG-002G-03/governance-closure-verification.md) |
-| 当前任务 | ENG-GOV-001 与 ENG-GOV-001A 经 [APR-GOV-001](approvals/APR-GOV-001.md) 批准 CLOSED；历史证据保留 EVIDENCE_PARTIAL。本关闭记录待 ENG-002G-03 PR 合并进入正式目标树。 |
-| 下一阶段 | ENG-002G-03 为 REVIEW_PENDING，DEC-001～004 待负责人逐项决定。[Draft PR #26](https://github.com/weeleng/car_weight/pull/26) · [检查点](tasks/ENG-002G-03/CHECKPOINT.md) |
+| 已核实基线 | `50c7f6eef6b4ecd3d687dd3d0bc9531ac1367ce7`，2026-12-04 Asia/Shanghai，经实际远端与 PR #26 复核。[合并核查](tasks/ENG-002G-03A/post-merge-verification.md) |
+| 最近合并 | ENG-002G-03 / [PR #26](https://github.com/weeleng/car_weight/pull/26)。CI #12 默认 Reactor 跳测构建成功。[证据](tasks/ENG-002G-03A/post-merge-verification.md) |
+| 当前任务 | ENG-GOV-001 与 ENG-GOV-001A 的 CLOSED 记录已进入目标树。ENG-002G-03 经 [APR-GOV-002](approvals/APR-GOV-002.md) 批准 CLOSED；本关闭记录待 ENG-002G-03A PR 合并。ENG-002G-03A 为 REVIEW_PENDING。[检查点](tasks/ENG-002G-03A/CHECKPOINT.md) |
+| 下一阶段 | ENG-002G-04 / DEC-001 专项技术审批与契约定版准备，PLANNED，待独立授权。[审查入口](tasks/ENG-002G-03A/DEC-001-review-handoff.md) |
 | 已确认约束与审批 | C-01～06 提供工程约束。正式批准来源按架构及决策索引核验。[架构](../architecture/README.md) · [ACR 状态](../architecture/acr/README.md) |
 | 待批决策 | ADR 草案、待补批准原文及开放 DEC。[ADR 索引](../architecture/adr/README.md) · [开放决策](../architecture/reviews/open-decision-register.md) |
 | 生产阻断 | BLOCK-001～007 按正式门槛分别核查适用与关闭条件。[生产门槛](../architecture/reviews/production-gate-approval-matrix.md) |

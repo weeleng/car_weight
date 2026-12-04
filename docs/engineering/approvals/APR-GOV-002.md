@@ -19,3 +19,5 @@ DEC-001～004 继续 PENDING，不批准 ADR、ACR、协议冻结、生产实施
 批准日期：2026-12-04（Asia/Shanghai）。
 
 [完整授权](../tasks/ENG-002G-03A/TASK.md) · [PR #26](https://github.com/weeleng/car_weight/pull/26) · [CI #12](https://github.com/weeleng/car_weight/actions/runs/47278025226)
+
+[独立合并与 CI 核查](../tasks/ENG-002G-03A/post-merge-verification.md)
