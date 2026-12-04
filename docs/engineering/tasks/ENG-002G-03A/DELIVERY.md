@@ -53,3 +53,7 @@ DEC-001～004 PENDING、40 ADR Proposed、ACR-001 待导入、BLOCK-001～007 �
 
 ## L. Draft PR
 [Draft PR #27](https://github.com/weeleng/car_weight/pull/27) 已创建。后续为主控独立审核、负责人合并决定及另行授权 DEC-001 审查。
+
+## 2026-12-04 合并及关闭补记
+
+PR #27 已合并至 `5196f594336c70b00c62c6ea40574593acf07f48`，CI #13 默认 Reactor 跳测构建成功。负责人依据 [APR-GOV-003](../../approvals/APR-GOV-003.md) 批准 ENG-002G-03A CLOSED。PR #27 已进入正式目标树，本关闭补记持久化于 ENG-002G-04 任务分支，待人工合并。原验收与技术状态保留。[核查](../ENG-002G-04/post-merge-verification.md) · [恢复入口](../ENG-002G-04/CHECKPOINT.md)
