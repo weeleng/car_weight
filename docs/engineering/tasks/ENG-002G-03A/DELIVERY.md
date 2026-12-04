@@ -40,7 +40,7 @@ ENG-002G-03 经批准 CLOSED；PR #26 已进入目标树，关闭记录随本任
 | AC-G03A-11 | PASS | [DEC-001 交接](DEC-001-review-handoff.md)与台账 PLANNED。 |
 | AC-G03A-12 | PASS | [证据及变更范围复核](EVIDENCE.md)。 |
 | AC-G03A-13 | PASS | [检查点和报告](CHECKPOINT.md)，以远端回读确认。 |
-| AC-G03A-14 | NOT_RUN | 待 Draft PR 创建并核对。 |
+| AC-G03A-14 | PASS | [Draft PR #27](https://github.com/weeleng/car_weight/pull/27) 已创建，等待人工评审。 |
 
 ## I. 遗留约束
 DEC-001～004 PENDING、40 ADR Proposed、ACR-001 待导入、BLOCK-001～007 保持。真实 T1、签发权限隔离及硬件防回滚 BLOCKED；真实 STM32/RS485、BLE/SPP、终端队列、ISO15693、云接口、物理 NOR、签发后发送前独立故障点等仍未验证。历史 108 项 REPORTED，EVIDENCE_PARTIAL。V1～V5 本阶段 NOT_RUN，采用已归档的 125 次候选宿主执行记录。
@@ -52,4 +52,4 @@ DEC-001～004 PENDING、40 ADR Proposed、ACR-001 待导入、BLOCK-001～007 �
 [检查点](CHECKPOINT.md)包含 CP-000 和 CP-FINAL；交接提交自身由远端 ref 与 PR head 定位。
 
 ## L. Draft PR
-待创建。后续为主控独立审核、负责人合并决定及另行授权 DEC-001 审查。
+[Draft PR #27](https://github.com/weeleng/car_weight/pull/27) 已创建。后续为主控独立审核、负责人合并决定及另行授权 DEC-001 审查。
