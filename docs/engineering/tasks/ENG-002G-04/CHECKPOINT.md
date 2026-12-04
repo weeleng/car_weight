@@ -27,3 +27,7 @@
 ## 研发范围纠偏与暂停
 
 2026-12-04 Asia/Shanghai。目标 `5196f594336c70b00c62c6ea40574593acf07f48`，起始分支 HEAD `b7442ebfd5c2f71ed7e1176da00bd5a50f13a0e4`。原 CP-03 暂停，未发现其提交、工作区改动或验证证据；CP-04 未启动。CP-000～02 保留。任务 PAUSED，恢复先读[负责人最新指令](TASK.md#eng-002g-04研发边界重大纠偏及暂停指令)及[A～I 分析](http-scope-impact-and-replan.md)，等待主控审议和负责人重新批准计划。此记录不登记新的技术检查点。推送及回读以后续实际远端为准。
+
+## 硬件技术资产归档补记
+
+2026-12-04 Asia/Shanghai。起始任务 SHA `db706c93bbe1555fa8872cadda3cc2da1277b883`，正式目标 `5196f594336c70b00c62c6ea40574593acf07f48`。查无 CP-03 成果；历史 CP-000～02 保留。归档材料见[恢复入口](../../../archive/hardware-project/README.md)与[验收记录](../../../archive/hardware-project/ARCHIVE_VERIFICATION.md)。提交前 PUSH_PENDING，按实际任务 ref、固定提交文件回读及 SHA-256 校验确认。任务 PAUSED，等待主控独立审核。
