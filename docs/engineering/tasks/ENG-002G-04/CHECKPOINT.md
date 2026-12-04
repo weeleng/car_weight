@@ -35,3 +35,9 @@
 ## 范围调整治理收尾
 
 2026-12-04 Asia/Shanghai。起始 `43eb2e8f41ef9f9ae633b648ac1cc84d8acdf13c`，目标 `5196f594336c70b00c62c6ea40574593acf07f48`。旧检查点按[处置](checkpoint-disposition-matrix.md)保留或停止；本次为治理追加，任务 PAUSED。提交前 PUSH_PENDING，以实际任务 ref 与固定回读核实。恢复入口为[收尾报告](scope-closure-report.md)，等待主控审核及负责人另行审批。
+
+## 治理取消批准与评审交接
+
+2026-12-04（Asia/Shanghai）。负责人以 [APR-GOV-004](../../approvals/APR-GOV-004.md) 接受 15 项治理验收，任务最终状态 CANCELLED，原因 SCOPE_SUPERSEDED。CP-000～02 历史成果保留，CP-03～06 和原技术 CP-FINAL 为 NOT_RUN。批准基线为 `383cc31f8ad7ad9c456a278d6949f1540124024c`，目标 `5196f594336c70b00c62c6ea40574593acf07f48`。任务记录位于独立分支，正式目标树待独立审批合并。
+
+流程状态为 PAUSED，等待主控核对 Draft PR、远端提交、CI 与合并条件。ENG-002G-05 仅原则同意独立规划，启动另行批准。

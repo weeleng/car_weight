@@ -92,3 +92,9 @@
 ## 范围调整治理收尾
 
 [A～N 最终报告与 15 项治理验收](scope-closure-report.md)及[全分支合并范围分类](merge-scope-paths.tsv)供人工独立审查。原技术验收保持原状，任务 PAUSED。
+
+## 负责人验收及治理取消
+
+2026-12-04（Asia/Shanghai），[APR-GOV-004](../../approvals/APR-GOV-004.md) 接受 15 项治理 PASS，批准 ENG-002G-04 为 CANCELLED，原因 SCOPE_SUPERSEDED。CP-000～02 历史交付、归档与批准保留；CP-03～06、原技术 CP-FINAL NOT_RUN。本次批准适用于治理归档和送审，DEC-001～004 仍 PENDING。独立 HTTP 专项仅获规划准备同意。
+
+[评审恢复入口](CHECKPOINT.md#治理取消批准与评审交接)
