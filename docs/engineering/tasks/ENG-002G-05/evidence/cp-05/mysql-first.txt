@@ -1,0 +1,2 @@
+error while interpolating services.mysql.environment.MYSQL_PASSWORD: required variable CP04_MYSQL_PASSWORD is missing a value: ephemeral synthetic value required
+exit=1

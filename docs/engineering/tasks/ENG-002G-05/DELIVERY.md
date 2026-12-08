@@ -499,3 +499,172 @@ HTTP 候选、独立证据与治理追加。
 ### Z 暂停
 
 **PAUSED**，等待主控独立审核及 CP-05 单独授权。[恢复入口](CHECKPOINT.md#cp-04)
+
+## CP-05 最终交付
+
+### A 负责人授权及开工基线
+
+目标 93e9b988a9c566c9ac76aa07a8e73cd9b19e1283；起点及父提交 840538d583fd507de74d801610f9fe674191cc7f。CP-04 原父提交 210a36c5e53f702703a681fa7f16127df1765f1e，路径 51，开工无 PR、工作区干净。 [证据](TASK.md)
+
+### B 历史证据保护
+
+CP-01～04 清单各 15/13/9/34 匹配。 [证据](EVIDENCE.md#cp-05)
+
+### C 隔离资源
+
+Linux、Docker VFS、数据库与 Broker 顺序运行。 [证据](evidence/cp-05/environment.txt)
+
+### D 候选契约及拓扑
+
+独立 HTTP 与 Broker 脚本，不冻结接口。 [证据](CP-05-validation-report.md)
+
+### E Spring 及数据源
+
+真实 Spring 双资源未执行。 [证据](CP-05-validation-report.md)
+
+### F MySQL T1/T2
+
+T1 已执行；真实 BUSINESS T2 未执行。 [证据](evidence/cp-05/mysql-probe.log)
+
+### G 真实 COMMIT 确认丢失
+
+代理实收 MySQL OK 后丢弃。 [证据](evidence/cp-05/mysql-probe.log)
+
+### H UNKNOWN 权威查证
+
+原身份查询及重试。 [证据](CP-05-supplementary-evidence.md)
+
+### I MySQL 死锁和恢复
+
+实际 1213/1205；原卷 SIGKILL 恢复。 [证据](evidence/cp-05/mysql-recovery.log)
+
+### J RabbitMQ 持久化及恢复
+
+持久拓扑、stop 和 SIGKILL 后原卷恢复。 [证据](evidence/cp-05/rabbit-probe.log)
+
+### K Confirm 丢失
+
+真实 Basic.Ack 帧未转发。 [证据](evidence/cp-05/rabbit-probe.log)
+
+### L MySQL Relay
+
+多实例和同库租约未执行。 [证据](CP-05-validation-report.md)
+
+### M Inbox
+
+组合 T2 未执行。 [证据](CP-05-validation-report.md)
+
+### N 终端 HTTP
+
+双进程同源幂等、冲突、U64 查询。 [证据](evidence/cp-05/http.log)
+
+### O 批次与补传
+
+完整批次与持久终端队列未执行。 [证据](CP-05-validation-report.md)
+
+### P 认证与传播
+
+仅合成 HMAC 请求体及伪造头拒绝；短期 Bearer 未执行。 [证据](evidence/cp-05/http.log)
+
+### Q 撤销与栅栏
+
+各 20 轮持锁与撤销后拒绝。 [证据](evidence/cp-05/mysql-probe.log)
+
+### R 签发与收讫
+
+正式签发、真实设备收讫和释放未验。 [证据](CP-05-validation-report.md)
+
+### S 历史防重与冲突
+
+运行实证仅覆盖冲突不覆盖与原卷防重，归档未验。 [证据](CP-05-review-traceability.md)
+
+### T 压力和积压
+
+未开展组合压力；无 SLA 指标。 [证据](CP-05-validation-report.md)
+
+### U 对账
+
+T1 逐事件对账、独立 Broker 消息对账；全链路未执行。 [证据](evidence/cp-05/mysql-recovery.log)
+
+### V 补证
+
+历史 NOT_RUN 保持。 [证据](CP-05-supplementary-evidence.md)
+
+### W 实际统计
+
+终稿 4 个 unittest 方法通过；两个独立脚本退出 0；首次错误单列。 [证据](CP-05-validation-report.md)
+
+### X 工程验收
+
+PASS 限对应治理、分层隔离或候选范围。未完成的组合项使用 NOT_RUN，实际子证据可从该行追溯。
+
+| 编号 | 验收事项 | 结果 | 方法、环境与证据 | 实际结果及剩余风险 |
+|---|---|---|---|---|
+| AC-G05-05-01 | 远端基线及授权核对 | PASS | Git/GitHub，[证据](TASK.md) | 目标及任务 SHA 与授权一致 |
+| AC-G05-05-02 | CP-01～04历史证据保护 | PASS | SHA-256，[证据](EVIDENCE.md#cp-05) | 前序 71 项匹配 |
+| AC-G05-05-03 | 隔离环境及资源检查 | PASS | Linux/Docker，[证据](evidence/cp-05/environment.txt) | 分层资源实测，VFS 空间受限 |
+| AC-G05-05-04 | 候选契约复用及兼容 | NOT_RUN | Linux 分层证据与缺口，[证据](CP-05-validation-report.md) | 复用 CP-04 DDL 与前序语义；完整 HTTP 兼容未验 |
+| AC-G05-05-05 | 实际HTTP跨组件链路 | NOT_RUN | Linux 分层证据与缺口，[证据](CP-05-validation-report.md) | 仅 HTTP→MySQL T1；整链未运行 |
+| AC-G05-05-06 | 真实Spring事务管理 | NOT_RUN | Linux 分层证据与缺口，[证据](CP-05-validation-report.md) | 未运行 Spring |
+| AC-G05-05-07 | INGEST/BUSINESS数据源隔离 | NOT_RUN | Linux 分层证据与缺口，[证据](CP-05-validation-report.md) | 未运行独立 BUSINESS 数据源 |
+| AC-G05-05-08 | T1原子提交与回滚 | PASS | 真实 MySQL 8.4.13，[证据](evidence/cp-05/mysql-probe.log) | 提交后查同存、未转发无残留，正式接入未验 |
+| AC-G05-05-09 | T2原子提交与回滚 | NOT_RUN | Linux 分层证据与缺口，[证据](CP-05-validation-report.md) | MySQL BUSINESS T2 未运行 |
+| AC-G05-05-10 | 错误事务管理器及代理反例 | NOT_RUN | Linux 分层证据与缺口，[证据](CP-05-validation-report.md) | Spring 代理、路由和事务管理器反例未运行 |
+| AC-G05-05-11 | 真实COMMIT确认丢失 | PASS | MySQL TCP 代理，[证据](evidence/cp-05/mysql-probe.log) | 真实 OK 丢失 10 轮 |
+| AC-G05-05-12 | UNKNOWN权威查证 | PASS | 独立主库连接，[证据](evidence/cp-05/mysql-probe.log) | UNKNOWN 无提交 ID，按原身份重试 |
+| AC-G05-05-13 | COMMIT前后故障区分 | PASS | 前/后 COMMIT 代理证据，[证据](CP-05-validation-report.md) | 明确区分应用响应丢失 |
+| AC-G05-05-14 | MySQL真实死锁1213 | PASS | 两真实事务循环锁，[证据](evidence/cp-05/mysql-probe.log) | 服务器错误 1213 |
+| AC-G05-05-15 | MySQL锁等待1205及恢复 | PASS | 真实锁等待，[证据](evidence/cp-05/mysql-probe.log) | 1205 回滚后重试 |
+| AC-G05-05-16 | MySQL异常终止与重启 | PASS | 真实容器 SIGKILL/start，[证据](evidence/cp-05/mysql-recovery.log) | MySQL 原卷，不覆盖 HA |
+| AC-G05-05-17 | MySQL恢复后数据完整性 | PASS | 独立连接逐事件对账，[证据](evidence/cp-05/mysql-recovery.log) | 40 条一致、实验未提交键为零 |
+| AC-G05-05-18 | RabbitMQ持久化拓扑 | PASS | RabbitMQ 4.2.9，[证据](evidence/cp-05/rabbit-probe.log) | 持久交换器、队列与消息 |
+| AC-G05-05-19 | Broker停止及恢复 | PASS | 容器实际 stop/start，[证据](evidence/cp-05/rabbit-probe.log) | 直接发布及重投，MySQL Relay 未验 |
+| AC-G05-05-20 | Broker异常终止及重启 | PASS | 真实容器 SIGKILL/start，[证据](evidence/cp-05/rabbit-probe.log) | 同卷恢复，不覆盖集群 |
+| AC-G05-05-21 | 真实Publisher Confirm丢失 | PASS | AMQP 帧拦截，[证据](evidence/cp-05/rabbit-probe.log) | 服务端 Basic.Ack 丢失一轮 |
+| AC-G05-05-22 | Relay发布后异常退出 | NOT_RUN | Linux 分层证据与缺口，[证据](CP-05-validation-report.md) | 已拦截确认，未运行实际 MySQL Relay 进程退出 |
+| AC-G05-05-23 | MySQL Outbox多实例领取 | NOT_RUN | Linux 分层证据与缺口，[证据](CP-05-validation-report.md) | 未运行两 MySQL Relay |
+| AC-G05-05-24 | 租约失效与旧领取者隔离 | NOT_RUN | Linux 分层证据与缺口，[证据](CP-05-validation-report.md) | 真实 MySQL 租约未运行 |
+| AC-G05-05-25 | Outbox积压及重投 | NOT_RUN | Linux 分层证据与缺口，[证据](CP-05-validation-report.md) | Broker 重投已执行，真实 MySQL 积压未执行 |
+| AC-G05-05-26 | MySQL Inbox并发去重 | NOT_RUN | Linux 分层证据与缺口，[证据](CP-05-validation-report.md) | MySQL Inbox 未执行 |
+| AC-G05-05-27 | 消费者T2提交前故障 | NOT_RUN | Linux 分层证据与缺口，[证据](CP-05-validation-report.md) | 真实 T2 崩溃未执行 |
+| AC-G05-05-28 | 消费者T2提交后ACK丢失 | NOT_RUN | Linux 分层证据与缺口，[证据](CP-05-validation-report.md) | 消费通道关闭有实证，MySQL T2 后 ACK 未证 |
+| AC-G05-05-29 | 死信及人工重放 | NOT_RUN | Linux 分层证据与缺口，[证据](CP-05-validation-report.md) | 死信和人工重放未执行 |
+| AC-G05-05-30 | PAD/Android跨终端幂等 | PASS | PAD/Android 合成进程 + HTTP/MySQL，[证据](evidence/cp-05/http.log) | 同源去重，实际终端未验 |
+| AC-G05-05-31 | 批次部分提交及重排重试 | NOT_RUN | Linux 分层证据与缺口，[证据](CP-05-validation-report.md) | 批量真实 HTTP 未执行 |
+| AC-G05-05-32 | 终端断线及进程重启补传 | NOT_RUN | Linux 分层证据与缺口，[证据](CP-05-validation-report.md) | 独立终端进程运行；本地队列和恢复未执行 |
+| AC-G05-05-33 | HTTP边界、版本及U64精度 | NOT_RUN | Linux 分层证据与缺口，[证据](CP-05-validation-report.md) | U64 最大值已证，CP-01 完整边界与双版本未运行 |
+| AC-G05-05-34 | 实际候选认证及密码学验证 | NOT_RUN | Linux 分层证据与缺口，[证据](CP-05-validation-report.md) | 实际 HMAC 已使用，短期 Bearer 链未运行 |
+| AC-G05-05-35 | 跨租户及跨项目隔离 | NOT_RUN | Linux 分层证据与缺口，[证据](CP-05-validation-report.md) | 真实项目与租户隔离未运行 |
+| AC-G05-05-36 | Gateway/INGEST授权上下文 | NOT_RUN | Linux 分层证据与缺口，[证据](CP-05-validation-report.md) | HMAC 绑定请求体，受众、过期、内部服务身份未运行 |
+| AC-G05-05-37 | 授权撤销先提交拒绝 | PASS | MySQL 候选入口及独立查询，[证据](evidence/cp-05/mysql-probe.log) | 旧授权 20 次拒绝，无新增 |
+| AC-G05-05-38 | T1先提交及授权竞争 | PASS | 两连接锁竞争，[证据](evidence/cp-05/mysql-probe.log) | 20 轮持栅栏提交，真实授权服务未验 |
+| AC-G05-05-39 | 历史归属与授权异常 | NOT_RUN | Linux 分层证据与缺口，[证据](CP-05-validation-report.md) | 真实时态关系和授权传播未运行 |
+| AC-G05-05-40 | 权威结果及签发权限隔离 | NOT_RUN | Linux 分层证据与缺口，[证据](CP-05-validation-report.md) | 权威查询已运行，隔离签发权限未运行 |
+| AC-G05-05-41 | 冲突保全与历史防重 | NOT_RUN | Linux 分层证据与缺口，[证据](CP-05-validation-report.md) | 异原件保全原记录已运行，归档防重未运行 |
+| AC-G05-05-42 | 综合压力及恢复测量 | NOT_RUN | Linux 分层证据与缺口，[证据](CP-05-validation-report.md) | 压力和积压清空测量未执行 |
+| AC-G05-05-43 | 全链路独立对账 | NOT_RUN | Linux 分层证据与缺口，[证据](CP-05-validation-report.md) | 仅 MySQL 逐事件与独立 Broker 对账，缺 T2 全链 |
+| AC-G05-05-44 | CP-04两项NOT_RUN补证追踪 | PASS | 审核追踪，[证据](CP-05-supplementary-evidence.md) | 原两个 NOT_RUN 仍保留 |
+| AC-G05-05-45 | 正式约束及审批状态保护 | PASS | 固定正式来源与 diff，[证据](CP-05-review-traceability.md) | 无正式批准或阻断变更 |
+| AC-G05-05-46 | 外部设备依赖及剩余风险 | PASS | 外部依赖审查，[证据](CP-05-next-checkpoint-input.md) | 保持设备与供应商待验 |
+| AC-G05-05-47 | 变更范围及证据完整性 | PASS | Git 范围校验和哈希，[证据](EVIDENCE.md#cp-05) | 正式文件、历史原件不在变更范围 |
+| AC-G05-05-48 | GitHub远端回读及恢复入口 | PASS | GitHub 固定回读，[证据](CHECKPOINT.md#cp-05) | 以交付时的实际远端结果为准 |
+
+### Y 正式约束及审批
+
+[正式约束及追踪](CP-05-review-traceability.md)
+
+### Z CP-FINAL 输入
+
+[后续材料](CP-05-next-checkpoint-input.md)，未启动。
+
+### AA 清理及范围
+
+[清理](evidence/cp-05/cleanup.txt)。限验证目录、证据目录及授权治理路径。
+
+### AB GitHub 固定回读
+
+以随交付回报记录的远端 HEAD、父链、Blob 字节比较及 SHA-256 为准。
+
+### AC 状态与恢复
+
+**PAUSED**。[恢复入口](CHECKPOINT.md#cp-05)

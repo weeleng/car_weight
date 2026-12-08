@@ -23,3 +23,7 @@
 ## CP-04
 
 **PAUSED**。目标 `93e9b988a9c566c9ac76aa07a8e73cd9b19e1283`，起始及父节点 `210a36c5e53f702703a681fa7f16127df1765f1e`。恢复查询任务分支 `engineering/eng-002g-05-http-ingest` 实际远端 HEAD 并核对父链及证据。[最终交付](DELIVERY.md#cp-04-最终交付) · [验证](CP-04-validation-report.md) · [后续输入](CP-04-next-checkpoint-input.md)。CP-05 未启动。
+
+## CP-05
+
+**PAUSED**。目标 `93e9b988a9c566c9ac76aa07a8e73cd9b19e1283`；起始及父节点 `840538d583fd507de74d801610f9fe674191cc7f`。恢复时查询现有任务分支 HEAD，核对祖先链和清单。隔离交付保留完整组合链及真实 Spring 等缺口。等待主控审核和负责人单独授权 CP-FINAL。[交付](DELIVERY.md#cp-05-最终交付) · [补证](CP-05-supplementary-evidence.md)

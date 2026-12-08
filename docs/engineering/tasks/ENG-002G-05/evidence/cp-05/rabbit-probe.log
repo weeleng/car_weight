@@ -1,0 +1,23 @@
+test_confirm_loss_crash_and_durable_recovery (__main__.Recovery.test_confirm_loss_crash_and_durable_recovery) ... RABBIT 4.2.9
+AMQP proxy observed server Basic.Ack; zero confirm-frame bytes forwarded
+eng002g05cp05-rabbit-1
+eng002g05cp05-rabbit-1
+Rabbit startup retry 0 IncompatibleProtocolError
+Rabbit startup retry 1 IncompatibleProtocolError
+Rabbit startup retry 2 IncompatibleProtocolError
+Rabbit startup retry 3 IncompatibleProtocolError
+RABBIT restart mount eng002g05cp05_rabbit_data confirmed and lost-confirm persistent delivery IDs: ['confirmed-before-crash', 'confirm-intercepted', 'confirm-intercepted']
+eng002g05cp05-rabbit-1
+eng002g05cp05-rabbit-1
+Rabbit startup retry 0 IncompatibleProtocolError
+Rabbit startup retry 1 IncompatibleProtocolError
+Rabbit startup retry 2 IncompatibleProtocolError
+Rabbit startup retry 3 IncompatibleProtocolError
+RABBIT orderly stop/start plus unacked channel close redelivery
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 11.082s
+
+OK
+exit=0

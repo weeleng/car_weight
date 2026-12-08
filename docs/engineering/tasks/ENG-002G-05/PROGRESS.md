@@ -17,3 +17,7 @@ CP-000 完成基线核对、前置合并治理补记、只读软件调查、约�
 ## CP-04
 
 2026-12-08 Asia/Shanghai。T1、Outbox、查证、授权栅栏及下游幂等候选已形成，隔离验证分层记录。当前 **PAUSED**，等待审核和 CP-05 单独批准。[交付](DELIVERY.md#cp-04-最终交付)
+
+## CP-05
+
+2026-12-08 Asia/Shanghai。独立 MySQL 完成 COMMIT 确认拦截、1213/1205、原卷恢复与授权栅栏；独立 RabbitMQ 完成确认拦截及原卷恢复；HTTP→INGEST→MySQL 实测。分层交付，**PAUSED**。[交付](DELIVERY.md#cp-05-最终交付)

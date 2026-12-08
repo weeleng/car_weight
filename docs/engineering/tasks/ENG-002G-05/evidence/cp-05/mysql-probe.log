@@ -1,0 +1,32 @@
+MYSQL (('8.4.13', 'REPEATABLE-READ', 1),)
+test_commit_path (__main__.Probe.test_commit_path) ... PROXY before 100 COM_QUERY COMMIT intercepted; not forwarded client=2013 {'status': 'UNKNOWN'} authoritative= []
+PROXY before 101 COM_QUERY COMMIT intercepted; not forwarded client=2013 {'status': 'UNKNOWN'} authoritative= []
+PROXY before 102 COM_QUERY COMMIT intercepted; not forwarded client=2013 {'status': 'UNKNOWN'} authoritative= []
+PROXY before 103 COM_QUERY COMMIT intercepted; not forwarded client=2013 {'status': 'UNKNOWN'} authoritative= []
+PROXY before 104 COM_QUERY COMMIT intercepted; not forwarded client=2013 {'status': 'UNKNOWN'} authoritative= []
+PROXY before 105 COM_QUERY COMMIT intercepted; not forwarded client=2013 {'status': 'UNKNOWN'} authoritative= []
+PROXY before 106 COM_QUERY COMMIT intercepted; not forwarded client=2013 {'status': 'UNKNOWN'} authoritative= []
+PROXY before 107 COM_QUERY COMMIT intercepted; not forwarded client=2013 {'status': 'UNKNOWN'} authoritative= []
+PROXY before 108 COM_QUERY COMMIT intercepted; not forwarded client=2013 {'status': 'UNKNOWN'} authoritative= []
+PROXY before 109 COM_QUERY COMMIT intercepted; not forwarded client=2013 {'status': 'UNKNOWN'} authoritative= []
+PROXY after 200 COM_QUERY COMMIT forwarded; server OK intercepted; zero OK bytes forwarded client=2013 {'status': 'UNKNOWN'} authoritative= [(31, '7a62e3ac3d7c06e27346c0a41d261dc7cdb46d3b7ed89073b770982923da014c', 'event-31')]
+PROXY after 201 COM_QUERY COMMIT forwarded; server OK intercepted; zero OK bytes forwarded client=2013 {'status': 'UNKNOWN'} authoritative= [(34, '7a62e3ac3d7c06e27346c0a41d261dc7cdb46d3b7ed89073b770982923da014c', 'event-34')]
+PROXY after 202 COM_QUERY COMMIT forwarded; server OK intercepted; zero OK bytes forwarded client=2013 {'status': 'UNKNOWN'} authoritative= [(37, '7a62e3ac3d7c06e27346c0a41d261dc7cdb46d3b7ed89073b770982923da014c', 'event-37')]
+PROXY after 203 COM_QUERY COMMIT forwarded; server OK intercepted; zero OK bytes forwarded client=2013 {'status': 'UNKNOWN'} authoritative= [(40, '7a62e3ac3d7c06e27346c0a41d261dc7cdb46d3b7ed89073b770982923da014c', 'event-40')]
+PROXY after 204 COM_QUERY COMMIT forwarded; server OK intercepted; zero OK bytes forwarded client=2013 {'status': 'UNKNOWN'} authoritative= [(43, '7a62e3ac3d7c06e27346c0a41d261dc7cdb46d3b7ed89073b770982923da014c', 'event-43')]
+PROXY after 205 COM_QUERY COMMIT forwarded; server OK intercepted; zero OK bytes forwarded client=2013 {'status': 'UNKNOWN'} authoritative= [(46, '7a62e3ac3d7c06e27346c0a41d261dc7cdb46d3b7ed89073b770982923da014c', 'event-46')]
+PROXY after 206 COM_QUERY COMMIT forwarded; server OK intercepted; zero OK bytes forwarded client=2013 {'status': 'UNKNOWN'} authoritative= [(49, '7a62e3ac3d7c06e27346c0a41d261dc7cdb46d3b7ed89073b770982923da014c', 'event-49')]
+PROXY after 207 COM_QUERY COMMIT forwarded; server OK intercepted; zero OK bytes forwarded client=2013 {'status': 'UNKNOWN'} authoritative= [(52, '7a62e3ac3d7c06e27346c0a41d261dc7cdb46d3b7ed89073b770982923da014c', 'event-52')]
+PROXY after 208 COM_QUERY COMMIT forwarded; server OK intercepted; zero OK bytes forwarded client=2013 {'status': 'UNKNOWN'} authoritative= [(55, '7a62e3ac3d7c06e27346c0a41d261dc7cdb46d3b7ed89073b770982923da014c', 'event-55')]
+PROXY after 209 COM_QUERY COMMIT forwarded; server OK intercepted; zero OK bytes forwarded client=2013 {'status': 'UNKNOWN'} authoritative= [(58, '7a62e3ac3d7c06e27346c0a41d261dc7cdb46d3b7ed89073b770982923da014c', 'event-58')]
+ok
+test_deadlock_and_timeout (__main__.Probe.test_deadlock_and_timeout) ... MYSQL actual 1213 and 1205; transactions rolled back and independent retry succeeded
+ok
+test_fence (__main__.Probe.test_fence) ... MYSQL full candidate entry denied after revocation=20, writer holding fence committed=20
+ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 4.077s
+
+OK
+exit=0

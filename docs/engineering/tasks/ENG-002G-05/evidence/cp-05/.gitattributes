@@ -1,0 +1,5 @@
+mysql-up.txt -whitespace
+rabbit-up.txt -whitespace
+environment.txt -whitespace
+rabbit-server.log -whitespace
+mysql-server.log -whitespace
