@@ -1,0 +1,9 @@
+ Network eng002g05cp04_default  Creating
+ Network eng002g05cp04_default  Created
+ Volume eng002g05cp04_rabbit_data  Creating
+ Volume eng002g05cp04_rabbit_data  Created
+ Container eng002g05cp04-rabbit-1  Creating
+ Container eng002g05cp04-rabbit-1  Created
+ Container eng002g05cp04-rabbit-1  Starting
+ Container eng002g05cp04-rabbit-1  Started
+exit=0

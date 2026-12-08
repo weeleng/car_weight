@@ -1,0 +1,49 @@
+
+$ docker --version
+Docker version 29.9.2, build a82e528
+exit=0
+
+$ docker compose version
+Docker Compose version v2.40.3
+exit=0
+
+$ env -u DOCKER_HOST -u DOCKER_CONTEXT -u DOCKER_TLS -u DOCKER_TLS_VERIFY -u DOCKER_CERT_PATH docker --host=unix:///var/run/docker.sock info --format {{.ServerVersion}}
+29.9.2
+exit=0
+
+$ docker --host=unix:///run/codex-docker/docker.sock info --format {{.ServerVersion}}
+29.9.2
+exit=0
+
+$ mysql --version
+/bin/bash: line 3: mysql: command not found
+exit=127
+
+$ rabbitmqctl version
+/bin/bash: line 3: rabbitmqctl: command not found
+exit=127
+
+$ uname -sm
+Linux x86_64
+exit=0
+
+$ free -m
+               total        used        free      shared  buff/cache   available
+Mem:            9968         652        9398           0         146        9316
+Swap:              0           0           0
+exit=0
+
+$ df -h /workspace
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         7.9G  1.2G  6.3G  17% /workspace
+exit=0
+
+$ ss -ltn
+State  Recv-Q Send-Q Local Address:Port Peer Address:Port
+LISTEN 0      0            0.0.0.0:9001      0.0.0.0:*   
+LISTEN 0      0            0.0.0.0:1040      0.0.0.0:*   
+LISTEN 0      0          127.0.0.1:8001      0.0.0.0:*   
+LISTEN 0      0            0.0.0.0:8085      0.0.0.0:*   
+exit=0
+{'pymysql': False, 'pika': False}
+3.53.1

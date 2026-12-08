@@ -1,0 +1,21 @@
+ Container eng002g05cp04-rabbit-1  Stopping
+ Container eng002g05cp04-rabbit-1  Stopped
+ Container eng002g05cp04-rabbit-1  Removing
+ Container eng002g05cp04-rabbit-1  Removed
+ Network eng002g05cp04_default  Removing
+ Volume eng002g05cp04_rabbit_data  Removing
+ Volume eng002g05cp04_rabbit_data  Removed
+ Network eng002g05cp04_default  Removed
+Untagged: rabbitmq:4.2
+Untagged: rabbitmq@sha256:0b7d3c89232873db9efac8827086e3a886be3a44e5fd44ad6576988458e1925f
+Deleted: sha256:27ee8c8b6bc42ab82b9e1db0565e6edd58d9b69f2cb28557ebd037027f15d051
+Deleted: sha256:5466e0c11df345fb06dec84d3b0f3884515b7caf00d333bc240e389d62b94c78
+Deleted: sha256:71d905eddcd87b65d56d580413a435d3abff8e51d480fbad08766e66a7893c3a
+Deleted: sha256:132ef0d0d85b22dccc88d9dc888528053430c2b7fb2580facaa1c1b7e8d74b45
+Deleted: sha256:c72b797f1d895b37edeb708cdfb7dabc9b3617c2f7d02fec19b33182a4dab5c1
+Deleted: sha256:2223182310e72de6a4c75e05f06183d9e788f452c408403c5019e13e7774d4d9
+Deleted: sha256:35d2dca926218e99b1217c351f7280c7b26accafc81626ab79f203a297b54261
+Deleted: sha256:abfe188a42eb964a1059a6d7a918f83602a01be0bcce2293800edbfbd080d18e
+Deleted: sha256:db2c492a8dfc8296d0600727e17a0a3ee5e16b6894799d0be3e1224415c10c2f
+Deleted: sha256:2dbe8c98febd7694a110964da523db76d0540c7a6477b38c2f25122d81b5b24a
+exit=0

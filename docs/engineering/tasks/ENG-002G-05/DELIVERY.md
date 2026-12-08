@@ -346,3 +346,156 @@ HTTP 候选、独立证据与治理追加。
 ### W 恢复与暂停
 
 **PAUSED**，等待主控独立审核与负责人单独授权。[恢复](CHECKPOINT.md#cp-03)
+
+## CP-04 最终交付
+
+### A 批准及基线
+
+[交付证据](TASK.md)
+
+正式目标 `93e9b988a9c566c9ac76aa07a8e73cd9b19e1283`，CP-04 起始与父提交 `210a36c5e53f702703a681fa7f16127df1765f1e`，远端和祖先链相符，开工干净，无关联 PR。
+
+### B 历史保护
+
+[交付证据](EVIDENCE.md#cp-04)
+
+### C 范围和环境
+
+[交付证据](CP-04-validation-report.md)
+
+### D 平台调查
+
+[交付证据](CP-04-transaction-inventory.md)
+
+### E 身份兼容
+
+[交付证据](CP-04-identity-compatibility.md)
+
+### F T1 边界
+
+[交付证据](CP-04-design.md#权威事务)
+
+### G 数据库候选
+
+[交付证据](evidence/cp-04/mysql-candidate.sql)
+
+### H MySQL 精度和并发
+
+[交付证据](evidence/cp-04/mysql.log)
+
+### I 原子性和故障
+
+[交付证据](evidence/cp-04/mysql-faults.log)
+
+### J 提交未知
+
+[交付证据](CP-04-design.md#故障与未知)
+
+### K 授权栅栏
+
+[交付证据](CP-04-design.md#授权栅栏)
+
+### L Outbox 模型
+
+[交付证据](CP-04-design.md#outbox-与-inbox)
+
+### M 发布确认与重投
+
+[交付证据](evidence/cp-04/broker.log)
+
+### N Inbox 和消费
+
+[交付证据](CP-04-design.md#outbox-与-inbox)
+
+### O 批次
+
+[交付证据](CP-04-design.md#批次与设备边界)
+
+### P 权威响应及收讫
+
+[交付证据](CP-04-design.md#批次与设备边界)
+
+### Q 冲突及归档
+
+[交付证据](CP-04-design.md#归档与历史防重)
+
+### R 容量
+
+[交付证据](CP-04-capacity-estimation.md)
+
+### S 机器契约
+
+[交付证据](contracts/cp-04/README.md)
+
+### T 实证结果
+
+[交付证据](CP-04-validation-report.md)
+
+最终 17 PASS；首次 MySQL 初始化有脚本拆分错误，保留原始日志；真实 COMMIT 确认丢失及完整 Broker 故障验收 NOT_RUN。
+
+### U 正式约束
+
+[交付证据](CP-04-review-traceability.md)
+
+### V 审查及审批
+
+[交付证据](CP-04-review-issues.md)
+
+### W 工程验收
+
+下列 PASS 范围为 CP-04 候选交付、相应隔离实证和实际 Git 核查。所有用例使用 Linux 隔离环境，见[环境与验证](CP-04-validation-report.md)。
+
+| 编号 | 事项 | 状态 | 方法及证据 | 环境、等级与剩余风险 |
+|---|---|---|---|---|
+| AC-G05-04-01 | 远端基线及授权核对 | PASS | [对应记录](EVIDENCE.md#cp-04) | Linux/Git/GitHub；治理及证据，远端以实际回读为准 |
+| AC-G05-04-02 | CP-01～03 历史证据保护 | PASS | [对应记录](EVIDENCE.md#cp-04) | Linux/Git/GitHub；治理及证据，远端以实际回读为准 |
+| AC-G05-04-03 | 隔离环境及执行范围 | PASS | [对应记录](EVIDENCE.md#cp-04) | Linux/Git/GitHub；治理及证据，远端以实际回读为准 |
+| AC-G05-04-04 | 现有事务及持久化源码调查 | PASS | [对应记录](CP-04-transaction-inventory.md) | 固定树静态调查；正式部署未验 |
+| AC-G05-04-05 | U64 及历史契约兼容性复核 | PASS | [对应记录](CP-04-identity-compatibility.md) | 历史对照，发行轮廓待批 |
+| AC-G05-04-06 | T1 权威事务边界设计 | PASS | [对应记录](CP-04-design.md) | 候选设计；正式集成及运行待验 |
+| AC-G05-04-07 | 候选数据库结构 | PASS | [对应记录](CP-04-design.md) | 候选设计；正式集成及运行待验 |
+| AC-G05-04-08 | 全局身份唯一性及跨租户反例 | PASS | [对应记录](evidence/cp-04/mysql.log) | MySQL 8.4.13；不同连接和进程，正式应用未验 |
+| AC-G05-04-09 | MySQL 实际字段精度往返 | PASS | [对应记录](evidence/cp-04/mysql.log) | MySQL 8.4.13；不同连接和进程，正式应用未验 |
+| AC-G05-04-10 | MySQL 实际唯一索引验证 | PASS | [对应记录](evidence/cp-04/mysql.log) | MySQL 8.4.13；不同连接和进程，正式应用未验 |
+| AC-G05-04-11 | MySQL 同身份并发竞争 | PASS | [对应记录](evidence/cp-04/mysql.log) | MySQL 8.4.13；不同连接和进程，正式应用未验 |
+| AC-G05-04-12 | MySQL 异原件并发冲突 | PASS | [对应记录](evidence/cp-04/mysql.log) | MySQL 8.4.13；不同连接和进程，正式应用未验 |
+| AC-G05-04-13 | 独立进程数据库竞争 | PASS | [对应记录](evidence/cp-04/mysql.log) | MySQL 8.4.13；不同连接和进程，正式应用未验 |
+| AC-G05-04-14 | 原件与 Outbox 同一 T1 | PASS | [对应记录](evidence/cp-04/mysql-faults.log) | MySQL 8.4.13；锁等待实证、实际死锁未验；权限使用合成数据 |
+| AC-G05-04-15 | T1 提交前故障及回滚 | PASS | [对应记录](evidence/cp-04/mysql-faults.log) | MySQL 8.4.13；锁等待实证、实际死锁未验；权限使用合成数据 |
+| AC-G05-04-16 | T1 提交后响应丢失 | PASS | [对应记录](evidence/cp-04/mysql-faults.log) | MySQL 8.4.13；锁等待实证、实际死锁未验；权限使用合成数据 |
+| AC-G05-04-17 | 数据库连接异常及恢复 | PASS | [对应记录](evidence/cp-04/mysql-faults.log) | MySQL 8.4.13；锁等待实证、实际死锁未验；权限使用合成数据 |
+| AC-G05-04-18 | 死锁、锁等待及重试 | PASS | [对应记录](evidence/cp-04/mysql-faults.log) | MySQL 8.4.13；锁等待实证、实际死锁未验；权限使用合成数据 |
+| AC-G05-04-19 | 提交结果未知候选规则 | PASS | [对应记录](CP-04-design.md) | 候选设计；正式集成及运行待验 |
+| AC-G05-04-20 | 真实 COMMIT 结果未知及权威查证 | NOT_RUN | [对应记录](CP-04-validation-report.md) | 真实 COMMIT 确认丢失未注入；应用响应丢失已验 |
+| AC-G05-04-21 | 授权提交栅栏候选设计 | PASS | [对应记录](CP-04-design.md) | 候选设计；正式集成及运行待验 |
+| AC-G05-04-22 | 合成授权版本并发实证 | PASS | [对应记录](evidence/cp-04/mysql-faults.log) | MySQL 8.4.13；锁等待实证、实际死锁未验；权限使用合成数据 |
+| AC-G05-04-23 | Outbox 状态及逻辑事件 ID | PASS | [对应记录](CP-04-design.md) | 候选设计；正式集成及运行待验 |
+| AC-G05-04-24 | Outbox 领取及租约竞争 | PASS | [对应记录](CP-04-validation-report.md) | SQLite / RabbitMQ；隔离候选，Relay 更新失败由进程未更新路径模拟 |
+| AC-G05-04-25 | RabbitMQ 真实发布确认 | PASS | [对应记录](evidence/cp-04/broker.log) | RabbitMQ 4.2.9；已验证通道关闭重投，真实 Broker 宕机及恢复未验 |
+| AC-G05-04-26 | RabbitMQ 故障及重投 | NOT_RUN | [对应记录](evidence/cp-04/broker.log) | RabbitMQ 4.2.9；已验证通道关闭重投，真实 Broker 宕机及恢复未验 |
+| AC-G05-04-27 | 发布后状态更新失败恢复 | PASS | [对应记录](CP-04-validation-report.md) | SQLite / RabbitMQ；隔离候选，Relay 更新失败由进程未更新路径模拟 |
+| AC-G05-04-28 | Inbox 与消费事务候选 | PASS | [对应记录](CP-04-design.md) | 候选设计；正式集成及运行待验 |
+| AC-G05-04-29 | 重复消费及合成业务幂等 | PASS | [对应记录](CP-04-validation-report.md) | SQLite / RabbitMQ；隔离候选，Relay 更新失败由进程未更新路径模拟 |
+| AC-G05-04-30 | 批量预检与事务粒度 | PASS | [对应记录](CP-04-design.md) | 候选设计；正式集成及运行待验 |
+| AC-G05-04-31 | 批量部分提交及响应丢失 | PASS | [对应记录](CP-04-validation-report.md) | SQLite / RabbitMQ；隔离候选，Relay 更新失败由进程未更新路径模拟 |
+| AC-G05-04-32 | 权威响应与设备收讫边界 | PASS | [对应记录](CP-04-design.md) | 候选设计；正式集成及运行待验 |
+| AC-G05-04-33 | 冲突保全及最小披露 | PASS | [对应记录](CP-04-design.md) | 候选设计；正式集成及运行待验 |
+| AC-G05-04-34 | 归档、保留及历史防重 | PASS | [对应记录](CP-04-design.md) | 候选设计；正式集成及运行待验 |
+| AC-G05-04-35 | 参数化容量及积压评估 | PASS | [对应记录](CP-04-capacity-estimation.md) | 合成参数，生产指标未测 |
+| AC-G05-04-36 | 机器契约及版本兼容性 | PASS | [对应记录](contracts/cp-04/README.md) | JSON Schema 与合成向量；未冻结 |
+| AC-G05-04-37 | 正式约束、审查及审批追踪 | PASS | [对应记录](CP-04-review-traceability.md) | 正式原文对照，审批仍开放 |
+| AC-G05-04-38 | CP-05 输入及外部依赖 | PASS | [对应记录](CP-04-next-checkpoint-input.md) | 候选输入，后续阶段未执行 |
+| AC-G05-04-39 | 变更范围及证据校验 | PASS | [对应记录](EVIDENCE.md#cp-04) | Linux/Git/GitHub；治理及证据，远端以实际回读为准 |
+| AC-G05-04-40 | GitHub 回读及恢复检查点 | PASS | [对应记录](EVIDENCE.md#cp-04) | Linux/Git/GitHub；治理及证据，远端以实际回读为准 |
+
+### X 后续输入
+
+[CP-05 输入及供应商依赖](CP-04-next-checkpoint-input.md)。
+
+### Y 变更及远端回读
+
+仅 CP-04 任务文档、候选契约、隔离证据及必要治理更新。固定 SHA、文件和哈希的实际远端回读结果随交付回报。
+
+### Z 暂停
+
+**PAUSED**，等待主控独立审核及 CP-05 单独授权。[恢复入口](CHECKPOINT.md#cp-04)

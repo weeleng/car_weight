@@ -1,0 +1,3 @@
+ Container eng002g05cp04-mysql-1  Starting
+ Container eng002g05cp04-mysql-1  Started
+exit=0

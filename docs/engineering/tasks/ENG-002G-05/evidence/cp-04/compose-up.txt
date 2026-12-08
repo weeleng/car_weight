@@ -1,0 +1,82 @@
+ mysql Pulling 
+ 4a474cbbca80 Already exists 
+ 8acca03bca52 Already exists 
+ 32785181df94 Already exists 
+ 856508f7edef Already exists 
+ 51bf5a4ee339 Already exists 
+ 14ebe452d8f4 Already exists 
+ ab3fdfa7a225 Already exists 
+ 3eb24cccd949 Already exists 
+ 37f7c69a0814 Pulling fs layer 
+ 70d17fb929f0 Pulling fs layer 
+ 70d17fb929f0 Download complete 
+ 37f7c69a0814 Extracting [=============>                                     ]  36.21MB/132.4MB
+ 37f7c69a0814 Extracting [=============>                                     ]  36.77MB/132.4MB
+ 37f7c69a0814 Extracting [==============>                                    ]  37.32MB/132.4MB
+ 37f7c69a0814 Extracting [==============>                                    ]  37.88MB/132.4MB
+ 37f7c69a0814 Extracting [==============>                                    ]  38.44MB/132.4MB
+ 37f7c69a0814 Extracting [==============>                                    ]  38.99MB/132.4MB
+ 37f7c69a0814 Extracting [==============>                                    ]  39.55MB/132.4MB
+ 37f7c69a0814 Extracting [===============>                                   ]  40.11MB/132.4MB
+ 37f7c69a0814 Extracting [===============>                                   ]  40.67MB/132.4MB
+ 37f7c69a0814 Extracting [===============>                                   ]  41.22MB/132.4MB
+ 37f7c69a0814 Extracting [===============>                                   ]  41.78MB/132.4MB
+ 37f7c69a0814 Extracting [===============>                                   ]  42.34MB/132.4MB
+ 37f7c69a0814 Extracting [================>                                  ]  42.89MB/132.4MB
+ 37f7c69a0814 Extracting [================>                                  ]  43.45MB/132.4MB
+ 37f7c69a0814 Extracting [================>                                  ]  44.01MB/132.4MB
+ 37f7c69a0814 Extracting [================>                                  ]  44.56MB/132.4MB
+ 37f7c69a0814 Extracting [=================>                                 ]  45.12MB/132.4MB
+ 37f7c69a0814 Extracting [=================>                                 ]  45.68MB/132.4MB
+ 37f7c69a0814 Extracting [=================>                                 ]  46.24MB/132.4MB
+ 37f7c69a0814 Extracting [=================>                                 ]  46.79MB/132.4MB
+ 37f7c69a0814 Extracting [=================>                                 ]  47.35MB/132.4MB
+ 37f7c69a0814 Extracting [==================>                                ]  47.91MB/132.4MB
+ 37f7c69a0814 Extracting [==================>                                ]  48.46MB/132.4MB
+ 37f7c69a0814 Extracting [==================>                                ]  49.02MB/132.4MB
+ 37f7c69a0814 Extracting [==================>                                ]  50.14MB/132.4MB
+ 37f7c69a0814 Extracting [===================>                               ]  51.25MB/132.4MB
+ 37f7c69a0814 Extracting [===================>                               ]  51.81MB/132.4MB
+ 37f7c69a0814 Extracting [===================>                               ]  52.36MB/132.4MB
+ 37f7c69a0814 Extracting [====================>                              ]  53.48MB/132.4MB
+ 37f7c69a0814 Extracting [=====================>                             ]  55.71MB/132.4MB
+ 37f7c69a0814 Extracting [======================>                            ]  59.05MB/132.4MB
+ 37f7c69a0814 Extracting [=======================>                           ]  61.83MB/132.4MB
+ 37f7c69a0814 Extracting [========================>                          ]  64.06MB/132.4MB
+ 37f7c69a0814 Extracting [=========================>                         ]   67.4MB/132.4MB
+ 37f7c69a0814 Extracting [==========================>                        ]   71.3MB/132.4MB
+ 37f7c69a0814 Extracting [============================>                      ]  74.65MB/132.4MB
+ 37f7c69a0814 Extracting [=============================>                     ]  77.99MB/132.4MB
+ 37f7c69a0814 Extracting [===============================>                   ]  82.44MB/132.4MB
+ 37f7c69a0814 Extracting [================================>                  ]  86.34MB/132.4MB
+ 37f7c69a0814 Extracting [=================================>                 ]  89.69MB/132.4MB
+ 37f7c69a0814 Extracting [===================================>               ]  93.03MB/132.4MB
+ 37f7c69a0814 Extracting [===================================>               ]  95.26MB/132.4MB
+ 37f7c69a0814 Extracting [====================================>              ]  96.93MB/132.4MB
+ 37f7c69a0814 Extracting [=====================================>             ]  99.71MB/132.4MB
+ 37f7c69a0814 Extracting [=======================================>           ]  103.6MB/132.4MB
+ 37f7c69a0814 Extracting [=========================================>         ]  109.2MB/132.4MB
+ 37f7c69a0814 Extracting [==========================================>        ]  113.6MB/132.4MB
+ 37f7c69a0814 Extracting [============================================>      ]    117MB/132.4MB
+ 37f7c69a0814 Extracting [=============================================>     ]  120.9MB/132.4MB
+ 37f7c69a0814 Extracting [===============================================>   ]  125.3MB/132.4MB
+ 37f7c69a0814 Extracting [================================================>  ]  127.6MB/132.4MB
+ 37f7c69a0814 Extracting [=================================================> ]  131.5MB/132.4MB
+ 37f7c69a0814 Extracting [==================================================>]  132.4MB/132.4MB
+ 37f7c69a0814 Pull complete 
+ 70d17fb929f0 Extracting [==================================================>]  5.226kB/5.226kB
+ 70d17fb929f0 Extracting [==================================================>]  5.226kB/5.226kB
+ 70d17fb929f0 Pull complete 
+ mysql Pulled 
+ Network eng002g05cp04_default  Creating
+ Network eng002g05cp04_default  Created
+ Volume eng002g05cp04_mysql_data  Creating
+ Volume eng002g05cp04_mysql_data  Created
+ Volume eng002g05cp04_rabbit_data  Creating
+ Volume eng002g05cp04_rabbit_data  Created
+ Container eng002g05cp04-rabbit-1  Creating
+ Container eng002g05cp04-mysql-1  Creating
+ Container eng002g05cp04-rabbit-1  Created
+ Container eng002g05cp04-mysql-1  Error response from daemon: mkdir /home/dockerd/.local/share/docker/vfs/dir/3a521c83efec76b2a4c0cecbf45d32a1c56b926ca4ca849a64f49c91466d618a/usr/lib/mysqlsh/plugins: no space left on device
+Error response from daemon: mkdir /home/dockerd/.local/share/docker/vfs/dir/3a521c83efec76b2a4c0cecbf45d32a1c56b926ca4ca849a64f49c91466d618a/usr/lib/mysqlsh/plugins: no space left on device
+exit=1

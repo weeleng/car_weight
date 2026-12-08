@@ -1,0 +1,45 @@
+4.2: Pulling from library/rabbitmq
+245c91b0e5fd: Pulling fs layer
+d87dbe662c9d: Pulling fs layer
+c30ded9f6193: Pulling fs layer
+60404e9f4113: Pulling fs layer
+78ee402c11c9: Pulling fs layer
+4fbb2c04a387: Pulling fs layer
+bf37603a5c71: Pulling fs layer
+3bfe666edc34: Pulling fs layer
+5801b85cab77: Pulling fs layer
+60404e9f4113: Waiting
+78ee402c11c9: Waiting
+4fbb2c04a387: Waiting
+bf37603a5c71: Waiting
+3bfe666edc34: Waiting
+5801b85cab77: Waiting
+c30ded9f6193: Verifying Checksum
+c30ded9f6193: Download complete
+60404e9f4113: Verifying Checksum
+60404e9f4113: Download complete
+245c91b0e5fd: Download complete
+4fbb2c04a387: Verifying Checksum
+4fbb2c04a387: Download complete
+d87dbe662c9d: Verifying Checksum
+d87dbe662c9d: Download complete
+bf37603a5c71: Verifying Checksum
+bf37603a5c71: Download complete
+3bfe666edc34: Verifying Checksum
+3bfe666edc34: Download complete
+5801b85cab77: Verifying Checksum
+5801b85cab77: Download complete
+78ee402c11c9: Download complete
+245c91b0e5fd: Pull complete
+d87dbe662c9d: Pull complete
+c30ded9f6193: Pull complete
+60404e9f4113: Pull complete
+78ee402c11c9: Pull complete
+4fbb2c04a387: Pull complete
+bf37603a5c71: Pull complete
+3bfe666edc34: Pull complete
+5801b85cab77: Pull complete
+Digest: sha256:0b7d3c89232873db9efac8827086e3a886be3a44e5fd44ad6576988458e1925f
+Status: Downloaded newer image for rabbitmq:4.2
+docker.io/library/rabbitmq:4.2
+exit=0

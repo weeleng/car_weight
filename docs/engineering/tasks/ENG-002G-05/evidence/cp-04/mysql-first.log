@@ -1,0 +1,35 @@
+setUpClass (__main__.Mysql) ... ERROR
+
+======================================================================
+ERROR: setUpClass (__main__.Mysql)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/work/car_weight-g05/docs/engineering/tasks/ENG-002G-05/evidence/cp-04/validate_mysql.py", line 59, in setUpClass
+    query(sql)
+  File "/workspace/work/car_weight-g05/docs/engineering/tasks/ENG-002G-05/evidence/cp-04/validate_mysql.py", line 21, in query
+    c.execute(sql,args)
+  File "/workspace/work/g0504/tools/pymysql/cursors.py", line 153, in execute
+    result = self._query(query)
+             ^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/g0504/tools/pymysql/cursors.py", line 322, in _query
+    conn.query(q)
+  File "/workspace/work/g0504/tools/pymysql/connections.py", line 575, in query
+    self._affected_rows = self._read_query_result(unbuffered=unbuffered)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/g0504/tools/pymysql/connections.py", line 826, in _read_query_result
+    result.read()
+  File "/workspace/work/g0504/tools/pymysql/connections.py", line 1203, in read
+    first_packet = self.connection._read_packet()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/g0504/tools/pymysql/connections.py", line 782, in _read_packet
+    packet.raise_for_error()
+  File "/workspace/work/g0504/tools/pymysql/protocol.py", line 219, in raise_for_error
+    err.raise_mysql_exception(self._data)
+  File "/workspace/work/g0504/tools/pymysql/err.py", line 150, in raise_mysql_exception
+    raise errorclass(errno, errval)
+pymysql.err.ProgrammingError: (1064, "You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'execution blocked on MySQL image storage.\nCREATE TABLE authority (\n id BIGINT UN' at line 1")
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.078s
+
+FAILED (errors=1)

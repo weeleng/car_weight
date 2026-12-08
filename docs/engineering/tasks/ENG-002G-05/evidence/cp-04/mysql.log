@@ -1,0 +1,18 @@
+MYSQL (('8.4.13', 'REPEATABLE-READ', 1),)
+test_precision_and_global_key (__main__.Mysql.test_precision_and_global_key) ... MYSQL U64 roundtrips=5 overflow=rejected cross-tenant=hidden
+ok
+test_processes (__main__.Mysql.test_processes) ... MYSQL PROCESSES units=2 rounds=1 outcomes=DUPLICATE,NEW
+ok
+test_threads (__main__.Mysql.test_threads) ... MYSQL COMPETITION 2 same READ COMMITTED rounds=20 Counter({'NEW': 20, 'DUPLICATE': 20})
+MYSQL COMPETITION 10 same REPEATABLE READ rounds=20 Counter({'DUPLICATE': 180, 'NEW': 20})
+MYSQL COMPETITION 50 same REPEATABLE READ rounds=20 Counter({'DUPLICATE': 980, 'NEW': 20})
+MYSQL COMPETITION 10 conflict READ COMMITTED rounds=20 Counter({'CONFLICT': 100, 'DUPLICATE': 80, 'NEW': 20})
+MYSQL COMPETITION 10 distinct REPEATABLE READ rounds=20 Counter({'NEW': 200})
+ok
+test_z_reconcile (__main__.Mysql.test_z_reconcile) ... MYSQL FINAL identity,original,outbox,missing (286, 286, 286, 0)
+ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 7.180s
+
+OK

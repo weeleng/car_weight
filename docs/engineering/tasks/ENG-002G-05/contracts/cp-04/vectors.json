@@ -1,0 +1,60 @@
+{
+  "unknown": {
+    "identity": {
+      "issuer": "LAB",
+      "deviceUid": "DEMO",
+      "epoch": "0",
+      "eventSeq": "18446744073709551615"
+    },
+    "requestId": "LAB",
+    "originalSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "status": "UNKNOWN"
+  },
+  "committed": {
+    "identity": {
+      "issuer": "LAB",
+      "deviceUid": "DEMO",
+      "epoch": "0",
+      "eventSeq": "18446744073709551615"
+    },
+    "requestId": "LAB",
+    "originalSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "status": "COMMITTED",
+    "recordId": "DEMO",
+    "committedAt": "2026-12-08T00:00:00Z"
+  },
+  "invalid": {
+    "identity": {
+      "issuer": "LAB",
+      "deviceUid": "DEMO",
+      "epoch": "0",
+      "eventSeq": "18446744073709551615"
+    },
+    "requestId": "LAB",
+    "originalSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "status": "UNKNOWN",
+    "recordId": "DEMO"
+  },
+  "outbox": {
+    "logicalEventId": "EVENT-DEMO",
+    "recordId": "DEMO",
+    "kind": "INGESTED",
+    "version": 1,
+    "payload": {},
+    "createdAt": "2026-12-08T00:00:00Z"
+  },
+  "batch": {
+    "index": 0,
+    "result": {
+      "identity": {
+        "issuer": "LAB",
+        "deviceUid": "DEMO",
+        "epoch": "0",
+        "eventSeq": "18446744073709551615"
+      },
+      "requestId": "LAB",
+      "originalSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "status": "UNKNOWN"
+    }
+  }
+}

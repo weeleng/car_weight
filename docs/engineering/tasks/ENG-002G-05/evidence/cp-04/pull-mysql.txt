@@ -1,0 +1,55 @@
+8.4: Pulling from library/mysql
+4a474cbbca80: Pulling fs layer
+8acca03bca52: Pulling fs layer
+32785181df94: Pulling fs layer
+856508f7edef: Pulling fs layer
+51bf5a4ee339: Pulling fs layer
+14ebe452d8f4: Pulling fs layer
+ab3fdfa7a225: Pulling fs layer
+3eb24cccd949: Pulling fs layer
+37f7c69a0814: Pulling fs layer
+70d17fb929f0: Pulling fs layer
+4a474cbbca80: Waiting
+8acca03bca52: Waiting
+ab3fdfa7a225: Waiting
+3eb24cccd949: Waiting
+37f7c69a0814: Waiting
+70d17fb929f0: Waiting
+32785181df94: Waiting
+856508f7edef: Waiting
+14ebe452d8f4: Waiting
+51bf5a4ee339: Waiting
+8acca03bca52: Verifying Checksum
+8acca03bca52: Download complete
+32785181df94: Verifying Checksum
+32785181df94: Download complete
+856508f7edef: Verifying Checksum
+856508f7edef: Download complete
+4a474cbbca80: Verifying Checksum
+4a474cbbca80: Download complete
+51bf5a4ee339: Verifying Checksum
+51bf5a4ee339: Download complete
+14ebe452d8f4: Verifying Checksum
+14ebe452d8f4: Download complete
+3eb24cccd949: Verifying Checksum
+3eb24cccd949: Download complete
+70d17fb929f0: Verifying Checksum
+70d17fb929f0: Download complete
+ab3fdfa7a225: Verifying Checksum
+ab3fdfa7a225: Download complete
+37f7c69a0814: Verifying Checksum
+37f7c69a0814: Download complete
+4a474cbbca80: Pull complete
+8acca03bca52: Pull complete
+32785181df94: Pull complete
+856508f7edef: Pull complete
+51bf5a4ee339: Pull complete
+14ebe452d8f4: Pull complete
+ab3fdfa7a225: Pull complete
+3eb24cccd949: Pull complete
+37f7c69a0814: Pull complete
+70d17fb929f0: Pull complete
+Digest: sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378
+Status: Downloaded newer image for mysql:8.4
+docker.io/library/mysql:8.4
+exit=0

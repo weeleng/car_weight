@@ -1,0 +1,8 @@
+test_confirm_unroutable_replay_and_consumer_disconnect (__main__.Broker.test_confirm_unroutable_replay_and_consumer_disconnect) ... BROKER version= 4.2.9
+BROKER confirms=2 unroutable=1 redelivery_flags= [True, False] effects=1
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.153s
+
+OK

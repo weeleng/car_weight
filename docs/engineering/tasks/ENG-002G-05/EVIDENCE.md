@@ -22,3 +22,7 @@
 ## CP-03
 
 CP-01 与 CP-02 原件 15/15、13/13 匹配。CP-03 新证据为 7 项候选方法 PASS，含 7 组实际线程竞争。真实 MySQL、跨实例、认证及 T1/Outbox NOT_RUN。[报告](CP-03-validation-report.md) · [SHA-256](evidence/cp-03/SHA256SUMS)
+
+## CP-04
+
+开工及提交前复算 CP-01/02/03 清单 15/13/9 项。CP-04 为独立 MySQL 8.4.13、RabbitMQ 4.2.9、SQLite 3.53.1 与结构验证，最终 17 个测试方法通过；真实 COMMIT 确认丢失、Broker 完整故障恢复、平台集成及设备收讫均未实证。[执行报告](CP-04-validation-report.md) · [清单](evidence/cp-04/SHA256SUMS)

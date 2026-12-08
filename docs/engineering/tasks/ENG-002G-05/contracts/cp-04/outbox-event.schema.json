@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "logicalEventId",
+    "recordId",
+    "kind",
+    "version",
+    "payload",
+    "createdAt"
+  ],
+  "properties": {
+    "logicalEventId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "recordId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "kind": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "payload": {
+      "type": "object"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,22 @@
+ Container eng002g05cp04-mysql-1  Stopping
+ Container eng002g05cp04-mysql-1  Stopped
+ Container eng002g05cp04-mysql-1  Removing
+ Container eng002g05cp04-mysql-1  Removed
+ Volume eng002g05cp04_mysql_data  Removing
+ Network eng002g05cp04_default  Removing
+ Volume eng002g05cp04_mysql_data  Removed
+ Network eng002g05cp04_default  Removed
+Untagged: mysql:8.4
+Untagged: mysql@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378
+Deleted: sha256:1e675fcd2f5817c01d4f8ec4546d34b4508fe7462e333a93ee9a79ef252e9280
+Deleted: sha256:11cbcc3f1a5322dfadd62ef9484cd96b2d6bd4c5d8e52d89f8b077c400af14b6
+Deleted: sha256:43c2acd057f32a856bcd3c0552869616b7b7aae32add6a2a9999f6ac3a21713a
+Deleted: sha256:844f32f5828e41be5931cda93b91a76fb5f719a3f47e11f1f73df5cf4beb50d8
+Deleted: sha256:735c20def745eb826d8cfd01858516e412308b64439662371703b42a3c3032f6
+Deleted: sha256:21be9a39681509906ae922e252691cc4f5dafa139c6d809c4109d239ff5c19a3
+Deleted: sha256:98a2d8eabed88771b65bd452fb693d9e14f59f130c63373f053a93b663605846
+Deleted: sha256:ffd6311e3cd16dfafee7a4ee459b61c2bad2416f9bbbc59d0c9c929bbaaf5c77
+Deleted: sha256:5d7e6cd108d6d25f550b77429e2de678ceff04d5baa23fe934367a3ad5584ef2
+Deleted: sha256:02d6feba2120d561a022a3451f64b76b94a9dc502b0ab55bf7af525f66accbf9
+Deleted: sha256:00aac08e83dfb2d36362e2d49c17b935ceb63d62618f8fa8b9c13485d75e80c2
+exit=0; project containers, volumes and networks absent

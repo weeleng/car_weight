@@ -1,0 +1,16 @@
+test_authorization_fence (__main__.Faults.test_authorization_fence) ... MYSQL fence ingest-first committed; revoke-first denied
+ok
+test_faults (__main__.Faults.test_faults) ... MYSQL_ROLLBACK step 1 (0, 0, 0)
+MYSQL_ROLLBACK step 2 (0, 0, 0)
+MYSQL_ROLLBACK step 3 (0, 0, 0)
+MYSQL disconnect-before-commit recovered= (1, 1, 1) process-exit= (0, 0, 0) discarded-response= (1, 1, 1)
+ok
+test_rollback_unique_race_and_lock_timeout (__main__.Faults.test_rollback_unique_race_and_lock_timeout) ... MYSQL real lock wait timeout=1205 rollback/retry (1, 1, 1)
+ok
+test_z_reconcile (__main__.Faults.test_z_reconcile) ... MYSQL AFTER FAULTS identity,original,outbox,missing (290, 290, 290, 0)
+ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.735s
+
+OK

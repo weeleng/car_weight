@@ -19,3 +19,7 @@
 ## CP-03
 
 **PAUSED**。正式目标 `93e9b988a9c566c9ac76aa07a8e73cd9b19e1283`，起点和预期父节点 `1cd84cc1257e029c0fbbafd60af284f5a70c4a34`。恢复时查询任务分支 `engineering/eng-002g-05-http-ingest` 实际远端 HEAD，回读 [交付](DELIVERY.md#cp-03-最终交付)、[证据](EVIDENCE.md#cp-03) 和 [待审批](CP-03-review-issues.md)。CP-04 等待独立审核和单独授权。
+
+## CP-04
+
+**PAUSED**。目标 `93e9b988a9c566c9ac76aa07a8e73cd9b19e1283`，起始及父节点 `210a36c5e53f702703a681fa7f16127df1765f1e`。恢复查询任务分支 `engineering/eng-002g-05-http-ingest` 实际远端 HEAD 并核对父链及证据。[最终交付](DELIVERY.md#cp-04-最终交付) · [验证](CP-04-validation-report.md) · [后续输入](CP-04-next-checkpoint-input.md)。CP-05 未启动。
