@@ -15,3 +15,9 @@
 ## CP-03
 
 DTO 片段、非权威响应结构与未装配 SPI 已实现。JDK17 Surefire 累计 46 次执行全通过，本阶段新增 3。Jackson 实际集成 NOT_RUN。[测试摘要](evidence/cp-03/summary.txt)
+
+## CP-FINAL
+
+**REVIEW_PENDING**。正式远端目标为 `c95dfea5605a794c9f9d7bc61792d66a08749cb3`，任务分支 `engineering/eng-002g-07-http-foundation`。远端链 CP-000 `f2dba21497f6cd1a0f2a67b763fd50133a16c51e`、CP-01 `33e5de302f81b440a81228701547807a117f4734`、CP-02 `d1b38077719569a38f7a9f715b5ee20e449b49d3`、CP-03 `f6be8e01e585460de579d8d62d1e3bdde49d07b9`。CP-FINAL 从实际 Draft PR 定位；CLI 凭据失效后的本地工作提交与远端提交 ID 不同，文件树逐字节一致。恢复先验证远端 HEAD 和基线，另取已核实检出保护本地镜像，不覆盖已有工作。
+
+[交付及验收](DELIVERY.md#cp-final) · [运行命令](evidence/execution.md) · [正式授权](TASK.md) · [既有双会话模板](../ENG-002G-05/chatgpt-recovery-handoff.md)。等待主控独立审核。

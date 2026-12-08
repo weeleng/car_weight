@@ -1,0 +1,1 @@
+52 paths before evidence index; 62 links/anchors; imports JDK only; no META-INF wiring; test-only JUnit; formal DEC/8 discrepancies/BLOCK and historical files unchanged; exit=0
