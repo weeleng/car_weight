@@ -11,3 +11,7 @@
 ## CP-02
 
 原件防御复制、规范 Base64、SHA-256 和结构分离已实现。JDK17 Surefire 累计 43 次执行全通过，本阶段新增 11。空和大于 8192 B 的样例用于保证编解码器不固化业务政策。[报告](evidence/cp-02/summary.txt)
+
+## CP-03
+
+DTO 片段、非权威响应结构与未装配 SPI 已实现。JDK17 Surefire 累计 46 次执行全通过，本阶段新增 3。Jackson 实际集成 NOT_RUN。[测试摘要](evidence/cp-03/summary.txt)
