@@ -5,10 +5,10 @@
 | 项目 | 最近一次核实的记录 |
 | --- | --- |
 | 仓库与开发目标 | `weeleng/car_weight` · `master-jdk17` |
-| 已核实基线 | `90e4848e6a7c306d1edf04a98cfdec14a7c57355`，2026-12-08 Asia/Shanghai，PR #30 已合并；CI #16 跳测构建 SUCCESS。[核查](tasks/ENG-002G-06/EVIDENCE.md) |
+| 已核实基线 | `65a1c47d17b674f6655b095dd1b5cbbf76ccb182`，2026-12-08 Asia/Shanghai，PR #31 已合并且 CI #17 跳测构建成功。[核查](tasks/ENG-002G-06A/PR31-post-merge-verification.md) |
 | 最近合并 | ENG-002G-04 治理归档 / [PR #28](https://github.com/weeleng/car_weight/pull/28)，已合并。[CI #14](https://github.com/weeleng/car_weight/actions/runs/47309434050) 默认 Reactor 跳测构建成功。 |
-| 当前任务 | ENG-GOV-001、ENG-GOV-001A、ENG-002G-03、ENG-002G-03A 已 CLOSED；ENG-002G-04 经 [APR-GOV-004](approvals/APR-GOV-004.md) 批准 CANCELLED（SCOPE_SUPERSEDED），归档已进入目标树。ENG-002G-05 经 APR-GOV-005 批准 CLOSED，关闭落盘待治理 PR 合入；ENG-002G-05A 保持 REVIEW_PENDING，ENG-002G-06 为 REVIEW_PENDING。[检查点](tasks/ENG-002G-05A/CHECKPOINT.md) |
-| 下一阶段 | 等待主控独立审核 ENG-002G-06 Draft PR 及负责人逐项审批；正式技术状态保持。[审批包](tasks/ENG-002G-06/CP-FINAL-owner-decision-package.md) |
+| 当前任务 | ENG-GOV-001、ENG-GOV-001A、ENG-002G-03、ENG-002G-03A 已 CLOSED；ENG-002G-04 经 [APR-GOV-004](approvals/APR-GOV-004.md) 批准 CANCELLED（SCOPE_SUPERSEDED），归档已进入目标树。ENG-002G-05 经 APR-GOV-005 批准 CLOSED，关闭落盘待治理 PR 合入；ENG-002G-05A 保持 REVIEW_PENDING，ENG-002G-06 保持 REVIEW_PENDING，ENG-002G-06A 为 REVIEW_PENDING。[检查点](tasks/ENG-002G-05A/CHECKPOINT.md) |
+| 下一阶段 | 等待主控独立审核 ENG-002G-06A Draft PR 及负责人单独决定实施授权。[授权准备](tasks/ENG-002G-06A/ENG-002G-07-implementation-authorization-package.md) |
 | 已确认约束与审批 | C-01～06 提供工程约束。正式批准来源按架构及决策索引核验。[架构](../architecture/README.md) · [ACR 状态](../architecture/acr/README.md) |
 | 待批决策 | ADR 草案、待补批准原文及开放 DEC。[ADR 索引](../architecture/adr/README.md) · [开放决策](../architecture/reviews/open-decision-register.md) |
 | 生产阻断 | BLOCK-001～007 按正式门槛分别核查适用与关闭条件。[生产门槛](../architecture/reviews/production-gate-approval-matrix.md) |

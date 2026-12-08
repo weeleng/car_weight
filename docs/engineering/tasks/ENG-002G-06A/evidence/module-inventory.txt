@@ -1,0 +1,40 @@
+aecb3e069926b901014bd713fab3fec1d84ee949
+18:        <module>sanitation-modules</module>
+27:<!--        <module>yudao-module-iot</module>-->
+47:        <java.version>17</java.version>
+48:        <maven.compiler.release>${java.version}</maven.compiler.release>
+49:        <maven-surefire-plugin.version>3.5.3</maven-surefire-plugin.version>
+52:        <!-- maven-surefire-plugin 暂时无法通过 bom 的依赖读取（兼容老版本 IDEA 2024 及以前版本） -->
+54:        <spring.boot.version>3.5.16</spring.boot.version>
+74:                <!-- maven-surefire-plugin 插件，用于运行单元测试。 -->
+78:                    <artifactId>maven-surefire-plugin</artifactId>
+79:                    <version>${maven-surefire-plugin.version}</version>
+92:                                <version>${spring.boot.version}</version>
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <groupId>cn.iocoder.boot</groupId>
+        <artifactId>sanitation-modules</artifactId>
+        <version>${revision}</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+    <artifactId>sanitation-common</artifactId>
+    <packaging>jar</packaging>
+
+    <name>${project.artifactId}</name>
+</project>
+35:                .serializerByType(Long.class, NumberSerializer.INSTANCE)
+36:                .serializerByType(Long.TYPE, NumberSerializer.INSTANCE)
+38:                .serializerByType(LocalDate.class, LocalDateSerializer.INSTANCE)
+39:                .deserializerByType(LocalDate.class, LocalDateDeserializer.INSTANCE)
+40:                .serializerByType(LocalTime.class, LocalTimeSerializer.INSTANCE)
+41:                .deserializerByType(LocalTime.class, LocalTimeDeserializer.INSTANCE)
+43:                .serializerByType(LocalDateTime.class, TimestampLocalDateTimeSerializer.INSTANCE)
+44:                .deserializerByType(LocalDateTime.class, TimestampLocalDateTimeDeserializer.INSTANCE);
+yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/util/json/JsonUtils.java
+yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/util/validation/ValidationUtils.java
+yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/pojo/CommonResult.java
+yudao-module-iot/yudao-module-iot-gateway/src/main/java/cn/iocoder/yudao/module/iot/gateway/protocol/http/handler/upstream/IotHttpUpstreamHandler.java
