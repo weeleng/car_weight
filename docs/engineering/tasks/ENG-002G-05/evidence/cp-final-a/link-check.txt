@@ -1,0 +1,3 @@
+white-list 21; relative links/anchors 50; secret pattern scan clear
+e017b546f852d096a7ad3cb9bbab2e74921a9d1e
+https://github.com/weeleng/car_weight/pull/29

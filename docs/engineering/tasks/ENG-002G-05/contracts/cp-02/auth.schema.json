@@ -1,0 +1,239 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "TokenRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "terminalId",
+        "credentialId",
+        "credentialProof"
+      ],
+      "properties": {
+        "terminalId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "credentialId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "credentialProof": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "writeOnly": true
+        }
+      }
+    },
+    "TokenResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "accessToken",
+        "tokenType",
+        "expiresIn"
+      ],
+      "properties": {
+        "accessToken": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "tokenType": {
+          "const": "Bearer"
+        },
+        "expiresIn": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 300
+        }
+      }
+    },
+    "Context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "terminalId",
+        "credentialId",
+        "tenantId",
+        "projectId",
+        "vehicleRef",
+        "sourceDeviceRef",
+        "requestId",
+        "auditId",
+        "eventIdentity",
+        "originalSha256",
+        "bindingVersion",
+        "audience",
+        "action",
+        "serverTime",
+        "expiresAt"
+      ],
+      "properties": {
+        "terminalId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "credentialId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "tenantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "vehicleRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "sourceDeviceRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "requestId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "auditId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "eventIdentity": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "originalSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "bindingVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "historyEvidence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "audience": {
+          "const": "INGEST"
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "EVENT_SUBMIT",
+            "EVENT_BATCH_SUBMIT",
+            "EVENT_STATUS_QUERY"
+          ]
+        },
+        "serverTime": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "Error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "UNAUTHENTICATED",
+            "FORBIDDEN",
+            "NOT_FOUND",
+            "RATE_LIMITED",
+            "AUTH_SERVICE_UNAVAILABLE"
+          ]
+        }
+      }
+    },
+    "Binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "terminalId",
+        "sourceDeviceRef",
+        "vehicleRef",
+        "projectId",
+        "tenantId",
+        "bindingVersion",
+        "state",
+        "validFrom",
+        "validUntil"
+      ],
+      "properties": {
+        "terminalId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "sourceDeviceRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "vehicleRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "tenantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "bindingVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "ACTIVE",
+            "EXPIRED",
+            "REVOKED"
+          ]
+        },
+        "validFrom": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "validUntil": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}

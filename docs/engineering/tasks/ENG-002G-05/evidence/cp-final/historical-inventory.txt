@@ -1,0 +1,3 @@
+94 entries, 92 unique paths
+contracts/cp-03/identity.schema.json referenced 2 times
+evidence/cp-04/mysql-candidate.sql referenced 2 times

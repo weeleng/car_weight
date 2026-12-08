@@ -1,0 +1,106 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/workspace/work/car_weight-g05/docs/engineering/tasks/ENG-002G-05/evidence/cp-04/validate_mysql.py", line 20, in query
+    with connect(True) as db, db.cursor() as c:
+         ^^^^^^^^^^^^^
+  File "/workspace/work/car_weight-g05/docs/engineering/tasks/ENG-002G-05/evidence/cp-04/validate_mysql.py", line 14, in connect
+    return pymysql.connect(host='127.0.0.1',port=23384,user='cp04_lab',
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/g0504/tools/pymysql/connections.py", line 365, in __init__
+    self.connect()
+  File "/workspace/work/g0504/tools/pymysql/connections.py", line 680, in connect
+    self._get_server_information()
+  File "/workspace/work/g0504/tools/pymysql/connections.py", line 1099, in _get_server_information
+    packet = self._read_packet()
+             ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/g0504/tools/pymysql/connections.py", line 751, in _read_packet
+    packet_header = self._read_bytes(4)
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/g0504/tools/pymysql/connections.py", line 805, in _read_bytes
+    raise err.OperationalError(
+pymysql.err.OperationalError: (2013, 'Lost connection to MySQL server during query')
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/workspace/work/car_weight-g05/docs/engineering/tasks/ENG-002G-05/evidence/cp-04/validate_mysql.py", line 20, in query
+    with connect(True) as db, db.cursor() as c:
+         ^^^^^^^^^^^^^
+  File "/workspace/work/car_weight-g05/docs/engineering/tasks/ENG-002G-05/evidence/cp-04/validate_mysql.py", line 14, in connect
+    return pymysql.connect(host='127.0.0.1',port=23384,user='cp04_lab',
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/g0504/tools/pymysql/connections.py", line 365, in __init__
+    self.connect()
+  File "/workspace/work/g0504/tools/pymysql/connections.py", line 680, in connect
+    self._get_server_information()
+  File "/workspace/work/g0504/tools/pymysql/connections.py", line 1099, in _get_server_information
+    packet = self._read_packet()
+             ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/g0504/tools/pymysql/connections.py", line 751, in _read_packet
+    packet_header = self._read_bytes(4)
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/g0504/tools/pymysql/connections.py", line 805, in _read_bytes
+    raise err.OperationalError(
+pymysql.err.OperationalError: (2013, 'Lost connection to MySQL server during query')
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/workspace/work/car_weight-g05/docs/engineering/tasks/ENG-002G-05/evidence/cp-04/validate_mysql.py", line 20, in query
+    with connect(True) as db, db.cursor() as c:
+         ^^^^^^^^^^^^^
+  File "/workspace/work/car_weight-g05/docs/engineering/tasks/ENG-002G-05/evidence/cp-04/validate_mysql.py", line 14, in connect
+    return pymysql.connect(host='127.0.0.1',port=23384,user='cp04_lab',
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/g0504/tools/pymysql/connections.py", line 365, in __init__
+    self.connect()
+  File "/workspace/work/g0504/tools/pymysql/connections.py", line 680, in connect
+    self._get_server_information()
+  File "/workspace/work/g0504/tools/pymysql/connections.py", line 1099, in _get_server_information
+    packet = self._read_packet()
+             ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/g0504/tools/pymysql/connections.py", line 751, in _read_packet
+    packet_header = self._read_bytes(4)
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/g0504/tools/pymysql/connections.py", line 805, in _read_bytes
+    raise err.OperationalError(
+pymysql.err.OperationalError: (2013, 'Lost connection to MySQL server during query')
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/workspace/work/car_weight-g05/docs/engineering/tasks/ENG-002G-05/evidence/cp-04/validate_mysql.py", line 20, in query
+    with connect(True) as db, db.cursor() as c:
+         ^^^^^^^^^^^^^
+  File "/workspace/work/car_weight-g05/docs/engineering/tasks/ENG-002G-05/evidence/cp-04/validate_mysql.py", line 14, in connect
+    return pymysql.connect(host='127.0.0.1',port=23384,user='cp04_lab',
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/g0504/tools/pymysql/connections.py", line 365, in __init__
+    self.connect()
+  File "/workspace/work/g0504/tools/pymysql/connections.py", line 680, in connect
+    self._get_server_information()
+  File "/workspace/work/g0504/tools/pymysql/connections.py", line 1099, in _get_server_information
+    packet = self._read_packet()
+             ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/g0504/tools/pymysql/connections.py", line 751, in _read_packet
+    packet_header = self._read_bytes(4)
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/g0504/tools/pymysql/connections.py", line 805, in _read_bytes
+    raise err.OperationalError(
+pymysql.err.OperationalError: (2013, 'Lost connection to MySQL server during query')
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/workspace/work/car_weight-g05/docs/engineering/tasks/ENG-002G-05/evidence/cp-04/validate_mysql.py", line 20, in query
+    with connect(True) as db, db.cursor() as c:
+         ^^^^^^^^^^^^^
+  File "/workspace/work/car_weight-g05/docs/engineering/tasks/ENG-002G-05/evidence/cp-04/validate_mysql.py", line 14, in connect
+    return pymysql.connect(host='127.0.0.1',port=23384,user='cp04_lab',
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/g0504/tools/pymysql/connections.py", line 365, in __init__
+    self.connect()
+  File "/workspace/work/g0504/tools/pymysql/connections.py", line 680, in connect
+    self._get_server_information()
+  File "/workspace/work/g0504/tools/pymysql/connections.py", line 1099, in _get_server_information
+    packet = self._read_packet()
+             ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/g0504/tools/pymysql/connections.py", line 751, in _read_packet
+    packet_header = self._read_bytes(4)
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/g0504/tools/pymysql/connections.py", line 805, in _read_bytes
+    raise err.OperationalError(
+pymysql.err.OperationalError: (2013, 'Lost connection to MySQL server during query')
+(('8.4.13',),)

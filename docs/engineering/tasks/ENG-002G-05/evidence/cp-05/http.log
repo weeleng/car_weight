@@ -1,0 +1,15 @@
+127.0.0.1 - - [08/Dec/2026 19:25:20] "POST / HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 19:25:20] "POST / HTTP/1.1" 200 -
+HTTP PAD {'status': 'COMMITTED'}
+127.0.0.1 - - [08/Dec/2026 19:25:20] "POST / HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 19:25:20] "POST / HTTP/1.1" 200 -
+HTTP ANDROID {'status': 'DUPLICATE_COMMITTED'}
+127.0.0.1 - - [08/Dec/2026 19:25:20] "POST / HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 19:25:20] "POST / HTTP/1.1" 200 -
+HTTP ANDROID {'status': 'CONFLICT'}
+127.0.0.1 - - [08/Dec/2026 19:25:21] "POST / HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 19:25:21] "POST / HTTP/1.1" 200 -
+HTTP PAD {'status': 'COMMITTED', 'recordId': '84'}
+127.0.0.1 - - [08/Dec/2026 19:25:21] "POST / HTTP/1.1" 200 -
+HTTP independent terminal processes, Gateway/INGEST loopback, MySQL T1; internal forged context rejected
+exit=0

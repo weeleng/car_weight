@@ -1,0 +1,13 @@
+docs/engineering/tasks/ENG-GOV-001A/chatgpt-recovery-handoff.md:16:| 编号 | 独立恢复验收项 |
+docs/engineering/tasks/ENG-GOV-001A/chatgpt-recovery-handoff.md:39:## 负责人待办及恢复条件
+docs/engineering/tasks/ENG-GOV-001A/chatgpt-recovery-handoff.md:43:3. 明确授权恢复第二阶段。原任务关闭批准需单独提供。阶段二入口为原任务分支的 CP-D-HANDOFF，先按恢复规范复核目标是否变化，再处理 GOV-001A-E。ENG-002G-03 继续 PLANNED。
+docs/engineering/session-recovery.md:1:# 跨会话恢复
+docs/engineering/session-recovery.md:3:以 Git 对象、远端引用、原始授权以及可核验证据为依据。项目级入口是[项目状态](PROJECT_STATUS.md)和[任务台账](TASK_REGISTER.md)。未合并任务在原独立分支恢复。
+docs/engineering/session-recovery.md:9:3. 在原任务 ref 读取 TASK.md、PROGRESS.md、CHECKPOINT.md、EVIDENCE.md、DELIVERY.md。按引用读取相关 ADR/ACR/DEC、生产门槛及工程报告。检查原授权及后续变更，验证检查点对应提交、实际文件和阶段状态。已完成事项只做必要的恢复验证。
+docs/engineering/session-recovery.md:12:6. 输出恢复摘要，然后从最近有效检查点的首个可执行步骤继续。已有任务沿原分支。无法安全推进时保存可恢复 WIP 或报告本地保存状态。
+docs/engineering/session-recovery.md:14:检查点与实际文件、摘要、授权或审批冲突时，停止受影响的工作。具体包括缺原授权、缺原任务分支或可恢复副本、关键证据缺失、越权变更、用户工作覆盖风险、凭证泄露、尚未解决的生产门槛。保留来源、差异、受影响范围与解除所需证据，请人工决定涉及权限的动作。可独立完成核查或获准的隔离验证。
+docs/engineering/session-recovery.md:18:先读 [AGENTS](../../AGENTS.md)、[架构目录](../architecture/README.md)、[Codex 工作流](codex-workflow.md)、本规范、[项目状态](PROJECT_STATUS.md)与[台账](TASK_REGISTER.md)。再按目标任务分支读取五份任务文件与关联决策，记录实际读取的链接与 SHA。恢复摘要包含系统背景、基线与阶段、已完成/在做/下一任务、已批准约束及来源、待批决策、开放生产门槛、无法访问的历史材料和需人工核实的问题。旧对话仅作为来源线索，和仓库冲突时并列列出事实、时间及证据。
+docs/engineering/session-recovery.md:20:## 可复制的指令
+docs/engineering/session-recovery.md:22:- Codex 恢复：在 `<owner/repo>` 按恢复规范恢复 `<TASK-ID>`。如台账未合并，使用 `<任务分支>`。输出核对后的恢复摘要，从第一个已授权步骤继续。
+docs/engineering/session-recovery.md:23:- ChatGPT 恢复：从 `<owner/repo>` 的项目状态和任务台账恢复背景，关注 `<TASK-ID>`。按源文件区分批准、候选、阻断及缺失资料。
+docs/engineering/session-recovery.md:27:恢复摘要记录任务 ID、仓库、任务分支、原 Base、最近可核实远端检查点 SHA、当前状态、已完成/未完成子任务、下一行动、必需复验、阻断、恢复路径与未持久化工作。合并、CI、测试和技术批准分别陈述。

@@ -1,0 +1,9 @@
+5a36d1ac00458e5b690f912b70ac0697fc62207556d84a5b7f6867c29437116f  validate.py
+53f5a87003431db1febe5e2914a26686e5e401904914b79cf3e79c6792c1420c  requirements.txt
+c42c583739fb1053ed91b070ba3c9f1d6f595a7657541c00dba8a845499f050c  validation.log
+851c9676f967cfd7d2821157858a966c8e8bc73edd3fc9a180071a2dc8ceba9a  execution.txt
+d03f3f7ebe468394b4f688d4e73b1d1a07fba22c9d88294b7efe21f98f3ce60e  tool-versions.txt
+acf91a3d5ed6ea228438f7795a5388f5d823c3bb8ec79cc472bee5ca3982ad4b  ../../contracts/cp-03/conflict.schema.json
+ea42efde9edb7bb66b0a95a0720f56f2e6af376f9f3bb72e645fba4d63517830  ../../contracts/cp-03/idempotency.schema.json
+36d1048fb3473ed0c7565c27053ff53405a6bc13253434aae474e378104888e0  ../../contracts/cp-03/identity.schema.json
+b9ad41d53d517711d6caf12506e97acd6777933f2f5c1fa3d2d8ad778ff4e54c  ../../contracts/cp-03/vectors.json

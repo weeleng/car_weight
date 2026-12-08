@@ -1,0 +1,12 @@
+python3 validate.py > validation.log 2>&1
+exit=0
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/workspace/work/g0504/tools python3 broker.py > broker.log 2>&1
+exit=0
+PYTHONPATH=/workspace/work/g0501/tools python3 validate_contract.py > contract.log 2>&1
+exit=0
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/workspace/work/g0504/tools python3 validate_mysql.py > mysql.log 2>&1
+exit=5
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/workspace/work/g0504/tools python3 validate_mysql.py > mysql.log 2>&1 (second run)
+exit=0
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/workspace/work/g0504/tools python3 mysql_faults.py > mysql-faults.log 2>&1
+exit=0

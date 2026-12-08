@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "issuer",
+    "deviceUid",
+    "epoch",
+    "eventSeq"
+  ],
+  "properties": {
+    "issuer": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9._:-]+$",
+      "description": "\u53d1\u884c\u57df\u6216\u53d1\u884c\u4e3b\u4f53"
+    },
+    "deviceUid": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9._:-]+$",
+      "description": "\u6e90\u8bbe\u5907\u7a33\u5b9a\u6807\u8bc6"
+    },
+    "epoch": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})$",
+      "maxLength": 20,
+      "description": "\u6e90\u4e16\u4ee3\uff08\u5341\u8fdb\u5236\u5b57\u7b26\u4e32\uff09"
+    },
+    "eventSeq": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})$",
+      "maxLength": 20,
+      "description": "\u6e90\u4e8b\u4ef6\u5e8f\u53f7\uff08\u5341\u8fdb\u5236\u5b57\u7b26\u4e32\uff09"
+    }
+  }
+}

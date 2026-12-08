@@ -1,0 +1,24 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+      MYSQL_DATABASE: cp04_synthetic
+      MYSQL_USER: cp04_lab
+      MYSQL_PASSWORD: ${CP04_MYSQL_PASSWORD:?ephemeral synthetic value required}
+    ports:
+      - "127.0.0.1:23384:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+  rabbit:
+    image: rabbitmq:4.2
+    environment:
+      RABBITMQ_DEFAULT_USER: cp04_lab
+      RABBITMQ_DEFAULT_PASS: ${CP04_RABBIT_PASSWORD:?ephemeral synthetic value required}
+    ports:
+      - "127.0.0.1:25674:5672"
+    volumes:
+      - rabbit_data:/var/lib/rabbitmq
+volumes:
+  mysql_data:
+  rabbit_data:

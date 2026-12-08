@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "index",
+    "result"
+  ],
+  "properties": {
+    "index": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 49
+    },
+    "result": {
+      "$ref": "commit-result.schema.json"
+    }
+  },
+  "additionalProperties": false
+}

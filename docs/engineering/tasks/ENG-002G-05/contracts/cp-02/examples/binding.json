@@ -1,0 +1,11 @@
+{
+  "terminalId": "PAD-DEMO",
+  "sourceDeviceRef": "DEMO-SOURCE",
+  "vehicleRef": "DEMO-VEHICLE",
+  "projectId": "DEMO-PROJECT",
+  "tenantId": "DEMO-TENANT",
+  "bindingVersion": "DEMO-V1",
+  "state": "ACTIVE",
+  "validFrom": "2026-12-08T00:00:00Z",
+  "validUntil": "2026-12-09T00:00:00Z"
+}

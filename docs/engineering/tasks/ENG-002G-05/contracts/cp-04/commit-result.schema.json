@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "identity",
+    "requestId",
+    "originalSha256",
+    "status"
+  ],
+  "properties": {
+    "identity": {
+      "$ref": "../cp-03/identity.schema.json"
+    },
+    "requestId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "originalSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "status": {
+      "$ref": "transaction-state.schema.json"
+    },
+    "recordId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "committedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "status": {
+        "enum": [
+          "COMMITTED",
+          "DUPLICATE_COMMITTED"
+        ]
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "recordId",
+      "committedAt"
+    ]
+  },
+  "else": {
+    "not": {
+      "anyOf": [
+        {
+          "required": [
+            "recordId"
+          ]
+        },
+        {
+          "required": [
+            "committedAt"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+test_confirm_loss_crash_and_durable_recovery (__main__.Recovery.test_confirm_loss_crash_and_durable_recovery) ... ERROR
+
+======================================================================
+ERROR: test_confirm_loss_crash_and_durable_recovery (__main__.Recovery.test_confirm_loss_crash_and_durable_recovery)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/work/car_weight-g05/docs/engineering/tasks/ENG-002G-05/validation/cp-05/broker_probe.py", line 110, in test_confirm_loss_crash_and_durable_recovery
+    with connect() as connection:
+         ^^^^^^^^^
+  File "/workspace/work/car_weight-g05/docs/engineering/tasks/ENG-002G-05/validation/cp-05/broker_probe.py", line 21, in connect
+    return pika.BlockingConnection(pika.ConnectionParameters('127.0.0.1',port,heartbeat=0,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/g0504/tools/pika/adapters/blocking_connection.py", line 360, in __init__
+    self._impl = self._create_connection(parameters, _impl_class)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/g0504/tools/pika/adapters/blocking_connection.py", line 451, in _create_connection
+    raise self._reap_last_connection_workflow_error(error)
+pika.exceptions.IncompatibleProtocolError: StreamLostError: ('Transport indicated EOF',)
+
+----------------------------------------------------------------------
+Ran 1 test in 0.008s
+
+FAILED (errors=1)
+exit=1

@@ -1,0 +1,25 @@
+test_batch (__main__.Validation.test_batch) ... SQLITE BATCH final authority,original,outbox,missing (3, 3, 3, 0)
+ok
+test_db_competition (__main__.Validation.test_db_competition) ... SQLITE COMPETITION independent connections 2 rounds=3 commits=3 conflicts= 3
+SQLITE COMPETITION independent connections 10 rounds=3 commits=3 conflicts= 15
+SQLITE COMPETITION independent connections 50 rounds=3 commits=3 conflicts= 75
+COMPETITION final authority,original,outbox,missing (9, 9, 9, 0)
+ok
+test_failure_points_and_connection (__main__.Validation.test_failure_points_and_connection) ... FAULT before independent-query (0, 0, 0, 0)
+FAULT identity independent-query (0, 0, 0, 0)
+FAULT original independent-query (0, 0, 0, 0)
+FAULT outbox independent-query (0, 0, 0, 0)
+FAULT disconnect independent-query (0, 0, 0, 0)
+FAULT process independent-query (0, 0, 0, 0)
+FAULT response-after-commit independent-query (1, 1, 1, 0)
+ok
+test_fence (__main__.Validation.test_fence) ... ok
+test_lease (__main__.Validation.test_lease) ... ok
+test_t2 (__main__.Validation.test_t2) ... SQLITE T2 inbox=1 effects=1 redelivery=4
+ok
+test_u64_global_key (__main__.Validation.test_u64_global_key) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.848s
+
+OK

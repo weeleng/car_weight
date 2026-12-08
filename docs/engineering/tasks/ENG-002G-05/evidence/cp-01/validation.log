@@ -1,0 +1,13 @@
+test_batch_parent_rfid_unknown_time (__main__.ContractTest.test_batch_parent_rfid_unknown_time) ... ok
+test_compatibility_and_responses (__main__.ContractTest.test_compatibility_and_responses) ... ok
+test_invalid_structures (__main__.ContractTest.test_invalid_structures) ... ok
+test_limits_and_duplicate_property (__main__.ContractTest.test_limits_and_duplicate_property) ... ok
+test_openapi_and_schema (__main__.ContractTest.test_openapi_and_schema) ... ok
+test_same_and_conflicting_in_batch (__main__.ContractTest.test_same_and_conflicting_in_batch) ... ok
+test_semantic_guards (__main__.ContractTest.test_semantic_guards) ... ok
+test_single_versions_cross_terminal_and_precision (__main__.ContractTest.test_single_versions_cross_terminal_and_precision) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.143s
+
+OK
