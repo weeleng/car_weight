@@ -21,3 +21,7 @@ CP-000 完成基线核对、前置合并治理补记、只读软件调查、约�
 ## CP-05
 
 2026-12-08 Asia/Shanghai。独立 MySQL 完成 COMMIT 确认拦截、1213/1205、原卷恢复与授权栅栏；独立 RabbitMQ 完成确认拦截及原卷恢复；HTTP→INGEST→MySQL 实测。分层交付，**PAUSED**。[交付](DELIVERY.md#cp-05-最终交付)
+
+## CP-FINAL
+
+CP-05 受限工程交付由负责人接受，CP-FINAL 内容已归档。内容提交时 PAUSED，实际远端与 Draft 核实后追加交接。[最终交付](DELIVERY.md#cp-final-最终交付) · [证据](CP-FINAL-evidence-audit.md)

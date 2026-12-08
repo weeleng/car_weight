@@ -27,3 +27,7 @@
 ## CP-05
 
 **PAUSED**。目标 `93e9b988a9c566c9ac76aa07a8e73cd9b19e1283`；起始及父节点 `840538d583fd507de74d801610f9fe674191cc7f`。恢复时查询现有任务分支 HEAD，核对祖先链和清单。隔离交付保留完整组合链及真实 Spring 等缺口。等待主控审核和负责人单独授权 CP-FINAL。[交付](DELIVERY.md#cp-05-最终交付) · [补证](CP-05-supplementary-evidence.md)
+
+## CP-FINAL
+
+CP-05 受限工程交付由负责人接受，CP-FINAL 内容已归档。内容提交时 PAUSED，实际远端与 Draft 核实后追加交接。[最终交付](DELIVERY.md#cp-final-最终交付) · [证据](CP-FINAL-evidence-audit.md)

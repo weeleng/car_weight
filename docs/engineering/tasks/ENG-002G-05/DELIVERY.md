@@ -668,3 +668,119 @@ PASS 限对应治理、分层隔离或候选范围。未完成的组合项使用
 ### AC 状态与恢复
 
 **PAUSED**。[恢复入口](CHECKPOINT.md#cp-05)
+
+## CP-FINAL 最终交付
+
+已形成工程评审材料。较早的待办是历史状态。候选、分层实证及正式待验分别保留。
+
+### A 授权范围
+
+[审查材料](TASK.md)
+
+### B 分支与起点
+
+[审查材料](CP-FINAL-checkpoint-chain.md)
+
+### C 检查点链
+
+[审查材料](CP-FINAL-checkpoint-chain.md)
+
+### D 历史哈希
+
+[审查材料](CP-FINAL-evidence-audit.md)
+
+### E 历史验收
+
+[审查材料](CP-FINAL-checkpoint-chain.md)
+
+### F 方法与范围
+
+[审查材料](CP-FINAL-capability-evidence-matrix.md)
+
+### G CP-05 主控接受
+
+[审查材料](TASK.md)
+
+### H HTTP 契约
+
+[审查材料](CP-FINAL-contract-consistency.md)
+
+### I 身份与 U64
+
+[审查材料](CP-FINAL-contract-discrepancies.md)
+
+### J 原件与摘要
+
+[审查材料](CP-FINAL-contract-consistency.md)
+
+### K 认证授权
+
+[审查材料](CP-FINAL-contract-consistency.md)
+
+### L 事务与消息
+
+[审查材料](CP-FINAL-contract-consistency.md)
+
+### M UNKNOWN 与设备收讫
+
+[审查材料](CP-FINAL-contract-consistency.md)
+
+### N 历史补证
+
+[审查材料](CP-05-supplementary-evidence.md)
+
+### O 25 项未执行
+
+[审查材料](CP-FINAL-open-acceptance-register.md)
+
+### P 开放决策
+
+[审查材料](CP-FINAL-decision-review-package.md)
+
+### Q 主控追踪
+
+[审查材料](CP-FINAL-review-traceability.md)
+
+### R 正式约束
+
+[审查材料](CP-FINAL-production-gate-review.md)
+
+### S 生产阻断
+
+[审查材料](CP-FINAL-production-gate-review.md)
+
+### T 设备依赖
+
+[审查材料](CP-FINAL-external-device-handoff.md)
+
+### U 后续实施路线
+
+[审查材料](CP-FINAL-next-stage-plan.md)
+
+### V 环境资源
+
+[审查材料](CP-FINAL-next-stage-plan.md)
+
+### W 静态与回归
+
+[审查材料](CP-FINAL-evidence-audit.md)
+
+### X 工程验收矩阵
+
+[36 项矩阵](CP-FINAL-acceptance.md)。远端验收以实际交接记录为准。
+
+### Y 变更与远端回读
+
+[范围、哈希及方法](CP-FINAL-evidence-audit.md)。
+
+### Z Draft PR
+
+[人工审核清单](CP-FINAL-pr-review-checklist.md)。提交后按实际远端核查。
+
+### AA 独立入口
+
+[ChatGPT 恢复交接](chatgpt-recovery-handoff.md)。
+
+### AB 当前状态
+
+内容提交时 PAUSED；完成 Draft PR 与远端核查后，以追加交接记录为准。

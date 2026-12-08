@@ -30,3 +30,7 @@ CP-01 与 CP-02 原件 15/15、13/13 匹配。CP-03 新证据为 7 项候选方�
 ## CP-05
 
 CP-01～04 开工及提交前复算 15/13/9/34，均匹配。CP-05 证据分层，终稿 4 个 unittest 方法通过，两个独立脚本退出 0，历史验收保持原级。[SHA-256](evidence/cp-05/SHA256SUMS) · [日志与证据范围](CP-05-validation-report.md)
+
+## CP-FINAL
+
+CP-05 受限工程交付由负责人接受，CP-FINAL 内容已归档。内容提交时 PAUSED，实际远端与 Draft 核实后追加交接。[最终交付](DELIVERY.md#cp-final-最终交付) · [证据](CP-FINAL-evidence-audit.md)

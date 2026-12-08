@@ -1,0 +1,50 @@
+test_batch_parent_rfid_unknown_time (__main__.ContractTest.test_batch_parent_rfid_unknown_time) ... ok
+test_compatibility_and_responses (__main__.ContractTest.test_compatibility_and_responses) ... ok
+test_invalid_structures (__main__.ContractTest.test_invalid_structures) ... ok
+test_limits_and_duplicate_property (__main__.ContractTest.test_limits_and_duplicate_property) ... ok
+test_openapi_and_schema (__main__.ContractTest.test_openapi_and_schema) ... ok
+test_same_and_conflicting_in_batch (__main__.ContractTest.test_same_and_conflicting_in_batch) ... ok
+test_semantic_guards (__main__.ContractTest.test_semantic_guards) ... ok
+test_single_versions_cross_terminal_and_precision (__main__.ContractTest.test_single_versions_cross_terminal_and_precision) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.285s
+
+OK
+CP-01 exit=0
+test_authorized_history_and_replacement (__main__.CandidateTest.test_authorized_history_and_replacement) ... ok
+test_binding_rotation_and_revocation_boundaries (__main__.CandidateTest.test_binding_rotation_and_revocation_boundaries) ... ok
+test_credentials_and_identity_rejections (__main__.CandidateTest.test_credentials_and_identity_rejections) ... ok
+test_minimal_error_and_audit (__main__.CandidateTest.test_minimal_error_and_audit) ... ok
+test_openapi_and_example_schemas (__main__.CandidateTest.test_openapi_and_example_schemas) ... ok
+test_outage_staleness_and_context_reevaluation (__main__.CandidateTest.test_outage_staleness_and_context_reevaluation) ... ok
+test_pad_host_and_temporary_takeover (__main__.CandidateTest.test_pad_host_and_temporary_takeover) ... ok
+test_query_and_batch (__main__.CandidateTest.test_query_and_batch) ... ok
+test_scope_and_history_rejections (__main__.CandidateTest.test_scope_and_history_rejections) ... ok
+test_transfer_does_not_change_original_identity (__main__.CandidateTest.test_transfer_does_not_change_original_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.065s
+
+OK
+CP-02 exit=0
+test_m1_structural_and_u64 (__main__.Validation.test_m1_structural_and_u64) ... ok
+test_m2_cross_request_terminal_and_batch (__main__.Validation.test_m2_cross_request_terminal_and_batch) ... ok
+test_m3_original_and_projection (__main__.Validation.test_m3_original_and_projection) ... ok
+test_m4_temporal_binding_counterexamples (__main__.Validation.test_m4_temporal_binding_counterexamples) ... ok
+test_m5_concurrency (__main__.Validation.test_m5_concurrency) ... CONCURRENCY same2 rounds=20 units=2 exceptions=0 outcomes={'ACCEPTED': 20, 'NEW': 20}
+CONCURRENCY same10 rounds=20 units=10 exceptions=0 outcomes={'ACCEPTED': 180, 'NEW': 20}
+CONCURRENCY same50 rounds=20 units=50 exceptions=0 outcomes={'ACCEPTED': 980, 'NEW': 20}
+CONCURRENCY conflict rounds=20 units=10 exceptions=0 outcomes={'ACCEPTED': 80, 'CONFLICT': 100, 'NEW': 20}
+CONCURRENCY distinct rounds=20 units=10 exceptions=0 outcomes={'NEW': 200}
+CONCURRENCY batch rounds=20 units=10 exceptions=0 outcomes={'ACCEPTED': 180, 'NEW': 20}
+CONCURRENCY query rounds=20 units=10 exceptions=0 outcomes={'ACCEPTED': 80, 'NEW': 20, 'QUERY_ACCEPTED': 69, 'QUERY_HIDDEN': 31}
+ok
+test_m6_preflight_conflict_and_disclosure (__main__.Validation.test_m6_preflight_conflict_and_disclosure) ... ok
+test_m7_state_and_recovery (__main__.Validation.test_m7_state_and_recovery) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.954s
+
+OK
+CP-03 exit=0
