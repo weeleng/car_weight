@@ -1,0 +1,13 @@
+0a951a00a2541432fba01a3edeb1d4cdfb5ef252  docs/engineering/ENG-002G-vwcp-validation-report.md  25226 B  G-02 宿主结果 REPORTED；108 历史原件不全，EVIDENCE_PARTIAL；DEC-001 输入，未作正式技术批准
+0a951a00a2541432fba01a3edeb1d4cdfb5ef252  docs/engineering/tasks/ENG-002G-03/DEC-001-candidate-contract.md  9168 B  CP-02 V1 宿主 35 项、交叉语言及异常；实机未验；DEC-001 输入，未作正式技术批准
+0a951a00a2541432fba01a3edeb1d4cdfb5ef252  docs/engineering/tasks/ENG-002G-03/cross-end-contract-matrix.md  9732 B  CP-06 四端宿主范围；真实 ABI 未验；DEC-001 输入，未作正式技术批准
+0a951a00a2541432fba01a3edeb1d4cdfb5ef252  docs/engineering/tasks/ENG-002G-03/G03-decision-approval-package.md  4520 B  CP-07 候选审批包；技术 PENDING；DEC-001 输入，未作正式技术批准
+0a951a00a2541432fba01a3edeb1d4cdfb5ef252  docs/engineering/tasks/ENG-002G-04/scope-closure-report.md  4152 B  治理 CANCELLED；安装、生产协议与真实设备待验；DEC-001 输入，未作正式技术批准
+0a951a00a2541432fba01a3edeb1d4cdfb5ef252  docs/engineering/tasks/ENG-002G-05/contracts/cp-01/openapi.yaml  7815 B  CP-01 HTTP 结构候选；真实接口未验；DEC-001 输入，未作正式技术批准
+0a951a00a2541432fba01a3edeb1d4cdfb5ef252  docs/engineering/tasks/ENG-002G-05/CP-FINAL-decision-review-package.md  26622 B  48 项待批；正式技术 PENDING；DEC-001 输入，未作正式技术批准
+0a951a00a2541432fba01a3edeb1d4cdfb5ef252  docs/engineering/tasks/ENG-002G-05/CP-FINAL-contract-discrepancies.md  4698 B  8 差异开放；兼容性待证；DEC-001 输入，未作正式技术批准
+0a951a00a2541432fba01a3edeb1d4cdfb5ef252  docs/engineering/tasks/ENG-002G-05/CP-FINAL-external-device-handoff.md  1098 B  供应商黑盒输入；真实交付待验；DEC-001 输入，未作正式技术批准
+0a951a00a2541432fba01a3edeb1d4cdfb5ef252  docs/engineering/tasks/ENG-002G-05/CP-FINAL-next-stage-plan.md  1489 B  实施依赖与证据计划；未授权开工；DEC-001 输入，未作正式技术批准
+0a951a00a2541432fba01a3edeb1d4cdfb5ef252  docs/archive/hardware-project/SOFTWARE_INTERFACE_BOUNDARY.md  1351 B  硬件归档与平台职责；原件及实机缺口；DEC-001 输入，未作正式技术批准
+0a951a00a2541432fba01a3edeb1d4cdfb5ef252  docs/archive/hardware-project/SOURCE_INDEX.md  4075 B  历史资产与供应商来源索引；正式交付待证；DEC-001 输入，未作正式技术批准
+0a951a00a2541432fba01a3edeb1d4cdfb5ef252  docs/archive/hardware-project/OPEN_ISSUES.md  2776 B  历史备选与 SOURCE_MISSING；未验原件；DEC-001 输入，未作正式技术批准
