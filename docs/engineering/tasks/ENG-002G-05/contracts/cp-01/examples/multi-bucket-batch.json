@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "1.0",
+  "requestId": "synthetic-PAD",
+  "terminalId": "fixture-PAD",
+  "terminalType": "PAD",
+  "sentAt": "2026-12-08T09:30:00.123+08:00",
+  "events": [
+    {
+      "source": {
+        "identity": {
+          "issuer": "lab-fixture",
+          "deviceUid": "synthetic-board-01",
+          "epoch": "1",
+          "eventSeq": "9007199254740994"
+        },
+        "eventType": "WEIGHING_OPERATION",
+        "eventVersion": "fixture-1",
+        "occurredAt": "2026-12-08T09:30:00.123+08:00",
+        "timeQuality": "KNOWN"
+      },
+      "original": {
+        "encoding": "base64",
+        "bytes": "c3ludGhldGljLXBhcmVudA==",
+        "sha256": "1e382946a739755a7c766c6852f889b6d30014f66fd012627edce34c6b226f0f"
+      },
+      "weighing": {
+        "operationId": "synthetic-op",
+        "operationType": "MULTI_BUCKET",
+        "role": "PARENT",
+        "unit": "g",
+        "grossG": 1000,
+        "tareG": 1000,
+        "netG": 0,
+        "weightQuality": "VALID",
+        "rfid": {
+          "rawUidHex": "00A1",
+          "quality": "OBSERVED"
+        }
+      },
+      "terminalContext": {
+        "receivedAt": "2026-12-08T09:30:00.123+08:00",
+        "uploadedAt": "2026-12-08T09:30:00.123+08:00"
+      }
+    },
+    {
+      "source": {
+        "identity": {
+          "issuer": "lab-fixture",
+          "deviceUid": "synthetic-board-01",
+          "epoch": "1",
+          "eventSeq": "9007199254740995"
+        },
+        "eventType": "WEIGHING_OPERATION",
+        "eventVersion": "fixture-1",
+        "occurredAt": null,
+        "timeQuality": "UNKNOWN"
+      },
+      "original": {
+        "encoding": "base64",
+        "bytes": "c3ludGhldGljLWNoaWxk",
+        "sha256": "473ae948cbc75b985b2ef207733faf885722f22ccf6541efb17b74363ade4071"
+      },
+      "weighing": {
+        "operationId": "synthetic-op",
+        "operationType": "MULTI_BUCKET",
+        "role": "CHILD",
+        "unit": "g",
+        "grossG": 1000,
+        "tareG": 1000,
+        "netG": 0,
+        "weightQuality": "VALID",
+        "rfid": {
+          "rawUidHex": "00A1",
+          "quality": "OBSERVED"
+        },
+        "parent": {
+          "issuer": "lab-fixture",
+          "deviceUid": "synthetic-board-01",
+          "epoch": "1",
+          "eventSeq": "9007199254740994"
+        },
+        "bucketOrdinal": 1
+      },
+      "terminalContext": {
+        "receivedAt": "2026-12-08T09:30:00.123+08:00",
+        "uploadedAt": "2026-12-08T09:30:00.123+08:00"
+      }
+    }
+  ]
+}

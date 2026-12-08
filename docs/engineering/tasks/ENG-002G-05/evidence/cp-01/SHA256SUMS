@@ -1,0 +1,15 @@
+25bf01cb0c42158c985e8d816727767bbe0d6a4726681ab92c4cf79a57b7ab9d  validate.py
+53f5a87003431db1febe5e2914a26686e5e401904914b79cf3e79c6792c1420c  requirements.txt
+14e57f62c64e6fef38b91a7571ded7fbb57a6bfbc559d544fa83bf75b87aaa7d  tool-versions.txt
+e863ecf08fdd9720b5306a1dc4ae1a914a9e71152d66d54f9ab8c5abfaed087a  validation.log
+391809d65402c9f8484d9d60ef77ce0c08110cb7e03e7f906062072bbaac23e6  exit-codes.txt
+6ae659ff3e46e2d2d4fcbe3af9db5c5f37470d3c1b84cb62a0d8eefd22eb8643  ../../contracts/cp-01/openapi.yaml
+ea1de0ba4a7d252ea2a43a91138ae5564cf595d719e2721fd4b14886e1563dca  ../../contracts/cp-01/schemas/ingest.schema.json
+126deb25e56bb278fb10b75db81d26eeae00d33d3009065142ae005679094487  ../../contracts/cp-01/examples/accepted-response.json
+faa1b6441ad2a41b0382cf28d4bdde8f0b50bb290ca81fa42be31c457eed6bf8  ../../contracts/cp-01/examples/committed-response.json
+9042394b28dab9b6ef58aed9b7b9be22d5bd468516d7170b9ef42aa0cc7d398b  ../../contracts/cp-01/examples/conflict-response.json
+50a30627b8eb585cbace8306bc5307a39249a70db7d8a84f504f179ff6a0e09b  ../../contracts/cp-01/examples/duplicate-response.json
+2c85f80217b1ac11e94079059083b67424fef38cab37eb682a4989e1e00608fe  ../../contracts/cp-01/examples/invalid-response.json
+7c571bade9ba3ca45c3b75ffa73d03b52154c549389477e2299fb424d2c5e962  ../../contracts/cp-01/examples/multi-bucket-batch.json
+cc9857024c1932da16b51f8b17c7cb238fc1c83f6376ccbf1fd502c12dc0ee7e  ../../contracts/cp-01/examples/pad-single.json
+ba9c9b63cde3b635a959f9c272432fd2251efe2a02ee209b05ab220f9884e4e8  ../../contracts/cp-01/examples/vehicle-single.json

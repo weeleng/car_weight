@@ -10,3 +10,7 @@
 | GitHub 固定回读 | 推送后用 git ls-remote 及 gh api repos/weeleng/car_weight/contents/<path>?ref=<sha>，逐项比对。 |
 
 本轮未执行 Maven、JUnit、HTTP 功能、设备或生产测试（NOT_RUN）。正式结论和生产门槛保持既有状态。
+
+## CP-01
+
+起点为已通过审核的 `d5934f1ac6a1d042f58bcb6229e29b97631d3475`。候选契约与验证文件随 CP-01 提交。[验证报告](CP-01-validation-report.md) · [原始日志](evidence/cp-01/validation.log) · [SHA-256](evidence/cp-01/SHA256SUMS)。独立 Python 验证 8 次通过，清单 15/15。历史证据及正式登记由路径白名单和最终差异核查保护。新验证仅为合成样例与候选规则。

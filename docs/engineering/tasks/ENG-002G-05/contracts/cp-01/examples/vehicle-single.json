@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1.1",
+  "requestId": "synthetic-VEHICLE_HOST",
+  "terminalId": "fixture-VEHICLE_HOST",
+  "terminalType": "VEHICLE_HOST",
+  "sentAt": "2026-12-08T09:30:00.123+08:00",
+  "events": [
+    {
+      "source": {
+        "identity": {
+          "issuer": "lab-fixture",
+          "deviceUid": "synthetic-board-01",
+          "epoch": "1",
+          "eventSeq": "9007199254740993"
+        },
+        "eventType": "WEIGHING_OPERATION",
+        "eventVersion": "fixture-1",
+        "occurredAt": "2026-12-08T09:30:00.123+08:00",
+        "timeQuality": "KNOWN"
+      },
+      "original": {
+        "encoding": "base64",
+        "bytes": "c3ludGhldGljLWRldmljZS1vcmlnaW5hbA==",
+        "sha256": "ad5d62ae2e53c248b4acce5ca1139fb82f81afa914ef8757682604d736d2a0d1"
+      },
+      "weighing": {
+        "operationId": "synthetic-op",
+        "operationType": "SINGLE",
+        "role": "STANDALONE",
+        "unit": "g",
+        "grossG": 1000,
+        "tareG": 1000,
+        "netG": 0,
+        "weightQuality": "VALID",
+        "rfid": {
+          "rawUidHex": "00A1",
+          "quality": "OBSERVED"
+        }
+      },
+      "terminalContext": {
+        "receivedAt": "2026-12-08T09:30:00.123+08:00",
+        "uploadedAt": "2026-12-08T09:30:00.123+08:00",
+        "softwareVersion": "fixture-1.1"
+      }
+    }
+  ]
+}
