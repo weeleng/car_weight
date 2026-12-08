@@ -15,3 +15,7 @@
 ## CP-03
 
 统一候选和八项差异处置建议已归档；正式差异继续开放。[静态核查](CP-03-contract-consistency-report.md)
+
+## CP-FINAL
+
+**REVIEW_PENDING**。按目标 master-jdk17 的批准基线及分支 engineering/eng-002g-06-dec-001-http-review 实查最新 HEAD 与同分支 Draft。CP-000 `da3c2988965ee62651bd3e15e24b72ed3ff6ff2b`，CP-01 `cfb12380d772131c95336049e94bbdd78a71d9c2`，CP-02 `499c6503228c36286928575ff4c79b38543fbdec`，CP-03 `cc75631087cb6b9542e929404094c6c9fcef45e7` 均已推送并从固定 SHA 回读。等待主控与负责人逐项审查，不自动进入实施。[交付](DELIVERY.md#cp-final) · [决策](CP-FINAL-owner-decision-package.md)

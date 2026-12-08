@@ -1,0 +1,1 @@
+43 paths checked before evidence index; 80 relative links/anchors; credential patterns checked; exit=0
