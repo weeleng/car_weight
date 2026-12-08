@@ -1,0 +1,6 @@
+{
+  "subject": {"id":"PAD-DEMO","type":"PAD","tenant":"TENANT-A","scope":["EVENT_SUBMIT","EVENT_BATCH_SUBMIT","EVENT_STATUS_QUERY"],"enabled":true},
+  "credential": {"kind":"terminal","valid":true,"revoked":false,"expires":180,"rotationEnd":160},
+  "binding": {"device":"SOURCE-DEMO","vehicle":"VEHICLE-DEMO","project":"PROJECT-A","tenant":"TENANT-A","start":100,"end":200,"version":7,"history":true},
+  "event": {"id":"ISSUER/SOURCE-DEMO/1/10","device":"SOURCE-DEMO","vehicle":"VEHICLE-DEMO","project":"PROJECT-A","tenant":"TENANT-A","sourceTime":120,"historical":false,"terminalTime":130}
+}

@@ -9,3 +9,9 @@
 **PAUSED**。正式目标 `93e9b988a9c566c9ac76aa07a8e73cd9b19e1283`，开工及父提交 `d5934f1ac6a1d042f58bcb6229e29b97631d3475`。恢复从任务分支 `engineering/eng-002g-05-http-ingest` 的 CP-01 提交开始，先核对实际远端、祖先及工作区。
 
 [最终交付](DELIVERY.md#cp-01-最终交付) · [授权](TASK.md) · [正式约束](constraint-matrix.md) · [待审批](CP-01-review-issues.md) · [证据](EVIDENCE.md#cp-01)。CP-02 仅在独立审核和负责人明确批准后启动，候选主题为 HTTPS、终端身份、认证归属、租户、撤销与审计。正式阻断和历史证据状态继续有效。
+
+## CP-02
+
+**PAUSED**。正式目标 `93e9b988a9c566c9ac76aa07a8e73cd9b19e1283`，CP-01 起点 `d3a76a36c2d2e495758db6380a45ad6c51cfe604`。恢复时读取 `engineering/eng-002g-05-http-ingest` 实际远端 HEAD，验祖先和证据。CP-03 候选研究主题是源身份、请求关联、跨终端幂等、历史重放和并发冲突，需独立批准。
+
+[交付](DELIVERY.md#cp-02-最终交付) · [证据](EVIDENCE.md#cp-02) · [决策](CP-02-review-issues.md)

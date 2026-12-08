@@ -1,0 +1,15 @@
+test_authorized_history_and_replacement (__main__.CandidateTest.test_authorized_history_and_replacement) ... ok
+test_binding_rotation_and_revocation_boundaries (__main__.CandidateTest.test_binding_rotation_and_revocation_boundaries) ... ok
+test_credentials_and_identity_rejections (__main__.CandidateTest.test_credentials_and_identity_rejections) ... ok
+test_minimal_error_and_audit (__main__.CandidateTest.test_minimal_error_and_audit) ... ok
+test_openapi_and_example_schemas (__main__.CandidateTest.test_openapi_and_example_schemas) ... ok
+test_outage_staleness_and_context_reevaluation (__main__.CandidateTest.test_outage_staleness_and_context_reevaluation) ... ok
+test_pad_host_and_temporary_takeover (__main__.CandidateTest.test_pad_host_and_temporary_takeover) ... ok
+test_query_and_batch (__main__.CandidateTest.test_query_and_batch) ... ok
+test_scope_and_history_rejections (__main__.CandidateTest.test_scope_and_history_rejections) ... ok
+test_transfer_does_not_change_original_identity (__main__.CandidateTest.test_transfer_does_not_change_original_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.068s
+
+OK

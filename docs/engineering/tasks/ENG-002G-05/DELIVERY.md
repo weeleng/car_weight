@@ -108,3 +108,114 @@ C-01～06 和 BLOCK-001～007 仍适用，DEC-001～004 保持 PENDING。供应�
 ### Q 恢复
 
 **PAUSED**。等待主控独立审核以及负责人单独批准 CP-02。恢复时首先核查目标及任务分支，然后研究终端认证、绑定、租户、撤销、审计候选。[恢复入口](CHECKPOINT.md#cp-01)
+
+## CP-02 最终交付
+
+### A 远端基线及授权
+
+目标 master-jdk17 实际为 `93e9b988a9c566c9ac76aa07a8e73cd9b19e1283`；任务起点 `d3a76a36c2d2e495758db6380a45ad6c51cfe604` 与远端一致，直接继承 CP-000，工作区及暂存区干净，无关联 PR。完整原文追加于 [TASK](TASK.md)。
+
+### B CP-01 审核接受
+
+负责人接受候选交付、18 项工程验收和 8 项测试。CP-01 原始证据 15/15 复算匹配，原件保持。
+
+### C 范围
+
+仅 PAD 和车载上位机 HTTP 认证、授权及独立验证，设备黑盒外部依赖继续保留。
+
+### D 基础调查
+
+RuoYi 用户 OAuth2 与 Redis、业务租户和 IoT 设备认证可参考；终端及历史授权是独立能力。[固定源码调查](CP-02-auth-inventory.md)
+
+### E 信任主体
+
+明确终端、人员、源设备、车辆、租户、项目及服务边界。[信任模型](CP-02-identity-and-trust-model.md)
+
+### F 选型
+
+短期 Bearer 优先候选，请求签名和 mTLS 保留为备选。[认证比较](CP-02-auth-options.md)
+
+### G 生命周期
+
+候选过渡、有效期、撤销和缓存失效，状态不确定时失败关闭。[凭据](CP-02-credential-lifecycle.md)
+
+### H 绑定
+
+按权威资产及租户项目关系建立时态多方绑定。[绑定](CP-02-binding-and-history.md)
+
+### I 历史与租户
+
+当前认证叠加历史授权，跨租户默认隔离，批次混用先拒绝。[授权矩阵](CP-02-authorization-matrix.md)
+
+### J 可信上下文
+
+服务主体、上下文绑定和消费前复核；T1 提交栅栏留后续。[服务交接](CP-02-gateway-ingest-trust.md)
+
+### K 候选 API
+
+独立 token 接口、申请响应、绑定及上下文 Schema。[OpenAPI 与样例](contracts/cp-02/README.md)
+
+### L 威胁、审计与错误
+
+最小披露及脱敏，20 项威胁。[威胁](CP-02-threat-model.md) · [审计](CP-02-audit-contract.md) · [外部错误](CP-02-auth-api-contract.md)
+
+### M CP-01 追踪
+
+R-01～06 与 U64 字典/Schema 一致性逐项登记。[审查追踪](CP-02-review-traceability.md)
+
+### N 独立验证
+
+10 PASS、0 FAIL、0 ERROR、0 SKIPPED，13/13 SHA-256 匹配。[验证报告](CP-02-validation-report.md)
+
+### O 约束及外部依赖
+
+正式约束和生产闸门继续适用，供应商真实性、真实 T1 及并发去重未验。[影响矩阵](CP-02-constraint-impact-matrix.md)
+
+### P 工程验收矩阵
+
+| 编号 | 验收 | 结果 | 证据 | 方法 | 等级及范围限制 |
+|---|---|---|---|---|---|
+| AC-G05-02-01 | 远端基线及授权 | PASS | [证据](TASK.md) | Git 与授权核对 | CP-02 工程；工程基线 |
+| AC-G05-02-02 | CP-01 审核保护 | PASS | [证据](EVIDENCE.md#cp-02) | 追加保护和历史 SHA 复算 | CP-02 工程；未重测历史 |
+| AC-G05-02-03 | 范围 | PASS | [证据](CP-02-identity-and-trust-model.md) | 范围比对 | CP-02 工程；硬件外依赖 |
+| AC-G05-02-04 | 基础调查 | PASS | [证据](CP-02-auth-inventory.md) | 固定源码检查 | CP-02 工程；部署未验 |
+| AC-G05-02-05 | 身份模型 | PASS | [证据](CP-02-identity-and-trust-model.md) | 主体和四图检查 | CP-02 工程；信任设计候选 |
+| AC-G05-02-06 | 认证比较 | PASS | [证据](CP-02-auth-options.md) | 三案逐维比较 | CP-02 工程；生产选型待批 |
+| AC-G05-02-07 | 生命周期 | PASS | [证据](CP-02-credential-lifecycle.md) | 状态及流程检查 | CP-02 工程；注册运行未验 |
+| AC-G05-02-08 | 轮换撤销 | PASS | [证据](CP-02-validation-report.md) | 模拟边界 | CP-02 工程；权威传播未验 |
+| AC-G05-02-09 | 时态绑定 | PASS | [证据](CP-02-binding-and-history.md) | 关系、基数、状态核对 | CP-02 工程；数据库未验 |
+| AC-G05-02-10 | 历史补传 | PASS | [证据](CP-02-binding-and-history.md) | 历史与当前权限检查 | CP-02 工程；供应商证据待交 |
+| AC-G05-02-11 | 租户授权 | PASS | [证据](CP-02-authorization-matrix.md) | 动作与主体检查 | CP-02 工程；真实租户未验 |
+| AC-G05-02-12 | 跨租户风险 | PASS | [证据](CP-02-review-issues.md) | 范围和审批对照 | CP-02 工程；正式归属待定 |
+| AC-G05-02-13 | 可信上下文 | PASS | [证据](CP-02-gateway-ingest-trust.md) | 交接设计及模拟复核 | CP-02 工程；未验真实互认/T1 |
+| AC-G05-02-14 | 机器契约 | PASS | [证据](contracts/cp-02/README.md) | OpenAPI 与 Schema 离线验证 | CP-02 工程；HTTP 服务未运行 |
+| AC-G05-02-15 | 错误披露 | PASS | [证据](CP-02-auth-api-contract.md) | 候选映射及离线测试 | CP-02 工程；实际侧信道未验 |
+| AC-G05-02-16 | 威胁审计 | PASS | [证据](CP-02-threat-model.md) | 20 项威胁审查 | CP-02 工程；日志链路未验 |
+| AC-G05-02-17 | 审查追踪 | PASS | [证据](CP-02-review-traceability.md) | 逐项对照授权 | CP-02 工程；未关闭跨阶段问题 |
+| AC-G05-02-18 | 正向验证 | PASS | [证据](CP-02-validation-report.md) | unittest | CP-02 工程；合成规则 |
+| AC-G05-02-19 | 负向验证 | PASS | [证据](CP-02-validation-report.md) | unittest | CP-02 工程；合成规则 |
+| AC-G05-02-20 | 边界验证 | PASS | [证据](CP-02-validation-report.md) | unittest | CP-02 工程；状态顺序模拟 |
+| AC-G05-02-21 | 约束与阻断 | PASS | [证据](CP-02-constraint-impact-matrix.md) | 正式来源与 ACR 影响核对 | CP-02 工程；阻断保持 |
+| AC-G05-02-22 | 审批清单 | PASS | [证据](CP-02-review-issues.md) | AUTH-D01～12 逐项录入 | CP-02 工程；待负责人决定 |
+| AC-G05-02-23 | 变更与哈希 | PASS | [证据](CP-02-validation-report.md) | 白名单、校验清单、历史保护 | CP-02 工程；授权文件范围 |
+| AC-G05-02-24 | 远端与恢复 | PASS | [证据](#s-github-固定回读) | GitHub 固定 SHA 字节与哈希 | CP-02 工程；以随交付回读实际结果为准 |
+
+### Q 负责人待审批
+
+[AUTH-D01～12](CP-02-review-issues.md) 均 PENDING。
+
+### R 变更及证据保护
+
+候选、独立验证及任务记录和两份工程指针。正式技术登记、生产代码及历史证据未变。
+
+### S GitHub 固定回读
+
+提交后以任务分支远端 HEAD、GitHub Contents API、Git Blob 与 SHA-256 比较为准。具体远端 SHA 与实际结果随交付回报，避免自引用提交。
+
+### T 风险与后续
+
+真实宿主、供应商、服务间安全、缓存、并发、历史证据可信、事务与提交栅栏均待验。后续候选为稳定源事件身份、请求关联、跨终端幂等、历史重放和并发冲突。
+
+### U 恢复及暂停
+
+**PAUSED**，等待主控审核及 CP-03 单独批准。[恢复入口](CHECKPOINT.md#cp-02)

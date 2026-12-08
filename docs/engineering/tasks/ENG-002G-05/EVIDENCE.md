@@ -14,3 +14,7 @@
 ## CP-01
 
 起点为已通过审核的 `d5934f1ac6a1d042f58bcb6229e29b97631d3475`。候选契约与验证文件随 CP-01 提交。[验证报告](CP-01-validation-report.md) · [原始日志](evidence/cp-01/validation.log) · [SHA-256](evidence/cp-01/SHA256SUMS)。独立 Python 验证 8 次通过，清单 15/15。历史证据及正式登记由路径白名单和最终差异核查保护。新验证仅为合成样例与候选规则。
+
+## CP-02
+
+候选契约与独立验证以 CP-01 固定树为起点。授权前检查 CP-01 历史清单 15/15；CP-02 本地清单 13/13，10 项 Python unittest PASS。未执行真实 HTTP、真实密码学、平台集成、数据库、分布式和终端/设备验收。[范围和命令](CP-02-validation-report.md) · [原始证据](evidence/cp-02/validation.log) · [校验清单](evidence/cp-02/SHA256SUMS)

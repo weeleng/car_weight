@@ -1,0 +1,13 @@
+513eaf97605c60415d7b81606f0e946b0d94aec8b0b5087bb71f656e095ec01f  validate.py
+cf64c0ee04dbaeb0cf5e314a3e8e1475d0621b2e75c878a4d286f5d54a1c66a1  fixtures.json
+53f5a87003431db1febe5e2914a26686e5e401904914b79cf3e79c6792c1420c  requirements.txt
+950ad9fd7f01740e4237391330107f6f8092baa3e1d46bf7214d69fc2336f7be  validation.log
+851c9676f967cfd7d2821157858a966c8e8bc73edd3fc9a180071a2dc8ceba9a  execution.txt
+134324e6928985435ccf4de57311bfe8d2719d47a6583e8459299bed57098914  tool-versions.txt
+5c98f9a8bd418180e30fa2cdfd68a499965d35811a158b6032a07f171dbf8590  ../../contracts/cp-02/auth.schema.json
+c8d707d9ddfbd15c39b085d0e507d1ec4e2e27745ac7addfafff5419206695f0  ../../contracts/cp-02/openapi.yaml
+0c0cee86511eea3c608d7ea9e4d9a9a6b6b695cbd72fa8f371ab6cc894528e2d  ../../contracts/cp-02/examples/binding.json
+b948425db67fae835782a6c745435df9a735d71fa523ada01a5f8d8953a4fb51  ../../contracts/cp-02/examples/expired.json
+b948425db67fae835782a6c745435df9a735d71fa523ada01a5f8d8953a4fb51  ../../contracts/cp-02/examples/revoked.json
+d3c8e1507fc4f8f1830aef628090bf7d35d249b5756026990d59d9ce5b98f383  ../../contracts/cp-02/examples/token-request.json
+875327f5ab6ebba862c3ca668053ed0fdcb63a66bc57b87d8e0f9014b99e8865  ../../contracts/cp-02/examples/token-response.json

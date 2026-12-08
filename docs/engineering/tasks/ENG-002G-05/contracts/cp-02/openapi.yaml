@@ -1,0 +1,81 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "CANDIDATE Terminal Auth",
+    "version": "0.2.0"
+  },
+  "servers": [
+    {
+      "url": "https://auth.example.invalid"
+    }
+  ],
+  "paths": {
+    "/terminal-auth/v1/token": {
+      "post": {
+        "operationId": "requestTerminalToken",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./auth.schema.json#/$defs/TokenRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Candidate short-lived token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./auth.schema.json#/$defs/TokenResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./auth.schema.json#/$defs/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authorization denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./auth.schema.json#/$defs/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./auth.schema.json#/$defs/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Authorization unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./auth.schema.json#/$defs/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
