@@ -20,3 +20,9 @@ DEC-001～004、AUTH-D01～12、IDEM-D01～14、TX-D01～18 PENDING，BLOCK-001�
 ## 已核实交接
 
 任务为 **REVIEW_PENDING**。内容提交和实际 Draft PR #29 见[远端交接](CP-FINAL-remote-delivery.md)。
+
+## CP-FINAL-A 双会话交接
+
+**REVIEW_PENDING**。主控接受原 CP-FINAL 受限工程材料，记录见[主控审核](CP-FINAL-A-controller-review.md)。FINAL-REVIEW-R01 的补充材料状态为 REMEDIATED_PENDING_REVIEW。[修复](CP-FINAL-A-review-closure.md) · [ChatGPT 新会话](chatgpt-new-session-prompt.md) · [Codex 新会话](codex-new-session-prompt.md) · [上下文预警与暂停](CP-FINAL-A-context-continuity.md)
+
+Draft PR #29 待主控复核、真实新会话演练及负责人另行决定合并。新会话实际核对 PR HEAD 与固定祖先；继续保留原证据复算及合并后核查。

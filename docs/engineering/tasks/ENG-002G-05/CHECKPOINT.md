@@ -35,3 +35,7 @@ CP-05 受限工程交付由负责人接受，CP-FINAL 内容已归档。内容�
 ### CP-FINAL 远端交接
 
 **REVIEW_PENDING**。36 项工程验收 PASS。[实际回读与 Draft PR](CP-FINAL-remote-delivery.md) · [独立恢复](chatgpt-recovery-handoff.md)。
+
+## CP-FINAL-A
+
+**REVIEW_PENDING**。FINAL-REVIEW-R01 已补充双会话模板及任务级预警，等待主控复核。起点和父提交为 `e017b546f852d096a7ad3cb9bbab2e74921a9d1e`，当前恢复取实际 PR #29 HEAD。[补充验收](CP-FINAL-A-acceptance.md) · [主控审核](CP-FINAL-A-controller-review.md) · [独立入口](chatgpt-recovery-handoff.md) · [证据](evidence/cp-final-a/execution.md)
