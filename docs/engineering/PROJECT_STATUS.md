@@ -5,10 +5,10 @@
 | 项目 | 最近一次核实的记录 |
 | --- | --- |
 | 仓库与开发目标 | `weeleng/car_weight` · `master-jdk17` |
-| 已核实基线 | `93e9b988a9c566c9ac76aa07a8e73cd9b19e1283`，2026-12-08 Asia/Shanghai，经实查远端及 PR #28 复核。[核查](tasks/ENG-002G-05/EVIDENCE.md) |
+| 已核实基线 | `0a951a00a2541432fba01a3edeb1d4cdfb5ef252`，2026-12-08 Asia/Shanghai，PR #29 合并后复核。[核查](tasks/ENG-002G-05A/EVIDENCE.md) |
 | 最近合并 | ENG-002G-04 治理归档 / [PR #28](https://github.com/weeleng/car_weight/pull/28)，已合并。[CI #14](https://github.com/weeleng/car_weight/actions/runs/47309434050) 默认 Reactor 跳测构建成功。 |
-| 当前任务 | ENG-GOV-001、ENG-GOV-001A、ENG-002G-03、ENG-002G-03A 已 CLOSED；ENG-002G-04 经 [APR-GOV-004](approvals/APR-GOV-004.md) 批准 CANCELLED（SCOPE_SUPERSEDED），归档已进入目标树。ENG-002G-05 CP-FINAL-A 为 REVIEW_PENDING。[检查点](tasks/ENG-002G-05/CHECKPOINT.md) |
-| 下一阶段 | 等待主控独立审核 ENG-002G-05 Draft PR #29 及负责人决定。[候选计划](tasks/ENG-002G-05/dependencies-and-plan.md) |
+| 当前任务 | ENG-GOV-001、ENG-GOV-001A、ENG-002G-03、ENG-002G-03A 已 CLOSED；ENG-002G-04 经 [APR-GOV-004](approvals/APR-GOV-004.md) 批准 CANCELLED（SCOPE_SUPERSEDED），归档已进入目标树。ENG-002G-05 经 APR-GOV-005 批准 CLOSED，关闭落盘待治理 PR 合入；ENG-002G-05A 为 REVIEW_PENDING。[检查点](tasks/ENG-002G-05A/CHECKPOINT.md) |
+| 下一阶段 | 等待主控审核 ENG-002G-05A Draft PR，DEC-001 专项审批等待负责人授权。[交接](tasks/ENG-002G-05A/DEC-001-approval-handoff.md) |
 | 已确认约束与审批 | C-01～06 提供工程约束。正式批准来源按架构及决策索引核验。[架构](../architecture/README.md) · [ACR 状态](../architecture/acr/README.md) |
 | 待批决策 | ADR 草案、待补批准原文及开放 DEC。[ADR 索引](../architecture/adr/README.md) · [开放决策](../architecture/reviews/open-decision-register.md) |
 | 生产阻断 | BLOCK-001～007 按正式门槛分别核查适用与关闭条件。[生产门槛](../architecture/reviews/production-gate-approval-matrix.md) |
