@@ -7,3 +7,7 @@
 ## CP-01
 
 固定登记及历史候选材料盘点完成。[正式来源](CP-01-decision-source-matrix.md) · [证据适用性](CP-01-evidence-applicability.md)
+
+## CP-02
+
+12 项具体推荐、替代与审批条件已列。[评审](CP-02-http-decision-review.md) · [依赖](CP-02-decision-dependency-matrix.md)
