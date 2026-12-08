@@ -1,0 +1,38 @@
+{"conclusion":"success","head_sha":"90e4848e6a7c306d1edf04a98cfdec14a7c57355","id":48068940253,"name":"Java CI with Maven","run_number":16,"status":"completed"}
+build	Build with Maven	2026-12-08T13:20:04.1256990Z [36;1mmvn -B -ntp -C package --file pom.xml -Dmaven.test.skip=true[0m
+build	Build with Maven	2026-12-08T13:20:09.4410206Z [INFO] Tests are skipped.
+build	Build with Maven	2026-12-08T13:20:10.5203718Z [INFO] Tests are skipped.
+build	Build with Maven	2026-12-08T13:20:11.1105985Z [INFO] Tests are skipped.
+build	Build with Maven	2026-12-08T13:20:12.1703929Z [INFO] Tests are skipped.
+build	Build with Maven	2026-12-08T13:20:12.6190653Z [INFO] Tests are skipped.
+build	Build with Maven	2026-12-08T13:20:12.9399884Z [INFO] Tests are skipped.
+build	Build with Maven	2026-12-08T13:20:13.5682746Z [INFO] Tests are skipped.
+build	Build with Maven	2026-12-08T13:20:13.8965049Z [INFO] Tests are skipped.
+build	Build with Maven	2026-12-08T13:20:14.1873901Z [INFO] Tests are skipped.
+build	Build with Maven	2026-12-08T13:20:14.6601694Z [INFO] Tests are skipped.
+build	Build with Maven	2026-12-08T13:20:15.4858575Z [INFO] Tests are skipped.
+build	Build with Maven	2026-12-08T13:20:15.8223261Z [INFO] Tests are skipped.
+build	Build with Maven	2026-12-08T13:20:16.2569349Z [INFO] Tests are skipped.
+build	Build with Maven	2026-12-08T13:20:16.5875484Z [INFO] Tests are skipped.
+build	Build with Maven	2026-12-08T13:20:17.2553703Z [INFO] Tests are skipped.
+build	Build with Maven	2026-12-08T13:20:17.7555579Z [INFO] Tests are skipped.
+build	Build with Maven	2026-12-08T13:20:20.9336844Z [INFO] Tests are skipped.
+build	Build with Maven	2026-12-08T13:20:25.1838899Z [INFO] Tests are skipped.
+build	Build with Maven	2026-12-08T13:20:25.6278159Z [INFO] Tests are skipped.
+build	Build with Maven	2026-12-08T13:20:26.1303198Z [INFO] Tests are skipped.
+build	Build with Maven	2026-12-08T13:20:26.2093689Z [INFO] Tests are skipped.
+build	Build with Maven	2026-12-08T13:20:26.2516062Z [INFO] Tests are skipped.
+build	Build with Maven	2026-12-08T13:20:26.3274777Z [INFO] Tests are skipped.
+build	Build with Maven	2026-12-08T13:20:26.3817137Z [INFO] Tests are skipped.
+build	Build with Maven	2026-12-08T13:20:26.4720410Z [INFO] Tests are skipped.
+build	Build with Maven	2026-12-08T13:20:26.5137583Z [INFO] Tests are skipped.
+build	Build with Maven	2026-12-08T13:20:26.5865419Z [INFO] Tests are skipped.
+build	Build with Maven	2026-12-08T13:20:26.6241312Z [INFO] Tests are skipped.
+build	Build with Maven	2026-12-08T13:20:26.6948054Z [INFO] Tests are skipped.
+build	Build with Maven	2026-12-08T13:20:26.7303882Z [INFO] Tests are skipped.
+build	Build with Maven	2026-12-08T13:20:26.7673849Z [INFO] Tests are skipped.
+build	Build with Maven	2026-12-08T13:20:26.8604094Z [INFO] Tests are skipped.
+build	Build with Maven	2026-12-08T13:20:26.9803548Z [INFO] Tests are skipped.
+build	Build with Maven	2026-12-08T13:20:27.0142454Z [INFO] Tests are skipped.
+build	Build with Maven	2026-12-08T13:20:27.0180944Z [INFO] BUILD SUCCESS
+build	Build with Maven	﻿2026-12-08T13:20:04.1256575Z ##[group]Run mvn -B -ntp -C package --file pom.xml -Dmaven.test.skip=true

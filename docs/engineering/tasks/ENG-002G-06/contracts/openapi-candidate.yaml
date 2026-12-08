@@ -1,0 +1,254 @@
+openapi: 3.1.0
+info:
+  title: CANDIDATE / REVIEW_PENDING / NOT_FROZEN — Terminal HTTP
+  version: 0.2.0
+  description: CANDIDATE / REVIEW_PENDING / NOT_FROZEN; HTTP candidate only.
+servers:
+- url: https://ingest.example.invalid
+security:
+- terminalBearer: []
+paths:
+  /terminal-ingest/v1/events:
+    post:
+      operationId: submitEvent
+      summary: CANDIDATE 单事件结果
+      x-candidate-max-body-bytes: 262144
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ./schemas/ingest.schema.json#/$defs/SingleRequest
+      responses:
+        '200':
+          description: 单事件结果
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/ingest.schema.json#/$defs/SingleResponse
+        '202':
+          description: 已受理，提交尚未确认
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/ingest.schema.json#/$defs/SingleResponse
+        '400':
+          description: 请求格式非法
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/ingest.schema.json#/$defs/Error
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/ingest.schema.json#/$defs/Error
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/ingest.schema.json#/$defs/Error
+        '422':
+          description: 不支持版本或语义非法
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/ingest.schema.json#/$defs/Error
+        '429':
+          description: 限流
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/ingest.schema.json#/$defs/Error
+        '503':
+          description: 暂时不可用或结果未知
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/ingest.schema.json#/$defs/Error
+        '413':
+          description: 候选请求过大
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/ingest.schema.json#/$defs/Error
+        '415':
+          description: 不支持的介质
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/ingest.schema.json#/$defs/Error
+        '409':
+          description: 相同身份不同原件
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/ingest.schema.json#/$defs/SingleResponse
+  /terminal-ingest/v1/event-batches:
+    post:
+      operationId: submitBatch
+      summary: CANDIDATE 批次已判定，按条查结果
+      x-candidate-max-body-bytes: 262144
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ./schemas/ingest.schema.json#/$defs/BatchRequest
+      responses:
+        '200':
+          description: 批次已判定，按条查结果
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/ingest.schema.json#/$defs/BatchResponse
+        '202':
+          description: 已受理，提交尚未确认
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/ingest.schema.json#/$defs/BatchResponse
+        '400':
+          description: 请求格式非法
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/ingest.schema.json#/$defs/Error
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/ingest.schema.json#/$defs/Error
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/ingest.schema.json#/$defs/Error
+        '422':
+          description: 不支持版本或语义非法
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/ingest.schema.json#/$defs/Error
+        '429':
+          description: 限流
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/ingest.schema.json#/$defs/Error
+        '503':
+          description: 暂时不可用或结果未知
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/ingest.schema.json#/$defs/Error
+        '413':
+          description: 候选请求过大
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/ingest.schema.json#/$defs/Error
+        '415':
+          description: 不支持的介质
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/ingest.schema.json#/$defs/Error
+  /terminal-ingest/v1/event-status:
+    get:
+      operationId: queryEvent
+      summary: CANDIDATE 按原身份查权威状态
+      parameters:
+      - name: issuer
+        in: query
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 64
+          pattern: ^[A-Za-z0-9._:-]+$
+          description: 发行域或发行主体
+      - name: deviceUid
+        in: query
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 64
+          pattern: ^[A-Za-z0-9._:-]+$
+          description: 源设备稳定标识
+      - name: epoch
+        in: query
+        required: true
+        schema:
+          type: string
+          pattern: ^(0|[1-9][0-9]{0,19})$
+          maxLength: 20
+          description: 源世代（十进制字符串）
+      - name: eventSeq
+        in: query
+        required: true
+        schema:
+          type: string
+          pattern: ^(0|[1-9][0-9]{0,19})$
+          maxLength: 20
+          description: 源事件序号（十进制字符串）
+      responses:
+        '200':
+          description: 返回已登记/已提交结果
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/ingest.schema.json#/$defs/SingleResponse
+        '404':
+          description: 无可披露记录
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/ingest.schema.json#/$defs/Error
+        '400':
+          description: 请求格式非法
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/ingest.schema.json#/$defs/Error
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/ingest.schema.json#/$defs/Error
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/ingest.schema.json#/$defs/Error
+        '422':
+          description: 不支持版本或语义非法
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/ingest.schema.json#/$defs/Error
+        '429':
+          description: 限流
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/ingest.schema.json#/$defs/Error
+        '503':
+          description: 暂时不可用或结果未知
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/ingest.schema.json#/$defs/Error
+components:
+  securitySchemes:
+    terminalBearer:
+      type: http
+      scheme: bearer
+      description: 候选占位，凭据与认证流程待 CP-02

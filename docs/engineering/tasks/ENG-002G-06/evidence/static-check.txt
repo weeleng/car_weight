@@ -1,0 +1,13 @@
+OpenAPI 3.1, external references and Draft 2020-12 meta-schema valid
+valid pad-single SingleRequest
+valid vehicle-single SingleRequest
+valid multi-bucket-batch BatchRequest
+valid accepted-response SingleResponse
+valid committed-response SingleResponse
+valid conflict-response SingleResponse
+valid duplicate-response SingleResponse
+valid invalid-response Error
+valid batch-response BatchResponse
+U64 syntax/representation boundaries checked; no issuance claim
+checked batch correspondence, 4 negative cases and 12 HTTP response codes
+exit=0
