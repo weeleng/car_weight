@@ -1,0 +1,22 @@
+{
+  "requestId": "synthetic-PAD",
+  "results": [
+    {
+      "identity": {
+        "issuer": "lab-fixture",
+        "deviceUid": "synthetic-board-01",
+        "epoch": "1",
+        "eventSeq": "9007199254740993"
+      },
+      "code": "COMMITTED",
+      "platform": {
+        "receivedAt": "2026-12-08T09:30:00.123+08:00",
+        "submissionState": "COMMITTED",
+        "processingState": "NOT_STARTED",
+        "auditId": "synthetic-audit",
+        "committedAt": "2026-12-08T09:30:00.123+08:00",
+        "recordId": "synthetic-record"
+      }
+    }
+  ]
+}

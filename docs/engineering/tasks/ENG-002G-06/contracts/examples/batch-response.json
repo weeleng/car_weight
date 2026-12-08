@@ -1,0 +1,25 @@
+{
+  "requestId": "synthetic-PAD",
+  "results": [
+    {
+      "identity": {
+        "issuer": "lab-fixture",
+        "deviceUid": "synthetic-board-01",
+        "epoch": "1",
+        "eventSeq": "9007199254740994"
+      },
+      "index": 0,
+      "code": "CONFLICT"
+    },
+    {
+      "identity": {
+        "issuer": "lab-fixture",
+        "deviceUid": "synthetic-board-01",
+        "epoch": "1",
+        "eventSeq": "9007199254740995"
+      },
+      "index": 1,
+      "code": "PENDING"
+    }
+  ]
+}

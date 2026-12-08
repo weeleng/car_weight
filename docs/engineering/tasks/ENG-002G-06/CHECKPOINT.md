@@ -11,3 +11,7 @@
 ## CP-02
 
 12 项具体推荐、替代与审批条件已列。[评审](CP-02-http-decision-review.md) · [依赖](CP-02-decision-dependency-matrix.md)
+
+## CP-03
+
+统一候选和八项差异处置建议已归档；正式差异继续开放。[静态核查](CP-03-contract-consistency-report.md)

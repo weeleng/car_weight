@@ -1,0 +1,1057 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CANDIDATE / REVIEW_PENDING / NOT_FROZEN — HTTP ingest",
+  "$defs": {
+    "Identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "issuer",
+        "deviceUid",
+        "epoch",
+        "eventSeq"
+      ],
+      "properties": {
+        "issuer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9._:-]+$",
+          "description": "发行域或发行主体"
+        },
+        "deviceUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9._:-]+$",
+          "description": "源设备稳定标识"
+        },
+        "epoch": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "maxLength": 20,
+          "description": "源世代（十进制字符串）"
+        },
+        "eventSeq": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "maxLength": 20,
+          "description": "源事件序号（十进制字符串）"
+        }
+      }
+    },
+    "Source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "identity",
+        "eventType",
+        "eventVersion",
+        "occurredAt",
+        "timeQuality"
+      ],
+      "properties": {
+        "identity": {
+          "$ref": "#/$defs/Identity",
+          "description": "稳定源身份"
+        },
+        "eventType": {
+          "type": "string",
+          "enum": [
+            "WEIGHING_OPERATION"
+          ],
+          "description": "源业务类型"
+        },
+        "eventVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[A-Za-z0-9._-]+$",
+          "description": "供应商原件版本"
+        },
+        "occurredAt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,3})?(Z|[+-][0-9]{2}:[0-9]{2})$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "原计量时间，未知为 null"
+        },
+        "timeQuality": {
+          "type": "string",
+          "enum": [
+            "KNOWN",
+            "SUSPECT",
+            "UNKNOWN"
+          ],
+          "description": "源时钟质量"
+        }
+      }
+    },
+    "Original": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "encoding",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "encoding": {
+          "const": "base64",
+          "description": "原件表示"
+        },
+        "bytes": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 10924,
+          "contentEncoding": "base64",
+          "description": "原始字节的 RFC 4648 Base64"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "解码原字节的 SHA-256 小写十六进制"
+        }
+      }
+    },
+    "Rfid": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rawUidHex",
+        "quality"
+      ],
+      "properties": {
+        "rawUidHex": {
+          "type": "string",
+          "pattern": "^(?:[0-9A-Fa-f]{2}){1,32}$",
+          "description": "原始 UID 的无分隔十六进制表示，保留原序"
+        },
+        "quality": {
+          "type": "string",
+          "enum": [
+            "OBSERVED",
+            "AMBIGUOUS"
+          ],
+          "description": "识别质量"
+        }
+      }
+    },
+    "Weighing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operationId",
+        "operationType",
+        "role",
+        "unit",
+        "grossG",
+        "tareG",
+        "netG",
+        "weightQuality",
+        "rfid"
+      ],
+      "properties": {
+        "operationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9._:-]+$",
+          "description": "作业标识"
+        },
+        "operationType": {
+          "type": "string",
+          "enum": [
+            "SINGLE",
+            "MULTI_BUCKET"
+          ],
+          "description": "源作业类型候选"
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "STANDALONE",
+            "PARENT",
+            "CHILD"
+          ],
+          "description": "父子角色"
+        },
+        "parent": {
+          "$ref": "#/$defs/Identity",
+          "description": "关联父源事件 ID"
+        },
+        "bucketOrdinal": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32,
+          "description": "子桶序号"
+        },
+        "unit": {
+          "const": "g",
+          "description": "原始重量单位"
+        },
+        "grossG": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": -2147483648,
+              "maximum": 2147483647
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "毛重克"
+        },
+        "tareG": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": -2147483648,
+              "maximum": 2147483647
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "皮重克"
+        },
+        "netG": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": -2147483648,
+              "maximum": 2147483647
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "净重克"
+        },
+        "weightQuality": {
+          "type": "string",
+          "enum": [
+            "VALID",
+            "MISSING",
+            "INVALID",
+            "OUT_OF_RANGE",
+            "UNKNOWN"
+          ],
+          "description": "重量质量"
+        },
+        "rfid": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Rfid"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "观察到的桶识别数据，null 代表无来源值"
+        },
+        "anomaly": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "NEGATIVE_READING",
+            "UNSPECIFIED"
+          ],
+          "description": "候选源异常标记"
+        }
+      }
+    },
+    "TerminalContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "receivedAt",
+        "uploadedAt"
+      ],
+      "properties": {
+        "operatorRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9._:-]+$",
+          "description": "操作人引用提示"
+        },
+        "vehicleRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9._:-]+$",
+          "description": "车辆绑定提示"
+        },
+        "projectRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9._:-]+$",
+          "description": "项目归属提示"
+        },
+        "gps": {
+          "$ref": "#/$defs/Position",
+          "description": "定位附录"
+        },
+        "receivedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,3})?(Z|[+-][0-9]{2}:[0-9]{2})$",
+          "description": "终端接收时刻"
+        },
+        "uploadedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,3})?(Z|[+-][0-9]{2}:[0-9]{2})$",
+          "description": "终端上传时刻"
+        },
+        "softwareVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[A-Za-z0-9._-]+$",
+          "description": "终端软件版本"
+        }
+      }
+    },
+    "Position": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lat",
+        "lon",
+        "crs",
+        "at",
+        "quality"
+      ],
+      "properties": {
+        "lat": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90,
+          "description": "纬度"
+        },
+        "lon": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180,
+          "description": "经度"
+        },
+        "crs": {
+          "type": "string",
+          "enum": [
+            "WGS84",
+            "GCJ02",
+            "UNKNOWN"
+          ],
+          "description": "坐标系提示，语义待审"
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,3})?(Z|[+-][0-9]{2}:[0-9]{2})$",
+          "description": "定位时刻"
+        },
+        "quality": {
+          "type": "string",
+          "enum": [
+            "FIX",
+            "ESTIMATED",
+            "UNKNOWN"
+          ],
+          "description": "定位质量"
+        }
+      }
+    },
+    "Event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "original",
+        "weighing",
+        "terminalContext"
+      ],
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/Source",
+          "description": "源声明及身份"
+        },
+        "original": {
+          "$ref": "#/$defs/Original",
+          "description": "原始字节及摘要"
+        },
+        "weighing": {
+          "$ref": "#/$defs/Weighing",
+          "description": "独立业务投影，提交前比对源"
+        },
+        "terminalContext": {
+          "$ref": "#/$defs/TerminalContext",
+          "description": "终端独立附录"
+        }
+      }
+    },
+    "PlatformState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "receivedAt",
+        "submissionState",
+        "processingState",
+        "auditId"
+      ],
+      "properties": {
+        "receivedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,3})?(Z|[+-][0-9]{2}:[0-9]{2})$",
+          "description": "平台接收时刻"
+        },
+        "committedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,3})?(Z|[+-][0-9]{2}:[0-9]{2})$",
+          "description": "平台权威提交时刻"
+        },
+        "recordId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9._:-]+$",
+          "description": "平台内部记录标识"
+        },
+        "submissionState": {
+          "type": "string",
+          "enum": [
+            "ACCEPTED",
+            "PENDING",
+            "COMMITTED",
+            "UNKNOWN"
+          ],
+          "description": "权威提交状态表示"
+        },
+        "processingState": {
+          "type": "string",
+          "enum": [
+            "NOT_STARTED",
+            "PROCESSING",
+            "PROCESSED",
+            "FAILED"
+          ],
+          "description": "后续业务处理状态"
+        },
+        "auditId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9._:-]+$",
+          "description": "平台审计关联"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "submissionState": {
+                "const": "COMMITTED"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "recordId",
+              "committedAt"
+            ]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "recordId"
+                  ]
+                },
+                {
+                  "required": [
+                    "committedAt"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "BatchRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "requestId",
+        "terminalId",
+        "terminalType",
+        "sentAt",
+        "events"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "type": "string",
+          "enum": [
+            "1.0",
+            "1.1"
+          ],
+          "description": "接入 Schema 版本"
+        },
+        "requestId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9._:-]+$",
+          "description": "请求关联 ID"
+        },
+        "terminalId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9._:-]+$",
+          "description": "自报终端 ID，须与认证匹配"
+        },
+        "terminalType": {
+          "type": "string",
+          "enum": [
+            "PAD",
+            "VEHICLE_HOST"
+          ],
+          "description": "终端形态"
+        },
+        "sentAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,3})?(Z|[+-][0-9]{2}:[0-9]{2})$",
+          "description": "信封发送时刻"
+        },
+        "events": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 50,
+          "items": {
+            "$ref": "#/$defs/Event"
+          },
+          "description": "候选事件集合"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "schemaVersion": {
+                "const": "1.0"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "events": {
+                "items": {
+                  "properties": {
+                    "terminalContext": {
+                      "not": {
+                        "required": [
+                          "softwareVersion"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "SingleRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "requestId",
+        "terminalId",
+        "terminalType",
+        "sentAt",
+        "events"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "type": "string",
+          "enum": [
+            "1.0",
+            "1.1"
+          ],
+          "description": "接入 Schema 版本"
+        },
+        "requestId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9._:-]+$",
+          "description": "请求关联 ID"
+        },
+        "terminalId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9._:-]+$",
+          "description": "自报终端 ID，须与认证匹配"
+        },
+        "terminalType": {
+          "type": "string",
+          "enum": [
+            "PAD",
+            "VEHICLE_HOST"
+          ],
+          "description": "终端形态"
+        },
+        "sentAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,3})?(Z|[+-][0-9]{2}:[0-9]{2})$",
+          "description": "信封发送时刻"
+        },
+        "events": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {
+            "$ref": "#/$defs/Event"
+          },
+          "description": "候选事件集合"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "schemaVersion": {
+                "const": "1.0"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "events": {
+                "items": {
+                  "properties": {
+                    "terminalContext": {
+                      "not": {
+                        "required": [
+                          "softwareVersion"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "EventResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "identity",
+        "code"
+      ],
+      "properties": {
+        "identity": {
+          "$ref": "#/$defs/Identity",
+          "description": "对应源事件 ID"
+        },
+        "code": {
+          "type": "string",
+          "enum": [
+            "ACCEPTED",
+            "PENDING",
+            "COMMITTED",
+            "DUPLICATE_COMMITTED",
+            "CONFLICT",
+            "UNKNOWN",
+            "INVALID_EVENT"
+          ],
+          "description": "单事件结果"
+        },
+        "platform": {
+          "$ref": "#/$defs/PlatformState",
+          "description": "平台状态，冲突或错误可省略"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "enum": [
+                  "COMMITTED",
+                  "DUPLICATE_COMMITTED"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "platform"
+            ],
+            "properties": {
+              "platform": {
+                "properties": {
+                  "submissionState": {
+                    "const": "COMMITTED"
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "platform": {
+                "properties": {
+                  "submissionState": {
+                    "not": {
+                      "const": "COMMITTED"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "const": "ACCEPTED"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "platform": {
+                "properties": {
+                  "submissionState": {
+                    "const": "ACCEPTED"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "const": "PENDING"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "platform": {
+                "properties": {
+                  "submissionState": {
+                    "const": "PENDING"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "const": "UNKNOWN"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "platform": {
+                "properties": {
+                  "submissionState": {
+                    "const": "UNKNOWN"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Response": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requestId",
+        "results"
+      ],
+      "properties": {
+        "requestId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9._:-]+$",
+          "description": "平台响应关联"
+        },
+        "results": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 50,
+          "items": {
+            "$ref": "#/$defs/EventResult"
+          },
+          "description": "逐事件结果"
+        }
+      }
+    },
+    "Error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "message"
+      ],
+      "properties": {
+        "requestId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9._:-]+$",
+          "description": "如可识别则关联请求"
+        },
+        "code": {
+          "type": "string",
+          "enum": [
+            "INVALID_REQUEST",
+            "UNAUTHENTICATED",
+            "FORBIDDEN",
+            "NOT_FOUND",
+            "CONFLICT",
+            "PAYLOAD_TOO_LARGE",
+            "UNSUPPORTED_MEDIA_TYPE",
+            "UNSUPPORTED_VERSION",
+            "INVALID_EVENT",
+            "RATE_LIMITED",
+            "TEMPORARILY_UNAVAILABLE",
+            "RESULT_UNKNOWN"
+          ],
+          "description": "粗粒度错误"
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 256,
+          "description": "不含凭据和原件的安全提示"
+        }
+      }
+    },
+    "SingleResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requestId",
+        "results"
+      ],
+      "properties": {
+        "requestId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9._:-]+$",
+          "description": "平台响应关联"
+        },
+        "results": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {
+            "$ref": "#/$defs/EventResult"
+          },
+          "description": "逐事件结果"
+        }
+      }
+    },
+    "BatchResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "identity",
+        "code",
+        "index"
+      ],
+      "properties": {
+        "identity": {
+          "$ref": "#/$defs/Identity",
+          "description": "对应源事件 ID"
+        },
+        "code": {
+          "type": "string",
+          "enum": [
+            "ACCEPTED",
+            "PENDING",
+            "COMMITTED",
+            "DUPLICATE_COMMITTED",
+            "CONFLICT",
+            "UNKNOWN",
+            "INVALID_EVENT"
+          ],
+          "description": "单事件结果"
+        },
+        "platform": {
+          "$ref": "#/$defs/PlatformState",
+          "description": "平台状态，冲突或错误可省略"
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 49,
+          "description": "Zero-based index in original request"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "enum": [
+                  "COMMITTED",
+                  "DUPLICATE_COMMITTED"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "platform"
+            ],
+            "properties": {
+              "platform": {
+                "properties": {
+                  "submissionState": {
+                    "const": "COMMITTED"
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "platform": {
+                "properties": {
+                  "submissionState": {
+                    "not": {
+                      "const": "COMMITTED"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "const": "ACCEPTED"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "platform": {
+                "properties": {
+                  "submissionState": {
+                    "const": "ACCEPTED"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "const": "PENDING"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "platform": {
+                "properties": {
+                  "submissionState": {
+                    "const": "PENDING"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "const": "UNKNOWN"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "platform": {
+                "properties": {
+                  "submissionState": {
+                    "const": "UNKNOWN"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "BatchResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requestId",
+        "results"
+      ],
+      "properties": {
+        "requestId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9._:-]+$",
+          "description": "平台响应关联"
+        },
+        "results": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 50,
+          "items": {
+            "$ref": "#/$defs/BatchResult"
+          },
+          "description": "逐事件结果"
+        }
+      }
+    }
+  }
+}
