@@ -16,3 +16,7 @@ done
 ```
 
 DEC-001～004、AUTH-D01～12、IDEM-D01～14、TX-D01～18 PENDING，BLOCK-001～007 保持，历史 EVIDENCE_PARTIAL、BLOCKED、NOT_RUN 保持。仅人工工程评审，无自动合并、Ready、关闭、生产准入、冻结或新任务启动。[待决](CP-FINAL-decision-review-package.md) · [闸门](CP-FINAL-production-gate-review.md)
+
+## 已核实交接
+
+任务为 **REVIEW_PENDING**。内容提交和实际 Draft PR #29 见[远端交接](CP-FINAL-remote-delivery.md)。

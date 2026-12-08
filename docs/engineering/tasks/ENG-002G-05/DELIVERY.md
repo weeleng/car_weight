@@ -784,3 +784,7 @@ PASS 限对应治理、分层隔离或候选范围。未完成的组合项使用
 ### AB 当前状态
 
 内容提交时 PAUSED；完成 Draft PR 与远端核查后，以追加交接记录为准。
+
+### CP-FINAL 远端交接
+
+**REVIEW_PENDING**。36 项工程验收 PASS。[实际回读与 Draft PR](CP-FINAL-remote-delivery.md) · [独立恢复](chatgpt-recovery-handoff.md)。

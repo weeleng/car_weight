@@ -38,7 +38,7 @@
 | AC-G05-FINAL-32 | 最终工程报告及人工评审材料 | PASS | 工程评审材料。[证据](DELIVERY.md#cp-final-最终交付) |
 | AC-G05-FINAL-33 | 独立 ChatGPT 恢复交接文件 | PASS | 独立固定恢复。[证据](chatgpt-recovery-handoff.md) |
 | AC-G05-FINAL-34 | 变更范围、链接及凭据检查 | PASS | 暂存/链接/模式核验。[证据](evidence/cp-final/execution.md) |
-| AC-G05-FINAL-35 | Git 提交、推送及固定 SHA 回读 | NOT_RUN | 实际远端读回。[证据](chatgpt-recovery-handoff.md) |
-| AC-G05-FINAL-36 | Draft PR 创建及远端核查 | NOT_RUN | 实际 Draft 回读。[证据](CP-FINAL-pr-review-checklist.md) |
+| AC-G05-FINAL-35 | Git 提交、推送及固定 SHA 回读 | PASS | 实际远端读回。[实查记录](CP-FINAL-remote-delivery.md) |
+| AC-G05-FINAL-36 | Draft PR 创建及远端核查 | PASS | 实际 Draft 回读。[实查记录](CP-FINAL-remote-delivery.md) |
 
-交接提交将依据实际运行更新两项远端验收。
+36 PASS、0 FAIL、0 BLOCKED、0 NOT_RUN。工程评审范围内完成，正式与生产缺口仍按原矩阵。
