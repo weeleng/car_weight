@@ -1,0 +1,7 @@
+## engineering/eng-002g-07-http-foundation
+?? docs/engineering/tasks/ENG-002G-07/
+https://github.com/weeleng/car_weight.git
+c95dfea5605a794c9f9d7bc61792d66a08749cb3	refs/heads/master-jdk17
+c95dfea5605a794c9f9d7bc61792d66a08749cb3 e0457aaf3448628905c7633a2eae4f520dc5782f 65a1c47d17b674f6655b095dd1b5cbbf76ccb182 ce63422a20ccd379bf83a7112bb641b5bee1a43f
+ce63422a20ccd379bf83a7112bb641b5bee1a43f e0457aaf3448628905c7633a2eae4f520dc5782f aecb3e069926b901014bd713fab3fec1d84ee949
+{"base":"65a1c47d17b674f6655b095dd1b5cbbf76ccb182","changed_files":18,"commits":2,"head":"ce63422a20ccd379bf83a7112bb641b5bee1a43f","merge_commit_sha":"c95dfea5605a794c9f9d7bc61792d66a08749cb3","merged":true,"state":"closed"}

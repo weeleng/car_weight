@@ -1,0 +1,59 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] yudao                                                              [pom]
+[INFO] sanitation-modules                                                 [pom]
+[INFO] sanitation-common                                                  [jar]
+[INFO] 
+[INFO] -----------------------< cn.iocoder.boot:yudao >------------------------
+[INFO] Building yudao 2026.10-SNAPSHOT                                    [1/3]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- flatten:1.7.2:flatten (flatten) @ yudao ---
+[INFO] Generating flattened POM of project cn.iocoder.boot:yudao:pom:2026.10-SNAPSHOT...
+[INFO] 
+[INFO] -----------------< cn.iocoder.boot:sanitation-modules >-----------------
+[INFO] Building sanitation-modules 2026.10-SNAPSHOT                       [2/3]
+[INFO]   from sanitation-modules/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- flatten:1.7.2:flatten (flatten) @ sanitation-modules ---
+[INFO] Generating flattened POM of project cn.iocoder.boot:sanitation-modules:pom:2026.10-SNAPSHOT...
+[INFO] 
+[INFO] -----------------< cn.iocoder.boot:sanitation-common >------------------
+[INFO] Building sanitation-common 2026.10-SNAPSHOT                        [3/3]
+[INFO]   from sanitation-modules/sanitation-common/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ sanitation-common ---
+[INFO] skip non existing resourceDirectory /workspace/work/car_weight-g05/sanitation-modules/sanitation-common/src/main/resources
+[INFO] 
+[INFO] --- flatten:1.7.2:flatten (flatten) @ sanitation-common ---
+[INFO] Generating flattened POM of project cn.iocoder.boot:sanitation-common:jar:2026.10-SNAPSHOT...
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ sanitation-common ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ sanitation-common ---
+[INFO] skip non existing resourceDirectory /workspace/work/car_weight-g05/sanitation-modules/sanitation-common/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ sanitation-common ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.3:test (default-test) @ sanitation-common ---
+[INFO] No tests to run.
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for yudao 2026.10-SNAPSHOT:
+[INFO] 
+[INFO] yudao .............................................. SUCCESS [  1.691 s]
+[INFO] sanitation-modules ................................. SUCCESS [  0.140 s]
+[INFO] sanitation-common .................................. SUCCESS [  5.969 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  55.332 s
+[INFO] Finished at: 2026-12-08T22:01:54+08:00
+[INFO] ------------------------------------------------------------------------
+exit=0
