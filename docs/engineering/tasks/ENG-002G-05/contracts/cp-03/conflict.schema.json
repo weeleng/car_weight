@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "identity": {
+      "$ref": "identity.schema.json"
+    },
+    "existingSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "submittedSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "terminalId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "requestId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "tenantId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "projectId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "receivedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "reason": {
+      "enum": [
+        "ORIGINAL_MISMATCH",
+        "DIGEST_COLLISION",
+        "PROJECTION_MISMATCH"
+      ]
+    },
+    "state": {
+      "enum": [
+        "OPEN",
+        "REVIEWED",
+        "CLOSED"
+      ]
+    },
+    "auditId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "evidenceRef": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    }
+  },
+  "required": [
+    "identity",
+    "existingSha256",
+    "submittedSha256",
+    "terminalId",
+    "requestId",
+    "tenantId",
+    "projectId",
+    "receivedAt",
+    "reason",
+    "state",
+    "auditId",
+    "evidenceRef"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "identity": {
+      "$ref": "identity.schema.json"
+    },
+    "requestId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "batchItemRef": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 49
+    },
+    "code": {
+      "enum": [
+        "ACCEPTED",
+        "PROCESSING",
+        "UNKNOWN",
+        "COMMITTED",
+        "DUPLICATE_COMMITTED",
+        "CONFLICT",
+        "INVALID_EVENT"
+      ]
+    }
+  },
+  "required": [
+    "identity",
+    "requestId",
+    "batchItemRef",
+    "code"
+  ],
+  "additionalProperties": false
+}

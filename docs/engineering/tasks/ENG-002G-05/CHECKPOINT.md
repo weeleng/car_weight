@@ -15,3 +15,7 @@
 **PAUSED**。正式目标 `93e9b988a9c566c9ac76aa07a8e73cd9b19e1283`，CP-01 起点 `d3a76a36c2d2e495758db6380a45ad6c51cfe604`。恢复时读取 `engineering/eng-002g-05-http-ingest` 实际远端 HEAD，验祖先和证据。CP-03 候选研究主题是源身份、请求关联、跨终端幂等、历史重放和并发冲突，需独立批准。
 
 [交付](DELIVERY.md#cp-02-最终交付) · [证据](EVIDENCE.md#cp-02) · [决策](CP-02-review-issues.md)
+
+## CP-03
+
+**PAUSED**。正式目标 `93e9b988a9c566c9ac76aa07a8e73cd9b19e1283`，起点和预期父节点 `1cd84cc1257e029c0fbbafd60af284f5a70c4a34`。恢复时查询任务分支 `engineering/eng-002g-05-http-ingest` 实际远端 HEAD，回读 [交付](DELIVERY.md#cp-03-最终交付)、[证据](EVIDENCE.md#cp-03) 和 [待审批](CP-03-review-issues.md)。CP-04 等待独立审核和单独授权。

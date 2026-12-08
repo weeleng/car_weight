@@ -1,0 +1,2 @@
+PYTHONPATH=/workspace/work/g0501/tools python3 validate.py > validation.log 2>&1
+exit=0

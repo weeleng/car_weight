@@ -219,3 +219,130 @@ R-01～06 与 U64 字典/Schema 一致性逐项登记。[审查追踪](CP-02-rev
 ### U 恢复及暂停
 
 **PAUSED**，等待主控审核及 CP-03 单独批准。[恢复入口](CHECKPOINT.md#cp-02)
+
+## CP-03 最终交付
+
+### A 授权与基线
+
+目标 `93e9b988a9c566c9ac76aa07a8e73cd9b19e1283`，起点 `1cd84cc1257e029c0fbbafd60af284f5a70c4a34`，远端、父链、干净工作区及无 PR 已核对。[授权](TASK.md)
+
+### B 前序验收与保护
+
+接受 CP-02 24 项工程、10 项模拟；CP-01/02 清单复算 15/15、13/13。
+
+### C 本次范围
+
+HTTP 候选、独立证据与治理追加。
+
+### D 平台调查
+
+[固定源码](CP-03-identity-inventory.md)
+
+### E 源身份
+
+[全局四元组](CP-03-source-event-identity.md)
+
+### F 标识所有权
+
+[多层标识](CP-03-identifier-ownership.md)
+
+### G 原字节与摘要
+
+[不可变性](CP-03-original-digest.md)
+
+### H 判定
+
+[幂等矩阵](CP-03-idempotency-matrix.md)
+
+### I 历史
+
+[重放与授权](CP-03-history-and-replay.md)
+
+### J 并发与数据库
+
+[唯一约束比较](CP-03-concurrency-and-uniqueness.md)
+
+### K 批次
+
+[批次语义](CP-03-batch-semantics.md)
+
+### L 冲突
+
+[保全及审计](CP-03-conflict-and-audit.md)
+
+### M 服务职责
+
+[Gateway 与 INGEST](CP-03-gateway-ingest-boundary.md)
+
+### N 机器契约
+
+[Schema、字段及向量](contracts/cp-03/README.md)
+
+### O 独立证据
+
+7 PASS，线程竞争 7 组×20 轮。[报告](CP-03-validation-report.md)
+
+### P 约束
+
+[影响矩阵](CP-03-constraint-impact-matrix.md)
+
+### Q 审查追踪
+
+[CP-01/02 审查发现](CP-03-review-traceability.md)
+
+### R 待批准
+
+[IDEM-D01～14](CP-03-review-issues.md)
+
+### S 工程验收
+
+源码、文档及规则在 Linux 工作区核查，测试在隔离 Python 环境运行，远端核查通过 GitHub。合成和线程验证的 PASS 不代表正式系统验收。
+
+| 编号 | 项目 | 结果 | 证据 | 方法 | 等级与限制 |
+|---|---|---|---|---|---|
+| AC-G05-03-01 | 远端、祖先及授权 | PASS | [证据](TASK.md) | Git/远端/原文 | CP-03 工程；基线与范围 |
+| AC-G05-03-02 | 历史证据 | PASS | [证据](EVIDENCE.md#cp-03) | 双清单复算 | CP-03 工程；历史等级保持 |
+| AC-G05-03-03 | 范围 | PASS | [证据](TASK.md) | 白名单 | CP-03 工程；无生产改动 |
+| AC-G05-03-04 | 源码调查 | PASS | [证据](CP-03-identity-inventory.md) | 固定树定位 | CP-03 工程；运行未验 |
+| AC-G05-03-05 | 源身份 | PASS | [证据](CP-03-source-event-identity.md) | 文档及 M1 | CP-03 工程；候选 |
+| AC-G05-03-06 | 字段所有权 | PASS | [证据](CP-03-identifier-ownership.md) | 文档对照 | CP-03 工程；发行外依赖 |
+| AC-G05-03-07 | U64 | PASS | [证据](CP-03-validation-report.md) | M1 | CP-03 工程；Python 精确语义 |
+| AC-G05-03-08 | 请求分离 | PASS | [证据](CP-03-identifier-ownership.md) | M2 | CP-03 工程；合成 |
+| AC-G05-03-09 | 摘要 | PASS | [证据](CP-03-original-digest.md) | M3 | CP-03 工程；离线原字节 |
+| AC-G05-03-10 | 数据分层 | PASS | [证据](CP-03-original-digest.md) | M3 | CP-03 工程；可信投影未验 |
+| AC-G05-03-11 | 同身份同原件 | PASS | [证据](CP-03-validation-report.md) | M2/M3 | CP-03 工程；内存候选 |
+| AC-G05-03-12 | 同身份异原件 | PASS | [证据](CP-03-validation-report.md) | M3/M6 | CP-03 工程；内存候选 |
+| AC-G05-03-13 | 跨终端 | PASS | [证据](CP-03-validation-report.md) | M2 | CP-03 工程；合成主体 |
+| AC-G05-03-14 | 单条批量 | PASS | [证据](CP-03-validation-report.md) | M2/M5 | CP-03 工程；内存候选 |
+| AC-G05-03-15 | 历史接替 | PASS | [证据](CP-03-history-and-replay.md) | M4 | CP-03 工程；合成关系 |
+| AC-G05-03-16 | 时态反例 | PASS | [证据](CP-03-validation-report.md) | M4 | CP-03 工程；真实关系链未验 |
+| AC-G05-03-17 | 跨租户披露 | PASS | [证据](CP-03-validation-report.md) | M4/M6 | CP-03 工程；实际服务未验 |
+| AC-G05-03-18 | 唯一约束比较 | PASS | [证据](CP-03-concurrency-and-uniqueness.md) | 三机制及键作用域比对 | CP-03 工程；MySQL 未验 |
+| AC-G05-03-19 | 真实并发执行 | PASS | [证据](CP-03-validation-report.md) | M5 屏障 | CP-03 工程；单进程线程 |
+| AC-G05-03-20 | 并发保护 | PASS | [证据](CP-03-validation-report.md) | M5 | CP-03 工程；原件检查，持久性未验 |
+| AC-G05-03-21 | 批量关联 | PASS | [证据](CP-03-batch-semantics.md) | M2/M6 与契约 | CP-03 工程；实际响应未验 |
+| AC-G05-03-22 | 候选状态 | PASS | [证据](CP-03-validation-report.md) | M7 | CP-03 工程；真实 T1 未验 |
+| AC-G05-03-23 | 冲突审计 | PASS | [证据](CP-03-conflict-and-audit.md) | M6 | CP-03 工程；持久化未验 |
+| AC-G05-03-24 | 服务边界 | PASS | [证据](CP-03-gateway-ingest-boundary.md) | 职责核查 | CP-03 工程；互认未验 |
+| AC-G05-03-25 | 契约兼容 | PASS | [证据](contracts/cp-03/README.md) | M1 与差异核查 | CP-03 工程；仍待版本审批 |
+| AC-G05-03-26 | 约束阻断 | PASS | [证据](CP-03-constraint-impact-matrix.md) | 原文追踪 | CP-03 工程；状态保持 |
+| AC-G05-03-27 | 历史审查与审批 | PASS | [证据](CP-03-review-issues.md) | 逐项对照 | CP-03 工程；PENDING |
+| AC-G05-03-28 | 后续输入 | PASS | [证据](CP-03-next-checkpoint-input.md) | 输入核对 | CP-03 工程；未经启动 |
+| AC-G05-03-29 | 白名单与校验 | PASS | [证据](CP-03-validation-report.md) | Git 与 SHA-256 | CP-03 工程；候选证据 |
+| AC-G05-03-30 | 远端与恢复 | PASS | [证据](CHECKPOINT.md#cp-03) | 固定 SHA 字节和哈希 | CP-03 工程；以随交付实查为准 |
+
+### T 后续输入
+
+[CP-04 输入](CP-03-next-checkpoint-input.md)，未经启动。
+
+### U 文件和证据
+
+任务目录内新增候选文档、契约及验证，与五份任务治理记录追加；工程状态和台账最小更新。[证据](EVIDENCE.md#cp-03)
+
+### V 固定 SHA 回读
+
+提交对象、远端分支、路径、Git Blob 和证据清单以随交付的实际回读结果为准。
+
+### W 恢复与暂停
+
+**PAUSED**，等待主控独立审核与负责人单独授权。[恢复](CHECKPOINT.md#cp-03)

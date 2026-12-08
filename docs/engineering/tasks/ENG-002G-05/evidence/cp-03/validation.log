@@ -1,0 +1,19 @@
+test_m1_structural_and_u64 (__main__.Validation.test_m1_structural_and_u64) ... ok
+test_m2_cross_request_terminal_and_batch (__main__.Validation.test_m2_cross_request_terminal_and_batch) ... ok
+test_m3_original_and_projection (__main__.Validation.test_m3_original_and_projection) ... ok
+test_m4_temporal_binding_counterexamples (__main__.Validation.test_m4_temporal_binding_counterexamples) ... ok
+test_m5_concurrency (__main__.Validation.test_m5_concurrency) ... CONCURRENCY same2 rounds=20 units=2 exceptions=0 outcomes={'ACCEPTED': 20, 'NEW': 20}
+CONCURRENCY same10 rounds=20 units=10 exceptions=0 outcomes={'ACCEPTED': 180, 'NEW': 20}
+CONCURRENCY same50 rounds=20 units=50 exceptions=0 outcomes={'ACCEPTED': 980, 'NEW': 20}
+CONCURRENCY conflict rounds=20 units=10 exceptions=0 outcomes={'ACCEPTED': 80, 'CONFLICT': 100, 'NEW': 20}
+CONCURRENCY distinct rounds=20 units=10 exceptions=0 outcomes={'NEW': 200}
+CONCURRENCY batch rounds=20 units=10 exceptions=0 outcomes={'ACCEPTED': 180, 'NEW': 20}
+CONCURRENCY query rounds=20 units=10 exceptions=0 outcomes={'ACCEPTED': 80, 'NEW': 20, 'QUERY_ACCEPTED': 62, 'QUERY_HIDDEN': 38}
+ok
+test_m6_preflight_conflict_and_disclosure (__main__.Validation.test_m6_preflight_conflict_and_disclosure) ... ok
+test_m7_state_and_recovery (__main__.Validation.test_m7_state_and_recovery) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.651s
+
+OK

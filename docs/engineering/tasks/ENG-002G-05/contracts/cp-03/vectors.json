@@ -1,0 +1,44 @@
+{
+  "identity": {
+    "issuer": "SYNTH",
+    "deviceUid": "DEMO-DEVICE",
+    "epoch": "0",
+    "eventSeq": "18446744073709551615"
+  },
+  "overflow": {
+    "issuer": "SYNTH",
+    "deviceUid": "DEMO-DEVICE",
+    "epoch": "0",
+    "eventSeq": "18446744073709551616"
+  },
+  "batchResult": {
+    "identity": {
+      "issuer": "SYNTH",
+      "deviceUid": "DEMO-DEVICE",
+      "epoch": "0",
+      "eventSeq": "18446744073709551615"
+    },
+    "requestId": "DEMO-REQUEST",
+    "batchItemRef": 0,
+    "code": "ACCEPTED"
+  },
+  "conflict": {
+    "identity": {
+      "issuer": "SYNTH",
+      "deviceUid": "DEMO-DEVICE",
+      "epoch": "0",
+      "eventSeq": "18446744073709551615"
+    },
+    "existingSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "submittedSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "terminalId": "DEMO-PAD",
+    "requestId": "DEMO-REQUEST",
+    "tenantId": "DEMO-TENANT",
+    "projectId": "DEMO-PROJECT",
+    "receivedAt": "2026-12-08T00:00:00Z",
+    "reason": "ORIGINAL_MISMATCH",
+    "state": "OPEN",
+    "auditId": "DEMO-AUDIT",
+    "evidenceRef": "SYNTHETIC-REF"
+  }
+}

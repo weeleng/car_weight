@@ -18,3 +18,7 @@
 ## CP-02
 
 候选契约与独立验证以 CP-01 固定树为起点。授权前检查 CP-01 历史清单 15/15；CP-02 本地清单 13/13，10 项 Python unittest PASS。未执行真实 HTTP、真实密码学、平台集成、数据库、分布式和终端/设备验收。[范围和命令](CP-02-validation-report.md) · [原始证据](evidence/cp-02/validation.log) · [校验清单](evidence/cp-02/SHA256SUMS)
+
+## CP-03
+
+CP-01 与 CP-02 原件 15/15、13/13 匹配。CP-03 新证据为 7 项候选方法 PASS，含 7 组实际线程竞争。真实 MySQL、跨实例、认证及 T1/Outbox NOT_RUN。[报告](CP-03-validation-report.md) · [SHA-256](evidence/cp-03/SHA256SUMS)
