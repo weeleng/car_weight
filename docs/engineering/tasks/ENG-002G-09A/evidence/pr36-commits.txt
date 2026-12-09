@@ -1,0 +1,5 @@
+21d1e59c638ba2c67b21c497896670559ffac019 cf720f442177f31d80a74473ea61a5bdec283b52 docs(ENG-002G-09): establish CP-000 approved scope
+547cc514ec34ef083ce50eefb8069b12c74f19bb 21d1e59c638ba2c67b21c497896670559ffac019 feat(ENG-002G-09): deliver CP-01 event identity foundations
+e15b2ce7d8ed7160324c976ec945937e2c597113 547cc514ec34ef083ce50eefb8069b12c74f19bb feat(ENG-002G-09): deliver CP-02 event identity foundations
+400f28febee6b7c4fd046d2fb8d3c9829615951d e15b2ce7d8ed7160324c976ec945937e2c597113 feat(ENG-002G-09): deliver CP-03 event identity foundations
+4fb0377818c0f4a988c59b22a673420581480d8f 400f28febee6b7c4fd046d2fb8d3c9829615951d feat(ENG-002G-09): deliver CP-FINAL event identity foundations
