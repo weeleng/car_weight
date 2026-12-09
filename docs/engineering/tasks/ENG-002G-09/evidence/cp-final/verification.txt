@@ -1,0 +1,4 @@
+dependency:tree 使用 execution.txt 同一 Maven 包装脚本，退出0。
+全部历史 SHA256SUMS 逐目录 sha256sum -c，退出0。
+日志只清理行尾空白；JUnit XML 原样保存。
+验收运行路径不装配 Controller、权威事务或设备释放。

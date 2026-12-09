@@ -1,0 +1,27 @@
+openjdk version "17.0.21.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Microsoft-16142585 (build 17.0.21.1+2-LTS)
+OpenJDK 64-Bit Server VM Microsoft-16142585 (build 17.0.21.1+2-LTS, mixed mode, sharing)
+Apache Maven 3.9.12 (848fbb4bf2d427b72bdb2471c22fced7ebd9a7a1)
+Maven home: /workspace/work/g0302/apache-maven-3.9.12
+Java version: 17.0.21.1, vendor: Microsoft, runtime: /workspace/work/g07/jdk
+Default locale: en, platform encoding: UTF-8
+OS name: "linux", version: "6.18.64", arch: "amd64", family: "unix"
+bash /tmp/g08/mvn clean test
+MAVEN_OPTS=-Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
+JAVA_HOME=/workspace/work/g07/jdk
+Maven arguments: -s /tmp/g08/settings.xml -Dmaven.repo.local=/workspace/work/g07/m2 -B -ntp -pl sanitation-modules/sanitation-http-codec -am clean test -DskipTests=false -Dmaven.test.skip=false
+exit 0
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.257 s -- in cn.iocoder.yudao.module.sanitation.common.http.OriginalBytesTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.038 s -- in cn.iocoder.yudao.module.sanitation.common.http.FoundationCompositionTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.062 s -- in cn.iocoder.yudao.module.sanitation.common.http.SourceEventOriginalTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.063 s -- in cn.iocoder.yudao.module.sanitation.common.http.SourceEventIdTest
+[INFO] Tests run: 32, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.144 s -- in cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.051 s -- in cn.iocoder.yudao.module.sanitation.common.http.SourceEventComparatorTest
+[INFO] Tests run: 54, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.314 s -- in cn.iocoder.yudao.module.sanitation.http.codec.SourceEventCrossTerminalTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.061 s -- in cn.iocoder.yudao.module.sanitation.http.codec.SourceEventIdentityCodecTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.069 s -- in cn.iocoder.yudao.module.sanitation.http.codec.ScalarCodecTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.073 s -- in cn.iocoder.yudao.module.sanitation.http.codec.OriginalCodecTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.083 s -- in cn.iocoder.yudao.module.sanitation.http.codec.StrictCodecTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
