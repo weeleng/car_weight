@@ -5,10 +5,10 @@
 | 项目 | 最近一次核实的记录 |
 | --- | --- |
 | 仓库与开发目标 | `weeleng/car_weight` · `master-jdk17` |
-| 已核实基线 | `0491d4dd1cf0aea9fb6c9d1a3e658b2b432e9c14`，2026-12-09 Asia/Shanghai，PR #33 已合并；CI #19 跳测构建成功。[核查](tasks/ENG-002G-08/PR33-post-merge-verification.md) |
-| 最近合并 | ENG-002G-04 治理归档 / [PR #28](https://github.com/weeleng/car_weight/pull/28)，已合并。[CI #14](https://github.com/weeleng/car_weight/actions/runs/47309434050) 默认 Reactor 跳测构建成功。 |
-| 当前任务 | ENG-GOV-001、ENG-GOV-001A、ENG-002G-03、ENG-002G-03A 已 CLOSED；ENG-002G-04 经 [APR-GOV-004](approvals/APR-GOV-004.md) 批准 CANCELLED（SCOPE_SUPERSEDED），归档已进入目标树。ENG-002G-05 经 APR-GOV-005 批准 CLOSED，关闭记录已进入正式目标；ENG-002G-05A 保持 REVIEW_PENDING，ENG-002G-06 保持 REVIEW_PENDING，ENG-002G-06A 为 REVIEW_PENDING；ENG-002G-07 为 REVIEW_PENDING。[检查点](tasks/ENG-002G-07/CHECKPOINT.md) |
-| 下一阶段 | ENG-002G-08 REVIEW_PENDING，等待主控独立审核。[检查点](tasks/ENG-002G-08/CHECKPOINT.md) |
+| 已核实基线 | `e1c696327e2f2bd98b98a2c55e5714bd90bc42e3`，2026-12-09 Asia/Shanghai。PR #34 已合并，CI #20 为 JDK21 跳测打包。[核查](tasks/ENG-002G-08A/post-merge-verification.md) |
+| 最近合并 | ENG-002G-08 限定 L1/L2 JSON 编解码，[PR #34](https://github.com/weeleng/car_weight/pull/34)。 |
+| 当前任务 | ENG-GOV-001、ENG-GOV-001A、ENG-002G-03、ENG-002G-03A 已 CLOSED；ENG-002G-04 经 [APR-GOV-004](approvals/APR-GOV-004.md) 批准 CANCELLED（SCOPE_SUPERSEDED），归档已进入目标树。ENG-002G-05 经 APR-GOV-005 批准 CLOSED，关闭记录已进入正式目标；ENG-002G-05A 保持 REVIEW_PENDING，ENG-002G-06 保持 REVIEW_PENDING，ENG-002G-06A 为 REVIEW_PENDING；ENG-002G-07 为 REVIEW_PENDING。[检查点](tasks/ENG-002G-07/CHECKPOINT.md)；ENG-002G-08 已获 [APR-GOV-007](approvals/APR-GOV-007.md) 批准 CLOSED；关闭记录随 ENG-002G-08A 治理交付待审核。 |
+| 下一阶段 | 等待主控独立审核 ENG-002G-08A。ENG-002G-09 已获限定 ID-01～10 审批准备授权，十项技术决定和正式实施仍待批准。生产门槛保持。[恢复入口](tasks/ENG-002G-08A/chatgpt-recovery-handoff.md) |
 | 已确认约束与审批 | C-01～06 提供工程约束。正式批准来源按架构及决策索引核验。[架构](../architecture/README.md) · [ACR 状态](../architecture/acr/README.md) |
 | 待批决策 | ADR 草案、待补批准原文及开放 DEC。[ADR 索引](../architecture/adr/README.md) · [开放决策](../architecture/reviews/open-decision-register.md) |
 | 生产阻断 | BLOCK-001～007 按正式门槛分别核查适用与关闭条件。[生产门槛](../architecture/reviews/production-gate-approval-matrix.md) |

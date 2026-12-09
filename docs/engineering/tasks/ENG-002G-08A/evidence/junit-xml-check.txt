@@ -1,0 +1,7 @@
+TEST-cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest.xml 32 0 0 0
+TEST-cn.iocoder.yudao.module.sanitation.common.http.FoundationCompositionTest.xml 3 0 0 0
+TEST-cn.iocoder.yudao.module.sanitation.common.http.OriginalBytesTest.xml 11 0 0 0
+TEST-cn.iocoder.yudao.module.sanitation.http.codec.OriginalCodecTest.xml 4 0 0 0
+TEST-cn.iocoder.yudao.module.sanitation.http.codec.ScalarCodecTest.xml 4 0 0 0
+TEST-cn.iocoder.yudao.module.sanitation.http.codec.StrictCodecTest.xml 6 0 0 0
+common=46 codec=14 total=60 failures=0 errors=0 skipped=0
