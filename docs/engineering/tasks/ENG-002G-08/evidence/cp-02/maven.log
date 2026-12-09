@@ -1,0 +1,331 @@
+[INFO] Scanning for projects...
+[INFO] Artifact io.netty:netty-bom:pom:4.2.21.Final is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact io.netty:netty-bom:pom:4.2.21.Final is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.sonatype.oss:oss-parent:pom:7 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.sonatype.oss:oss-parent:pom:7 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact io.opentelemetry:opentelemetry-bom:pom:1.68.0 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact io.opentelemetry:opentelemetry-bom:pom:1.68.0 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.jetbrains.kotlin:kotlin-bom:pom:2.1.21 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.jetbrains.kotlin:kotlin-bom:pom:2.1.21 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact com.squareup.okhttp3:okhttp-bom:pom:5.5.1 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact com.squareup.okhttp3:okhttp-bom:pom:5.5.1 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact com.squareup.okio:okio-bom:pom:3.18.1 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact com.squareup.okio:okio-bom:pom:3.18.1 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.springframework.boot:spring-boot-dependencies:pom:3.5.16 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.springframework.boot:spring-boot-dependencies:pom:3.5.16 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.apache.activemq:activemq-bom:pom:6.1.8 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.apache.activemq:activemq-bom:pom:6.1.8 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.apache.activemq:artemis-bom:pom:2.40.0 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.apache.activemq:artemis-bom:pom:2.40.0 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.apache.activemq:artemis-project:pom:2.40.0 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.apache.activemq:artemis-project:pom:2.40.0 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.apache:apache:pom:33 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.apache:apache:pom:33 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.assertj:assertj-bom:pom:3.27.7 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.assertj:assertj-bom:pom:3.27.7 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact io.zipkin.reporter2:zipkin-reporter-bom:pom:3.5.3 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact io.zipkin.reporter2:zipkin-reporter-bom:pom:3.5.3 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact io.zipkin.brave:brave-bom:pom:6.1.0 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact io.zipkin.brave:brave-bom:pom:6.1.0 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.apache.cassandra:java-driver-bom:pom:4.19.3 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.apache.cassandra:java-driver-bom:pom:4.19.3 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.glassfish.jaxb:jaxb-bom:pom:4.0.9 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.glassfish.jaxb:jaxb-bom:pom:4.0.9 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.eclipse.ee4j:project:pom:2.0.4 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.eclipse.ee4j:project:pom:2.0.4 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.apache.groovy:groovy-bom:pom:4.0.32 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.apache.groovy:groovy-bom:pom:4.0.32 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.infinispan:infinispan-bom:pom:15.2.6.Final is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.infinispan:infinispan-bom:pom:15.2.6.Final is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.infinispan:infinispan-build-configuration-parent:pom:15.2.6.Final is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.infinispan:infinispan-build-configuration-parent:pom:15.2.6.Final is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact com.fasterxml.jackson:jackson-bom:pom:2.21.4 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact com.fasterxml.jackson:jackson-bom:pom:2.21.4 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact com.fasterxml.jackson:jackson-parent:pom:2.21 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact com.fasterxml.jackson:jackson-parent:pom:2.21 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact com.fasterxml:oss-parent:pom:75 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact com.fasterxml:oss-parent:pom:75 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.glassfish.jersey:jersey-bom:pom:3.1.11 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.glassfish.jersey:jersey-bom:pom:3.1.11 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.eclipse.ee4j:project:pom:1.0.9 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.eclipse.ee4j:project:pom:1.0.9 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.eclipse.jetty.ee10:jetty-ee10-bom:pom:12.0.36 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.eclipse.jetty.ee10:jetty-ee10-bom:pom:12.0.36 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.eclipse.jetty:jetty-bom:pom:12.0.36 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.eclipse.jetty:jetty-bom:pom:12.0.36 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.junit:junit-bom:pom:5.12.2 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.junit:junit-bom:pom:5.12.2 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.jetbrains.kotlin:kotlin-bom:pom:1.9.25 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.jetbrains.kotlin:kotlin-bom:pom:1.9.25 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.jetbrains.kotlinx:kotlinx-coroutines-bom:pom:1.8.1 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.jetbrains.kotlinx:kotlinx-coroutines-bom:pom:1.8.1 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.jetbrains.kotlinx:kotlinx-serialization-bom:pom:1.6.3 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.jetbrains.kotlinx:kotlinx-serialization-bom:pom:1.6.3 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.apache.logging.log4j:log4j-bom:pom:2.24.3 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.apache.logging.log4j:log4j-bom:pom:2.24.3 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.apache.logging:logging-parent:pom:11.3.0 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.apache.logging:logging-parent:pom:11.3.0 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact io.micrometer:micrometer-bom:pom:1.15.12 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact io.micrometer:micrometer-bom:pom:1.15.12 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.mockito:mockito-bom:pom:5.17.0 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.mockito:mockito-bom:pom:5.17.0 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.mongodb:mongodb-driver-bom:pom:5.5.2 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.mongodb:mongodb-driver-bom:pom:5.5.2 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact io.netty:netty-bom:pom:4.1.135.Final is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact io.netty:netty-bom:pom:4.1.135.Final is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact io.opentelemetry:opentelemetry-bom:pom:1.49.0 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact io.opentelemetry:opentelemetry-bom:pom:1.49.0 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact io.prometheus:prometheus-metrics-bom:pom:1.3.10 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact io.prometheus:prometheus-metrics-bom:pom:1.3.10 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact io.prometheus:client_java_parent:pom:1.3.10 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact io.prometheus:client_java_parent:pom:1.3.10 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact io.prometheus:simpleclient_bom:pom:0.16.0 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact io.prometheus:simpleclient_bom:pom:0.16.0 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact io.prometheus:parent:pom:0.16.0 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact io.prometheus:parent:pom:0.16.0 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.apache.pulsar:pulsar-bom:pom:4.0.11 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.apache.pulsar:pulsar-bom:pom:4.0.11 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.apache:apache:pom:35 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.apache:apache:pom:35 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.apache.pulsar:pulsar-client-reactive-bom:pom:0.6.0 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.apache.pulsar:pulsar-client-reactive-bom:pom:0.6.0 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact com.querydsl:querydsl-bom:pom:5.1.0 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact com.querydsl:querydsl-bom:pom:5.1.0 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact io.projectreactor:reactor-bom:pom:2024.0.18 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact io.projectreactor:reactor-bom:pom:2024.0.18 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact io.rest-assured:rest-assured-bom:pom:5.5.7 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact io.rest-assured:rest-assured-bom:pom:5.5.7 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact io.rsocket:rsocket-bom:pom:1.1.5 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact io.rsocket:rsocket-bom:pom:1.1.5 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.seleniumhq.selenium:selenium-bom:pom:4.31.0 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.seleniumhq.selenium:selenium-bom:pom:4.31.0 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.springframework.amqp:spring-amqp-bom:pom:3.2.12 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.springframework.amqp:spring-amqp-bom:pom:3.2.12 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.springframework.batch:spring-batch-bom:pom:5.2.6 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.springframework.batch:spring-batch-bom:pom:5.2.6 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.springframework.data:spring-data-bom:pom:2025.0.13 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.springframework.data:spring-data-bom:pom:2025.0.13 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.springframework:spring-framework-bom:pom:6.2.19 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.springframework:spring-framework-bom:pom:6.2.19 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.springframework.integration:spring-integration-bom:pom:6.5.10 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.springframework.integration:spring-integration-bom:pom:6.5.10 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.springframework.pulsar:spring-pulsar-bom:pom:1.2.18 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.springframework.pulsar:spring-pulsar-bom:pom:1.2.18 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.springframework.restdocs:spring-restdocs-bom:pom:3.0.6 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.springframework.restdocs:spring-restdocs-bom:pom:3.0.6 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.springframework.security:spring-security-bom:pom:6.5.11 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.springframework.security:spring-security-bom:pom:6.5.11 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.springframework.session:spring-session-bom:pom:3.5.7 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.springframework.session:spring-session-bom:pom:3.5.7 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.springframework.ws:spring-ws-bom:pom:4.1.4 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.springframework.ws:spring-ws-bom:pom:4.1.4 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.testcontainers:testcontainers-bom:pom:1.21.4 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.testcontainers:testcontainers-bom:pom:1.21.4 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact cn.iocoder.boot:yudao-milo-bom:pom:1.2.0-RC3-preview-20261123 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact cn.iocoder.boot:yudao-milo-bom:pom:1.2.0-RC3-preview-20261123 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact cn.iocoder.spring-ai:spring-ai-bom:pom:2.1.0-jdk17-preview-20261118 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact cn.iocoder.spring-ai:spring-ai-bom:pom:2.1.0-jdk17-preview-20261118 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact cn.iocoder.spring-ai-alibaba:spring-ai-alibaba-bom:pom:1.1.2.2-jdk17-20261119 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact cn.iocoder.spring-ai-alibaba:spring-ai-alibaba-bom:pom:1.1.2.2-jdk17-20261119 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO]
+[INFO] yudao                                                              [pom]
+[INFO] sanitation-modules                                                 [pom]
+[INFO] sanitation-common                                                  [jar]
+[INFO] sanitation-http-codec                                              [jar]
+[INFO]
+[INFO] -----------------------< cn.iocoder.boot:yudao >------------------------
+[INFO] Building yudao 2026.10-SNAPSHOT                                    [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ yudao ---
+[INFO]
+[INFO] --- flatten:1.7.2:clean (flatten.clean) @ yudao ---
+[INFO] Deleting /workspace/work/car_weight-g08/.flattened-pom.xml
+[INFO]
+[INFO] --- flatten:1.7.2:flatten (flatten) @ yudao ---
+[INFO] Generating flattened POM of project cn.iocoder.boot:yudao:pom:2026.10-SNAPSHOT...
+[INFO]
+[INFO] -----------------< cn.iocoder.boot:sanitation-modules >-----------------
+[INFO] Building sanitation-modules 2026.10-SNAPSHOT                       [2/4]
+[INFO]   from sanitation-modules/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ sanitation-modules ---
+[INFO]
+[INFO] --- flatten:1.7.2:clean (flatten.clean) @ sanitation-modules ---
+[INFO] Deleting /workspace/work/car_weight-g08/sanitation-modules/.flattened-pom.xml
+[INFO]
+[INFO] --- flatten:1.7.2:flatten (flatten) @ sanitation-modules ---
+[INFO] Generating flattened POM of project cn.iocoder.boot:sanitation-modules:pom:2026.10-SNAPSHOT...
+[INFO]
+[INFO] -----------------< cn.iocoder.boot:sanitation-common >------------------
+[INFO] Building sanitation-common 2026.10-SNAPSHOT                        [3/4]
+[INFO]   from sanitation-modules/sanitation-common/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Artifact org.junit.jupiter:junit-jupiter:pom:5.12.2 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.junit.jupiter:junit-jupiter:pom:5.12.2 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.junit.jupiter:junit-jupiter-api:pom:5.12.2 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.junit.jupiter:junit-jupiter-api:pom:5.12.2 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.opentest4j:opentest4j:pom:1.3.0 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.opentest4j:opentest4j:pom:1.3.0 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.junit.platform:junit-platform-commons:pom:1.12.2 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.junit.platform:junit-platform-commons:pom:1.12.2 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.apiguardian:apiguardian-api:pom:1.1.2 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.apiguardian:apiguardian-api:pom:1.1.2 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.junit.jupiter:junit-jupiter-params:pom:5.12.2 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.junit.jupiter:junit-jupiter-params:pom:5.12.2 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.junit.jupiter:junit-jupiter-engine:pom:5.12.2 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.junit.jupiter:junit-jupiter-engine:pom:5.12.2 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.junit.platform:junit-platform-engine:pom:1.12.2 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.junit.platform:junit-platform-engine:pom:1.12.2 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.junit.jupiter:junit-jupiter:jar:5.12.2 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.junit.jupiter:junit-jupiter-api:jar:5.12.2 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.junit.platform:junit-platform-commons:jar:1.12.2 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.junit.jupiter:junit-jupiter-params:jar:5.12.2 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.junit.jupiter:junit-jupiter-engine:jar:5.12.2 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.junit.platform:junit-platform-engine:jar:1.12.2 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.junit.jupiter:junit-jupiter:jar:5.12.2 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.junit.jupiter:junit-jupiter-api:jar:5.12.2 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.junit.platform:junit-platform-commons:jar:1.12.2 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.junit.jupiter:junit-jupiter-params:jar:5.12.2 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.junit.jupiter:junit-jupiter-engine:jar:5.12.2 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.junit.platform:junit-platform-engine:jar:1.12.2 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ sanitation-common ---
+[INFO] Deleting /workspace/work/car_weight-g08/sanitation-modules/sanitation-common/target
+[INFO]
+[INFO] --- flatten:1.7.2:clean (flatten.clean) @ sanitation-common ---
+[INFO] Deleting /workspace/work/car_weight-g08/sanitation-modules/sanitation-common/.flattened-pom.xml
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ sanitation-common ---
+[INFO] skip non existing resourceDirectory /workspace/work/car_weight-g08/sanitation-modules/sanitation-common/src/main/resources
+[INFO]
+[INFO] --- flatten:1.7.2:flatten (flatten) @ sanitation-common ---
+[INFO] Generating flattened POM of project cn.iocoder.boot:sanitation-common:jar:2026.10-SNAPSHOT...
+[INFO]
+[INFO] --- compiler:3.14.0:compile (default-compile) @ sanitation-common ---
+[INFO] Artifact org.springframework.boot:spring-boot-configuration-processor:pom:3.5.16 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.springframework.boot:spring-boot-configuration-processor:pom:3.5.16 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.projectlombok:lombok:pom:1.18.48 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.projectlombok:lombok:pom:1.18.48 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.projectlombok:lombok-mapstruct-binding:pom:0.2.0 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.projectlombok:lombok-mapstruct-binding:pom:0.2.0 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.mapstruct:mapstruct-processor:pom:1.7.0.Beta2 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.mapstruct:mapstruct-processor:pom:1.7.0.Beta2 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.mapstruct:mapstruct-parent:pom:1.7.0.Beta2 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.mapstruct:mapstruct-parent:pom:1.7.0.Beta2 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.springframework.boot:spring-boot-configuration-processor:jar:3.5.16 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.projectlombok:lombok:jar:1.18.48 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.projectlombok:lombok-mapstruct-binding:jar:0.2.0 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.mapstruct:mapstruct-processor:jar:1.7.0.Beta2 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.springframework.boot:spring-boot-configuration-processor:jar:3.5.16 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.projectlombok:lombok:jar:1.18.48 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.projectlombok:lombok-mapstruct-binding:jar:0.2.0 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.mapstruct:mapstruct-processor:jar:1.7.0.Beta2 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 10 source files with javac [release 17] to target/classes
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ sanitation-common ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO]
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ sanitation-common ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 3 source files with javac [release 17] to target/test-classes
+[INFO]
+[INFO] --- surefire:3.5.3:test (default-test) @ sanitation-common ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] Artifact org.junit.platform:junit-platform-launcher:pom:1.12.2 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.junit.platform:junit-platform-launcher:pom:1.12.2 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.junit.platform:junit-platform-launcher:jar:1.12.2 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.junit.platform:junit-platform-launcher:jar:1.12.2 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO]
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running cn.iocoder.yudao.module.sanitation.common.http.OriginalBytesTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.291 s -- in cn.iocoder.yudao.module.sanitation.common.http.OriginalBytesTest
+[INFO] Running cn.iocoder.yudao.module.sanitation.common.http.FoundationCompositionTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.080 s -- in cn.iocoder.yudao.module.sanitation.common.http.FoundationCompositionTest
+[INFO] Running cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest
+[INFO] Tests run: 32, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.131 s -- in cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest
+[INFO]
+[INFO] Results:
+[INFO]
+[INFO] Tests run: 46, Failures: 0, Errors: 0, Skipped: 0
+[INFO]
+[INFO]
+[INFO] ---------------< cn.iocoder.boot:sanitation-http-codec >----------------
+[INFO] Building sanitation-http-codec 2026.10-SNAPSHOT                    [4/4]
+[INFO]   from sanitation-modules/sanitation-http-codec/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Artifact com.fasterxml.jackson.core:jackson-databind:pom:2.21.4 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact com.fasterxml.jackson.core:jackson-databind:pom:2.21.4 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact com.fasterxml.jackson:jackson-base:pom:2.21.4 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact com.fasterxml.jackson:jackson-base:pom:2.21.4 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.junit:junit-bom:pom:5.14.1 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact org.junit:junit-bom:pom:5.14.1 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact com.fasterxml.jackson.core:jackson-annotations:pom:2.21 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact com.fasterxml.jackson.core:jackson-annotations:pom:2.21 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact com.fasterxml.jackson.core:jackson-core:pom:2.21.4 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact com.fasterxml.jackson.core:jackson-core:pom:2.21.4 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact com.fasterxml.jackson.core:jackson-databind:jar:2.21.4 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact com.fasterxml.jackson.core:jackson-annotations:jar:2.21 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact com.fasterxml.jackson.core:jackson-core:jar:2.21.4 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact com.fasterxml.jackson.core:jackson-databind:jar:2.21.4 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact com.fasterxml.jackson.core:jackson-annotations:jar:2.21 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO] Artifact com.fasterxml.jackson.core:jackson-core:jar:2.21.4 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases+snapshots)]
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ sanitation-http-codec ---
+[INFO] Deleting /workspace/work/car_weight-g08/sanitation-modules/sanitation-http-codec/target
+[INFO]
+[INFO] --- flatten:1.7.2:clean (flatten.clean) @ sanitation-http-codec ---
+[INFO] Deleting /workspace/work/car_weight-g08/sanitation-modules/sanitation-http-codec/.flattened-pom.xml
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ sanitation-http-codec ---
+[INFO] skip non existing resourceDirectory /workspace/work/car_weight-g08/sanitation-modules/sanitation-http-codec/src/main/resources
+[INFO]
+[INFO] --- flatten:1.7.2:flatten (flatten) @ sanitation-http-codec ---
+[INFO] Generating flattened POM of project cn.iocoder.boot:sanitation-http-codec:jar:2026.10-SNAPSHOT...
+[INFO]
+[INFO] --- compiler:3.14.0:compile (default-compile) @ sanitation-http-codec ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 3 source files with javac [release 17] to target/classes
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ sanitation-http-codec ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO]
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ sanitation-http-codec ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [release 17] to target/test-classes
+[INFO]
+[INFO] --- surefire:3.5.3:test (default-test) @ sanitation-http-codec ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO]
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running cn.iocoder.yudao.module.sanitation.http.codec.ScalarCodecTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.342 s -- in cn.iocoder.yudao.module.sanitation.http.codec.ScalarCodecTest
+[INFO] Running cn.iocoder.yudao.module.sanitation.http.codec.OriginalCodecTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.085 s -- in cn.iocoder.yudao.module.sanitation.http.codec.OriginalCodecTest
+[INFO]
+[INFO] Results:
+[INFO]
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+[INFO]
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for yudao 2026.10-SNAPSHOT:
+[INFO]
+[INFO] yudao .............................................. SUCCESS [  0.533 s]
+[INFO] sanitation-modules ................................. SUCCESS [  0.273 s]
+[INFO] sanitation-common .................................. SUCCESS [  7.091 s]
+[INFO] sanitation-http-codec .............................. SUCCESS [  3.042 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  18.269 s
+[INFO] Finished at: 2026-12-09T10:05:30+08:00
+[INFO] ------------------------------------------------------------------------

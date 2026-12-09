@@ -1,6 +1,8 @@
 package cn.iocoder.yudao.module.sanitation.http.codec;
 
 import cn.iocoder.yudao.module.sanitation.common.http.OffsetTimeCodec;
+import cn.iocoder.yudao.module.sanitation.common.http.OriginalBytes;
+import cn.iocoder.yudao.module.sanitation.common.http.Sha256Digest;
 import cn.iocoder.yudao.module.sanitation.common.http.Unsigned64;
 import cn.iocoder.yudao.module.sanitation.common.http.WeightGrams;
 import com.fasterxml.jackson.core.JsonFactory;
@@ -22,6 +24,7 @@ import java.io.InputStreamReader;
 import java.nio.charset.CodingErrorAction;
 import java.nio.charset.StandardCharsets;
 import java.time.OffsetDateTime;
+import java.util.Locale;
 import java.util.function.Function;
 
 /** Isolated UTF-8 JSON codec for explicitly supported foundation values. */
@@ -67,7 +70,8 @@ public final class TerminalJsonCodec {
     }
 
     private static void requireSupported(Class<?> type) {
-        if (type != Unsigned64.class && type != WeightGrams.class && type != OffsetDateTime.class) {
+        if (type != Unsigned64.class && type != WeightGrams.class && type != OffsetDateTime.class
+                && type != OriginalBytes.class && type != Sha256Digest.class && type != OriginalPayload.class) {
             throw new JsonCodecException("Unsupported foundation JSON type");
         }
     }
@@ -79,7 +83,47 @@ public final class TerminalJsonCodec {
         adapter(module, WeightGrams.class, JsonToken.VALUE_NUMBER_INT,
                 (value, out) -> out.writeNumber(value.grams()),
                 in -> new WeightGrams(Long.parseLong(in.getText())));
+        textAdapter(module, OriginalBytes.class, OriginalBytes::base64, OriginalBytes::fromBase64);
+        textAdapter(module, Sha256Digest.class, Sha256Digest::hex, TerminalJsonCodec::canonicalDigest);
+        adapter(module, OriginalPayload.class, JsonToken.START_OBJECT,
+                (value, out) -> {
+                    out.writeStartObject();
+                    out.writeStringField("original", value.original().base64());
+                    out.writeStringField("digest", value.digest().hex());
+                    out.writeEndObject();
+                }, TerminalJsonCodec::readOriginalPayload);
         return module;
+    }
+
+    private static Sha256Digest canonicalDigest(String text) {
+        if (!text.equals(text.toLowerCase(Locale.ROOT))) {
+            throw new JsonCodecException("Expected lowercase digest");
+        }
+        return Sha256Digest.fromHex(text);
+    }
+
+    private static OriginalPayload readOriginalPayload(JsonParser in) throws IOException {
+        OriginalBytes original = null;
+        Sha256Digest digest = null;
+        while (in.nextToken() != JsonToken.END_OBJECT) {
+            requireToken(in, JsonToken.FIELD_NAME);
+            String field = in.currentName();
+            in.nextToken();
+            switch (field) {
+                case "original" -> original = OriginalBytes.fromBase64(requiredText(in));
+                case "digest" -> digest = canonicalDigest(requiredText(in));
+                default -> throw new JsonCodecException("Unknown foundation JSON field");
+            }
+        }
+        if (original == null || digest == null) {
+            throw new JsonCodecException("Missing foundation JSON field");
+        }
+        return new OriginalPayload(original, digest);
+    }
+
+    private static String requiredText(JsonParser in) throws IOException {
+        requireToken(in, JsonToken.VALUE_STRING);
+        return in.getText();
     }
 
     private static <T> void textAdapter(SimpleModule module, Class<T> type,

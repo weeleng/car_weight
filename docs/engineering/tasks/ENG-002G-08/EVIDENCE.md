@@ -11,3 +11,9 @@
 基础类型及独立 Mapper 已通过真实 Jackson 测试。下一步 CP-02。
 
 [执行记录](evidence/cp-01/execution.txt) · [Maven 日志](evidence/cp-01/maven.log)。父检查点 c0e005f4c9693810fe6df3d060271364d1731d07。
+
+## CP-02
+
+规范 Base64、原件摘要及独立黄金向量实测通过。下一步 CP-03。
+
+[执行记录](evidence/cp-02/execution.txt) · [Maven 日志](evidence/cp-02/maven.log)。父检查点 b9bf426b7f64adc08b5ad402369c5fd059395c4d。
