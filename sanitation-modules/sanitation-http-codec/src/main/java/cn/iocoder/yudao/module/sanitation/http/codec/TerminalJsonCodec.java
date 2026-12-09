@@ -4,6 +4,7 @@ import cn.iocoder.yudao.module.sanitation.common.http.OffsetTimeCodec;
 import cn.iocoder.yudao.module.sanitation.common.http.OriginalBytes;
 import cn.iocoder.yudao.module.sanitation.common.http.ProtocolVersions;
 import cn.iocoder.yudao.module.sanitation.common.http.Sha256Digest;
+import cn.iocoder.yudao.module.sanitation.common.http.SourceEventId;
 import cn.iocoder.yudao.module.sanitation.common.http.Unsigned64;
 import cn.iocoder.yudao.module.sanitation.common.http.WeightGrams;
 import com.fasterxml.jackson.core.JsonFactory;
@@ -78,7 +79,7 @@ public final class TerminalJsonCodec {
     private static void requireSupported(Class<?> type) {
         if (type != Unsigned64.class && type != WeightGrams.class && type != OffsetDateTime.class
                 && type != OriginalBytes.class && type != Sha256Digest.class && type != OriginalPayload.class
-                && type != ProtocolVersions.class) {
+                && type != ProtocolVersions.class && type != SourceEventId.class) {
             throw new JsonCodecException("Unsupported foundation JSON type");
         }
     }
@@ -107,6 +108,15 @@ public final class TerminalJsonCodec {
                     out.writeStringField("deviceEventVersion", value.deviceEventVersion());
                     out.writeEndObject();
                 }, TerminalJsonCodec::readProtocolVersions);
+        adapter(module, SourceEventId.class, JsonToken.START_OBJECT,
+                (value, out) -> {
+                    out.writeStartObject();
+                    out.writeStringField("issuer", value.issuer());
+                    out.writeStringField("deviceUid", value.deviceUid());
+                    out.writeStringField("epoch", value.epoch().decimal());
+                    out.writeStringField("eventSeq", value.eventSeq().decimal());
+                    out.writeEndObject();
+                }, TerminalJsonCodec::readSourceEventId);
         return module;
     }
 
@@ -162,6 +172,29 @@ public final class TerminalJsonCodec {
 
     StreamReadConstraints streamReadConstraints() {
         return mapper.getFactory().streamReadConstraints();
+    }
+
+    private static SourceEventId readSourceEventId(JsonParser in) throws IOException {
+        String issuer = null;
+        String deviceUid = null;
+        Unsigned64 epoch = null;
+        Unsigned64 eventSeq = null;
+        while (in.nextToken() != JsonToken.END_OBJECT) {
+            requireToken(in, JsonToken.FIELD_NAME);
+            String field = in.currentName();
+            in.nextToken();
+            switch (field) {
+                case "issuer" -> issuer = requiredText(in);
+                case "deviceUid" -> deviceUid = requiredText(in);
+                case "epoch" -> epoch = Unsigned64.parse(requiredText(in));
+                case "eventSeq" -> eventSeq = Unsigned64.parse(requiredText(in));
+                default -> throw new JsonCodecException("Unknown foundation JSON field");
+            }
+        }
+        if (issuer == null || deviceUid == null || epoch == null || eventSeq == null) {
+            throw new JsonCodecException("Missing foundation JSON field");
+        }
+        return new SourceEventId(issuer, deviceUid, epoch, eventSeq);
     }
 
     private static String requiredText(JsonParser in) throws IOException {

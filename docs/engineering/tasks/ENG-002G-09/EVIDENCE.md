@@ -13,3 +13,7 @@
 ## CP-02
 
 原件校验、三关系及隔离碰撞夹具已实测，下一步 CP-03。父提交 547cc514ec34ef083ce50eefb8069b12c74f19bb。[命令与统计](evidence/cp-02/execution.txt) · [日志](evidence/cp-02/maven.log)。
+
+## CP-03
+
+严格四字段 JSON 与合成跨端关系已实测，下一步 CP-FINAL。父提交 e15b2ce7d8ed7160324c976ec945937e2c597113。[命令与统计](evidence/cp-03/execution.txt) · [日志](evidence/cp-03/maven.log)。
