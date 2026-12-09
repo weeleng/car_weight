@@ -1,0 +1,10 @@
+2979b40869e5e4db2316a847d1bfdf49dd8790bacfb0e4b4558b59796b2b7ce5  evidence/cp-01/TEST-cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest.xml
+e446fbf2dccd290ef9ab38ceefacd91051201dc73388e73cefb3179f01d129df  evidence/cp-01/TEST-cn.iocoder.yudao.module.sanitation.common.http.FoundationCompositionTest.xml
+d8db65958ea00f404a676d7433fe9478318f11f06d405b2f830590ec1b26c09c  evidence/cp-01/TEST-cn.iocoder.yudao.module.sanitation.common.http.OriginalBytesTest.xml
+9a083d14ef51519314785149a28d062316f4db60bc1621a78219316fe9241eb6  evidence/cp-01/TEST-cn.iocoder.yudao.module.sanitation.common.http.SourceEventIdTest.xml
+22f75f632d1a44fd524f52abcbff9a827641eb4ffb49de7be013eaccb16551ae  evidence/cp-01/TEST-cn.iocoder.yudao.module.sanitation.http.codec.OriginalCodecTest.xml
+60fd74b58e5b8abcc2c461c93cfebd042cdb170e0e1b0f43ec44737df7fa06a8  evidence/cp-01/TEST-cn.iocoder.yudao.module.sanitation.http.codec.ScalarCodecTest.xml
+0aa1aa47c7a4dcadec84ef24d5ee16fdb1ba5717f5c613b6732cac18cdef9abe  evidence/cp-01/TEST-cn.iocoder.yudao.module.sanitation.http.codec.StrictCodecTest.xml
+edf4ea1d1b3a448562ddb92af576552797fb6612c42932b48c1555a3604efe5f  evidence/cp-01/execution.txt
+533e16dfdbac9f253956588fb9341d0864e8c269035458c966026e834a308a00  evidence/cp-01/maven.log
+098b53826cfd75ff61f9edef4053b354775129ccaac8a23dbd6ab92e95095c12  evidence/cp-01/tested-tree.txt
