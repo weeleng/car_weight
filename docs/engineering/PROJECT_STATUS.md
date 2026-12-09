@@ -5,10 +5,10 @@
 | 项目 | 最近一次核实的记录 |
 | --- | --- |
 | 仓库与开发目标 | `weeleng/car_weight` · `master-jdk17` |
-| 已核实基线 | `cf720f442177f31d80a74473ea61a5bdec283b52`，2026-12-09 Asia/Shanghai，PR #35 合并；CI #21 跳测构建成功。[核查](tasks/ENG-002G-09/EVIDENCE.md) |
-| 最近合并 | ENG-002G-08 限定 L1/L2 JSON 编解码，[PR #34](https://github.com/weeleng/car_weight/pull/34)。 |
+| 已核实基线 | `7cd70dea523303f18acd8b0a19619c7e77974821`，2026-12-09 Asia/Shanghai。CI #22 SUCCESS，JDK21 跳测打包。[核查](tasks/ENG-002G-09A/post-merge-verification.md) |
+| 最近合并 | [PR #36 MERGED](https://github.com/weeleng/car_weight/pull/36)，Merge SHA `7cd70dea523303f18acd8b0a19619c7e77974821`。 |
 | 当前任务 | ENG-GOV-001、ENG-GOV-001A、ENG-002G-03、ENG-002G-03A 已 CLOSED；ENG-002G-04 经 [APR-GOV-004](approvals/APR-GOV-004.md) 批准 CANCELLED（SCOPE_SUPERSEDED），归档已进入目标树。ENG-002G-05 经 APR-GOV-005 批准 CLOSED，关闭记录已进入正式目标；ENG-002G-05A 保持 REVIEW_PENDING，ENG-002G-06 保持 REVIEW_PENDING，ENG-002G-06A 为 REVIEW_PENDING；ENG-002G-07 为 REVIEW_PENDING。[检查点](tasks/ENG-002G-07/CHECKPOINT.md)；ENG-002G-08 已获 [APR-GOV-007](approvals/APR-GOV-007.md) 批准 CLOSED；关闭记录已归档；ENG-002G-08A 经 APR-GOV-008 批准 CLOSED。 |
-| 下一阶段 | ENG-002G-08A 已批准 CLOSED；ENG-002G-09 REVIEW_PENDING，等待主控独立审核。[授权](approvals/APR-GOV-008.md) · [检查点](tasks/ENG-002G-09/CHECKPOINT.md) |
+| 下一阶段 | ENG-002G-09 经 [APR-GOV-009](approvals/APR-GOV-009.md) 批准 CLOSED，记录随 ENG-002G-09A 治理分支待审。ENG-002G-10 未授权启动。[恢复](tasks/ENG-002G-09A/chatgpt-recovery-handoff.md) |
 | 已确认约束与审批 | C-01～06 提供工程约束。正式批准来源按架构及决策索引核验。[架构](../architecture/README.md) · [ACR 状态](../architecture/acr/README.md) |
 | 待批决策 | ADR 草案、待补批准原文及开放 DEC。[ADR 索引](../architecture/adr/README.md) · [开放决策](../architecture/reviews/open-decision-register.md) |
 | 生产阻断 | BLOCK-001～007 按正式门槛分别核查适用与关闭条件。[生产门槛](../architecture/reviews/production-gate-approval-matrix.md) |

@@ -1,0 +1,61 @@
+git diff --check <base> --cached
+git diff --name-status <base> --cached
+M	docs/engineering/PROJECT_STATUS.md
+M	docs/engineering/TASK_REGISTER.md
+A	docs/engineering/approvals/APR-GOV-009.md
+A	docs/engineering/tasks/ENG-002G-09A/CHECKPOINT.md
+A	docs/engineering/tasks/ENG-002G-09A/DELIVERY.md
+A	docs/engineering/tasks/ENG-002G-09A/EVIDENCE.md
+A	docs/engineering/tasks/ENG-002G-09A/PROGRESS.md
+A	docs/engineering/tasks/ENG-002G-09A/TASK.md
+A	docs/engineering/tasks/ENG-002G-09A/acceptance-matrix.md
+A	docs/engineering/tasks/ENG-002G-09A/authorization-closure.md
+A	docs/engineering/tasks/ENG-002G-09A/authorization-implementation.md
+A	docs/engineering/tasks/ENG-002G-09A/authorization-merge.md
+A	docs/engineering/tasks/ENG-002G-09A/chatgpt-new-session-prompt.md
+A	docs/engineering/tasks/ENG-002G-09A/chatgpt-recovery-handoff.md
+A	docs/engineering/tasks/ENG-002G-09A/codex-new-session-prompt.md
+A	docs/engineering/tasks/ENG-002G-09A/evidence/ci22-artifacts.json
+A	docs/engineering/tasks/ENG-002G-09A/evidence/ci22-jobs.json
+A	docs/engineering/tasks/ENG-002G-09A/evidence/ci22-log-excerpt.txt
+A	docs/engineering/tasks/ENG-002G-09A/evidence/ci22-run.json
+A	docs/engineering/tasks/ENG-002G-09A/evidence/merge-objects.txt
+A	docs/engineering/tasks/ENG-002G-09A/evidence/pr36-commits.txt
+A	docs/engineering/tasks/ENG-002G-09A/evidence/pr36-paths.txt
+A	docs/engineering/tasks/ENG-002G-09A/evidence/pr36.json
+A	docs/engineering/tasks/ENG-002G-09A/evidence/preflight.txt
+A	docs/engineering/tasks/ENG-002G-09A/evidence/prior-09-sha256.txt
+A	docs/engineering/tasks/ENG-002G-09A/post-merge-verification.md
+git diff --stat <base> --cached
+ docs/engineering/PROJECT_STATUS.md                 |   6 +-
+ docs/engineering/TASK_REGISTER.md                  |   3 +-
+ docs/engineering/approvals/APR-GOV-009.md          |   9 +
+ docs/engineering/tasks/ENG-002G-09A/CHECKPOINT.md  |  17 +
+ docs/engineering/tasks/ENG-002G-09A/DELIVERY.md    |  17 +
+ docs/engineering/tasks/ENG-002G-09A/EVIDENCE.md    |  17 +
+ docs/engineering/tasks/ENG-002G-09A/PROGRESS.md    |  17 +
+ docs/engineering/tasks/ENG-002G-09A/TASK.md        | 603 +++++++++++++++++++++
+ .../tasks/ENG-002G-09A/acceptance-matrix.md        |  22 +
+ .../tasks/ENG-002G-09A/authorization-closure.md    |  82 +++
+ .../ENG-002G-09A/authorization-implementation.md   |  81 +++
+ .../tasks/ENG-002G-09A/authorization-merge.md      | 104 ++++
+ .../ENG-002G-09A/chatgpt-new-session-prompt.md     |   7 +
+ .../tasks/ENG-002G-09A/chatgpt-recovery-handoff.md |   7 +
+ .../tasks/ENG-002G-09A/codex-new-session-prompt.md |   7 +
+ .../ENG-002G-09A/evidence/ci22-artifacts.json      |   1 +
+ .../tasks/ENG-002G-09A/evidence/ci22-jobs.json     |   1 +
+ .../ENG-002G-09A/evidence/ci22-log-excerpt.txt     |   7 +
+ .../tasks/ENG-002G-09A/evidence/ci22-run.json      |   1 +
+ .../tasks/ENG-002G-09A/evidence/merge-objects.txt  |   3 +
+ .../tasks/ENG-002G-09A/evidence/pr36-commits.txt   |   5 +
+ .../tasks/ENG-002G-09A/evidence/pr36-paths.txt     |  85 +++
+ .../tasks/ENG-002G-09A/evidence/pr36.json          |   1 +
+ .../tasks/ENG-002G-09A/evidence/preflight.txt      |   3 +
+ .../ENG-002G-09A/evidence/prior-09-sha256.txt      |  57 ++
+ .../tasks/ENG-002G-09A/post-merge-verification.md  |  17 +
+ 26 files changed, 1176 insertions(+), 4 deletions(-)
+git log --oneline <base>..HEAD
+cb02fbdf2e docs(ENG-002G-09A): persist CP-01 closure and merge evidence
+35cb47529f docs(ENG-002G-09A): initialize CP-000 authorized governance scope
+git diff --exit-code <base> --cached -- 受保护目录
+exit 0

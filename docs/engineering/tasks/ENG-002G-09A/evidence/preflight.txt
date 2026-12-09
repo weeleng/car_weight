@@ -1,0 +1,3 @@
+起始仓库 work/car_weight-g09，git status --porcelain 空输出，git remote -v 为 https://github.com/weeleng/car_weight.git。
+git ls-remote origin refs/heads/master-jdk17 refs/heads/engineering/eng-002g-09a-closure 返回正式基线 7cd70dea523303f18acd8b0a19619c7e77974821，任务引用无记录。
+git fetch origin master-jdk17 成功。固定树任务目录与 APR-GOV-009 无记录。新隔离工作区由批准基线创建。
