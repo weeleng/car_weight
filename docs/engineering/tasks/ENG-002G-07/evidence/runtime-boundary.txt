@@ -1,0 +1,30 @@
+classes -> java.base
+sanitation-modules/sanitation-common/target/classes/cn/iocoder/yudao/module/sanitation/common/http/EventMetadata$RequestCorrelation.class
+sanitation-modules/sanitation-common/target/classes/cn/iocoder/yudao/module/sanitation/common/http/EventMetadata$SourceEventReference.class
+sanitation-modules/sanitation-common/target/classes/cn/iocoder/yudao/module/sanitation/common/http/EventMetadata.class
+sanitation-modules/sanitation-common/target/classes/cn/iocoder/yudao/module/sanitation/common/http/OffsetTimeCodec.class
+sanitation-modules/sanitation-common/target/classes/cn/iocoder/yudao/module/sanitation/common/http/OriginalBytes.class
+sanitation-modules/sanitation-common/target/classes/cn/iocoder/yudao/module/sanitation/common/http/OriginalEventParts.class
+sanitation-modules/sanitation-common/target/classes/cn/iocoder/yudao/module/sanitation/common/http/PlatformProtocolAdapter$Projection.class
+sanitation-modules/sanitation-common/target/classes/cn/iocoder/yudao/module/sanitation/common/http/PlatformProtocolAdapter.class
+sanitation-modules/sanitation-common/target/classes/cn/iocoder/yudao/module/sanitation/common/http/ProtocolVersions.class
+sanitation-modules/sanitation-common/target/classes/cn/iocoder/yudao/module/sanitation/common/http/ResponseParts.class
+sanitation-modules/sanitation-common/target/classes/cn/iocoder/yudao/module/sanitation/common/http/Sha256Digest.class
+sanitation-modules/sanitation-common/target/classes/cn/iocoder/yudao/module/sanitation/common/http/Unsigned64.class
+sanitation-modules/sanitation-common/target/classes/cn/iocoder/yudao/module/sanitation/common/http/WeightGrams.class
+diff --git a/sanitation-modules/sanitation-common/pom.xml b/sanitation-modules/sanitation-common/pom.xml
+index 6292a1ddde..bbe958c3d9 100644
+--- a/sanitation-modules/sanitation-common/pom.xml
++++ b/sanitation-modules/sanitation-common/pom.xml
+@@ -13,4 +13,11 @@
+     <packaging>jar</packaging>
+
+     <name>${project.artifactId}</name>
++    <dependencies>
++        <dependency>
++            <groupId>org.junit.jupiter</groupId>
++            <artifactId>junit-jupiter</artifactId>
++            <scope>test</scope>
++        </dependency>
++    </dependencies>
+ </project>

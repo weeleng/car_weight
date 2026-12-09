@@ -1,0 +1,4 @@
+cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest: {'tests': 32, 'failures': 0, 'errors': 0, 'skipped': 0}; Java 17.0.21.1
+cn.iocoder.yudao.module.sanitation.common.http.OriginalBytesTest: {'tests': 11, 'failures': 0, 'errors': 0, 'skipped': 0}; Java 17.0.21.1
+Total {'tests': 43, 'failures': 0, 'errors': 0, 'skipped': 0}
+exit=0

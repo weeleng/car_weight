@@ -1,0 +1,3 @@
+*-maven*.txt -whitespace
+*.xml -whitespace
+*-dependencies.txt -whitespace
