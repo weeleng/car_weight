@@ -1,0 +1,6 @@
+dependency:tree 与 help:effective-pom -Doutput=/tmp/g08/effective.xml：均在 execution.txt 所列 Maven/JDK17 环境下执行，退出 0。effective POM 仅摘录两个相关模块。
+历史复算：针对 docs 下已有 SHA256SUMS 从所在目录逐份执行 sha256sum -c SHA256SUMS，退出 0。
+历史匹配数 270
+历史清单数 22
+证据日志去除行末空白；Surefire XML 原样归档。CP-000 依赖日志于 CP-01 纳入跟踪。CP-02 起使用工作区外 Maven Central 镜像设置，仓库 POM 无仓库配置变更。
+测试输入为合成数据。黄金向量以 Python3 标准库 base64.b64encode 与 hashlib.sha256 独立生成。

@@ -23,3 +23,9 @@
 独立版本、严格 UTF-8/JSON、null 与缺失、安全异常和 Mapper 隔离已实测。下一步 CP-FINAL。
 
 [执行记录](evidence/cp-03/execution.txt) · [Maven 日志](evidence/cp-03/maven.log)。父检查点 1d80f3e717b76cde6bcf7a59ea5365b5918ee16b。
+
+## CP-FINAL
+
+REVIEW_PENDING。历史状态保持。验收矩阵记录提交前快照；固定回读和 Draft PR 在提交后核实。,
+
+[执行记录](evidence/cp-final/execution.txt) · [Maven 日志](evidence/cp-final/maven.log)。父检查点 47d214a59463080c94987da64cd36fc3bdb2368f。
