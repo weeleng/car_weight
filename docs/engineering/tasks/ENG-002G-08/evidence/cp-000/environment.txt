@@ -1,0 +1,21 @@
+JAVA_HOME=/workspace/work/g07/jdk
+Toolchain command: bash /tmp/g07-mvn -version
+Apache Maven 3.9.12 (848fbb4bf2d427b72bdb2471c22fced7ebd9a7a1)
+Maven home: /workspace/work/g0302/apache-maven-3.9.12
+Java version: 17.0.21.1, vendor: Microsoft, runtime: /workspace/work/g07/jdk
+Default locale: en, platform encoding: UTF-8
+OS name: "linux", version: "6.18.64", arch: "amd64", family: "unix"
+openjdk version "17.0.21.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Microsoft-16142585 (build 17.0.21.1+2-LTS)
+OpenJDK 64-Bit Server VM Microsoft-16142585 (build 17.0.21.1+2-LTS, mixed mode, sharing)
+javac 17.0.21.1
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         7.9G  3.3G  4.3G  44% /workspace
+## engineering/eng-002g-08-json-codec
+0491d4dd1cf0aea9fb6c9d1a3e658b2b432e9c14 c95dfea5605a794c9f9d7bc61792d66a08749cb3 b8f55571a42668101ab67d3cd83f48d7846a1767 1cf888cef8fb4aba6aaa1afacf407eeb68955bc5
+pom.xml:49:        <maven-surefire-plugin.version>3.5.3</maven-surefire-plugin.version>
+pom.xml:52:        <!-- maven-surefire-plugin 暂时无法通过 bom 的依赖读取（兼容老版本 IDEA 2024 及以前版本） -->
+pom.xml:74:                <!-- maven-surefire-plugin 插件，用于运行单元测试。 -->
+pom.xml:78:                    <artifactId>maven-surefire-plugin</artifactId>
+pom.xml:79:                    <version>${maven-surefire-plugin.version}</version>
+BOM Jackson 2.21.4
