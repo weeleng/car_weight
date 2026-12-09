@@ -1,0 +1,5 @@
+bash /tmp/g10/mvn /workspace/work/g0302/jdk/java-21-openjdk-amd64 -pl sanitation-modules/sanitation-auth-core dependency:tree (0)
+bash /tmp/g10/mvn /workspace/work/g0302/jdk/java-21-openjdk-amd64 -pl sanitation-modules/sanitation-auth-core help:effective-pom -Doutput=/tmp/g10/effective.xml (0)
+/workspace/work/g0302/jdk/java-21-openjdk-amd64/bin/jdeps --multi-release 17 -s sanitation-modules/sanitation-auth-core/target/sanitation-auth-core-2026.10-SNAPSHOT.jar (0)
+Python XML parse; class major check all production classes; protected path diff; all exit 0.
+Production source has no test doubles, framework assembly metadata, or hidden thread context.
