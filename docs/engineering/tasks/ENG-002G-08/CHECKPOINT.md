@@ -17,3 +17,9 @@
 规范 Base64、原件摘要及独立黄金向量实测通过。下一步 CP-03。
 
 [执行记录](evidence/cp-02/execution.txt) · [Maven 日志](evidence/cp-02/maven.log)。父检查点 b9bf426b7f64adc08b5ad402369c5fd059395c4d。
+
+## CP-03
+
+独立版本、严格 UTF-8/JSON、null 与缺失、安全异常和 Mapper 隔离已实测。下一步 CP-FINAL。
+
+[执行记录](evidence/cp-03/execution.txt) · [Maven 日志](evidence/cp-03/maven.log)。父检查点 1d80f3e717b76cde6bcf7a59ea5365b5918ee16b。

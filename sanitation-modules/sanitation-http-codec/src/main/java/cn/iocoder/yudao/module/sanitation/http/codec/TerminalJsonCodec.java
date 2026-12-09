@@ -2,6 +2,7 @@ package cn.iocoder.yudao.module.sanitation.http.codec;
 
 import cn.iocoder.yudao.module.sanitation.common.http.OffsetTimeCodec;
 import cn.iocoder.yudao.module.sanitation.common.http.OriginalBytes;
+import cn.iocoder.yudao.module.sanitation.common.http.ProtocolVersions;
 import cn.iocoder.yudao.module.sanitation.common.http.Sha256Digest;
 import cn.iocoder.yudao.module.sanitation.common.http.Unsigned64;
 import cn.iocoder.yudao.module.sanitation.common.http.WeightGrams;
@@ -9,6 +10,7 @@ import com.fasterxml.jackson.core.JsonFactory;
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.core.JsonToken;
+import com.fasterxml.jackson.core.StreamReadConstraints;
 import com.fasterxml.jackson.core.StreamReadFeature;
 import com.fasterxml.jackson.databind.DeserializationContext;
 import com.fasterxml.jackson.databind.DeserializationFeature;
@@ -23,6 +25,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.CodingErrorAction;
 import java.nio.charset.StandardCharsets;
+import java.time.DateTimeException;
 import java.time.OffsetDateTime;
 import java.util.Locale;
 import java.util.function.Function;
@@ -40,6 +43,9 @@ public final class TerminalJsonCodec {
 
     public <T> T read(byte[] json, Class<T> type) {
         requireSupported(type);
+        if (json == null) {
+            throw new JsonCodecException("Missing foundation JSON input");
+        }
         var decoder = StandardCharsets.UTF_8.newDecoder()
                 .onMalformedInput(CodingErrorAction.REPORT)
                 .onUnmappableCharacter(CodingErrorAction.REPORT);
@@ -49,7 +55,7 @@ public final class TerminalJsonCodec {
                 throw new JsonCodecException("JSON null is not a foundation value");
             }
             return result;
-        } catch (IOException | IllegalArgumentException | java.time.DateTimeException failure) {
+        } catch (IOException | IllegalArgumentException | DateTimeException failure) {
             if (failure instanceof JsonCodecException boundaryFailure) {
                 throw boundaryFailure;
             }
@@ -64,14 +70,15 @@ public final class TerminalJsonCodec {
         requireSupported(value.getClass());
         try {
             return mapper.writeValueAsBytes(value);
-        } catch (IOException | IllegalArgumentException | java.time.DateTimeException failure) {
+        } catch (IOException | IllegalArgumentException | DateTimeException failure) {
             throw new JsonCodecException("Cannot encode foundation JSON");
         }
     }
 
     private static void requireSupported(Class<?> type) {
         if (type != Unsigned64.class && type != WeightGrams.class && type != OffsetDateTime.class
-                && type != OriginalBytes.class && type != Sha256Digest.class && type != OriginalPayload.class) {
+                && type != OriginalBytes.class && type != Sha256Digest.class && type != OriginalPayload.class
+                && type != ProtocolVersions.class) {
             throw new JsonCodecException("Unsupported foundation JSON type");
         }
     }
@@ -92,6 +99,14 @@ public final class TerminalJsonCodec {
                     out.writeStringField("digest", value.digest().hex());
                     out.writeEndObject();
                 }, TerminalJsonCodec::readOriginalPayload);
+        adapter(module, ProtocolVersions.class, JsonToken.START_OBJECT,
+                (value, out) -> {
+                    out.writeStartObject();
+                    out.writeNumberField("apiMajor", value.apiMajor());
+                    out.writeStringField("messageVersion", value.messageVersion());
+                    out.writeStringField("deviceEventVersion", value.deviceEventVersion());
+                    out.writeEndObject();
+                }, TerminalJsonCodec::readProtocolVersions);
         return module;
     }
 
@@ -119,6 +134,34 @@ public final class TerminalJsonCodec {
             throw new JsonCodecException("Missing foundation JSON field");
         }
         return new OriginalPayload(original, digest);
+    }
+
+    private static ProtocolVersions readProtocolVersions(JsonParser in) throws IOException {
+        Integer apiMajor = null;
+        String message = null;
+        String device = null;
+        while (in.nextToken() != JsonToken.END_OBJECT) {
+            requireToken(in, JsonToken.FIELD_NAME);
+            String field = in.currentName();
+            in.nextToken();
+            switch (field) {
+                case "apiMajor" -> {
+                    requireToken(in, JsonToken.VALUE_NUMBER_INT);
+                    apiMajor = Integer.parseInt(in.getText());
+                }
+                case "messageVersion" -> message = requiredText(in);
+                case "deviceEventVersion" -> device = requiredText(in);
+                default -> throw new JsonCodecException("Unknown foundation JSON field");
+            }
+        }
+        if (apiMajor == null || message == null || device == null) {
+            throw new JsonCodecException("Missing foundation JSON field");
+        }
+        return new ProtocolVersions(apiMajor, message, device);
+    }
+
+    StreamReadConstraints streamReadConstraints() {
+        return mapper.getFactory().streamReadConstraints();
     }
 
     private static String requiredText(JsonParser in) throws IOException {
@@ -150,6 +193,9 @@ public final class TerminalJsonCodec {
     }
 
     private static void requireToken(JsonParser in, JsonToken token) {
+        if (in.hasToken(JsonToken.VALUE_NULL)) {
+            throw new JsonCodecException("JSON null is not a foundation value");
+        }
         if (!in.hasToken(token)) {
             throw new JsonCodecException("Invalid foundation JSON token");
         }
