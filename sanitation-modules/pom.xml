@@ -16,6 +16,7 @@
 
     <modules>
         <module>sanitation-common</module>
+        <module>sanitation-http-codec</module>
         <module>sanitation-base</module>
         <module>sanitation-gis</module>
         <module>sanitation-device</module>

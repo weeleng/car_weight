@@ -1,0 +1,8 @@
+8c73376d983bffdfa2211ff32c182929037d7eb3ab9d78f1b62c05499379e583  evidence/cp-000/dependency-tree.log
+87ca5b8a7d5cf5f7d1b2aa500c6c5c9c53b89c275d85246b468f1a2c7649a749  evidence/cp-000/environment.txt
+7442c2ad6caddc2e4af86a797aaa147387aa3aa41d355cfd51bdef656c779e95  evidence/cp-01/TEST-cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest.xml
+1bac4c31214e4ec8ee4a673ee5f1d38e5fb32dbaaa753ef29e03eb81c12843ce  evidence/cp-01/TEST-cn.iocoder.yudao.module.sanitation.common.http.FoundationCompositionTest.xml
+8aab774de2ff3daa9825389f93b06246e2acc435150a0f59061c56e14391ef04  evidence/cp-01/TEST-cn.iocoder.yudao.module.sanitation.common.http.OriginalBytesTest.xml
+fbb651241bfc54af9f90cd13a75591c757e998ada7688e34add66bc7cd5f55d9  evidence/cp-01/TEST-cn.iocoder.yudao.module.sanitation.http.codec.ScalarCodecTest.xml
+6bd76fcd538e14cc748739be9f26336f51de095ad17f22293db4e85323f9e053  evidence/cp-01/execution.txt
+95d515fb0197a68d2ab5d1824b4d4de1593c110705ce1bcd68f2534082ae48e6  evidence/cp-01/maven.log

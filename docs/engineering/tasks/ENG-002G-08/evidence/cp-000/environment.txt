@@ -19,3 +19,5 @@ pom.xml:74:                <!-- maven-surefire-plugin 插件，用于运行单�
 pom.xml:78:                    <artifactId>maven-surefire-plugin</artifactId>
 pom.xml:79:                    <version>${maven-surefire-plugin.version}</version>
 BOM Jackson 2.21.4
+
+CP-000 基线命令 `bash /tmp/g07-mvn dependency:tree` 退出 0。归档日志规范化 Maven INFO 空行末尾空格。
