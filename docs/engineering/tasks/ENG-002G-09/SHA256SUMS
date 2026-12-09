@@ -8,3 +8,15 @@ d8db65958ea00f404a676d7433fe9478318f11f06d405b2f830590ec1b26c09c  evidence/cp-01
 edf4ea1d1b3a448562ddb92af576552797fb6612c42932b48c1555a3604efe5f  evidence/cp-01/execution.txt
 533e16dfdbac9f253956588fb9341d0864e8c269035458c966026e834a308a00  evidence/cp-01/maven.log
 098b53826cfd75ff61f9edef4053b354775129ccaac8a23dbd6ab92e95095c12  evidence/cp-01/tested-tree.txt
+00f699df2338870b7ef92202acbc73a277e8f5c7343747c16ed125e5622aa5a8  evidence/cp-02/TEST-cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest.xml
+b88ab5909f1253f0c1488f06177c257ae22be6f33ed17deaff1ea72deeb4caac  evidence/cp-02/TEST-cn.iocoder.yudao.module.sanitation.common.http.FoundationCompositionTest.xml
+d6d699a8a155e90ba0e45494535277aa83437ab4c5435cef9b892cb42e5a9f7d  evidence/cp-02/TEST-cn.iocoder.yudao.module.sanitation.common.http.OriginalBytesTest.xml
+af5e91109f8adafae1e2f8a9e16d4351233a15ed651c8d4f7706c590de3de787  evidence/cp-02/TEST-cn.iocoder.yudao.module.sanitation.common.http.SourceEventComparatorTest.xml
+db10b8dc2620548e3b7e4cdecacf5a607ef08493e21d9d2e257882dbe9506f01  evidence/cp-02/TEST-cn.iocoder.yudao.module.sanitation.common.http.SourceEventIdTest.xml
+9ae246458165d9101124781e001568e4d79401c264f1bcc228cdae60deb31667  evidence/cp-02/TEST-cn.iocoder.yudao.module.sanitation.common.http.SourceEventOriginalTest.xml
+b4be068e62c93fe67b9fc0c7ad43a3b6d4acdcb3af818dabf419a14b1427cba3  evidence/cp-02/TEST-cn.iocoder.yudao.module.sanitation.http.codec.OriginalCodecTest.xml
+7e18c0e28ff85b0d10baee8e5e4ec6e3f4a0b5e1814496c69540b08b3a029966  evidence/cp-02/TEST-cn.iocoder.yudao.module.sanitation.http.codec.ScalarCodecTest.xml
+05ea5ac1c448e35d7d4535d9aec86bd7bb4208cd7ade4f49eacc6480cb134e9a  evidence/cp-02/TEST-cn.iocoder.yudao.module.sanitation.http.codec.StrictCodecTest.xml
+9400b579cecb2fa7d581198a5516027091dbf926e5a3ad54336897d5fbe037fb  evidence/cp-02/execution.txt
+0713272f2d64b5c2cc49bffe7a039a20d8d932b55b860c866a97962a342dc216  evidence/cp-02/maven.log
+6f189b7665e59dce31d9bc89328f737875155e526ea4838869c0ef95fbac807d  evidence/cp-02/tested-tree.txt

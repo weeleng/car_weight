@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest" time="0.166" tests="32" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="17"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="/workspace/work/car_weight-g09/sanitation-modules/sanitation-common/target/test-classes:/workspace/work/car_weight-g09/sanitation-modules/sanitation-common/target/classes:/workspace/work/g07/m2/org/junit/jupiter/junit-jupiter/5.12.2/junit-jupiter-5.12.2.jar:/workspace/work/g07/m2/org/junit/jupiter/junit-jupiter-api/5.12.2/junit-jupiter-api-5.12.2.jar:/workspace/work/g07/m2/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/workspace/work/g07/m2/org/junit/platform/junit-platform-commons/1.12.2/junit-platform-commons-1.12.2.jar:/workspace/work/g07/m2/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/workspace/work/g07/m2/org/junit/jupiter/junit-jupiter-params/5.12.2/junit-jupiter-params-5.12.2.jar:/workspace/work/g07/m2/org/junit/jupiter/junit-jupiter-engine/5.12.2/junit-jupiter-engine-5.12.2.jar:/workspace/work/g07/m2/org/junit/platform/junit-platform-engine/1.12.2/junit-platform-engine-1.12.2.jar:"/>
+    <property name="java.vm.vendor" value="Microsoft"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="java.vendor.url" value="https://www.microsoft.com"/>
+    <property name="os.name" value="Linux"/>
+    <property name="java.vm.specification.version" value="17"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="sun.boot.library.path" value="/workspace/work/g07/jdk/lib"/>
+    <property name="sun.java.command" value="/workspace/work/car_weight-g09/sanitation-modules/sanitation-common/target/surefire/surefirebooter-20261209135925645_3.jar /workspace/work/car_weight-g09/sanitation-modules/sanitation-common/target/surefire 2026-12-09T13-59-25_493-jvmRun1 surefire-20261209135925645_1tmp surefire_0-20261209135925645_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="/workspace/work/car_weight-g09/sanitation-modules/sanitation-common/target/test-classes:/workspace/work/car_weight-g09/sanitation-modules/sanitation-common/target/classes:/workspace/work/g07/m2/org/junit/jupiter/junit-jupiter/5.12.2/junit-jupiter-5.12.2.jar:/workspace/work/g07/m2/org/junit/jupiter/junit-jupiter-api/5.12.2/junit-jupiter-api-5.12.2.jar:/workspace/work/g07/m2/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/workspace/work/g07/m2/org/junit/platform/junit-platform-commons/1.12.2/junit-platform-commons-1.12.2.jar:/workspace/work/g07/m2/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/workspace/work/g07/m2/org/junit/jupiter/junit-jupiter-params/5.12.2/junit-jupiter-params-5.12.2.jar:/workspace/work/g07/m2/org/junit/jupiter/junit-jupiter-engine/5.12.2/junit-jupiter-engine-5.12.2.jar:/workspace/work/g07/m2/org/junit/platform/junit-platform-engine/1.12.2/junit-platform-engine-1.12.2.jar:"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="/home/agent"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2026-11-17"/>
+    <property name="java.home" value="/workspace/work/g07/jdk"/>
+    <property name="file.separator" value="/"/>
+    <property name="basedir" value="/workspace/work/car_weight-g09/sanitation-modules/sanitation-common"/>
+    <property name="java.vm.compressedOopsMode" value="32-bit"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="surefire.real.class.path" value="/workspace/work/car_weight-g09/sanitation-modules/sanitation-common/target/surefire/surefirebooter-20261209135925645_3.jar"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="17.0.21.1+2-LTS"/>
+    <property name="user.name" value="agent"/>
+    <property name="path.separator" value=":"/>
+    <property name="os.version" value="6.18.64"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="skipTests" value="false"/>
+    <property name="java.vendor.version" value="Microsoft-16142585"/>
+    <property name="localRepository" value="/workspace/work/g07/m2"/>
+    <property name="java.vendor.url.bug" value="https://github.com/microsoft/openjdk/issues"/>
+    <property name="java.io.tmpdir" value="/tmp"/>
+    <property name="java.version" value="17.0.21.1"/>
+    <property name="maven.test.skip" value="false"/>
+    <property name="user.dir" value="/workspace/work/car_weight-g09/sanitation-modules/sanitation-common"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="native.encoding" value="UTF-8"/>
+    <property name="java.library.path" value="/usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib"/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="java.vendor" value="Microsoft"/>
+    <property name="java.vm.version" value="17.0.21.1+2-LTS"/>
+    <property name="java.specification.maintenance.version" value="1"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="maven.repo.local" value="/workspace/work/g07/m2"/>
+    <property name="java.class.version" value="61.0"/>
+  </properties>
+  <testcase name="gramsAndKilogramsPreservePrecision(long)[1]" classname="cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest" time="0.04"/>
+  <testcase name="gramsAndKilogramsPreservePrecision(long)[2]" classname="cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest" time="0.001"/>
+  <testcase name="gramsAndKilogramsPreservePrecision(long)[3]" classname="cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest" time="0.002"/>
+  <testcase name="gramsAndKilogramsPreservePrecision(long)[4]" classname="cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest" time="0.0"/>
+  <testcase name="gramsAndKilogramsPreservePrecision(long)[5]" classname="cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest" time="0.001"/>
+  <testcase name="gramsAndKilogramsPreservePrecision(long)[6]" classname="cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest" time="0.0"/>
+  <testcase name="versionsAreIndependentDeclarationsWithoutFallback" classname="cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest" time="0.001"/>
+  <testcase name="unsignedRangeRoundTripsExactly(String)[1]" classname="cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest" time="0.0"/>
+  <testcase name="unsignedRangeRoundTripsExactly(String)[2]" classname="cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest" time="0.001"/>
+  <testcase name="unsignedRangeRoundTripsExactly(String)[3]" classname="cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest" time="0.001"/>
+  <testcase name="unsignedRangeRoundTripsExactly(String)[4]" classname="cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest" time="0.001"/>
+  <testcase name="unsignedRangeRoundTripsExactly(String)[5]" classname="cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest" time="0.005"/>
+  <testcase name="unsignedRangeRoundTripsExactly(String)[6]" classname="cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest" time="0.002"/>
+  <testcase name="unsignedRangeRoundTripsExactly(String)[7]" classname="cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest" time="0.001"/>
+  <testcase name="unsignedRangeRoundTripsExactly(String)[8]" classname="cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest" time="0.001"/>
+  <testcase name="refusesMissingOffsetAndInvalidDate" classname="cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest" time="0.007"/>
+  <testcase name="enforcesUnsignedRangeOnDirectConstruction" classname="cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest" time="0.001"/>
+  <testcase name="rejectsInvalidCanonicalUnsignedText(String)[1]" classname="cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest" time="0.001"/>
+  <testcase name="rejectsInvalidCanonicalUnsignedText(String)[2]" classname="cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest" time="0.001"/>
+  <testcase name="rejectsInvalidCanonicalUnsignedText(String)[3]" classname="cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest" time="0.001"/>
+  <testcase name="rejectsInvalidCanonicalUnsignedText(String)[4]" classname="cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest" time="0.001"/>
+  <testcase name="rejectsInvalidCanonicalUnsignedText(String)[5]" classname="cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest" time="0.001"/>
+  <testcase name="rejectsInvalidCanonicalUnsignedText(String)[6]" classname="cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest" time="0.003"/>
+  <testcase name="rejectsInvalidCanonicalUnsignedText(String)[7]" classname="cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest" time="0.001"/>
+  <testcase name="rejectsInvalidCanonicalUnsignedText(String)[8]" classname="cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest" time="0.001"/>
+  <testcase name="rejectsInvalidCanonicalUnsignedText(String)[9]" classname="cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest" time="0.001"/>
+  <testcase name="rejectsInvalidCanonicalUnsignedText(String)[10]" classname="cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest" time="0.001"/>
+  <testcase name="rejectsInvalidCanonicalUnsignedText(String)[11]" classname="cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest" time="0.001"/>
+  <testcase name="rejectsGramFractionsOverflowAndUnknownValues" classname="cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest" time="0.008"/>
+  <testcase name="offsetAndPrecisionSurviveRoundTrip(String)[1]" classname="cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest" time="0.003"/>
+  <testcase name="offsetAndPrecisionSurviveRoundTrip(String)[2]" classname="cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest" time="0.002"/>
+  <testcase name="offsetAndPrecisionSurviveRoundTrip(String)[3]" classname="cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest" time="0.001"/>
+</testsuite>

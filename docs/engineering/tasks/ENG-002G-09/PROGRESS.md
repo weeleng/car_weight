@@ -9,3 +9,7 @@
 ## CP-01
 
 四元组身份实现及边界已实测，下一步 CP-02。父提交 21d1e59c638ba2c67b21c497896670559ffac019。[命令与统计](evidence/cp-01/execution.txt) · [日志](evidence/cp-01/maven.log)。
+
+## CP-02
+
+原件校验、三关系及隔离碰撞夹具已实测，下一步 CP-03。父提交 547cc514ec34ef083ce50eefb8069b12c74f19bb。[命令与统计](evidence/cp-02/execution.txt) · [日志](evidence/cp-02/maven.log)。
