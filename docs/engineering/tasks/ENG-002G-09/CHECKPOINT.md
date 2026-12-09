@@ -1,0 +1,7 @@
+# CHECKPOINT
+
+## CP-000
+
+已核实 PR #35 合并 SHA cf720f442177f31d80a74473ea61a5bdec283b52，父提交依序 e1c696327e2f2bd98b98a2c55e5714bd90bc42e3、fe9db2f5408aea45b2ec0ed2f475ac452b1ea381，树 5fc6a58c0d13088a721f04ba1e12ab980128b28c 与任务树一致，3 提交 19 路径。CI #21 使用 JDK21、Maven 3.9.12 和 -Dmaven.test.skip=true，构建成功。
+
+[授权](TASK.md#15-补交负责人原文) · [CI](https://github.com/weeleng/car_weight/actions/runs/48231273871)。下一步 CP-01。
