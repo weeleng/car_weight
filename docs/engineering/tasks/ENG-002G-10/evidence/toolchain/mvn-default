@@ -1,0 +1,6 @@
+set -euo pipefail
+export JAVA_HOME="$1"
+shift
+export PATH="$JAVA_HOME/bin:$PATH"
+export MAVEN_OPTS=-Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
+exec /workspace/work/g0302/apache-maven-3.9.12/bin/mvn -s /tmp/g08/settings.xml -Dmaven.repo.local=/workspace/work/g07/m2 -B -ntp "$@"
