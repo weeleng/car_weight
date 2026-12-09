@@ -17,3 +17,7 @@
 ## CP-03
 
 严格四字段 JSON 与合成跨端关系已实测，下一步 CP-FINAL。父提交 e15b2ce7d8ed7160324c976ec945937e2c597113。[命令与统计](evidence/cp-03/execution.txt) · [日志](evidence/cp-03/maven.log)。
+
+## CP-FINAL
+
+REVIEW_PENDING，等待主控独立审核；远端交付以提交后实查为准。父提交 400f28febee6b7c4fd046d2fb8d3c9829615951d。[命令与统计](evidence/cp-final/execution.txt) · [日志](evidence/cp-final/maven.log)。

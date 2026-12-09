@@ -1,0 +1,12 @@
+BasicRepresentationTest 32 historical
+FoundationCompositionTest 3 historical
+OriginalBytesTest 11 historical
+SourceEventComparatorTest 3 new
+SourceEventIdTest 3 new
+SourceEventOriginalTest 2 new
+OriginalCodecTest 4 historical
+ScalarCodecTest 4 historical
+SourceEventCrossTerminalTest 1 new
+SourceEventIdentityCodecTest 2 new
+StrictCodecTest 6 historical
+historical=60 new=11 failures=0 errors=0 skipped=0

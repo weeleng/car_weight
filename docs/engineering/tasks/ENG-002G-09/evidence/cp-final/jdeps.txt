@@ -1,0 +1,8 @@
+/workspace/work/g07/jdk/bin/jdeps --multi-release 17 -s sanitation-modules/sanitation-common/target/classes
+classes -> java.base
+/workspace/work/g07/jdk/bin/jdeps --multi-release 17 -s --class-path sanitation-modules/sanitation-common/target/classes:/workspace/work/g07/m2/com/fasterxml/jackson/core/jackson-core/2.21.4/jackson-core-2.21.4.jar:/workspace/work/g07/m2/com/fasterxml/jackson/core/jackson-databind/2.21.4/jackson-databind-2.21.4.jar:/workspace/work/g07/m2/com/fasterxml/jackson/core/jackson-annotations/2.21/jackson-annotations-2.21.jar sanitation-modules/sanitation-http-codec/target/classes
+classes -> sanitation-modules/sanitation-common/target/classes
+classes -> /workspace/work/g07/m2/com/fasterxml/jackson/core/jackson-core/2.21.4/jackson-core-2.21.4.jar
+classes -> /workspace/work/g07/m2/com/fasterxml/jackson/core/jackson-databind/2.21.4/jackson-databind-2.21.4.jar
+classes -> java.base
+exit 0
