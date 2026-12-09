@@ -1,0 +1,6 @@
+sanitation-common: name=cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest tests=32 failures=0 errors=0 skipped=0
+sanitation-common: name=cn.iocoder.yudao.module.sanitation.common.http.FoundationCompositionTest tests=3 failures=0 errors=0 skipped=0
+sanitation-common: name=cn.iocoder.yudao.module.sanitation.common.http.OriginalBytesTest tests=11 failures=0 errors=0 skipped=0
+sanitation-http-codec: name=cn.iocoder.yudao.module.sanitation.http.codec.OriginalCodecTest tests=4 failures=0 errors=0 skipped=0
+sanitation-http-codec: name=cn.iocoder.yudao.module.sanitation.http.codec.ScalarCodecTest tests=4 failures=0 errors=0 skipped=0
+sanitation-http-codec: name=cn.iocoder.yudao.module.sanitation.http.codec.StrictCodecTest tests=6 failures=0 errors=0 skipped=0

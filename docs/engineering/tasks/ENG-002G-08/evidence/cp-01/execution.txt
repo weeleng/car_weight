@@ -1,0 +1,11 @@
+实际命令（仓库根目录）
+JAVA_HOME=/workspace/work/g07/jdk，PATH 前置 JAVA_HOME/bin，MAVEN_OPTS=-Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
+/workspace/work/g0302/apache-maven-3.9.12/bin/mvn -s /workspace/work/g0302/maven-settings.xml -Dmaven.repo.local=/workspace/work/g07/m2 -B -ntp -pl sanitation-modules/sanitation-http-codec -am clean test -DskipTests=false -Dmaven.test.skip=false
+退出码 0
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.349 s -- in cn.iocoder.yudao.module.sanitation.common.http.OriginalBytesTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.059 s -- in cn.iocoder.yudao.module.sanitation.common.http.FoundationCompositionTest
+[INFO] Tests run: 32, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.161 s -- in cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest
+[INFO] Tests run: 46, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.423 s -- in cn.iocoder.yudao.module.sanitation.http.codec.ScalarCodecTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

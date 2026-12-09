@@ -1,0 +1,34 @@
+sanitation-common
+<ns0:dependency xmlns:ns0="http://maven.apache.org/POM/4.0.0">
+        <ns0:groupId>org.junit.jupiter</ns0:groupId>
+        <ns0:artifactId>junit-jupiter</ns0:artifactId>
+        <ns0:version>5.12.2</ns0:version>
+        <ns0:scope>test</ns0:scope>
+      </ns0:dependency>
+<ns0:plugin xmlns:ns0="http://maven.apache.org/POM/4.0.0">
+            <ns0:artifactId>maven-surefire-plugin</ns0:artifactId>
+            <ns0:version>3.5.3</ns0:version>
+          </ns0:plugin>
+sanitation-http-codec
+<ns0:dependency xmlns:ns0="http://maven.apache.org/POM/4.0.0">
+        <ns0:groupId>cn.iocoder.boot</ns0:groupId>
+        <ns0:artifactId>sanitation-common</ns0:artifactId>
+        <ns0:version>2026.10-SNAPSHOT</ns0:version>
+        <ns0:scope>compile</ns0:scope>
+      </ns0:dependency>
+<ns0:dependency xmlns:ns0="http://maven.apache.org/POM/4.0.0">
+        <ns0:groupId>com.fasterxml.jackson.core</ns0:groupId>
+        <ns0:artifactId>jackson-databind</ns0:artifactId>
+        <ns0:version>2.21.4</ns0:version>
+        <ns0:scope>compile</ns0:scope>
+      </ns0:dependency>
+<ns0:dependency xmlns:ns0="http://maven.apache.org/POM/4.0.0">
+        <ns0:groupId>org.junit.jupiter</ns0:groupId>
+        <ns0:artifactId>junit-jupiter</ns0:artifactId>
+        <ns0:version>5.12.2</ns0:version>
+        <ns0:scope>test</ns0:scope>
+      </ns0:dependency>
+<ns0:plugin xmlns:ns0="http://maven.apache.org/POM/4.0.0">
+            <ns0:artifactId>maven-surefire-plugin</ns0:artifactId>
+            <ns0:version>3.5.3</ns0:version>
+          </ns0:plugin>
