@@ -1,0 +1,1 @@
+作为项目负责人，我批准 ENG-002G-10 AUTH-REVIEW-FINAL 中以下限定技术审批项：AUTH-APR-01、AUTH-APR-02、AUTH-APR-03、AUTH-APR-04、AUTH-APR-05、AUTH-APR-06、AUTH-APR-07、AUTH-APR-08。批准按完整限定范围进入 Codex 工程实施指令准备。接受 AUTH-FIX-01～04 对应已批准范围内的修正。严格执行本审批包的路径白名单、检查点、证据要求及全部禁止事项。正式 DEC、ADR、ACR、AUTH-D、HTTP-06/07、FINAL-R01～08、BLOCK-001～007 和历史证据状态保持不变。不得自动合并或生产实施。
