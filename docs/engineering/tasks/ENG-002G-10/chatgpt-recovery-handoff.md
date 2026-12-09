@@ -1,3 +1,7 @@
 # 0. 新会话恢复提示词
 
 实查 weeleng/car_weight 的 master-jdk17（88b7a0bd07338531b029be3aad65d414d7c799cc）、engineering/eng-002g-10-auth-core 和工作区。读取 [检查点](CHECKPOINT.md)、[授权](TASK.md)、[证据](EVIDENCE.md)。09A 新批准关闭，历史原件未恢复。漂移或证据冲突时暂停。
+
+## CP-01
+
+限定设计与风险边界已归档，下一步 CP-02。上一个远端检查点 22ff755c124260e1ff25a9994def182c0ec0b610；本提交 SHA 从实际分支回读。
