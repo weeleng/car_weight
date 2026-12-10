@@ -44,4 +44,31 @@ final class IngressTestFixtures {
         return new IngressInput(new byte[]{7}, scope, CODEC.write(VERSIONS), CODEC.write(event.identity()),
                 CODEC.write(new OriginalPayload(event.original(), event.digest())));
     }
+
+    static IngressOrchestrator orchestrator(CredentialVerifier credential, IngressAuthorizationVerifier authorize,
+                                             SourceScopeVerifier source, IngressVersionPolicy versions,
+                                             IngressLimits limits, Clock clock) {
+        return new IngressOrchestrator(new TerminalAuthenticator(credential, clock), CODEC,
+                new IngressAuthorizer(authorize, clock), source, versions, limits, clock);
+    }
+
+    static IngressOrchestrator orchestrator(SourceScopeVerifier source, IngressVersionPolicy version) {
+        return orchestrator(ignored -> credentials(TERMINAL, TENANT),
+                (terminal, scope) -> authorization(scope), source, version, LIMITS, CLOCK);
+    }
+
+    static IngressOrchestrator orchestrator() {
+        return orchestrator((c, e, v) -> SourceScopeVerification.MATCHED, VERSIONS::equals);
+    }
+
+    static IngressRejectionReason reason(IngressResult result) {
+        if (result instanceof IngressRejected rejected) {
+            return rejected.reason();
+        }
+        return ((IngressUnavailable) result).reason();
+    }
+
+    static byte[] bytes(String text) {
+        return text.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+    }
 }
