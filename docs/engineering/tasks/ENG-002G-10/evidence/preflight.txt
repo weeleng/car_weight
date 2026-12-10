@@ -1,0 +1,17 @@
+origin	https://github.com/weeleng/car_weight.git (fetch)
+origin	https://github.com/weeleng/car_weight.git (push)
+## engineering/eng-002g-10-auth-core
+?? docs/engineering/tasks/ENG-002G-10/
+88b7a0bd07338531b029be3aad65d414d7c799cc
+git version 2.56.1
+openjdk version "21.0.13" 2026-10-20
+OpenJDK Runtime Environment (build 21.0.13+9-1-deb13u2-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.13+9-1-deb13u2-Debian, mixed mode, sharing)
+Apache Maven 3.9.12 (848fbb4bf2d427b72bdb2471c22fced7ebd9a7a1)
+Maven home: /workspace/work/g0302/apache-maven-3.9.12
+Java version: 21.0.13, vendor: Debian, runtime: /usr/lib/jvm/java-21-openjdk-amd64
+Default locale: en, platform encoding: UTF-8
+OS name: "linux", version: "6.18.64", arch: "amd64", family: "unix"
+88b7a0bd07338531b029be3aad65d414d7c799cc	refs/heads/master-jdk17
+88b7a0bd07338531b029be3aad65d414d7c799cc 7cd70dea523303f18acd8b0a19619c7e77974821 8a5cd19b34c86a3b9f551d3702d199ca09b8b163 a321fa92705b5aa72c56298a1de89699be802888
+8a5cd19b34c86a3b9f551d3702d199ca09b8b163 cb02fbdf2e15c21228b2d827ef758437fc2e1239 a321fa92705b5aa72c56298a1de89699be802888

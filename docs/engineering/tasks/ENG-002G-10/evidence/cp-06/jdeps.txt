@@ -1,0 +1,1 @@
+sanitation-auth-core-2026.10-SNAPSHOT.jar -> java.base

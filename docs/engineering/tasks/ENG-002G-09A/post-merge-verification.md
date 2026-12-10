@@ -15,3 +15,9 @@ Run 48243096829，push，attempt 1，head 为 Merge SHA，completed / success；
 原归档 Microsoft JDK17.0.21.1 / Maven3.9.12，历史60次与新增11次，0失败、0错误、0跳过。负责人接受ID-AC-01～19，原 ID-AC-19 提交前 NOT_RUN 与提交后远端事实均保留。主控未独立重跑测试或完整重算原57+308项摘要。本轮 Codex 对原09清单再次复算 57/57；308 项仍引用原记录。本轮未重跑 JDK17 测试，真实双会话恢复、L3～L7、终端联调、正式幂等事务、回执及释放保持未验收。
 
 [本轮摘要输出](evidence/prior-09-sha256.txt) · [原验收](../ENG-002G-09/acceptance-matrix.md) · [原测试统计](../ENG-002G-09/evidence/cp-final/suite-counts.txt)
+
+## 2026-12-09 补记：PR #37 合并后核查
+
+PR #37 CLOSED / MERGED，正式基线 88b7a0bd07338531b029be3aad65d414d7c799cc，双父依次为 7cd70dea523303f18acd8b0a19619c7e77974821、8a5cd19b34c86a3b9f551d3702d199ca09b8b163，树 a321fa92705b5aa72c56298a1de89699be802888，与第二父同树。3 提交、28 路径。CI #23 completed / success，JDK21 跳测构建。CLI 日志为空，随后以 GitHub 连接器读取实际 Job 日志并摘录，去除 ANSI。前序11项摘要沿用主控核查。
+
+[PR](https://github.com/weeleng/car_weight/pull/37) · [CI](https://github.com/weeleng/car_weight/actions/runs/48247893688) · [Git 对象](../ENG-002G-10/evidence/preflight.txt) · [CI 摘录](../ENG-002G-10/evidence/ci23-excerpt.txt)

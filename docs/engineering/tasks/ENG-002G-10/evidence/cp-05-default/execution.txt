@@ -1,0 +1,2 @@
+bash /tmp/g10/mvn-default /workspace/work/g0302/jdk/java-21-openjdk-amd64 -C package -Dmaven.test.skip=true -DskipTests=true
+exit 0

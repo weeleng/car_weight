@@ -1,0 +1,5 @@
+历史状态抽取，固定基线 88b7a0bd07338531b029be3aad65d414d7c799cc
+decisions 48 pending 48
+differences 8 open/pending 8
+git diff --exit-code <base> HEAD -- docs/architecture docs/engineering/approvals/APR-GOV-00{1..9}.md docs/engineering/tasks/ENG-002G-09
+exit 0

@@ -1,0 +1,5 @@
+2026-12-09T06:57:36.6468573Z openjdk version "21.0.13.1" 2026-11-17 LTS
+2026-12-09T06:57:37.2616776Z Apache Maven 3.9.12 (848fbb4bf2d427b72bdb2471c22fced7ebd9a7a1)
+2026-12-09T06:57:37.2684628Z ##[group]Run mvn -B -ntp -C package --file pom.xml -Dmaven.test.skip=true
+2026-12-09T06:57:37.2685042Z mvn -B -ntp -C package --file pom.xml -Dmaven.test.skip=true
+2026-12-09T06:58:04.8999259Z [INFO] BUILD SUCCESS
