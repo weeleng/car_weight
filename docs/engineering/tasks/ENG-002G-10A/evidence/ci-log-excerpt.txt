@@ -1,0 +1,6 @@
+build	Verify build toolchain	2026-12-10T02:21:45.0046636Z OpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)
+build	Verify build toolchain	2026-12-10T02:21:45.0047625Z OpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)
+build	Verify build toolchain	2026-12-10T02:21:45.5577735Z Apache Maven 3.9.12 (848fbb4bf2d427b72bdb2471c22fced7ebd9a7a1)
+build	Build with Maven	﻿2026-12-10T02:21:45.5643253Z ##[group]Run mvn -B -ntp -C package --file pom.xml -Dmaven.test.skip=true
+build	Build with Maven	2026-12-10T02:21:45.5643683Z mvn -B -ntp -C package --file pom.xml -Dmaven.test.skip=true
+build	Build with Maven	2026-12-10T02:28:46.4848313Z [INFO] BUILD SUCCESS
