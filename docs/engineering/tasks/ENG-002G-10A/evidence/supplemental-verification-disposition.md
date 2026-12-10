@@ -1,0 +1,3 @@
+# 补充验证处置
+
+负责人豁免主控独立读取及复算补充包。95次、19份XML、72项摘要、26个 major 61 class、三棵树本地恢复及非文档同树为 Codex REPORTED。历史 GitHub Tree API HTTP 404 保留（5611e403e5e74554f83c3d48ecc9ac15bf6bea38、8d0c656b51634bd36b36d2a3bb26f9fb1fac4cf6、02eadb0172c7d752facc4e96282d90fd1d33c707）。报告的压缩包 SHA-256 acbc0042e99621ec309cf9ce4fc9e2bbc9d1386efe64e77e2afa3f8226ae2ef1，清单 SHA-256 f25a3f73be31d36464a5fa8532379b3efb5c8c9deb09452a61e9e6432c69cab5。本轮按豁免范围未复验补充包。

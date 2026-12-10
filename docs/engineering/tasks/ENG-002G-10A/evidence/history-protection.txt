@@ -1,0 +1,5 @@
+473dce02342b2304f702852e3acefac96d516fa4:docs/architecture/reviews/open-decision-register.md:18
+473dce02342b2304f702852e3acefac96d516fa4:docs/engineering/tasks/ENG-002G-05/CP-FINAL-contract-discrepancies.md:8
+473dce02342b2304f702852e3acefac96d516fa4:docs/architecture/reviews/production-gate-approval-matrix.md:7
+473dce02342b2304f702852e3acefac96d516fa4:docs/engineering/tasks/ENG-002G-05/CP-FINAL-decision-review-package.md:48
+保护目录 git diff 退出0；原67路径零差异；09A 缺口与其他任务状态不变。

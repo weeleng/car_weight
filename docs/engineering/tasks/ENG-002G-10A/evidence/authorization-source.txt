@@ -1,0 +1,11 @@
+原始来源：项目负责人在 ChatGPT 会话中实际提交的用户消息。
+转交来源：ChatGPT 工程主控提取，由项目负责人转交 Codex。
+来源属性：OWNER_APPROVAL_TEXT_VIA_CHATGPT。
+正文完整性：来源说明为完整正文转录，仅规范多余空行；本次按附件分段存档。
+原始消息字节级一致性：未独立验证。
+原始会话 ID：UNKNOWN。
+精确批准时间：UNKNOWN。
+归档时间 2026-12-10 11:10:07 CST
+d294aad0e078a85d933f5511099109ed906c09cc66143bbf721f08f8b98a1edc  evidence/owner-approval-01-acceptance-and-merge.md
+0439dad9c1d42552222560b276a2afd5a5e0776445c6540dba9815dd9fa1f4e7  evidence/owner-approval-02-closure.md
+114fb844be0c7729e6d62c0491c15718e11a780f1df8e47942cb452fad35810e  evidence/owner-approval-03-implementation.md
