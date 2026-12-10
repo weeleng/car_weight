@@ -5,3 +5,7 @@
 ## 实施
 
 [APR-GOV-013](../../approvals/APR-GOV-013.md) · [实施指令](authorization-implementation.md)。边界限可信接入编排及隔离组件，保留全部正式决定和生产阻断。
+
+## CP-01
+
+输入所有权及限额定向测试已执行，下一步 CP-02。父检查点 c45c5b85b83000665fc7ac4b6abab7d9d1fedc8c；本提交以实际远端为准。
