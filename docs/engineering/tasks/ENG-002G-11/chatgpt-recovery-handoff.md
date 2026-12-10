@@ -21,3 +21,9 @@
 ## CP-04
 
 JDK17/21、既有回归、Reactor打包与构件检查已存证，下一步 CP-FINAL。父检查点 7a12eddf9fb20a86de2ebbff3a54f8a5763a4a9d；本提交以实际远端为准。
+
+CP-04 已回读 3ce820332a586940ac16a3af65fea615eb74a703。CP-FINAL 是 REVIEW_PENDING。实查 master-jdk17、任务远端及 Draft PR 后以固定 SHA 审核。历史决定、BLOCK 和证据限制保持。下一步仅主控独立审核，漂移或证据冲突立即暂停。
+
+## CP-FINAL
+
+REVIEW_PENDING，证据及白名单已核查，下一步仅主控独立审核。父检查点 3ce820332a586940ac16a3af65fea615eb74a703；本提交以实际远端为准。

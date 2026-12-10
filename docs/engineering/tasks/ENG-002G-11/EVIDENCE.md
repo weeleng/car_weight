@@ -21,3 +21,15 @@
 ## CP-04
 
 JDK17/21、既有回归、Reactor打包与构件检查已存证，下一步 CP-FINAL。父检查点 7a12eddf9fb20a86de2ebbff3a54f8a5763a4a9d；本提交以实际远端为准。
+
+原始测试、完整日志、实际 JAR、命令与本地被测树清单位于独立目录 /workspace/work/eng-002g-11-evidence.7H5yyG。GitHub 保留三个派生 XML，原始 XML 摘要见 evidence/raw-junit-manifest.tsv。独立主控能否读取工作区原始文件仍待验证。
+
+jdk17-ingress-test: {'sanitation-auth-core': 12, 'sanitation-common': 54, 'sanitation-http-codec': 17, 'sanitation-ingress-core': 17}
+jdk21-ingress-test: {'sanitation-auth-core': 12, 'sanitation-common': 54, 'sanitation-http-codec': 17, 'sanitation-ingress-core': 17}
+jdk17-regression: {'sanitation-auth-core': 12, 'sanitation-common': 54, 'sanitation-http-codec': 17}
+
+默认 Reactor JDK21 跳测打包退出0。真实端侧、生产接入、权威事务和真实双会话保持 NOT_RUN。
+
+## CP-FINAL
+
+REVIEW_PENDING，证据及白名单已核查，下一步仅主控独立审核。父检查点 3ce820332a586940ac16a3af65fea615eb74a703；本提交以实际远端为准。

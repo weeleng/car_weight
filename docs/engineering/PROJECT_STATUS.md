@@ -8,7 +8,7 @@
 | 已核实基线 | `fcafe5c318fad4b8142e2f815ea7514a06072b2a`，PR #40 MERGED。 |
 | 最近合并 | [PR #39 MERGED](https://github.com/weeleng/car_weight/pull/39)，10A 治理归档。 |
 | 当前任务 | ENG-GOV-001、ENG-GOV-001A、ENG-002G-03、ENG-002G-03A 已 CLOSED；ENG-002G-04 经 [APR-GOV-004](approvals/APR-GOV-004.md) 批准 CANCELLED（SCOPE_SUPERSEDED），归档已进入目标树。ENG-002G-05 经 APR-GOV-005 批准 CLOSED，关闭记录已进入正式目标；ENG-002G-05A 保持 REVIEW_PENDING，ENG-002G-06 保持 REVIEW_PENDING，ENG-002G-06A 为 REVIEW_PENDING；ENG-002G-07 为 REVIEW_PENDING。[检查点](tasks/ENG-002G-07/CHECKPOINT.md)；ENG-002G-08 已获 [APR-GOV-007](approvals/APR-GOV-007.md) 批准 CLOSED；关闭记录已归档；ENG-002G-08A 经 APR-GOV-008 批准 CLOSED。 |
-| 下一阶段 | ENG-002G-10、10A CLOSED，GOV-SYNC-001 COMPLETED / POST_MERGE_VERIFIED；ENG-002G-11 限定实施已授权。[检查点](tasks/ENG-002G-11/CHECKPOINT.md) |
+| 下一阶段 | ENG-002G-10、10A CLOSED，GOV-SYNC-001 COMPLETED / POST_MERGE_VERIFIED；ENG-002G-11 REVIEW_PENDING。[检查点](tasks/ENG-002G-11/CHECKPOINT.md) |
 | 已确认约束与审批 | C-01～06 提供工程约束。正式批准来源按架构及决策索引核验。[架构](../architecture/README.md) · [ACR 状态](../architecture/acr/README.md) |
 | 待批决策 | ADR 草案、待补批准原文及开放 DEC。[ADR 索引](../architecture/adr/README.md) · [开放决策](../architecture/reviews/open-decision-register.md) |
 | 生产阻断 | BLOCK-001～007 按正式门槛分别核查适用与关闭条件。[生产门槛](../architecture/reviews/production-gate-approval-matrix.md) |
