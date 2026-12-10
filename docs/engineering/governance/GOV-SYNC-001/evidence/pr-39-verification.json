@@ -1,0 +1,71 @@
+{
+  "source": "GitHub REST and native Git",
+  "verified_at": "2026-12-10T12:28:20+08:00",
+  "pr": {
+    "number": 39,
+    "state": "closed",
+    "merged": true,
+    "merged_at": "2026-12-10T03:26:56Z",
+    "merge_commit_sha": "5de4e79ce788154f251a1da0619cbea432596df9",
+    "commits": 5,
+    "changed_files": 38,
+    "head": "ae324aae9df2ed2dd3a6582c5261e097c2b67181",
+    "base": "473dce02342b2304f702852e3acefac96d516fa4"
+  },
+  "commit": {
+    "sha": "5de4e79ce788154f251a1da0619cbea432596df9",
+    "tree": "6d8d5c9f8095fc6707f5705dcf2ef5b75d437120",
+    "parents": [
+      "473dce02342b2304f702852e3acefac96d516fa4",
+      "ae324aae9df2ed2dd3a6582c5261e097c2b67181"
+    ]
+  },
+  "paths": [
+    "M\tdocs/engineering/PROJECT_STATUS.md",
+    "M\tdocs/engineering/TASK_REGISTER.md",
+    "A\tdocs/engineering/approvals/APR-GOV-011.md",
+    "A\tdocs/engineering/tasks/ENG-002G-10/closure-review.md",
+    "A\tdocs/engineering/tasks/ENG-002G-10/post-merge-verification.md",
+    "A\tdocs/engineering/tasks/ENG-002G-10A/CHECKPOINT.md",
+    "A\tdocs/engineering/tasks/ENG-002G-10A/DELIVERY.md",
+    "A\tdocs/engineering/tasks/ENG-002G-10A/EVIDENCE.md",
+    "A\tdocs/engineering/tasks/ENG-002G-10A/PROGRESS.md",
+    "A\tdocs/engineering/tasks/ENG-002G-10A/SHA256SUMS",
+    "A\tdocs/engineering/tasks/ENG-002G-10A/TASK.md",
+    "A\tdocs/engineering/tasks/ENG-002G-10A/acceptance-matrix.md",
+    "A\tdocs/engineering/tasks/ENG-002G-10A/authorization-implementation.md",
+    "A\tdocs/engineering/tasks/ENG-002G-10A/authorization-owner.md",
+    "A\tdocs/engineering/tasks/ENG-002G-10A/chatgpt-recovery-handoff.md",
+    "A\tdocs/engineering/tasks/ENG-002G-10A/evidence/auth-b12-append-only-review.md",
+    "A\tdocs/engineering/tasks/ENG-002G-10A/evidence/authorization-source.txt",
+    "A\tdocs/engineering/tasks/ENG-002G-10A/evidence/changed-paths.txt",
+    "A\tdocs/engineering/tasks/ENG-002G-10A/evidence/ci-artifacts.json",
+    "A\tdocs/engineering/tasks/ENG-002G-10A/evidence/ci-jobs.json",
+    "A\tdocs/engineering/tasks/ENG-002G-10A/evidence/ci-log-excerpt.txt",
+    "A\tdocs/engineering/tasks/ENG-002G-10A/evidence/ci-run.json",
+    "A\tdocs/engineering/tasks/ENG-002G-10A/evidence/evidence-classification.md",
+    "A\tdocs/engineering/tasks/ENG-002G-10A/evidence/history-protection.txt",
+    "A\tdocs/engineering/tasks/ENG-002G-10A/evidence/merge-commit.json",
+    "A\tdocs/engineering/tasks/ENG-002G-10A/evidence/merge-tree.txt",
+    "A\tdocs/engineering/tasks/ENG-002G-10A/evidence/non-document-diff.txt",
+    "A\tdocs/engineering/tasks/ENG-002G-10A/evidence/owner-approval-01-acceptance-and-merge.md",
+    "A\tdocs/engineering/tasks/ENG-002G-10A/evidence/owner-approval-02-closure.md",
+    "A\tdocs/engineering/tasks/ENG-002G-10A/evidence/owner-approval-03-implementation.md",
+    "A\tdocs/engineering/tasks/ENG-002G-10A/evidence/pr-38.json",
+    "A\tdocs/engineering/tasks/ENG-002G-10A/evidence/preflight.txt",
+    "A\tdocs/engineering/tasks/ENG-002G-10A/evidence/protected-blob-comparison.txt",
+    "A\tdocs/engineering/tasks/ENG-002G-10A/evidence/supplemental-verification-disposition.md",
+    "A\tdocs/engineering/tasks/ENG-002G-10A/evidence/task-commits.txt",
+    "A\tdocs/engineering/tasks/ENG-002G-10A/evidence/tree-equivalence.txt",
+    "A\tdocs/engineering/tasks/ENG-002G-10A/evidence/whitelist-check.txt",
+    "A\tdocs/engineering/tasks/ENG-002G-10A/recovery-instruction.md"
+  ],
+  "checkpoints": [
+    "9c1f5144b5c54fc13cb8eeda3f52e01d633f9dd9",
+    "5c6048d6eb01371aaf1c936d92f9a1fb08e53e36",
+    "3dd85b80233a862cfe1cdb9c682814d02d83882d",
+    "8b5385ab29e6095b578127b82b0960af3a02c8e4",
+    "ae324aae9df2ed2dd3a6582c5261e097c2b67181"
+  ],
+  "head_to_merge_content_diff_count": 0
+}
