@@ -72,3 +72,5 @@ docs/engineering/tasks/ENG-002G-11/review-r1/
 不得为了达到34条而填充无意义文件。
 
 所有12个生产源码、所有 POM、sanitation-common、sanitation-http-codec、sanitation-auth-core、历史原始证据、历史审批、CI、ADR、ACR、DEC、生产门槛及其他模块必须保持原始 Blob SHA 和文件模式不变。
+
+R1-CP-FINAL：累计 33 条白名单路径，新增 independent-review.md、acceptance-revalidation.md 和 SHA256SUMS。无删除、重命名或白名单外变更。

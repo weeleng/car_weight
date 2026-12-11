@@ -40,3 +40,7 @@ B01 跳测打包产物为 sanitation-ingress-core-2026.10-SNAPSHOT.jar，15,728 
 - [SHA-256 摘要](https://github.com/weeleng/car_weight_evidence/blob/18c74d9934e32e58d80b35dc82283473eb4ced90/eng-002g-11-r1-evidence.tar.gz.sha256)，Blob `be62f0ddbcd49702947f5b2a6500e08d4b8a1008`
 
 证据仓库 main 和探针保持原值，Tag 和 Release 均为零。实际上传与 Codex 回读已完成，负责人下载及主控独立复算待确认。
+
+## R1-CP-FINAL 回读
+
+负责人下载校验及 ChatGPT 双来源独立复算已确认，详见 independent-review.md。Codex 本轮重新下载固定包，外层及 121 条内部摘要一致。证据仓库交付分支仍为 18c74d9934e32e58d80b35dc82283473eb4ced90，main 仍为 aaa6d4125abab82e13e2f82b1f6011ca9d3500b3，PRIVATE，无 Tag 或 Release。本轮仅只读回查。

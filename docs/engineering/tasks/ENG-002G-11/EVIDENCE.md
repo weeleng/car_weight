@@ -53,3 +53,11 @@ REVIEW_PENDING，证据及白名单已核查，下一步仅主控独立审核。
 [执行摘要](review-r1/execution-summary.md) · [场景矩阵](review-r1/scenario-evidence-matrix.tsv) · [证据索引](review-r1/artifact-evidence-index.md) · [恢复入口](review-r1/recovery-handoff.md)
 
 保持 REVIEW_PENDING，PR #41 保持 Draft。等待主控独立核查后恢复 CP-FINAL。
+
+## R1-CP-FINAL
+
+限定治理归档为 REVIEW_PENDING，等待主控第二轮独立审核。父提交 792850534fc8a061b9ce668272d929f39549824d。最终提交从 PR #41 和远端任务分支实际读取。固定受测 CP-01 为 0403ba87015c2204640285bdedab2f515dc19931。私有证据固定提交 18c74d9934e32e58d80b35dc82283473eb4ced90。
+
+293 次执行、67 份 XML、121 条内部摘要。保留 T02 首次失败及历史 REPORTED、NOT_RUN、授权来源限制。本阶段不重跑 Maven、不重打包。PR 保持 Open / Draft / Unmerged。
+
+[独立审核](review-r1/independent-review.md) · [复核建议](review-r1/acceptance-revalidation.md) · [恢复入口](review-r1/recovery-handoff.md)

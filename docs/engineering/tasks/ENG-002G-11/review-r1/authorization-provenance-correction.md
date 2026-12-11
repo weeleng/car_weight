@@ -27,3 +27,7 @@ PR #40 实际合并、Git Tree 及已核实文件完整性事实继续有效。
 不得创建递归治理任务。
 
 两份早期证据渠道批准仍为 HISTORICAL_USER_MESSAGE_LOCATED / VERBATIM_TEXT_NOT_YET_VERIFIED。覆盖性补充批准解决当前恢复阻断，作为独立授权事实归档。负责人接受 ChatGPT GitHub Integration 实际执行 README 初始化与交付分支创建。
+
+## 历史私有渠道来源再纠正
+
+主控历史输出 85210、85212 曾在未取得完整原文时描述已定位原始用户消息，并给出未经核实的时间。撤回其原文定位、直接来源及时间作为独立来源证明的效力。当前有效恢复依据为 NEW_INDEPENDENT_AUTHORIZATION，经 OWNER_APPROVAL_TEXT_VIA_CHATGPT 转交。历史原文 VERBATIM_TEXT_NOT_YET_VERIFIED，原始会话 ID、消息 ID、准确时间及永久链接 UNKNOWN。原有 APR-GOV-012、APR-GOV-013、PR #40 和 GOV-SYNC-001 来源纠正继续保留。

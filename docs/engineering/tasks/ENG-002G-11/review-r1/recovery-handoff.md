@@ -37,3 +37,11 @@ JAVA_HOME=/workspace/work/g07/jdk /workspace/work/g0302/apache-maven-3.9.12/bin/
 独立读取 PR #41 当前任务 HEAD 查得本检查点 Commit、Parent 及 Tree。Parent 为固定 CP-01 `0403ba87015c2204640285bdedab2f515dc19931`。按 CP-02 场景矩阵及证据索引从证据库读取包，先验压缩包摘要、再解压校验内部清单、最后以原 XML 校验实际次数。证据仓库固定 Commit `18c74d9934e32e58d80b35dc82283473eb4ced90`。主控独立核查前暂停，保持 REVIEW_PENDING 和 Draft。CP-FINAL 必须保护固定受测源码，核查历史证据、白名单、构件及未执行范围。
 
 [正式包](https://github.com/weeleng/car_weight_evidence/blob/18c74d9934e32e58d80b35dc82283473eb4ced90/eng-002g-11-r1-evidence.tar.gz) · [摘要](https://github.com/weeleng/car_weight_evidence/blob/18c74d9934e32e58d80b35dc82283473eb4ced90/eng-002g-11-r1-evidence.tar.gz.sha256)
+
+## R1-CP-FINAL
+
+限定治理归档为 REVIEW_PENDING，等待主控第二轮独立审核。父提交 792850534fc8a061b9ce668272d929f39549824d。最终提交从 PR #41 和远端任务分支实际读取。固定受测 CP-01 为 0403ba87015c2204640285bdedab2f515dc19931。私有证据固定提交 18c74d9934e32e58d80b35dc82283473eb4ced90。
+
+293 次执行、67 份 XML、121 条内部摘要。保留 T02 首次失败及历史 REPORTED、NOT_RUN、授权来源限制。本阶段不重跑 Maven、不重打包。PR 保持 Open / Draft / Unmerged。
+
+[独立审核](independent-review.md) · [复核建议](acceptance-revalidation.md) · [恢复入口](recovery-handoff.md)
