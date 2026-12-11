@@ -31,3 +31,9 @@ REVIEW_PENDING，证据及白名单已核查，下一步仅主控独立审核。
 覆盖批准已解除特定来源阻断。固定锚点已复核，CHANNEL_VERIFIED。当前为 REVIEW_PENDING，PR #41 保持 Draft。R1 测试 NOT_RUN。
 
 [授权原文](review-r1/owner-authorization.md) · [渠道证据](review-r1/artifact-evidence-index.md) · [恢复入口](review-r1/recovery-handoff.md)
+
+## R1-CP-01
+
+已完成补充测试及原 60 个场景编号映射。仅执行 JDK 17 编译预检，退出 0。JUnit 行为、双 JDK、三模块回归、Reactor 打包、实际 JAR 和依赖证据留到 CP-02。静态证据包括总量 long 加法和最终作用域复核。真实终端、权威提交和 ACK 均不在验收范围。
+
+[场景映射](review-r1/scenario-evidence-matrix.tsv) · [受测源码清单](review-r1/tested-source-manifest.tsv) · [恢复入口](review-r1/recovery-handoff.md)

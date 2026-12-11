@@ -25,16 +25,42 @@ class IngressCrossTerminalTest {
         var grants = new AtomicInteger();
         var observed = new java.util.ArrayList<SourceEventOriginal>();
         var event = event("1", (byte) 7);
-        var o = orchestrator(input -> credentials(auth.getAndIncrement()==0 ? TERMINAL : pda, TENANT),
-                (t,s) -> grants.incrementAndGet()==3
+        var androidCredential = new byte[]{7};
+        var pdaCredential = new byte[]{8};
+        var o = orchestrator(input -> {
+            auth.incrementAndGet();
+            var value = input.copyBytes();
+            if (java.util.Arrays.equals(androidCredential, value)) {
+                return credentials(TERMINAL, TENANT);
+            }
+            assertArrayEquals(pdaCredential, value);
+            return credentials(pda, TENANT);
+        },
+                (t,s) -> {
+                    assertEquals(s.terminal(), t.terminal());
+                    assertEquals(TENANT, t.tenant());
+                    assertEquals(SCOPE.resource(), s.resource());
+                    assertEquals(SCOPE.action(), s.action());
+                    return grants.incrementAndGet() == 3
                         ? new AuthorizationVerification(AuthorizationVerification.Status.DENIED, null, null, null)
-                        : authorization(s),
-                (c,e,v) -> { observed.add(e); return SourceScopeVerification.MATCHED; }, VERSIONS::equals, LIMITS, CLOCK);
-        try (var android = input(SCOPE, event); var second = input(pdaScope, event); var cross = input(wrongTenant, event)) {
-            assertInstanceOf(IsolatedEvaluation.class, o.evaluate(android, Optional.empty()));
-            assertInstanceOf(IsolatedEvaluation.class, o.evaluate(second, Optional.of(event)));
-            assertEquals(AUTHORIZATION_DENIED, reason(o.evaluate(cross, Optional.empty())));
-            assertEquals(AUTHORIZATION_DENIED, reason(o.evaluate(second, Optional.empty())));
+                        : authorization(s);
+                },
+                (c,e,v) -> {
+                    assertEquals(observed.isEmpty() ? SCOPE : pdaScope, c.scope());
+                    assertEquals(c.scope().terminal(), c.terminal().terminal());
+                    assertEquals(TENANT, c.terminal().tenant());
+                    observed.add(e);
+                    return SourceScopeVerification.MATCHED;
+                }, VERSIONS::equals, LIMITS, CLOCK);
+        try (var android = input(SCOPE, event); var second = input(pdaCredential, pdaScope, event); var cross = input(pdaCredential, wrongTenant, event)) {
+            assertEquals(IsolatedRelation.NO_REFERENCE, assertInstanceOf(IsolatedEvaluation.class,
+                    o.evaluate(android, Optional.empty())).relation());
+            assertEquals(IsolatedRelation.SAME_ORIGINAL, assertInstanceOf(IsolatedEvaluation.class,
+                    o.evaluate(second, Optional.of(event))).relation());
+            rejected(AUTHORIZATION_DENIED, o.evaluate(cross, Optional.empty()));
+            assertEquals(2, grants.get());
+            assertEquals(2, observed.size());
+            rejected(AUTHORIZATION_DENIED, o.evaluate(second, Optional.empty()));
             assertEquals(4, auth.get());
             assertEquals(3, grants.get());
             assertEquals(List.of(event, event), observed);

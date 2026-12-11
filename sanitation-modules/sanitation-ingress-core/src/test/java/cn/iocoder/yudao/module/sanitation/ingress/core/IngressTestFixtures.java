@@ -41,7 +41,11 @@ final class IngressTestFixtures {
     }
 
     static IngressInput input(AuthorizationRequest scope, SourceEventOriginal event) {
-        return new IngressInput(new byte[]{7}, scope, CODEC.write(VERSIONS), CODEC.write(event.identity()),
+        return input(new byte[]{7}, scope, event);
+    }
+
+    static IngressInput input(byte[] credential, AuthorizationRequest scope, SourceEventOriginal event) {
+        return new IngressInput(credential, scope, CODEC.write(VERSIONS), CODEC.write(event.identity()),
                 CODEC.write(new OriginalPayload(event.original(), event.digest())));
     }
 
@@ -70,5 +74,15 @@ final class IngressTestFixtures {
 
     static byte[] bytes(String text) {
         return text.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+    }
+
+    static void rejected(IngressRejectionReason expected, IngressResult result) {
+        org.junit.jupiter.api.Assertions.assertEquals(expected,
+                org.junit.jupiter.api.Assertions.assertInstanceOf(IngressRejected.class, result).reason());
+    }
+
+    static void unavailable(IngressRejectionReason expected, IngressResult result) {
+        org.junit.jupiter.api.Assertions.assertEquals(expected,
+                org.junit.jupiter.api.Assertions.assertInstanceOf(IngressUnavailable.class, result).reason());
     }
 }

@@ -19,8 +19,13 @@ class IngressBoundaryIsolationTest {
     @Test
     void resultTypesExposeNoTrustedContextOrPersistenceSurface() {
         assertTrue(IngressResult.class.isSealed());
-        assertEquals(3, IngressResult.class.getPermittedSubclasses().length);
+        assertEquals(java.util.Set.of(IsolatedEvaluation.class, IngressRejected.class, IngressUnavailable.class),
+                java.util.Set.of(IngressResult.class.getPermittedSubclasses()));
+        assertPublicSignature(IsolatedEvaluation.class, "relation", IsolatedRelation.class);
+        assertPublicSignature(IngressRejected.class, "reason", IngressRejectionReason.class);
+        assertPublicSignature(IngressUnavailable.class, "reason", IngressRejectionReason.class);
         for (var type : IngressResult.class.getPermittedSubclasses()) {
+            assertTrue(java.lang.reflect.Modifier.isFinal(type.getModifiers()));
             assertEquals(0, type.getConstructors().length);
             for (var field : type.getDeclaredFields()) {
                 assertTrue(field.getType() == IsolatedRelation.class || field.getType() == IngressRejectionReason.class);
@@ -30,5 +35,15 @@ class IngressBoundaryIsolationTest {
             assertNotEquals(byte[].class, method.getReturnType());
             assertNotEquals(UntrustedCredential.class, method.getReturnType());
         }
+    }
+
+    private void assertPublicSignature(Class<?> type, String name, Class<?> resultType) {
+        var publicMethods = java.util.Arrays.stream(type.getDeclaredMethods())
+                .filter(method -> java.lang.reflect.Modifier.isPublic(method.getModifiers())).toList();
+        assertEquals(1, publicMethods.size(), type.getName());
+        var method = publicMethods.get(0);
+        assertEquals(name, method.getName());
+        assertEquals(resultType, method.getReturnType());
+        assertEquals(0, method.getParameterCount());
     }
 }

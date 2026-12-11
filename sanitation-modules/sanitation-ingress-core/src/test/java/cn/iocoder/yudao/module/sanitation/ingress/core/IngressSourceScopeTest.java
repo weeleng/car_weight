@@ -22,6 +22,9 @@ class IngressSourceScopeTest {
         try (var in = input(SCOPE, event)) {
             assertInstanceOf(IsolatedEvaluation.class, orchestrator((context, actual, versions) -> {
                 assertEquals(SCOPE, context.scope());
+                assertEquals(TERMINAL, context.terminal().terminal());
+                assertEquals(TENANT, context.terminal().tenant());
+                assertArrayEquals(new byte[]{7}, actual.original().copyBytes());
                 assertEquals(event, actual);
                 assertEquals(VERSIONS, versions);
                 return SourceScopeVerification.MATCHED;
@@ -33,13 +36,28 @@ class IngressSourceScopeTest {
     void sourceFailuresStopBeforeConflictComparison() {
         var event = event("1", (byte) 7);
         var conflict = Optional.of(event("1", (byte) 3));
-        for (SourceScopeVerifier verifier : List.<SourceScopeVerifier>of(
-                (c,e,v) -> SourceScopeVerification.DENIED, (c,e,v) -> SourceScopeVerification.UNAVAILABLE,
-                (c,e,v) -> null, (c,e,v) -> { throw new IllegalStateException("private"); })) {
-            try (var in = input(SCOPE, event)) {
-                var result = reason(orchestrator(verifier, VERSIONS::equals).evaluate(in, conflict));
-                assertTrue(result == SOURCE_SCOPE_DENIED || result == SOURCE_SCOPE_UNAVAILABLE);
+
+        verifySourceFailure(event, conflict, (c,e,v) -> SourceScopeVerification.DENIED, SOURCE_SCOPE_DENIED);
+        verifySourceFailure(event, conflict, (c,e,v) -> SourceScopeVerification.UNAVAILABLE, SOURCE_SCOPE_UNAVAILABLE);
+        verifySourceFailure(event, conflict, (c,e,v) -> null, SOURCE_SCOPE_UNAVAILABLE);
+        verifySourceFailure(event, conflict, (c,e,v) -> { throw new IllegalStateException("synthetic"); },
+                SOURCE_SCOPE_UNAVAILABLE);
+    }
+
+    private void verifySourceFailure(SourceEventOriginal event, Optional<SourceEventOriginal> conflict,
+                                     SourceScopeVerifier verifier, IngressRejectionReason expected) {
+        var calls = new AtomicInteger();
+        try (var in = input(SCOPE, event)) {
+            var result = orchestrator((c,e,v) -> {
+                calls.incrementAndGet();
+                return verifier.verify(c,e,v);
+            }, VERSIONS::equals).evaluate(in, conflict);
+            if (expected == SOURCE_SCOPE_DENIED) {
+                rejected(expected, result);
+            } else {
+                unavailable(expected, result);
             }
+            assertEquals(1, calls.get());
         }
     }
 }

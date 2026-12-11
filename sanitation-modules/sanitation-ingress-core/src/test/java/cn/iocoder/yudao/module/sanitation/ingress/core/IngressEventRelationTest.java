@@ -25,7 +25,7 @@ class IngressEventRelationTest {
                     o.evaluate(in, Optional.empty())).relation());
             assertEquals(IsolatedRelation.SAME_ORIGINAL, assertInstanceOf(IsolatedEvaluation.class,
                     o.evaluate(in, Optional.of(event("1", (byte) 7)))).relation());
-            assertEquals(IDENTITY_CONFLICT, reason(o.evaluate(in, Optional.of(event("1", (byte) 8)))));
+            rejected(IDENTITY_CONFLICT, o.evaluate(in, Optional.of(event("1", (byte) 8))));
             assertEquals(IsolatedRelation.DIFFERENT_EVENT_ID, assertInstanceOf(IsolatedEvaluation.class,
                     o.evaluate(in, Optional.of(event("2", (byte) 7)))).relation());
         }

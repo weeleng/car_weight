@@ -25,12 +25,20 @@ class IngressVersionPolicyTest {
         var unsupported = new ProtocolVersions(2, "fixture-message", "fixture-device");
         for (var mode : List.of(UNSUPPORTED_VERSION, VERSION_POLICY_UNAVAILABLE)) {
             try (var in = new IngressInput(new byte[]{7}, SCOPE, CODEC.write(unsupported), bytes("{"), bytes("{"))) {
-                var o = orchestrator((c, e, v) -> fail("Unreachable source"), versions -> {
-                    assertEquals(unsupported, versions);
-                    if (mode == VERSION_POLICY_UNAVAILABLE) throw new IllegalStateException("synthetic");
-                    return false;
-                });
-                assertEquals(mode, reason(o.evaluate(in, Optional.empty())));
+                var o = orchestrator(c -> credentials(TERMINAL, TENANT), (t, scope) -> fail("Unreachable authorization"),
+                        (c, e, v) -> fail("Unreachable source"), versions -> {
+                            assertEquals(unsupported, versions);
+                            if (mode == VERSION_POLICY_UNAVAILABLE) {
+                                throw new IllegalStateException("synthetic");
+                            }
+                            return false;
+                        }, LIMITS, CLOCK);
+                var result = o.evaluate(in, Optional.empty());
+                if (mode == UNSUPPORTED_VERSION) {
+                    rejected(mode, result);
+                } else {
+                    unavailable(mode, result);
+                }
             }
         }
     }

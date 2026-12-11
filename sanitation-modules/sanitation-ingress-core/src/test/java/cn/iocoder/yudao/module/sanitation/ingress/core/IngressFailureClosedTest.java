@@ -24,30 +24,51 @@ class IngressFailureClosedTest {
             return new CredentialVerification(CredentialVerification.Status.REJECTED, null, null, null, null, null);
         }, (t,s) -> fail("Unreachable authorization"), (c,e,v) -> fail("Unreachable source"),
                 v -> fail("Unreachable version policy"), LIMITS, CLOCK);
-        assertEquals(INVALID_INPUT, reason(o.evaluate(null, Optional.empty())));
+        rejected(INVALID_INPUT, o.evaluate(null, Optional.empty()));
         try (var empty = new IngressInput(new byte[0], SCOPE, bytes("{"), bytes("{"), bytes("{"));
              var rejected = new IngressInput(new byte[]{8}, SCOPE, bytes("{"), bytes("{"), bytes("{"))) {
-            assertEquals(INVALID_INPUT, reason(o.evaluate(empty, Optional.empty())));
+            rejected(INVALID_INPUT, o.evaluate(empty, Optional.empty()));
             assertEquals(0, calls.get());
-            assertEquals(AUTHENTICATION_REJECTED, reason(o.evaluate(rejected, Optional.empty())));
+            rejected(AUTHENTICATION_REJECTED, o.evaluate(rejected, Optional.empty()));
             rejected.close();
-            assertEquals(INPUT_CLOSED, reason(o.evaluate(rejected, Optional.empty())));
+            rejected(INPUT_CLOSED, o.evaluate(rejected, Optional.empty()));
             assertEquals(1, calls.get());
         }
     }
 
     @Test
     void authenticationErrorsNullAndExpiryDoNotDecode() {
-        for (CredentialVerifier verifier : List.<CredentialVerifier>of(input -> null,
-                input -> { throw new IllegalStateException("private"); },
-                input -> new CredentialVerification(CredentialVerification.Status.VERIFIED, TERMINAL, TENANT,
-                        new CredentialRef("ref"), NOW.minusSeconds(1), NOW))) {
-            try (var in = new IngressInput(new byte[]{7}, SCOPE, bytes("{"), bytes("{"), bytes("{"))) {
-                var o = orchestrator(verifier, (t,s) -> fail("Unreachable authorization"),
-                        (c,e,v) -> fail("Unreachable source"), v -> fail("Unreachable policy"), LIMITS, CLOCK);
-                var result = reason(o.evaluate(in, Optional.empty()));
-                assertTrue(result == AUTHENTICATION_REJECTED || result == AUTHENTICATION_UNAVAILABLE);
+
+        for (boolean validJson : List.of(false, true)) {
+            verifyAuthenticationFailure(input -> null, AUTHENTICATION_UNAVAILABLE, validJson);
+            verifyAuthenticationFailure(input -> { throw new IllegalStateException("synthetic"); },
+                    AUTHENTICATION_UNAVAILABLE, validJson);
+            verifyAuthenticationFailure(input -> new CredentialVerification(CredentialVerification.Status.VERIFIED,
+                    TERMINAL, TENANT, new CredentialRef("ref"), NOW.minusSeconds(1), NOW),
+                    AUTHENTICATION_REJECTED, validJson);
+            verifyAuthenticationFailure(input -> new CredentialVerification(CredentialVerification.Status.VERIFIED,
+                    null, TENANT, new CredentialRef("ref"), NOW, NOW.plusSeconds(1)),
+                    AUTHENTICATION_UNAVAILABLE, validJson);
+        }
+    }
+
+    private void verifyAuthenticationFailure(CredentialVerifier verifier, IngressRejectionReason expected,
+                                             boolean validJson) {
+        var calls = new AtomicInteger();
+        var o = orchestrator(credential -> {
+            calls.incrementAndGet();
+            return verifier.verify(credential);
+        }, (t,s) -> fail("Unreachable authorization"), (c,e,v) -> fail("Unreachable source"),
+                v -> fail("Unreachable policy"), LIMITS, CLOCK);
+        try (var in = validJson ? input(SCOPE, event("1", (byte) 7))
+                : new IngressInput(new byte[]{7}, SCOPE, bytes("{"), bytes("{"), bytes("{"))) {
+            var result = o.evaluate(in, Optional.empty());
+            if (expected == AUTHENTICATION_REJECTED) {
+                rejected(expected, result);
+            } else {
+                unavailable(expected, result);
             }
+            assertEquals(1, calls.get());
         }
     }
 }
