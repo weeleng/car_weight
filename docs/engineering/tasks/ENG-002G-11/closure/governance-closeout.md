@@ -37,3 +37,9 @@ docs/engineering/tasks/ENG-002G-11/closure/SHA256SUMS
 ## GC-02
 
 追加父任务关闭、PR #41 与 CI 事实，更新两个汇总索引及六份既有任务文件的恢复记录。原始快照保留。
+
+## GC-03
+
+git ls-tree -rz 对比固定 Base、各检查点及待提交索引的白名单外完整路径、mode、type、Blob；六份历史任务文档检查原字节前缀，TASK_REGISTER 检查其他任务行逐行一致。git diff --name-status 检查各阶段增改范围。原固定 R1 最终提交 9f338e0c4300cdc485e8ed37f862f3735d3ea05b 使用 git archive 独立提取，sha256sum -c SHA256SUMS 复算 14/14。原 R1 摘要清单继续适用于固定旧版本，本次新版 recovery-handoff 纳入 closure/SHA256SUMS。
+
+静态恢复读取固定 Base、实际治理分支、当前 Git 检查点、批准正文、合并后证据和本文件的角色及停止条件。真实新 ChatGPT 会话恢复 NOT_RUN。未重新运行软件测试或全量私有证据复算。
