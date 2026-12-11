@@ -43,3 +43,38 @@ docs/engineering/tasks/ENG-002G-11/closure/SHA256SUMS
 git ls-tree -rz 对比固定 Base、各检查点及待提交索引的白名单外完整路径、mode、type、Blob；六份历史任务文档检查原字节前缀，TASK_REGISTER 检查其他任务行逐行一致。git diff --name-status 检查各阶段增改范围。原固定 R1 最终提交 9f338e0c4300cdc485e8ed37f862f3735d3ea05b 使用 git archive 独立提取，sha256sum -c SHA256SUMS 复算 14/14。原 R1 摘要清单继续适用于固定旧版本，本次新版 recovery-handoff 纳入 closure/SHA256SUMS。
 
 静态恢复读取固定 Base、实际治理分支、当前 Git 检查点、批准正文、合并后证据和本文件的角色及停止条件。真实新 ChatGPT 会话恢复 NOT_RUN。未重新运行软件测试或全量私有证据复算。
+
+## GC-FINAL
+
+交付状态 REVIEW_PENDING。远端 Commit、Tree、最终 PR 与 GC-AC-13 由提交后 GitHub 回读确认。主控独立审核待执行，负责人保留验收与合并权。此治理同步按现有授权停止，后续无需递归治理。
+
+### 检查点父链
+
+以下为已完成的前四个检查点，字段为 Commit、Parent、Tree。最终对象与草稿 PR 见提交后交付报告。
+```text
+60e2813c22609854f93bfde6c42c4b8b1105298d 9cce7f4b5cde32425614faa7908ffc964a8a2fc6 1d71a08445b65f522461f13e7c4661837a797f27 docs(GOV-CLOSE-011): GC-00 verify authority and merge baseline
+f678c9e629c02463f5df37f861bfa65a540aa927 60e2813c22609854f93bfde6c42c4b8b1105298d 7deb5868b15f52953e17c9be464154c6e48678e8 docs(GOV-CLOSE-011): GC-01 archive approvals and post-merge facts
+e2e718f53b89cacfd902a8091314ecb7b48b8bf2 f678c9e629c02463f5df37f861bfa65a540aa927 560a30e039dbc3912aee20e96de0df9bb8bd0105 docs(GOV-CLOSE-011): GC-02 append closure and recovery indexes
+2fd40681e0fad7e6ca330ba01d17608a802dd347 e2e718f53b89cacfd902a8091314ecb7b48b8bf2 fc6ded49f05bd8b3478e991e445d0295d64a0a17 docs(GOV-CLOSE-011): GC-03 verify scope history and evidence digests
+```
+
+### GC-AC-01～14
+
+执行主体为 Codex。固定正式基线 9cce7f4b5cde32425614faa7908ffc964a8a2fc6。候选治理范围用本提交的 Git 对象复核。命令及限制见 GC-00、GC-03 与 [PMR](post-merge-verification.md)。
+
+| 编号 | 判定 | 实际证据和限制 |
+|---|---|---|
+| GC-AC-01 | PASS | git ls-remote、git show 与 PR #41 API 对照正式目标及 Merge。 |
+| GC-AC-02 | PASS_WITH_LIMITATIONS | 完整可见 AUTH-02 经主控转交，批准范围和固定对象匹配。源消息元数据 UNKNOWN，字节级 NOT_VERIFIED。 |
+| GC-AC-03 | PASS_WITH_LIMITATIONS | AUTH-01-A、02、03、04、05 范围核对一致；历史 AUTH-01-B 和 POST-AC 仍 PARTIAL，当前独立实施及归档授权有效。 |
+| GC-AC-04 | PASS | git diff --name-status 逐检查点及累计校验，12 条批准路径。 |
+| GC-AC-05 | PASS | git ls-tree -rz 对比全树保护对象；六份追加记录原字节前缀不变。 |
+| GC-AC-06 | PASS | TASK_REGISTER 父任务 CLOSED，其他原任务行一致。 |
+| GC-AC-07 | PASS | PROJECT_STATUS 指向 PR #41 和固定 Merge。 |
+| GC-AC-08 | PASS | Run/Job API 与固定 workflow 对照，JDK 21 跳测构建。 |
+| GC-AC-09 | PASS_WITH_LIMITATIONS | 原始测试、OBS/RR 和来源清单保持，历史逐项材料仍缺，参见 PMR。 |
+| GC-AC-10 | PASS | Git 全树白名单外对象相同，生产门槛及正式决定保护。 |
+| GC-AC-11 | PASS | sha256sum -c closure/SHA256SUMS，11 条。原 R1 固定记录另复算 14 条。 |
+| GC-AC-12 | PASS_WITH_LIMITATIONS | 静态入口恢复核查通过；真实新 ChatGPT 会话 NOT_RUN。 |
+| GC-AC-13 | PENDING（提交前快照） | 仅在最终远端回读及 Draft 创建后，由实际 GitHub 对象记录。 |
+| GC-AC-14 | PASS（提交前范围） | 当前治理工作仅本地提交，最终草稿仍须回读 Open / Draft / Unmerged。 |
