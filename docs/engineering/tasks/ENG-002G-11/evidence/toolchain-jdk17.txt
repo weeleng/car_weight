@@ -1,0 +1,9 @@
+openjdk version "17.0.21.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Microsoft-16142585 (build 17.0.21.1+2-LTS)
+OpenJDK 64-Bit Server VM Microsoft-16142585 (build 17.0.21.1+2-LTS, mixed mode, sharing)
+javac 17.0.21.1
+Apache Maven 3.9.12 (848fbb4bf2d427b72bdb2471c22fced7ebd9a7a1)
+Maven home: /workspace/work/g0302/apache-maven-3.9.12
+Java version: 17.0.21.1, vendor: Microsoft, runtime: /workspace/work/g07/jdk
+Default locale: en, platform encoding: UTF-8
+OS name: "linux", version: "6.18.64", arch: "amd64", family: "unix"

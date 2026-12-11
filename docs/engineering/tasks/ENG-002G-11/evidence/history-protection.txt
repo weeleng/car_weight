@@ -1,0 +1,1 @@
+固定基线 fcafe5c318fad4b8142e2f815ea7514a06072b2a；受保护目录 git diff --exit-code 退出0。现有模块、正式决策、原始证据及GOV-SYNC-001快照保持。

@@ -1,0 +1,32 @@
+<derived-surefire-summary run="jdk21-ingress-test" tested-tree="d69e573f420b080a89d9ccbac773e3b9aafddc0a" kind="DERIVED_NOT_RAW">
+  <suite module="sanitation-auth-core" name="cn.iocoder.yudao.module.sanitation.auth.core.AuthenticationTest" tests="3" failures="0" errors="0" skipped="0" />
+  <suite module="sanitation-auth-core" name="cn.iocoder.yudao.module.sanitation.auth.core.AuthorizationTest" tests="5" failures="0" errors="0" skipped="0" />
+  <suite module="sanitation-auth-core" name="cn.iocoder.yudao.module.sanitation.auth.core.BoundaryTest" tests="2" failures="0" errors="0" skipped="0" />
+  <suite module="sanitation-auth-core" name="cn.iocoder.yudao.module.sanitation.auth.core.IdentityCredentialTest" tests="2" failures="0" errors="0" skipped="0" />
+  <suite module="sanitation-common" name="cn.iocoder.yudao.module.sanitation.common.http.BasicRepresentationTest" tests="32" failures="0" errors="0" skipped="0" />
+  <suite module="sanitation-common" name="cn.iocoder.yudao.module.sanitation.common.http.FoundationCompositionTest" tests="3" failures="0" errors="0" skipped="0" />
+  <suite module="sanitation-common" name="cn.iocoder.yudao.module.sanitation.common.http.OriginalBytesTest" tests="11" failures="0" errors="0" skipped="0" />
+  <suite module="sanitation-common" name="cn.iocoder.yudao.module.sanitation.common.http.SourceEventComparatorTest" tests="3" failures="0" errors="0" skipped="0" />
+  <suite module="sanitation-common" name="cn.iocoder.yudao.module.sanitation.common.http.SourceEventIdTest" tests="3" failures="0" errors="0" skipped="0" />
+  <suite module="sanitation-common" name="cn.iocoder.yudao.module.sanitation.common.http.SourceEventOriginalTest" tests="2" failures="0" errors="0" skipped="0" />
+  <suite module="sanitation-http-codec" name="cn.iocoder.yudao.module.sanitation.http.codec.OriginalCodecTest" tests="4" failures="0" errors="0" skipped="0" />
+  <suite module="sanitation-http-codec" name="cn.iocoder.yudao.module.sanitation.http.codec.ScalarCodecTest" tests="4" failures="0" errors="0" skipped="0" />
+  <suite module="sanitation-http-codec" name="cn.iocoder.yudao.module.sanitation.http.codec.SourceEventCrossTerminalTest" tests="1" failures="0" errors="0" skipped="0" />
+  <suite module="sanitation-http-codec" name="cn.iocoder.yudao.module.sanitation.http.codec.SourceEventIdentityCodecTest" tests="2" failures="0" errors="0" skipped="0" />
+  <suite module="sanitation-http-codec" name="cn.iocoder.yudao.module.sanitation.http.codec.StrictCodecTest" tests="6" failures="0" errors="0" skipped="0" />
+  <suite module="sanitation-ingress-core" name="cn.iocoder.yudao.module.sanitation.ingress.core.IngressAuthenticationTest" tests="1" failures="0" errors="0" skipped="0" />
+  <suite module="sanitation-ingress-core" name="cn.iocoder.yudao.module.sanitation.ingress.core.IngressAuthorizationTest" tests="3" failures="0" errors="0" skipped="0" />
+  <suite module="sanitation-ingress-core" name="cn.iocoder.yudao.module.sanitation.ingress.core.IngressBoundaryIsolationTest" tests="1" failures="0" errors="0" skipped="0" />
+  <suite module="sanitation-ingress-core" name="cn.iocoder.yudao.module.sanitation.ingress.core.IngressCrossTerminalTest" tests="1" failures="0" errors="0" skipped="0" />
+  <suite module="sanitation-ingress-core" name="cn.iocoder.yudao.module.sanitation.ingress.core.IngressEventRelationTest" tests="1" failures="0" errors="0" skipped="0" />
+  <suite module="sanitation-ingress-core" name="cn.iocoder.yudao.module.sanitation.ingress.core.IngressFailureClosedTest" tests="2" failures="0" errors="0" skipped="0" />
+  <suite module="sanitation-ingress-core" name="cn.iocoder.yudao.module.sanitation.ingress.core.IngressInputTest" tests="1" failures="0" errors="0" skipped="0" />
+  <suite module="sanitation-ingress-core" name="cn.iocoder.yudao.module.sanitation.ingress.core.IngressLimitsTest" tests="2" failures="0" errors="0" skipped="0" />
+  <suite module="sanitation-ingress-core" name="cn.iocoder.yudao.module.sanitation.ingress.core.IngressOriginalIntegrityTest" tests="2" failures="0" errors="0" skipped="0" />
+  <suite module="sanitation-ingress-core" name="cn.iocoder.yudao.module.sanitation.ingress.core.IngressSourceScopeTest" tests="2" failures="0" errors="0" skipped="0" />
+  <suite module="sanitation-ingress-core" name="cn.iocoder.yudao.module.sanitation.ingress.core.IngressVersionPolicyTest" tests="1" failures="0" errors="0" skipped="0" />
+  <module-total module="sanitation-auth-core" tests="12" />
+  <module-total module="sanitation-common" tests="54" />
+  <module-total module="sanitation-http-codec" tests="17" />
+  <module-total module="sanitation-ingress-core" tests="17" />
+</derived-surefire-summary>

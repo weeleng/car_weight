@@ -1,0 +1,115 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO]
+[INFO] yudao                                                              [pom]
+[INFO] sanitation-modules                                                 [pom]
+[INFO] sanitation-common                                                  [jar]
+[INFO] sanitation-http-codec                                              [jar]
+[INFO] sanitation-auth-core                                               [jar]
+[INFO] sanitation-ingress-core                                            [jar]
+[INFO]
+[INFO] -----------------------< cn.iocoder.boot:yudao >------------------------
+[INFO] Building yudao 2026.10-SNAPSHOT                                    [1/6]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO]
+[INFO] --- dependency:3.7.0:tree (default-cli) @ yudao ---
+[INFO] cn.iocoder.boot:yudao:pom:2026.10-SNAPSHOT
+[INFO]
+[INFO] -----------------< cn.iocoder.boot:sanitation-modules >-----------------
+[INFO] Building sanitation-modules 2026.10-SNAPSHOT                       [2/6]
+[INFO]   from sanitation-modules/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO]
+[INFO] --- dependency:3.7.0:tree (default-cli) @ sanitation-modules ---
+[INFO] cn.iocoder.boot:sanitation-modules:pom:2026.10-SNAPSHOT
+[INFO]
+[INFO] -----------------< cn.iocoder.boot:sanitation-common >------------------
+[INFO] Building sanitation-common 2026.10-SNAPSHOT                        [3/6]
+[INFO]   from sanitation-modules/sanitation-common/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- dependency:3.7.0:tree (default-cli) @ sanitation-common ---
+[INFO] cn.iocoder.boot:sanitation-common:jar:2026.10-SNAPSHOT
+[INFO] \- org.junit.jupiter:junit-jupiter:jar:5.12.2:test
+[INFO]    +- org.junit.jupiter:junit-jupiter-api:jar:5.12.2:test
+[INFO]    |  +- org.opentest4j:opentest4j:jar:1.3.0:test
+[INFO]    |  +- org.junit.platform:junit-platform-commons:jar:1.12.2:test
+[INFO]    |  \- org.apiguardian:apiguardian-api:jar:1.1.2:test
+[INFO]    +- org.junit.jupiter:junit-jupiter-params:jar:5.12.2:test
+[INFO]    \- org.junit.jupiter:junit-jupiter-engine:jar:5.12.2:test
+[INFO]       \- org.junit.platform:junit-platform-engine:jar:1.12.2:test
+[INFO]
+[INFO] ---------------< cn.iocoder.boot:sanitation-http-codec >----------------
+[INFO] Building sanitation-http-codec 2026.10-SNAPSHOT                    [4/6]
+[INFO]   from sanitation-modules/sanitation-http-codec/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- dependency:3.7.0:tree (default-cli) @ sanitation-http-codec ---
+[INFO] cn.iocoder.boot:sanitation-http-codec:jar:2026.10-SNAPSHOT
+[INFO] +- cn.iocoder.boot:sanitation-common:jar:2026.10-SNAPSHOT:compile
+[INFO] +- com.fasterxml.jackson.core:jackson-databind:jar:2.21.4:compile
+[INFO] |  +- com.fasterxml.jackson.core:jackson-annotations:jar:2.21:compile
+[INFO] |  \- com.fasterxml.jackson.core:jackson-core:jar:2.21.4:compile
+[INFO] \- org.junit.jupiter:junit-jupiter:jar:5.12.2:test
+[INFO]    +- org.junit.jupiter:junit-jupiter-api:jar:5.12.2:test
+[INFO]    |  +- org.opentest4j:opentest4j:jar:1.3.0:test
+[INFO]    |  +- org.junit.platform:junit-platform-commons:jar:1.12.2:test
+[INFO]    |  \- org.apiguardian:apiguardian-api:jar:1.1.2:test
+[INFO]    +- org.junit.jupiter:junit-jupiter-params:jar:5.12.2:test
+[INFO]    \- org.junit.jupiter:junit-jupiter-engine:jar:5.12.2:test
+[INFO]       \- org.junit.platform:junit-platform-engine:jar:1.12.2:test
+[INFO]
+[INFO] ----------------< cn.iocoder.boot:sanitation-auth-core >----------------
+[INFO] Building sanitation-auth-core 2026.10-SNAPSHOT                     [5/6]
+[INFO]   from sanitation-modules/sanitation-auth-core/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- dependency:3.7.0:tree (default-cli) @ sanitation-auth-core ---
+[INFO] cn.iocoder.boot:sanitation-auth-core:jar:2026.10-SNAPSHOT
+[INFO] \- org.junit.jupiter:junit-jupiter:jar:5.12.2:test
+[INFO]    +- org.junit.jupiter:junit-jupiter-api:jar:5.12.2:test
+[INFO]    |  +- org.opentest4j:opentest4j:jar:1.3.0:test
+[INFO]    |  +- org.junit.platform:junit-platform-commons:jar:1.12.2:test
+[INFO]    |  \- org.apiguardian:apiguardian-api:jar:1.1.2:test
+[INFO]    +- org.junit.jupiter:junit-jupiter-params:jar:5.12.2:test
+[INFO]    \- org.junit.jupiter:junit-jupiter-engine:jar:5.12.2:test
+[INFO]       \- org.junit.platform:junit-platform-engine:jar:1.12.2:test
+[INFO]
+[INFO] --------------< cn.iocoder.boot:sanitation-ingress-core >---------------
+[INFO] Building sanitation-ingress-core 2026.10-SNAPSHOT                  [6/6]
+[INFO]   from sanitation-modules/sanitation-ingress-core/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- dependency:3.7.0:tree (default-cli) @ sanitation-ingress-core ---
+[INFO] cn.iocoder.boot:sanitation-ingress-core:jar:2026.10-SNAPSHOT
+[INFO] +- cn.iocoder.boot:sanitation-common:jar:2026.10-SNAPSHOT:compile
+[INFO] +- cn.iocoder.boot:sanitation-http-codec:jar:2026.10-SNAPSHOT:compile
+[INFO] |  \- com.fasterxml.jackson.core:jackson-databind:jar:2.21.4:compile
+[INFO] |     +- com.fasterxml.jackson.core:jackson-annotations:jar:2.21:compile
+[INFO] |     \- com.fasterxml.jackson.core:jackson-core:jar:2.21.4:compile
+[INFO] +- cn.iocoder.boot:sanitation-auth-core:jar:2026.10-SNAPSHOT:compile
+[INFO] \- org.junit.jupiter:junit-jupiter:jar:5.12.2:test
+[INFO]    +- org.junit.jupiter:junit-jupiter-api:jar:5.12.2:test
+[INFO]    |  +- org.opentest4j:opentest4j:jar:1.3.0:test
+[INFO]    |  +- org.junit.platform:junit-platform-commons:jar:1.12.2:test
+[INFO]    |  \- org.apiguardian:apiguardian-api:jar:1.1.2:test
+[INFO]    +- org.junit.jupiter:junit-jupiter-params:jar:5.12.2:test
+[INFO]    \- org.junit.jupiter:junit-jupiter-engine:jar:5.12.2:test
+[INFO]       \- org.junit.platform:junit-platform-engine:jar:1.12.2:test
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for yudao 2026.10-SNAPSHOT:
+[INFO]
+[INFO] yudao .............................................. SUCCESS [  1.225 s]
+[INFO] sanitation-modules ................................. SUCCESS [  0.014 s]
+[INFO] sanitation-common .................................. SUCCESS [  0.054 s]
+[INFO] sanitation-http-codec .............................. SUCCESS [  0.234 s]
+[INFO] sanitation-auth-core ............................... SUCCESS [  0.016 s]
+[INFO] sanitation-ingress-core ............................ SUCCESS [  0.416 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.158 s
+[INFO] Finished at: 2026-12-10T14:23:40+08:00
+[INFO] ------------------------------------------------------------------------

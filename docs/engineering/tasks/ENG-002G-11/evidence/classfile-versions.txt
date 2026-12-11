@@ -1,0 +1,13 @@
+61	cn/iocoder/yudao/module/sanitation/ingress/core/IngressRejected.class
+61	cn/iocoder/yudao/module/sanitation/ingress/core/IngressOrchestrator.class
+61	cn/iocoder/yudao/module/sanitation/ingress/core/IngressResult.class
+61	cn/iocoder/yudao/module/sanitation/ingress/core/SourceScopeVerification.class
+61	cn/iocoder/yudao/module/sanitation/ingress/core/IngressOrchestrator$1.class
+61	cn/iocoder/yudao/module/sanitation/ingress/core/SourceScopeVerifier.class
+61	cn/iocoder/yudao/module/sanitation/ingress/core/IsolatedEvaluation.class
+61	cn/iocoder/yudao/module/sanitation/ingress/core/IngressLimits.class
+61	cn/iocoder/yudao/module/sanitation/ingress/core/IngressUnavailable.class
+61	cn/iocoder/yudao/module/sanitation/ingress/core/IngressRejectionReason.class
+61	cn/iocoder/yudao/module/sanitation/ingress/core/IngressInput.class
+61	cn/iocoder/yudao/module/sanitation/ingress/core/IngressVersionPolicy.class
+61	cn/iocoder/yudao/module/sanitation/ingress/core/IsolatedRelation.class

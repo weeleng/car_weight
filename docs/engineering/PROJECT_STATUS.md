@@ -5,10 +5,10 @@
 | 项目 | 最近一次核实的记录 |
 | --- | --- |
 | 仓库与开发目标 | `weeleng/car_weight` · `master-jdk17` |
-| 已核实基线 | `5de4e79ce788154f251a1da0619cbea432596df9`，2026-12-10 Asia/Shanghai，[PR #39 合并核查](tasks/ENG-002G-10A/post-merge-verification.md)。 |
-| 最近合并 | [PR #39 MERGED](https://github.com/weeleng/car_weight/pull/39)，10A 治理归档。 |
+| 已核实基线 | `fcafe5c318fad4b8142e2f815ea7514a06072b2a`，PR #40 MERGED。 |
+| 最近合并 | [PR #40 MERGED](https://github.com/weeleng/car_weight/pull/40)，合并提交 `fcafe5c318fad4b8142e2f815ea7514a06072b2a`。 |
 | 当前任务 | ENG-GOV-001、ENG-GOV-001A、ENG-002G-03、ENG-002G-03A 已 CLOSED；ENG-002G-04 经 [APR-GOV-004](approvals/APR-GOV-004.md) 批准 CANCELLED（SCOPE_SUPERSEDED），归档已进入目标树。ENG-002G-05 经 APR-GOV-005 批准 CLOSED，关闭记录已进入正式目标；ENG-002G-05A 保持 REVIEW_PENDING，ENG-002G-06 保持 REVIEW_PENDING，ENG-002G-06A 为 REVIEW_PENDING；ENG-002G-07 为 REVIEW_PENDING。[检查点](tasks/ENG-002G-07/CHECKPOINT.md)；ENG-002G-08 已获 [APR-GOV-007](approvals/APR-GOV-007.md) 批准 CLOSED；关闭记录已归档；ENG-002G-08A 经 APR-GOV-008 批准 CLOSED。 |
-| 下一阶段 | ENG-002G-10 保持 CLOSED；ENG-002G-10A 已获 CLOSED 批准，GOV-SYNC-001 限定非递归治理同步待审。后续软件开发未授权。[记录](governance/GOV-SYNC-001/RECORD.md) |
+| 下一阶段 | ENG-002G-10、10A CLOSED，GOV-SYNC-001 合并及文件完整性已核实，历史原文无条件通过结论已撤回。[来源纠正](tasks/ENG-002G-11/review-r1/authorization-provenance-correction.md)；ENG-002G-11 REVIEW_PENDING，R1-CP-FINAL 待独立审核。[检查点](tasks/ENG-002G-11/CHECKPOINT.md#r1-cp-final) |
 | 已确认约束与审批 | C-01～06 提供工程约束。正式批准来源按架构及决策索引核验。[架构](../architecture/README.md) · [ACR 状态](../architecture/acr/README.md) |
 | 待批决策 | ADR 草案、待补批准原文及开放 DEC。[ADR 索引](../architecture/adr/README.md) · [开放决策](../architecture/reviews/open-decision-register.md) |
 | 生产阻断 | BLOCK-001～007 按正式门槛分别核查适用与关闭条件。[生产门槛](../architecture/reviews/production-gate-approval-matrix.md) |
