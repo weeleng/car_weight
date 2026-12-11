@@ -1,0 +1,74 @@
+R1-CP-00 范围核查
+
+以下为允许修改或新增的最大路径集合，不要求全部使用。
+
+### 5.1 既有测试文件：最多12个
+
+共同目录：
+
+sanitation-modules/sanitation-ingress-core/src/test/java/cn/iocoder/yudao/module/sanitation/ingress/core/
+
+允许修改：
+
+1. IngressInputTest.java
+2. IngressLimitsTest.java
+3. IngressAuthenticationTest.java
+4. IngressAuthorizationTest.java
+5. IngressSourceScopeTest.java
+6. IngressOriginalIntegrityTest.java
+7. IngressEventRelationTest.java
+8. IngressFailureClosedTest.java
+9. IngressCrossTerminalTest.java
+10. IngressBoundaryIsolationTest.java
+11. IngressVersionPolicyTest.java
+12. IngressTestFixtures.java
+
+禁止新增其他 Java 文件。
+
+### 5.2 既有治理文件：最多7个
+
+1. docs/engineering/PROJECT_STATUS.md
+2. docs/engineering/TASK_REGISTER.md
+3. docs/engineering/tasks/ENG-002G-11/PROGRESS.md
+4. docs/engineering/tasks/ENG-002G-11/CHECKPOINT.md
+5. docs/engineering/tasks/ENG-002G-11/EVIDENCE.md
+6. docs/engineering/tasks/ENG-002G-11/DELIVERY.md
+7. docs/engineering/tasks/ENG-002G-11/chatgpt-recovery-handoff.md
+
+仅允许追加 R1 记录、修正当前任务索引及明确授权的治理不一致问题。
+
+### 5.3 新增记录：最多15个
+
+共同目录：
+
+docs/engineering/tasks/ENG-002G-11/review-r1/
+
+允许新增：
+
+1. owner-authorization.md
+2. authorization-provenance-correction.md
+3. independent-review.md
+4. observation-disposition.tsv
+5. test-plan.md
+6. scenario-evidence-matrix.tsv
+7. acceptance-revalidation.md
+8. tested-source-manifest.tsv
+9. execution-summary.md
+10. artifact-evidence-index.md
+11. raw-evidence-manifest.tsv
+12. whitelist-verification.txt
+13. history-protection.txt
+14. recovery-handoff.md
+15. SHA256SUMS
+
+### 5.4 白名单限制
+
+最多34条唯一变更路径。
+
+既有文件修改最多19条，新增最多15条。
+
+不允许删除、重命名或通过中间提交临时修改白名单外路径。
+
+不得为了达到34条而填充无意义文件。
+
+所有12个生产源码、所有 POM、sanitation-common、sanitation-http-codec、sanitation-auth-core、历史原始证据、历史审批、CI、ADR、ACR、DEC、生产门槛及其他模块必须保持原始 Blob SHA 和文件模式不变。
