@@ -34,3 +34,7 @@ A2 空库与 B 的 RuoYi 结构迁移实际通过。A2 初次 2 条版本迁移�
 CP-01 已推送，固定提交 f829bd4fef4aea527f22c5a1be124ebc2c898e35。CP-02 实际完成可信交接、过期及轮换身份复核、来源与归属验证、同一 MySQL 本地事务及租户约束。真实 Spring、MyBatis 及 MySQL 集成 7 项通过。另有同次 JDK17 定向单元及认证 11 项通过，其中包含一项独立 MySQL 终端校验。基础 common、codec、auth、ingress 109 项通过。历史工具在固定 JDK21、Maven 3.9.12 通过 45 项脚本检查与 12 项 JUnit。本次 AC-23 实际通过，历史三库后续定位 HISTORICAL_VALIDATION_ONLY。
 
 首轮回滚注错未命中，原因是 MyBatis 默认分配 ID 与 MySQL AUTO_INCREMENT 设计不一致，另有单元测试在普通沙箱遇到 Mockito 附加限制。保留失败证据。显式采用数据库生成 ID，夹具查询实时自增值，随后实际数据库 Outbox 唯一冲突触发原件回滚。需保留真实 MySQL 连接断开与模拟提交响应丢失的证据区别。
+
+## CP-FINAL
+
+固定受测 CP-02 `90be2ec3e3bd472ba432f469fc4c383850cbabbd` 上的 JDK17 复验 18 项通过，零跳过。历史三库完成本次 AC-23，后续定位 HISTORICAL_VALIDATION_ONLY。私有证据已归档，交付停在 REVIEW_PENDING 等待独立审核和负责人验收。FIX-04B 维持 BLOCKED_BY_PROTOCOL_EVIDENCE。原 A 首次 FAIL 及 STOP/BLOCK 通用条件继续保留。

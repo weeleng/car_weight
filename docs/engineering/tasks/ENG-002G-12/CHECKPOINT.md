@@ -17,3 +17,7 @@ CP-01 的复验证据见 EVIDENCE.md。A 首次失败作为永久历史保留，
 ## CP-02
 
 上一个已核实远端检查点 CP-01 f829bd4fef4aea527f22c5a1be124ebc2c898e35，Tree 77e046544262acd9757f3c88a24878e0219e472f。CP-02 验证使用独立业务事务夹具，不修改 A、A2、B。通过真实 Spring/MyBatis 及 MySQL 执行原件、Outbox、并发、租户与故障验证。FIX-04B 仍缺正式协议证据。详见 EVIDENCE.md。
+
+## CP-FINAL
+
+CP-02 固定受测提交 `90be2ec3e3bd472ba432f469fc4c383850cbabbd`，Tree `1ccb4a1e0e2eb697d99e32a3de2c88723144851a`，父提交为 CP-01 `f829bd4fef4aea527f22c5a1be124ebc2c898e35`。该固定提交已远端核实并复测。最终文档提交与固定受测提交的差异只涉及验收、项目台账、证据入口和恢复交接。以实际 Draft PR 确认交付状态。

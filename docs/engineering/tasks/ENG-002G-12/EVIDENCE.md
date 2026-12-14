@@ -46,3 +46,9 @@ git ls-remote、git rev-parse、gh api 与 git ls-tree 复核通过。目标与�
 - 基础回归 `mvn --batch-mode --no-transfer-progress -o -Dmaven.repo.local=/tmp/eng002g12-maven-repository -pl sanitation-modules/sanitation-ingress-core -am test` 退出 0。common 54、codec 17、auth 12、ingress 26，共 109 项，零失败、零跳过。
 - 历史三库使用仓库 CI 已固定摘要的 Maven 3.9.12 和 JDK21 执行现有 run_lab.py，Docker 命令包装仅强制本地固定镜像和限制本轮历史夹具清理。共 45 项脚本检查通过，实际 DatabaseTest 9 项及 SingleSchemaMigrationTest 3 项通过。保留先前缺失夹具失败。独立历史夹具结束后按原工具清理。
 - 本地待归档证据由 /tmp/eng002g12-archive-path 指向，最终远端证据入口见交付记录。首轮集成注错失败和普通沙箱 Mockito 启动失败分开保留。Spring 验证使用 Server 模块专用隔离上下文，未启动无关常驻服务。
+
+## CP-FINAL 私有归档
+
+证据仓库 `weeleng/car_weight_evidence`，提交 `438f36c8b96e66ded63fbe345e3dfdb09717acfb`，父提交 `ebf8938985b9db119ce992b08b6603b423533480`，Tree `ab7ba76236cf0580ca2977f99da1ae43d10031a7`。归档前缀 `evidence/ENG-002G-12/`，共 36 项（含清单）。35 项内容均通过摘要核查。清单 SHA-256 `710e846624596a19032160fa30c9a469d8e2781c3d59706d86775a575b663ea8`。固定恢复规则及历史证据未改。
+
+在业务固定提交 `90be2ec3e3bd472ba432f469fc4c383850cbabbd` 工作区干净时，以 CP-02 同一测试列表执行 JDK17 复验，18 项全部通过，零跳过。见私有证据 final/jdk17-fixed-head.log。补充执行 Runner validate 的错误账号凭据和错误环境标识，均退出 2，前者实测 SQLState 28000、vendor 1045。证据仅收录必要文件，逐文件核对已知隔离凭据和凭据模式，未纳入秘密文件或不必要环境转储。
