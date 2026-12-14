@@ -8,8 +8,9 @@ import org.apache.ibatis.annotations.Mapper;
 
 @Mapper
 public interface IngestEventMapper extends BaseMapperX<IngestEventDO> {
-    default IngestEventDO findBySource(byte[] issuer, byte[] deviceUid, BigDecimal epoch, BigDecimal eventSeq) {
+    default IngestEventDO findBySource(long tenantId, byte[] issuer, byte[] deviceUid, BigDecimal epoch, BigDecimal eventSeq) {
         return selectOne(Wrappers.<IngestEventDO>lambdaQuery()
+                .eq(IngestEventDO::getTenantId, tenantId)
                 .eq(IngestEventDO::getIssuer, issuer).eq(IngestEventDO::getDeviceUid, deviceUid)
                 .eq(IngestEventDO::getEpoch, epoch).eq(IngestEventDO::getEventSeq, eventSeq));
     }

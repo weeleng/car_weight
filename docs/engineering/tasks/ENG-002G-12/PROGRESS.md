@@ -28,3 +28,9 @@ CP-01 在场景 A 首次实际 Flyway migrate 时暂停。四个错误目标检�
 A2 空库与 B 的 RuoYi 结构迁移实际通过。A2 初次 2 条版本迁移，B 显式 baseline 0 后 2 条，两个实例复验 validate 与重复迁移均通过。独立权限负向夹具实际取得 42000/1142，佐证锁定读取权限不足。原 A 的 Java 异常逐语句关联不可恢复，A 初次 FAIL 与现场均保留。独立目录夹具验证了失败历史、缺表、错误结构及冲突历史的拒绝。
 
 真实 JDK17 定向验证 9 项通过。包括六项终端与内部时间交接测试，其中一项使用实际 MySQL 8.4.13、运行账号、MyBatis 和 RuoYi 租户拦截器，以及三项 Runner 安全输入测试。真实库同时验证 U64 最大值、ASCII 和字节精确性、UTC 毫秒和 NULL 值。正式设备时间解析仍为 BLOCKED_BY_PROTOCOL_EVIDENCE。正式事务、并发、完整 Spring 装配及历史三库 AC-23 由后续检查点验证。
+
+## CP-02 可靠接入及本地事务
+
+CP-01 已推送，固定提交 f829bd4fef4aea527f22c5a1be124ebc2c898e35。CP-02 实际完成可信交接、过期及轮换身份复核、来源与归属验证、同一 MySQL 本地事务及租户约束。真实 Spring、MyBatis 及 MySQL 集成 7 项通过。另有同次 JDK17 定向单元及认证 11 项通过，其中包含一项独立 MySQL 终端校验。基础 common、codec、auth、ingress 109 项通过。历史工具在固定 JDK21、Maven 3.9.12 通过 45 项脚本检查与 12 项 JUnit。本次 AC-23 实际通过，历史三库后续定位 HISTORICAL_VALIDATION_ONLY。
+
+首轮回滚注错未命中，原因是 MyBatis 默认分配 ID 与 MySQL AUTO_INCREMENT 设计不一致，另有单元测试在普通沙箱遇到 Mockito 附加限制。保留失败证据。显式采用数据库生成 ID，夹具查询实时自增值，随后实际数据库 Outbox 唯一冲突触发原件回滚。需保留真实 MySQL 连接断开与模拟提交响应丢失的证据区别。

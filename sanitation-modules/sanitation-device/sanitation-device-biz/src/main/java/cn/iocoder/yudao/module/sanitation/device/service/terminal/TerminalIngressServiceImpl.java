@@ -50,6 +50,12 @@ public final class TerminalIngressServiceImpl implements TerminalIngressService 
     }
 
     @Override
+    public boolean hasResource(long terminal, long tenant, long project, long vehicle) {
+        return terminal > 0 && tenant > 0 && project > 0 && vehicle > 0
+                && TenantUtils.execute(tenant, () -> grants.hasResource(terminal, project, vehicle, now()));
+    }
+
+    @Override
     public boolean lockCurrentAuthorization(TerminalIdentityDTO terminal, SourceGrantDTO grant,
                                             String issuer, String deviceUid) {
         if (!TransactionSynchronizationManager.isActualTransactionActive()
@@ -93,7 +99,8 @@ public final class TerminalIngressServiceImpl implements TerminalIngressService 
         if (!SOURCE_ID.matcher(terminalUid).matches()) {
             return Optional.empty();
         }
-        return Optional.of(new TerminalIdentityDTO(row.getId(), terminalUid, row.getTenantId(), row.getCredentialVersion()));
+        return Optional.of(new TerminalIdentityDTO(row.getId(), terminalUid, row.getTenantId(), row.getCredentialVersion(),
+                row.getExpiresAt().toInstant(ZoneOffset.UTC)));
     }
 
     private static boolean validSource(long terminal, long tenant, String issuer, String device) {

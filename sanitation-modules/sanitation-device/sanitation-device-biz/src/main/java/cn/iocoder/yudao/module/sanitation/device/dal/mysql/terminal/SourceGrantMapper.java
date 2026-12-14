@@ -20,4 +20,13 @@ public interface SourceGrantMapper extends BaseMapperX<SourceGrantDO> {
                 .orderByAsc(SourceGrantDO::getId);
         return selectList(query.last(lock ? "LIMIT 2 FOR UPDATE" : "LIMIT 2"));
     }
+
+    default boolean hasResource(long terminal, long project, long vehicle, LocalDateTime now) {
+        return selectCount(Wrappers.<SourceGrantDO>lambdaQuery()
+                .eq(SourceGrantDO::getTerminalId, terminal)
+                .eq(SourceGrantDO::getProjectId, project)
+                .eq(SourceGrantDO::getVehicleId, vehicle)
+                .eq(SourceGrantDO::getEnabled, true)
+                .gt(SourceGrantDO::getExpiresAt, now)) > 0;
+    }
 }

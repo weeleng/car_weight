@@ -1,0 +1,13 @@
+spring:
+  main:
+    web-application-type: none
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+yudao:
+  sanitation:
+    ingress:
+      allowed-versions:
+        - api-major: 1
+          message-version: eng002g12-fixture-message
+          device-event-version: eng002g12-fixture-device

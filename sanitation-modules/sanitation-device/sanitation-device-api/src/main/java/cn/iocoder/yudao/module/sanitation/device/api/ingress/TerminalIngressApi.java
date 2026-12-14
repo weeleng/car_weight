@@ -9,6 +9,8 @@ public interface TerminalIngressApi {
 
     Optional<SourceGrantDTO> findSource(long terminalId, long tenantId, String issuer, String deviceUid);
 
+    boolean hasResource(long terminalId, long tenantId, long projectId, long vehicleId);
+
     boolean lockCurrentAuthorization(TerminalIdentityDTO terminal, SourceGrantDTO grant,
                                      String issuer, String deviceUid);
 }

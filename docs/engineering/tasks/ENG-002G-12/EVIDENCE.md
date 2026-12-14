@@ -37,3 +37,12 @@ git ls-remote、git rev-parse、gh api 与 git ls-tree 复核通过。目标与�
 - 迁移安全包含错误数据库、UUID、默认端口和历史配置各退出 2。独立缺权夹具意图失败，迁移退出 1，准确诊断为 SQLState 42000、vendor 1142，结构残留保留，随后只读目录验证退出 2。原实例 A 不重试，不修复，不清理，原 JDBC 异常字段仍未知。独立模拟目录校验拒绝失败历史、缺表、错误表形和冲突历史。
 - 两个实际实验实例均以 lab_run 锁定终端和来源表、执行回滚式数据验证，拒绝访问历史表或修改/删除原件及删除 Outbox。lab_migrate 无业务终端 UPDATE。合成夹具在实际 MySQL 验证 U64、ASCII 字节差异、UTC 毫秒和 NULL，并确认回滚。正式设备字节格式待证。
 - JDK 17.0.21.1 / Maven 3.8.7。定向 TerminalIngressServiceTest 三项与 VerifiedIngressEventTest 三项实际通过，未跳过；Runner SingleSchemaMigrationTest 三项实际通过，未跳过。event-biz 字段映射 compile 退出 0。AC-23 的历史试跑失败保留，三库实际回归待执行。
+
+### CP-02 实际命令与结果
+
+- JDK17，Maven 3.8.7。执行 `mvn --batch-mode --no-transfer-progress -o -Dmaven.repo.local=/tmp/eng002g12-maven-repository -pl yudao-server -am -Dtest=SanitationIngressIntegrationTest,TerminalIngressServiceTest,VerifiedIngressEventTest,IngressPersistenceVerificationTest,DatabaseCredentialVerifierTest,DatabaseAuthorizationVerifierTest,DatabaseSourceScopeVerifierTest,IngestServiceTest -Dsurefire.failIfNoSpecifiedTests=false -Dsurefire.disableXmlReport=true test`。隔离参数由受限本地文件通过环境注入。实际退出 0，18 项定向测试通过，零跳过。其中 7 项 Spring 真实 MySQL 集成，3 项设备测试（含 1 项真实 MySQL），8 项可信交接及适配器单元。
+- 事务夹具 eng002g12-a2-ad9b28305f，UUID 14f11860-f79b-11f1-8588-06f775c5cc96，回环端口 32773，与 A/A2/B 分离。实测原件与 Outbox 提交、Outbox 唯一冲突回滚、外部事务拒绝、跨终端并发去重、跨租户拒绝、授权从验证到锁定间变化、真实 MySQL 会话断开及缺失 Outbox 拒绝。通过代理模拟数据库已提交而应用未收到成功响应；续次认证、授权、原件和 Outbox 核查后才返回重复成功。
+- 真实 JDBC 写读 UTC 毫秒合成时间及 NULL，已验证时间不可用仍可事务保存，重复不覆盖最初记录。原件时间正式解析 BLOCKED_BY_PROTOCOL_EVIDENCE。AC-20 的 U64 最大值、ASCII 大小写、原始字节和 UTC 精确往返实测通过，不推断正式字节解析。
+- 基础回归 `mvn --batch-mode --no-transfer-progress -o -Dmaven.repo.local=/tmp/eng002g12-maven-repository -pl sanitation-modules/sanitation-ingress-core -am test` 退出 0。common 54、codec 17、auth 12、ingress 26，共 109 项，零失败、零跳过。
+- 历史三库使用仓库 CI 已固定摘要的 Maven 3.9.12 和 JDK21 执行现有 run_lab.py，Docker 命令包装仅强制本地固定镜像和限制本轮历史夹具清理。共 45 项脚本检查通过，实际 DatabaseTest 9 项及 SingleSchemaMigrationTest 3 项通过。保留先前缺失夹具失败。独立历史夹具结束后按原工具清理。
+- 本地待归档证据由 /tmp/eng002g12-archive-path 指向，最终远端证据入口见交付记录。首轮集成注错失败和普通沙箱 Mockito 启动失败分开保留。Spring 验证使用 Server 模块专用隔离上下文，未启动无关常驻服务。

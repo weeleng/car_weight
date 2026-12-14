@@ -306,6 +306,7 @@ def main():
     choice.add_argument("--create-a2", type=Path, metavar="NEW_SECRETS_DIR")
     choice.add_argument("--failure-fixture", type=Path, metavar="NEW_SECRETS_DIR")
     choice.add_argument("--catalog-fixture", type=Path, metavar="NEW_SECRETS_DIR")
+    choice.add_argument("--business-fixture", type=Path, metavar="NEW_SECRETS_DIR")
     parser.add_argument("--b", nargs=3, metavar=("CONTAINER", "PORT", "UUID"))
     parser.add_argument("--secrets-dir", type=Path)
     parser.add_argument("--a-secrets-dir", type=Path)
@@ -322,6 +323,15 @@ def main():
     if args.catalog_fixture:
         require(args.b is None and args.secrets_dir is None, "Catalog fixture must not use pre-existing targets")
         catalog_fixture(create_a2(args.catalog_fixture), args.java, cp)
+        return
+    if args.business_fixture:
+        require(args.b is None and args.secrets_dir is None, "Business fixture must not use pre-existing targets")
+        lab = create_a2(args.business_fixture)
+        lab.grant_history_lock()
+        lab.migrate("migrate", args.java, cp)
+        lab.migrate("validate", args.java, cp)
+        verify_runtime(lab)
+        print(f"Business fixture name={lab.name} port={lab.port} uuid={lab.uuid}", flush=True)
         return
     require(args.b is not None and args.secrets_dir is not None, "Scenario B and its lab credential directory required")
     if args.recheck:

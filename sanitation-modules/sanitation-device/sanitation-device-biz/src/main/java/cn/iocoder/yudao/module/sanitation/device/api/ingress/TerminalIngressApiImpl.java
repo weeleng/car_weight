@@ -25,6 +25,11 @@ public final class TerminalIngressApiImpl implements TerminalIngressApi {
     }
 
     @Override
+    public boolean hasResource(long terminalId, long tenantId, long projectId, long vehicleId) {
+        return service.hasResource(terminalId, tenantId, projectId, vehicleId);
+    }
+
+    @Override
     public boolean lockCurrentAuthorization(TerminalIdentityDTO terminal, SourceGrantDTO grant,
                                             String issuer, String deviceUid) {
         return service.lockCurrentAuthorization(terminal, grant, issuer, deviceUid);
