@@ -1,0 +1,14 @@
+package cn.iocoder.yudao.module.sanitation.device.api.ingress;
+
+import cn.iocoder.yudao.module.sanitation.device.api.ingress.dto.SourceGrantDTO;
+import cn.iocoder.yudao.module.sanitation.device.api.ingress.dto.TerminalIdentityDTO;
+import java.util.Optional;
+
+public interface TerminalIngressApi {
+    Optional<TerminalIdentityDTO> authenticate(byte[] token);
+
+    Optional<SourceGrantDTO> findSource(long terminalId, long tenantId, String issuer, String deviceUid);
+
+    boolean lockCurrentAuthorization(TerminalIdentityDTO terminal, SourceGrantDTO grant,
+                                     String issuer, String deviceUid);
+}

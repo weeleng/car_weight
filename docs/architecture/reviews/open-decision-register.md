@@ -28,3 +28,7 @@
 文本中未确认存在要求改变 C-01 至 C-06 的候选 ADR 冲突。三项实质不一致出现在当前源码或工程配置与目标之间，分别为双暂存 [BLOCK-001](implementation-gap-register.md)、工具链 [GAP-001](implementation-gap-register.md)、私有附件权限与通用下载路径 [GAP-004](implementation-gap-register.md)（若该路径复用于敏感附件）。Refresh Token 兼容路径作为已定位的安全差距单列，实际拒绝和撤销效果待验证。S0 范围、历史补传与撤销、业务去重粒度属于人工待决策事项。
 
 决策分级共 18 项，P0-DESIGN 15 项、P1-IMPLEMENTATION 2 项、P2-OPTIMIZATION 1 项。生产阻断另列于[实施差距](implementation-gap-register.md)。ENG-001B-03 优先审阅 DEC-001～008、DEC-011～016，补齐历史来源，按范围批准后再进入相关详细设计或生产验收。
+
+## ENG-002G-12 已批准子范围
+
+见 [ACR-002](../acr/ACR-002-phase1-architecture-adjustment.md)。DEC-002 的逐终端凭据及接入身份范围、DEC-006 的单库与本地事务范围、DEC-008 的可信来源及项目归属校验已获限定批准。三个决定的其余事项保持 PENDING。

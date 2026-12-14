@@ -59,3 +59,7 @@ Gateway、INGEST、RabbitMQ 与 BUSINESS 消费衔接及相应的故障恢复。
 
 - 本草案审批：待审查。
 - 历史批准版本、批准人、日期和可核验的批准证据：待取得。
+
+## ENG-002G-12 一期限定修订
+
+一期可信接入沿用原始事件全局身份约束，原始字节及 Outbox 须在同一本地事务提交。正式协议及成功 L2 ACK 保留原审批边界。 批准范围见 [ACR-002](../acr/ACR-002-phase1-architecture-adjustment.md)。其余历史来源及待确认事项继续保留。

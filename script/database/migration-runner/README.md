@@ -18,3 +18,12 @@ java -cp "script/database/migration-runner/target/classes:$runtime_libs/*" \
 退出 0 表示命令完成，1 为数据库或 Flyway 拒绝，2 为输入/环境格式拒绝。每次物理连接核对回环配置、MySQL 8.4、隔离标识、实例 UUID、预期 Schema、迁移用户及 UTC 会话。迁移目录只读取对应逻辑库的直接版本脚本；每库写独立历史。validate 接受待运行的新版本，但拒绝现有历史漂移或缺失。migrate 前校验，完成后以禁止 pending 的方式复校验。工具只暴露 validate/migrate，禁用 clean、自动 baseline 和 outOfOrder；无 repair。由于 MySQL DDL 隐式提交，迁移失败可能留下已应用 DDL，保留失败现场并根据独立审核执行受控恢复。
 
 生产执行方式和 TLS/运维凭据另行批准。本版运行器只接受隔离标识及本机回环地址。
+
+## ENG-002G-12 单库隔离迁移
+
+使用 `Runner validate|migrate lab <migration-root>`，显式已有库基线使用 `Runner baseline lab <migration-root>`。
+迁移目录固定为 migration-root/sanitation，仅接受 V0001、V0002。必需配置为 ENG002G12_ENV、ENG002G12_URL、ENG002G12_UUID、ENG002G12_HISTORY 及从受限凭据来源注入的 ENG002G12_MIGRATOR_PASSWORD。目标限制为本地回环非默认端口、sanitation_lab、MySQL 8.4、TLS、UTC、lab_migrate 和实际 UUID。使用专用 flyway_sanitation_schema_history，baseline 0，禁止自动 baseline、乱序、clean 和自动 repair。
+
+由 script/database/validation/run_eng002g12_lab.py 核查隔离容器后运行空库和固定 RuoYi 结构场景。迁移账号使用必要库权限，并在空历史表准备阶段仅对专用历史表额外授予 CREATE、UPDATE。运行账号仅使用业务表各自需要的 SELECT、INSERT 或支持锁定读取的 UPDATE。新建历史表及其索引由 Flyway 完成。失败时停止，保留历史、表结构和隔离现场。失败诊断记录操作阶段、异常链类型、SQLState 及 vendor code，连接秘密不进入日志。
+
+历史三库脚本、配置和断言继续保留。本次 AC-23 执行原有兼容性验证。负责人批准该验证完成后将三库模式定位为 HISTORICAL_VALIDATION_ONLY。
