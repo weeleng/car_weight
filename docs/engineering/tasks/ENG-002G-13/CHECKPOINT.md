@@ -13,3 +13,7 @@
 ## CP-03
 
 完成独立领取事务、网络发布、确认和不可路由结果、领取恢复与 token 条件更新。真实 RabbitMQ 启动、持久消息、quorum 队列及至少一次死信策略核对通过。真实重投经过 BUSINESS Inbox 后保持两条称重记录。
+
+## CP-04
+
+固定受测提交 `49ff337cf37fd50aaa19a5bd51630df3b5d5ecec`，Tree `9613787be4c0ff4804da7ce1d1c1665e9ce296a0`。在此提交实际执行 MySQL、RabbitMQ、JDK17 及 G12 回归。后续交付提交为该受测提交的直接子提交，变更限定任务记录及两份工程状态入口。证据提交 `bf9ffd30a5bd4d4cbf557f9569c3a494a64f8765`。当前审核入口为指定任务分支的 [Draft PR 查询](https://github.com/weeleng/car_weight/pulls?q=is%3Apr+head%3Aengineering%2Feng-002g-13-weighing)。

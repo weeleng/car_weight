@@ -13,3 +13,7 @@ G13 新库迁移三条，重复迁移应用 0 条。实际原件字节与固定�
 ## CP-03 可靠 Relay
 
 真实 Spring、RabbitMQ 和 MySQL 验证通过。两线程只能分别领取两条记录，过期领取恢复，旧 token 更新实际影响 0 行。首次实际发布成功后模拟丢失确认，状态为 RETRY，复发确认后为 PUBLISHED，业务无重复。路由失败实际收到返回，缺失或不一致租户经实际消费者拒绝进入死信，未创建未授权记录。
+
+## CP-04 管理端查询及固定受测验收
+
+完成分页、详情、汇总、原件四项只读查询。七组隔离身份通过实际 Spring MVC、RuoYi 方法权限及 MySQL 验证。两份固定原件产生 60 kg、0 kg 两条称重，上报合计 60 kg，确认有效 0。139 项 JDK17 实际通过，0 跳过。已把专用证据提交到私有仓库。ENG-002G-13 IN_PROGRESS，BACKEND REVIEW_PENDING，FRONTEND NOT_AUTHORIZED。

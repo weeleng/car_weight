@@ -19,3 +19,11 @@
 ## CP-03 实际证据
 
 独立 Relay 夹具 UUID fe2b406e-f847-11f1-a5d8-3a03cb2d383d，MySQL 回环 32781、RabbitMQ 回环 32780，固定隔离镜像对应 MySQL 8.4.13、RabbitMQ 4.2.9。先后运行 SanitationRelayIntegrationTest，及连同 IngestOutboxRelayTest、IngestOutboxPublisherTest、IngestEventApiTest、OriginalIngestedConsumerTest 的 JDK17 验证，退出 0。原始日志 /tmp/eng002g13-cp03-integration.log 和 /tmp/eng002g13-cp03-verified.log。后者同时记录精确队列的至少一次死信策略。Confirm 丢失为实际发送后的模拟响应丢失。
+
+## CP-04 固定证据
+
+私有证据提交 `bf9ffd30a5bd4d4cbf557f9569c3a494a64f8765`，父提交 `25175e6d01838fcdb34877b9555d0a11fc9bce0b`，Tree `808b301f7a10b7fa864cf9fbcf733f2ef46d3b91`。前缀 `evidence/ENG-002G-13/backend/`，15 条新增。SHA256SUMS 文件摘要 `3eacc7b0ecc7323c5fc575aba5d02a85c8ec1b523c6df5e27e3fe54d1cea7a58`。读取固定证据提交下的 archive-manifest.json 可核查两包成员字节长度、SHA-256、JUnit 原始与归档摘要。JUnit 副本移除 properties 及控制台字段，实际日志独立保存；对已知隔离秘密值及常见凭据模式逐文件检查。
+
+受测批次退出 0，合计 139 项，包括 119 项 G12 回归。两套 G13 隔离夹具均走 V0001～V0003，G12 独立夹具验证 V0001～V0002。SQL 回读、命令、故障注入、初次编译失败、通过重试及执行日志均可在固定证据复核。
+
+[固定证据目录](https://github.com/weeleng/car_weight_evidence/tree/bf9ffd30a5bd4d4cbf557f9569c3a494a64f8765/evidence/ENG-002G-13/backend)
