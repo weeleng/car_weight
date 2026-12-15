@@ -4,6 +4,7 @@ import cn.iocoder.yudao.framework.tenant.core.db.TenantBaseDO;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import java.time.LocalDateTime;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -17,4 +18,10 @@ public class IngestOutboxDO extends TenantBaseDO {
     private byte[] messageType;
     private String status;
     private byte[] messagePayload;
+    private Integer attemptCount;
+    private LocalDateTime nextRetryAt;
+    private byte[] claimToken;
+    private LocalDateTime claimUntil;
+    private LocalDateTime publishedAt;
+    private String lastErrorCode;
 }

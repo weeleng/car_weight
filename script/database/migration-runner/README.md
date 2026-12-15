@@ -27,3 +27,7 @@ java -cp "script/database/migration-runner/target/classes:$runtime_libs/*" \
 由 script/database/validation/run_eng002g12_lab.py 核查隔离容器后运行空库和固定 RuoYi 结构场景。迁移账号使用必要库权限，并在空历史表准备阶段仅对专用历史表额外授予 CREATE、UPDATE。运行账号仅使用业务表各自需要的 SELECT、INSERT 或支持锁定读取的 UPDATE。新建历史表及其索引由 Flyway 完成。失败时停止，保留历史、表结构和隔离现场。失败诊断记录操作阶段、异常链类型、SQLState 及 vendor code，连接秘密不进入日志。
 
 历史三库脚本、配置和断言继续保留。本次 AC-23 执行原有兼容性验证。负责人批准该验证完成后将三库模式定位为 HISTORICAL_VALIDATION_ONLY。
+
+## ENG-002G-13 隔离称重模式
+
+使用 Runner validate|migrate weighing <migration-root>，需要 ENG002G13_ENV=eng002g13-isolated、ENG002G13_URL、ENG002G13_UUID、ENG002G13_HISTORY 和安全注入的 ENG002G13_MIGRATOR_PASSWORD。原 lab 模式限制目标版本为 2，weighing 模式采用独立 G13 标记并允许 V0003。共享禁止自动 baseline、repair、clean 和未知残留的约束。不得在生产环境运行。

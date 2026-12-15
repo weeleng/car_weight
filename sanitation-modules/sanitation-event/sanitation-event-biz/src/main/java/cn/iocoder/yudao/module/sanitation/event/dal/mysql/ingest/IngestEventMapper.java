@@ -14,4 +14,10 @@ public interface IngestEventMapper extends BaseMapperX<IngestEventDO> {
                 .eq(IngestEventDO::getIssuer, issuer).eq(IngestEventDO::getDeviceUid, deviceUid)
                 .eq(IngestEventDO::getEpoch, epoch).eq(IngestEventDO::getEventSeq, eventSeq));
     }
+
+    default IngestEventDO findTenantEvent(long tenantId, long id) {
+        return selectOne(Wrappers.<IngestEventDO>lambdaQuery()
+                .eq(IngestEventDO::getTenantId, tenantId)
+                .eq(IngestEventDO::getId, id));
+    }
 }

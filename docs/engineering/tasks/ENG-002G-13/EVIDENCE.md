@@ -10,3 +10,8 @@
 ## CP-01 实际测试
 
 使用 JDK17、Maven 3.9.12，以固定 Git 对象提取原件到独立目录。执行受影响两模块 reactor 的 MobaEnvelopeParserTest、MobaTestIngressServiceTest、MobaWeighingAdapterTest、StandardWeighingEventTest，命令退出 0，5 项通过，无跳过。证据 /tmp/eng002g13-cp01-targeted.log。入口定向测试使用委托夹具，真实 SQL 可靠性和 RuoYi 验证安排在隔离集成阶段。
+
+## CP-02 实际证据
+
+- run_eng002g13_lab.py --new-private-dir /tmp/eng002g13-lab-main --classpath-file /tmp/eng002g12-flyway-classpath 退出 0。MySQL UUID 1473d8d3-f842-11f1-96a2-4aa35d2935e3，127.0.0.1:32779。RabbitMQ 4.2.9，127.0.0.1:32778。迁移 applied=3，validate 通过，重复 applied=0。/tmp/eng002g13-cp02-migration.log。
+- JDK17/Maven 3.9.12，独立 Server 夹具 SanitationWeighingIntegrationTest 执行两项，退出 0、零失败、零跳过。实际覆盖跨终端伪造、同身份异原件、两个样本、并发、业务回滚和持久拒绝。/tmp/eng002g13-cp02-integration-final.log。夹具含故障注入专用行，测试固定样本按原件 ID 核对。

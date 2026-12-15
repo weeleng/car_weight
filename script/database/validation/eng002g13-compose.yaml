@@ -1,0 +1,30 @@
+services:
+  mysql:
+    image: mysql@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378
+    pull_policy: never
+    command: [--report-host=eng002g13-isolated, --default-time-zone=+00:00]
+    ports:
+      - "127.0.0.1::3306"
+    labels:
+      org.weeleng.eng002g13: "isolated"
+    environment:
+      MYSQL_ROOT_PASSWORD: "${ENG13_MYSQL_ROOT:?isolated password required}"
+      MYSQL_DATABASE: sanitation_lab
+      TZ: UTC
+    volumes:
+      - mysql-data:/var/lib/mysql
+  rabbitmq:
+    image: rabbitmq@sha256:0b7d3c89232873db9efac8827086e3a886be3a44e5fd44ad6576988458e1925f
+    pull_policy: never
+    hostname: eng002g13-rabbit
+    ports:
+      - "127.0.0.1::5672"
+    labels:
+      org.weeleng.eng002g13: "isolated"
+    environment:
+      RABBITMQ_DEFAULT_USER: eng013_lab
+      RABBITMQ_DEFAULT_PASS: "${ENG13_RABBIT_PASSWORD:?isolated password required}"
+volumes:
+  mysql-data:
+    labels:
+      org.weeleng.eng002g13: "isolated"
