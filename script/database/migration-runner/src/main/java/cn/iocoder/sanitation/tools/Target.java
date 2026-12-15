@@ -13,6 +13,9 @@ record Target(String domain, String url, String uuid, String account, String pas
     static final String MARKER = "eng002c02-isolated";
 
     static Target from(Map<String, String> env, String domain, String role) {
+        if ("lab".equals(domain)) {
+            return singleSchema(env, role);
+        }
         if (!DOMAINS.contains(domain) || !"isolated".equals(env.get("ENG002C_ENV"))) {
             throw new IllegalArgumentException("Choose an approved domain and ENG002C_ENV=isolated");
         }
@@ -30,6 +33,33 @@ record Target(String domain, String url, String uuid, String account, String pas
         return new Target(domain, base + "?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectTimeout=3000"
                 + "&connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&preserveInstants=true",
                 uuid, "san_" + domain + "_" + role, password);
+    }
+
+    private static Target singleSchema(Map<String, String> env, String role) {
+        if (!"eng002g12-isolated".equals(env.get("ENG002G12_ENV")) || !"migrator".equals(role)) {
+            throw new IllegalArgumentException("Single-schema migration requires the isolated marker and migration role");
+        }
+        String url = env.getOrDefault("ENG002G12_URL", "");
+        var match = Pattern.compile("jdbc:mysql://127\\.0\\.0\\.1:([1-9][0-9]{3,4})/sanitation_lab").matcher(url);
+        if (!match.matches()) {
+            throw new IllegalArgumentException("Expected the isolated loopback catalog");
+        }
+        int port = Integer.parseInt(match.group(1));
+        if (port <= 1024 || port > 65535 || port == 3306) {
+            throw new IllegalArgumentException("Expected a non-default unprivileged lab port");
+        }
+        String uuid = env.getOrDefault("ENG002G12_UUID", "");
+        String password = env.getOrDefault("ENG002G12_MIGRATOR_PASSWORD", "");
+        if (!uuid.matches("[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}")
+                || !password.matches("[0-9a-f]{32,128}")) {
+            throw new IllegalArgumentException("Missing isolated identity or generated secret");
+        }
+        return new Target("lab", url + "?sslMode=REQUIRED&connectTimeout=3000&socketTimeout=30000"
+                + "&connectionTimeZone=UTC&preserveInstants=true", uuid, "lab_migrate", password);
+    }
+
+    boolean singleSchema() {
+        return "lab".equals(domain);
     }
 
     @Override
@@ -54,10 +84,13 @@ record Target(String domain, String url, String uuid, String account, String pas
 
     void verify(Connection connection) throws SQLException {
         try (var statement = connection.createStatement();
-             var row = statement.executeQuery("SELECT DATABASE(), VERSION(), @@report_host, @@server_uuid, CURRENT_USER(), @@session.time_zone")) {
+             var row = statement.executeQuery("SELECT DATABASE(), VERSION(), @@report_host, @@server_uuid, CURRENT_USER(), @@session.time_zone, @@global.time_zone")) {
             if (!row.next() || !schema().equals(row.getString(1)) || !row.getString(2).startsWith("8.4.")
-                    || !MARKER.equals(row.getString(3)) || !uuid.equals(row.getString(4))
-                    || !row.getString(5).startsWith(account + "@") || !"+00:00".equals(row.getString(6))) {
+                    || !(singleSchema() ? "eng002g12-isolated" : MARKER).equals(row.getString(3))
+                    || !uuid.equals(row.getString(4))
+                    || !(singleSchema() ? (account + "@%").equals(row.getString(5)) : row.getString(5).startsWith(account + "@"))
+                    || !"+00:00".equals(row.getString(6))
+                    || (singleSchema() && !"+00:00".equals(row.getString(7)))) {
                 throw new SQLException("Catalog, server identity, account or UTC session does not match the lab target");
             }
         }

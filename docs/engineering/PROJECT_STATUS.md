@@ -15,3 +15,7 @@
 | 历史资料与证据 | 两类真实会话报告已归档；独立验证指令原始导出、历史审核原文、技术批准和 G-02 原始 XML/日志待补。[证据](tasks/ENG-GOV-001A/evidence/README.md) |
 
 任务定位从[任务台账](TASK_REGISTER.md)开始。任务分支上的记录提供未合并工作实时状态。Codex 从[工程工作流](codex-workflow.md)进入；ChatGPT 从架构与本页恢复项目上下文，再定位具体任务。所有批准与关闭需对应来源。
+
+## ENG-002G-12
+
+单库真实终端认证与原始事件可靠持久化进入 REVIEW_PENDING 交付阶段。固定受测提交为 `90be2ec3e3bd472ba432f469fc4c383850cbabbd`。[检查点](tasks/ENG-002G-12/CHECKPOINT.md) · [验收](tasks/ENG-002G-12/ACCEPTANCE.md) · [证据](tasks/ENG-002G-12/EVIDENCE.md)。历史成果与 BLOCK-001～007 保持原状态，正式设备协议时间解析仍待证。
