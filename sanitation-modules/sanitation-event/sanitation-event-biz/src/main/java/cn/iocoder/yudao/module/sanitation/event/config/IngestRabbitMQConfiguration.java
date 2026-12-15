@@ -21,7 +21,7 @@ import org.springframework.transaction.PlatformTransactionManager;
 import java.time.Clock;
 
 @Configuration(proxyBeanMethods = false)
-@Profile("sanitation-test | eng002g13-test")
+@Profile("(sanitation-test | eng002g13-test) & !prod & !production")
 @ConditionalOnProperty(prefix="yudao.sanitation.ingest-relay", name="enabled", havingValue="true")
 @EnableConfigurationProperties(IngestRelayProperties.class)
 @EnableRabbit

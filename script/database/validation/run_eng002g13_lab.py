@@ -144,6 +144,7 @@ class Lab:
         if history.splitlines() != ["0001\t1", "0002\t1", "0003\t1"]:
             raise RuntimeError("Unexpected migration history")
         print(history, flush=True)
+        self.verify_schema()
         self.check_database()
         roles = {
             "sanitation_terminal": "SELECT,UPDATE",
@@ -162,6 +163,36 @@ class Lab:
             sha = hashlib.sha256(bytes.fromhex(self.secret["token_" + label])).hexdigest()
             fixture = fixture.replace("@TOKEN_" + label.upper() + "_SHA256@", sha)
         self.sql(fixture)
+
+    def verify_schema(self):
+        tables = ("sanitation_weighing_record", "sanitation_weighing_detail",
+                  "sanitation_business_inbox", "sanitation_business_outbox")
+        names = ",".join("'" + table + "'" for table in tables)
+        table_rows = self.sql("SELECT TABLE_NAME,ENGINE FROM information_schema.TABLES "
+                              f"WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ({names}) ORDER BY TABLE_NAME")
+        if set(table_rows.splitlines()) != {table + "\tInnoDB" for table in tables}:
+            raise RuntimeError("Expected four InnoDB business tables")
+        fields = self.sql("SELECT TABLE_NAME,COLUMN_NAME,COLUMN_TYPE,IS_NULLABLE,COALESCE(COLUMN_DEFAULT,'NULL') "
+                          "FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() "
+                          f"AND TABLE_NAME IN ({names}) ORDER BY TABLE_NAME,ORDINAL_POSITION")
+        audit = {"id": "bigint", "tenant_id": "bigint", "creator": "varchar(64)", "create_time": "datetime",
+                 "updater": "varchar(64)", "update_time": "datetime", "deleted": "bit(1)"}
+        observed = {(row[0], row[1]): row[2] for row in (line.split("\t") for line in fields.splitlines())}
+        if any(observed.get((table, field)) != kind for table in tables for field, kind in audit.items()):
+            raise RuntimeError("Business audit fields do not match the approved schema")
+        indexes = self.sql("SELECT TABLE_NAME,INDEX_NAME,NON_UNIQUE,SEQ_IN_INDEX,COLUMN_NAME "
+                           "FROM information_schema.STATISTICS WHERE TABLE_SCHEMA=DATABASE() "
+                           f"AND TABLE_NAME IN ({names},'sanitation_ingest_event') "
+                           "ORDER BY TABLE_NAME,INDEX_NAME,SEQ_IN_INDEX")
+        global_key = [row.split("\t")[4] for row in indexes.splitlines()
+                      if row.startswith("sanitation_ingest_event\tuk_source_event\t0\t")]
+        if global_key != ["issuer", "device_uid", "epoch", "event_seq"]:
+            raise RuntimeError("Unexpected global event unique key")
+        (self.work / "schema.json").write_text(json.dumps({
+            "tables": [row.split("\t") for row in table_rows.splitlines()],
+            "columns": [row.split("\t") for row in fields.splitlines()],
+            "indexes": [row.split("\t") for row in indexes.splitlines()],
+        }, indent=2))
 
 
 def main():
@@ -222,7 +253,7 @@ def run_tests(args):
     extra = ["-Dmaven.repo.local=" + str(args.maven_cache)] if args.maven_cache else []
     result = subprocess.run([args.maven, "--batch-mode", "--no-transfer-progress", "-o", *extra,
                              "-pl", "yudao-server", "-am", "-Dtest=" + args.tests,
-                             "-Dsurefire.failIfNoSpecifiedTests=false", "-Dsurefire.disableXmlReport=true",
+                             "-Dsurefire.failIfNoSpecifiedTests=false",
                              "-Dlogging.file.name=" + str(directory / "spring.log"),
                              "-Deng002g13.samples=" + str(args.samples.resolve()), "test"], cwd=ROOT, env=env)
     if result.returncode:

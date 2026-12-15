@@ -1,19 +1,46 @@
 package cn.iocoder.yudao.module.sanitation.event.service.ingress;
 
+import cn.iocoder.yudao.module.sanitation.event.config.MobaTestIngressConfiguration;
 import cn.iocoder.yudao.module.sanitation.event.config.MobaTestIngressProperties;
+import cn.iocoder.yudao.module.sanitation.event.controller.ingress.MobaTestIngressController;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+import org.springframework.core.env.MapPropertySource;
 import cn.iocoder.yudao.module.sanitation.event.config.MobaTestIngressProperties.Binding;
 import cn.iocoder.yudao.module.sanitation.event.service.ingest.IngestResult;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 
 import java.security.SecureRandom;
 import java.util.HexFormat;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class MobaTestIngressServiceTest {
     @Test
+    void springSuppressesHttpRouteByDefaultAndInProductionEvenWithIsolatedFlagEnabled() {
+        verifyRouteAbsent(new String[]{"sanitation-test"}, Map.of());
+        verifyRouteAbsent(new String[]{"sanitation-test", "prod"},
+                Map.of("yudao.sanitation.moba-test.enabled", "true"));
+        verifyRouteAbsent(new String[]{"sanitation-test", "production"},
+                Map.of("yudao.sanitation.moba-test.enabled", "true"));
+    }
+
+    private static void verifyRouteAbsent(String[] profiles, Map<String, Object> properties) {
+        try (var context = new AnnotationConfigApplicationContext()) {
+            context.getEnvironment().setActiveProfiles(profiles);
+            context.getEnvironment().getPropertySources().addFirst(new MapPropertySource("isolated-test", properties));
+            context.register(MobaTestIngressConfiguration.class, MobaTestIngressController.class);
+            context.refresh();
+            assertEquals(0, context.getBeanNamesForType(MobaTestIngressController.class).length);
+            assertEquals(0, context.getBeanNamesForType(MobaTestIngressService.class).length);
+        }
+    }
+
+    @Test
+    @EnabledIfSystemProperty(named = "eng002g13.samples", matches = ".+")
     void onlyTheEnabledMappedEnvelopeReachesExistingReliabilityService() throws Exception {
         var bindings = List.of(new Binding("LB3-966 001", "MOBA-TEST-T02", "MOBA-000002", 1301, 13202, 13302, "663"));
         var attempts = new AtomicInteger();

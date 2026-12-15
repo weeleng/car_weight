@@ -10,7 +10,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
 
 @Configuration(proxyBeanMethods = false)
-@Profile("sanitation-test | eng002g13-test")
+@Profile("(sanitation-test | eng002g13-test) & !prod & !production")
 @ConditionalOnProperty(prefix = "yudao.sanitation.moba-test", name = "enabled", havingValue = "true")
 @EnableConfigurationProperties(MobaTestIngressProperties.class)
 public class MobaTestIngressConfiguration {

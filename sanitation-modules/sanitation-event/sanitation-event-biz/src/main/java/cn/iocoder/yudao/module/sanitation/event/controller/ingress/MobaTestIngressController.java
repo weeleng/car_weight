@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/sanitation/test/ingress")
-@Profile("sanitation-test | eng002g13-test")
+@Profile("(sanitation-test | eng002g13-test) & !prod & !production")
 @ConditionalOnProperty(prefix = "yudao.sanitation.moba-test", name = "enabled", havingValue = "true")
 public class MobaTestIngressController {
     private final MobaTestIngressService service;

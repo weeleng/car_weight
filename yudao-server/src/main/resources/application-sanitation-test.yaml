@@ -27,3 +27,10 @@ yudao:
     ingest-relay:
       enabled: ${ENG002G13_RELAY_ENABLED:false}
       tenants: [1301]
+    weighing-project-grants:
+      - {tenant-id: 1301, user-id: 13401, allowed-projects: [13201, 13202]}
+      - {tenant-id: 1301, user-id: 13402, allowed-projects: [13201]}
+      - {tenant-id: 1301, user-id: 13403, allowed-projects: [13202]}
+      - {tenant-id: 1301, user-id: 13404, allowed-projects: [13201, 13202]}
+      - {tenant-id: 1301, user-id: 13405, allowed-projects: [13201, 13202]}
+      - {tenant-id: 1302, user-id: 13406, allowed-projects: [13203]}

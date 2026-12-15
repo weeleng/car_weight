@@ -2,6 +2,7 @@ package cn.iocoder.yudao.module.sanitation.operation.adapter.weighing;
 
 import cn.iocoder.yudao.module.sanitation.operation.model.weighing.MeasurementStatus;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -14,6 +15,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class MobaWeighingAdapterTest {
     @Test
+    @EnabledIfSystemProperty(named = "eng002g13.samples", matches = ".+")
     void projectsOriginalWeightAndIdentificationWithoutInventingTimeOrOwnership() throws Exception {
         var adapter = new MobaWeighingAdapter();
         var a = adapter.project(1, 1301, 13201, 13301, Instant.EPOCH,

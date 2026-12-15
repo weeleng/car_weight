@@ -15,7 +15,7 @@ import org.springframework.stereotype.Component;
 import java.io.IOException;
 
 @Component
-@Profile("sanitation-test | eng002g13-test")
+@Profile("(sanitation-test | eng002g13-test) & !prod & !production")
 @ConditionalOnProperty(prefix="yudao.sanitation.ingest-relay", name="enabled", havingValue="true")
 public final class OriginalIngestedConsumer {
     private final WeighingProjectionService business;

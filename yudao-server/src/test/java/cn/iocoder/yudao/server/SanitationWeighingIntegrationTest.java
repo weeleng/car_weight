@@ -18,8 +18,10 @@ import cn.iocoder.yudao.module.sanitation.operation.dal.mysql.weighing.WeighingR
 import cn.iocoder.yudao.module.sanitation.operation.dal.mysql.message.BusinessInboxMapper;
 import cn.iocoder.yudao.module.sanitation.operation.service.weighing.WeighingPersistenceService;
 import cn.iocoder.yudao.module.sanitation.operation.service.weighing.WeighingProjectionService;
+import com.baomidou.mybatisplus.annotation.DbType;
 import com.baomidou.mybatisplus.autoconfigure.MybatisPlusAutoConfiguration;
 import com.baomidou.mybatisplus.extension.plugins.MybatisPlusInterceptor;
+import com.baomidou.mybatisplus.extension.plugins.inner.PaginationInnerInterceptor;
 import com.baomidou.mybatisplus.extension.plugins.inner.TenantLineInnerInterceptor;
 import com.mysql.cj.jdbc.MysqlDataSource;
 import org.junit.jupiter.api.Test;
@@ -69,6 +71,18 @@ class SanitationWeighingIntegrationTest {
         assertEquals(IngestResult.REJECTED, ingress.receive(ta, different));
         var first = findOriginal(13201, a);
         var second = findOriginal(13202, b);
+        try (var c = source("lab_run", "ENG002G13_RUNTIME_PASSWORD").getConnection();
+             var q = c.prepareStatement("INSERT INTO sanitation_ingest_event "
+                     + "(issuer,device_uid,epoch,event_seq,raw_payload,payload_sha256,api_major,message_version,"
+                     + "device_event_version,server_observed_time,terminal_id,source_grant_id,project_id,vehicle_id,"
+                     + "credential_version,grant_version,tenant_id) SELECT issuer,device_uid,epoch,event_seq,"
+                     + "raw_payload,payload_sha256,api_major,message_version,device_event_version,server_observed_time,"
+                     + "13002,13102,13203,13302,credential_version,grant_version,1302 FROM sanitation_ingest_event WHERE id=?")) {
+            q.setLong(1, first.sourceEventId());
+            var failure = assertThrows(java.sql.SQLIntegrityConstraintViolationException.class, q::executeUpdate);
+            assertEquals("23000", failure.getSQLState());
+            assertEquals(1062, failure.getErrorCode());
+        }
         assertEquals(WeighingProjectionService.Outcome.REFUSE, business.consume(
                 new OriginalIngestedMessage(1302, first.sourceEventId(), first.originalSha256())));
         var workers = Executors.newFixedThreadPool(2);
@@ -255,6 +269,7 @@ class SanitationWeighingIntegrationTest {
         @Bean MybatisPlusInterceptor tenantInterceptor() {
             var plugins = new MybatisPlusInterceptor();
             plugins.addInnerInterceptor(new TenantLineInnerInterceptor(new TenantDatabaseInterceptor(new TenantProperties())));
+            plugins.addInnerInterceptor(new PaginationInnerInterceptor(DbType.MYSQL));
             return plugins;
         }
     }

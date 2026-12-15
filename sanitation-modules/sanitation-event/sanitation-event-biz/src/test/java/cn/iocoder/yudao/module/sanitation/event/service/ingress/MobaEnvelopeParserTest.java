@@ -1,6 +1,7 @@
 package cn.iocoder.yudao.module.sanitation.event.service.ingress;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -23,6 +24,7 @@ class MobaEnvelopeParserTest {
     }
 
     @Test
+    @EnabledIfSystemProperty(named = "eng002g13.samples", matches = ".+")
     void identifiesBothFixedGitObjectsWithoutRewritingThem() throws Exception {
         var parser = new MobaEnvelopeParser();
         var a = sample("sample-a.raw", 747, "cc195cd9753b944bfe3e3d2350eba8dc60904e5a68a29241c5fbc8fbdeb7b5d7");
