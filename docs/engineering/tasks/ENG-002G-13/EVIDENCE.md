@@ -6,3 +6,7 @@
 - 历史 V0001 摘要 a0fa3cb98a1e7bf433e7266ab12805ae229f884d65e3249f7aedd6fca1dec443，V0002 摘要 0247a5660bbd8571ebbaadc315e85dbbd3386b04a336a673cd9214e2abff68cf。
 - OpenJDK 17.0.21.1、Maven 3.8.7，以及现有隔离构建工具 Maven 3.9.12 实际复核。Docker 29.10.2、Compose v5.8.1、Unix endpoint /var/run/docker.sock。Docker 文件系统 943 GiB 可用、约 64M inode 可用，Windows D 挂载约 130 GiB 可用。
 - 固定 MySQL 8.4.13、历史 RabbitMQ 4.2.9 均实际启动，回环探测通过。MySQL 实际 UUID、marker、sanitation_lab、UTC、root@localhost、零张表均验证。证据 /tmp/eng002g13-cp00-environment.log，SHA-256 5d30f9d68c2c9f997215bda81c7a8bfb983908b2ecb95fe6a2c57365163d9cd4。预检脚本退出 0，仅清理本轮自建临时容器和其匿名卷。未执行业务迁移或消息验收。
+
+## CP-01 实际测试
+
+使用 JDK17、Maven 3.9.12，以固定 Git 对象提取原件到独立目录。执行受影响两模块 reactor 的 MobaEnvelopeParserTest、MobaTestIngressServiceTest、MobaWeighingAdapterTest、StandardWeighingEventTest，命令退出 0，5 项通过，无跳过。证据 /tmp/eng002g13-cp01-targeted.log。入口定向测试使用委托夹具，真实 SQL 可靠性和 RuoYi 验证安排在隔离集成阶段。
