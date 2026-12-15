@@ -30,6 +30,12 @@ def call(command, *, env=None, stdin=None, expect=0, diagnostic=False):
         raise RuntimeError(f"{command[0]} {command[1]} exit={result.returncode} expected={expect}")
     return result.stdout.strip()
 
+def configure_dead_letter(broker):
+    call(DOCKER + ["exec", broker, "rabbitmqctl", "set_policy", "--apply-to", "quorum_queues",
+                   "eng002g13-reliable-dead-letter", r"^sanitation\.eng13\.weighing$",
+                   '{"dead-letter-strategy":"at-least-once","overflow":"reject-publish"}'])
+    print(call(DOCKER + ["exec", broker, "rabbitmqctl", "-q", "list_policies"]), flush=True)
+
 
 class Lab:
     def __init__(self, work):
@@ -71,6 +77,7 @@ class Lab:
             raise RuntimeError("Isolated RabbitMQ did not start")
         with socket.create_connection(("127.0.0.1", self.rabbit_port), timeout=3):
             pass
+        configure_dead_letter(self.rabbit)
         cat = {"project": self.project, "container": self.mysql, "db_port": self.port, "uuid": self.uuid,
                "mysql_version": version, "rabbit_container": self.rabbit, "rabbit_port": self.rabbit_port,
                "rabbit_version": rabbit_version}
@@ -200,6 +207,7 @@ def run_tests(args):
         tag = call(DOCKER + ["inspect", "-f", '{{index .Config.Labels "org.weeleng.eng002g13"}}', cid])
         if tag != "isolated":
             raise RuntimeError("Wrong lab ownership")
+    configure_dead_letter(i["rabbit_container"])
     env = os.environ | {
         "ENG002G13_DATABASE_TEST": "enabled",
         "ENG002G13_DB_PORT": str(i["db_port"]),

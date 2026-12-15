@@ -15,3 +15,7 @@
 
 - run_eng002g13_lab.py --new-private-dir /tmp/eng002g13-lab-main --classpath-file /tmp/eng002g12-flyway-classpath 退出 0。MySQL UUID 1473d8d3-f842-11f1-96a2-4aa35d2935e3，127.0.0.1:32779。RabbitMQ 4.2.9，127.0.0.1:32778。迁移 applied=3，validate 通过，重复 applied=0。/tmp/eng002g13-cp02-migration.log。
 - JDK17/Maven 3.9.12，独立 Server 夹具 SanitationWeighingIntegrationTest 执行两项，退出 0、零失败、零跳过。实际覆盖跨终端伪造、同身份异原件、两个样本、并发、业务回滚和持久拒绝。/tmp/eng002g13-cp02-integration-final.log。夹具含故障注入专用行，测试固定样本按原件 ID 核对。
+
+## CP-03 实际证据
+
+独立 Relay 夹具 UUID fe2b406e-f847-11f1-a5d8-3a03cb2d383d，MySQL 回环 32781、RabbitMQ 回环 32780，固定隔离镜像对应 MySQL 8.4.13、RabbitMQ 4.2.9。先后运行 SanitationRelayIntegrationTest，及连同 IngestOutboxRelayTest、IngestOutboxPublisherTest、IngestEventApiTest、OriginalIngestedConsumerTest 的 JDK17 验证，退出 0。原始日志 /tmp/eng002g13-cp03-integration.log 和 /tmp/eng002g13-cp03-verified.log。后者同时记录精确队列的至少一次死信策略。Confirm 丢失为实际发送后的模拟响应丢失。

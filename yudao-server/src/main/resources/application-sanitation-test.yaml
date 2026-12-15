@@ -24,3 +24,6 @@ yudao:
           project-id: 13202
           vehicle-id: 13302
           event-seq: "663"
+    ingest-relay:
+      enabled: ${ENG002G13_RELAY_ENABLED:false}
+      tenants: [1301]
