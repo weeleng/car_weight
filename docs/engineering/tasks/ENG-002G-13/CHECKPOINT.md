@@ -1,0 +1,19 @@
+# CP-00
+
+固定基线、授权和隔离环境全部复核。后续顺序为 CP-01 统一模型及隔离接入，CP-02 迁移和业务事务，CP-03 Relay 及 RabbitMQ，CP-04 管理查询和交付。
+
+## CP-01
+
+模型与入口定向测试通过。按附件 G，依赖实际数据库及 Server 装配的认证、原件持久化和路由拒绝验收随 CP-02 集成复验。未把待执行项记为通过。
+
+## CP-02
+
+真实 MySQL 8.4.13 空库迁移 V0001～V0003、validate、重复 migrate 全部成功。保留历史迁移字节和 G12 独立目标。两个样本实际通过 G12 终端认证及可靠原件持久化。真实 Spring 及 MyBatis 集成完成 BUSINESS 并发防重、约束失败整体回滚、故障拒绝记录和权限基础核查。
+
+## CP-03
+
+完成独立领取事务、网络发布、确认和不可路由结果、领取恢复与 token 条件更新。真实 RabbitMQ 启动、持久消息、quorum 队列及至少一次死信策略核对通过。真实重投经过 BUSINESS Inbox 后保持两条称重记录。
+
+## CP-04
+
+固定受测提交 `49ff337cf37fd50aaa19a5bd51630df3b5d5ecec`，Tree `9613787be4c0ff4804da7ce1d1c1665e9ce296a0`。在此提交实际执行 MySQL、RabbitMQ、JDK17 及 G12 回归。后续交付提交为该受测提交的直接子提交，变更限定任务记录及两份工程状态入口。证据提交 `bf9ffd30a5bd4d4cbf557f9569c3a494a64f8765`。当前审核入口为指定任务分支的 [Draft PR 查询](https://github.com/weeleng/car_weight/pulls?q=is%3Apr+head%3Aengineering%2Feng-002g-13-weighing)。

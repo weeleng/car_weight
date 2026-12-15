@@ -13,8 +13,8 @@ record Target(String domain, String url, String uuid, String account, String pas
     static final String MARKER = "eng002c02-isolated";
 
     static Target from(Map<String, String> env, String domain, String role) {
-        if ("lab".equals(domain)) {
-            return singleSchema(env, role);
+        if ("lab".equals(domain) || "weighing".equals(domain)) {
+            return singleSchema(env, role, domain);
         }
         if (!DOMAINS.contains(domain) || !"isolated".equals(env.get("ENG002C_ENV"))) {
             throw new IllegalArgumentException("Choose an approved domain and ENG002C_ENV=isolated");
@@ -35,11 +35,13 @@ record Target(String domain, String url, String uuid, String account, String pas
                 uuid, "san_" + domain + "_" + role, password);
     }
 
-    private static Target singleSchema(Map<String, String> env, String role) {
-        if (!"eng002g12-isolated".equals(env.get("ENG002G12_ENV")) || !"migrator".equals(role)) {
+    private static Target singleSchema(Map<String, String> env, String role, String domain) {
+        String prefix = "weighing".equals(domain) ? "ENG002G13_" : "ENG002G12_";
+        String marker = "weighing".equals(domain) ? "eng002g13-isolated" : "eng002g12-isolated";
+        if (!marker.equals(env.get(prefix + "ENV")) || !"migrator".equals(role)) {
             throw new IllegalArgumentException("Single-schema migration requires the isolated marker and migration role");
         }
-        String url = env.getOrDefault("ENG002G12_URL", "");
+        String url = env.getOrDefault(prefix + "URL", "");
         var match = Pattern.compile("jdbc:mysql://127\\.0\\.0\\.1:([1-9][0-9]{3,4})/sanitation_lab").matcher(url);
         if (!match.matches()) {
             throw new IllegalArgumentException("Expected the isolated loopback catalog");
@@ -48,18 +50,26 @@ record Target(String domain, String url, String uuid, String account, String pas
         if (port <= 1024 || port > 65535 || port == 3306) {
             throw new IllegalArgumentException("Expected a non-default unprivileged lab port");
         }
-        String uuid = env.getOrDefault("ENG002G12_UUID", "");
-        String password = env.getOrDefault("ENG002G12_MIGRATOR_PASSWORD", "");
+        String uuid = env.getOrDefault(prefix + "UUID", "");
+        String password = env.getOrDefault(prefix + "MIGRATOR_PASSWORD", "");
         if (!uuid.matches("[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}")
                 || !password.matches("[0-9a-f]{32,128}")) {
             throw new IllegalArgumentException("Missing isolated identity or generated secret");
         }
-        return new Target("lab", url + "?sslMode=REQUIRED&connectTimeout=3000&socketTimeout=30000"
+        return new Target(domain, url + "?sslMode=REQUIRED&connectTimeout=3000&socketTimeout=30000"
                 + "&connectionTimeZone=UTC&preserveInstants=true", uuid, "lab_migrate", password);
     }
 
     boolean singleSchema() {
-        return "lab".equals(domain);
+        return "lab".equals(domain) || weighing();
+    }
+
+    boolean weighing() {
+        return "weighing".equals(domain);
+    }
+
+    private String marker() {
+        return weighing() ? "eng002g13-isolated" : singleSchema() ? "eng002g12-isolated" : MARKER;
     }
 
     @Override
@@ -68,7 +78,7 @@ record Target(String domain, String url, String uuid, String account, String pas
     }
 
     String schema() {
-        return "sanitation_" + domain;
+        return singleSchema() ? "sanitation_lab" : "sanitation_" + domain;
     }
 
     Connection connect() throws SQLException {
@@ -86,7 +96,7 @@ record Target(String domain, String url, String uuid, String account, String pas
         try (var statement = connection.createStatement();
              var row = statement.executeQuery("SELECT DATABASE(), VERSION(), @@report_host, @@server_uuid, CURRENT_USER(), @@session.time_zone, @@global.time_zone")) {
             if (!row.next() || !schema().equals(row.getString(1)) || !row.getString(2).startsWith("8.4.")
-                    || !(singleSchema() ? "eng002g12-isolated" : MARKER).equals(row.getString(3))
+                    || !marker().equals(row.getString(3))
                     || !uuid.equals(row.getString(4))
                     || !(singleSchema() ? (account + "@%").equals(row.getString(5)) : row.getString(5).startsWith(account + "@"))
                     || !"+00:00".equals(row.getString(6))

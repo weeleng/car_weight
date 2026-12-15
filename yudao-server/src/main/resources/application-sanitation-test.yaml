@@ -1,0 +1,36 @@
+yudao:
+  sanitation:
+    ingress:
+      allowed-versions:
+        - api-major: 1
+          message-version: MOBA-ISOLATED
+          device-event-version: MOBA-4
+    moba-test:
+      enabled: ${ENG002G13_MOBA_TEST_ENABLED:false}
+      issuer: MOBA-TEST
+      epoch: "0"
+      bindings:
+        - scale-id: "LB3-966 1234"
+          terminal-uid: MOBA-TEST-T01
+          device-uid: MOBA-000001
+          tenant-id: 1301
+          project-id: 13201
+          vehicle-id: 13301
+          event-seq: "11284"
+        - scale-id: "LB3-966 001"
+          terminal-uid: MOBA-TEST-T02
+          device-uid: MOBA-000002
+          tenant-id: 1301
+          project-id: 13202
+          vehicle-id: 13302
+          event-seq: "663"
+    ingest-relay:
+      enabled: ${ENG002G13_RELAY_ENABLED:false}
+      tenants: [1301]
+    weighing-project-grants:
+      - {tenant-id: 1301, user-id: 13401, allowed-projects: [13201, 13202]}
+      - {tenant-id: 1301, user-id: 13402, allowed-projects: [13201]}
+      - {tenant-id: 1301, user-id: 13403, allowed-projects: [13202]}
+      - {tenant-id: 1301, user-id: 13404, allowed-projects: [13201, 13202]}
+      - {tenant-id: 1301, user-id: 13405, allowed-projects: [13201, 13202]}
+      - {tenant-id: 1302, user-id: 13406, allowed-projects: [13203]}

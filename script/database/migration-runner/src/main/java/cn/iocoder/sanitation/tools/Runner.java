@@ -19,6 +19,9 @@ public final class Runner {
     private static final String LAB_HISTORY = "flyway_sanitation_schema_history";
     private static final Set<String> LAB_MIGRATIONS =
             Set.of("V0001__sanitation_device.sql", "V0002__sanitation_ingest.sql");
+    private static final String WEIGHING_MIGRATION = "V0003__sanitation_weighing.sql";
+    private static final Set<String> WEIGHING_TABLES = Set.of("sanitation_weighing_record",
+            "sanitation_weighing_detail", "sanitation_business_inbox", "sanitation_business_outbox");
     private static final Set<String> DEVICE_TABLES = Set.of("sanitation_terminal", "sanitation_source_grant");
     private static final Set<String> INGEST_TABLES = Set.of("sanitation_ingest_event", "sanitation_ingest_outbox");
     private static final Pattern IDENTIFIER = Pattern.compile("[a-z][a-z0-9_]*");
@@ -39,8 +42,8 @@ public final class Runner {
 
     static int run(String[] arguments, Map<String, String> env) {
         if (arguments.length != 3 || !("validate".equals(arguments[0]) || "migrate".equals(arguments[0])
-                || ("baseline".equals(arguments[0]) && "lab".equals(arguments[1])))) {
-            System.err.println("Usage: Runner validate|migrate ingest|business|track|lab <migration-root>; baseline lab <migration-root>");
+                || ("baseline".equals(arguments[0]) && Set.of("lab", "weighing").contains(arguments[1])))) {
+            System.err.println("Usage: Runner validate|migrate ingest|business|track|lab|weighing <migration-root>; baseline lab|weighing <migration-root>");
             return 2;
         }
         String phase = "target";
@@ -60,13 +63,16 @@ public final class Runner {
                 }
             }
             if (target.singleSchema()) {
-                if (!LAB_HISTORY.equals(env.get("ENG002G12_HISTORY"))) {
+                if (!LAB_HISTORY.equals(env.get(target.weighing() ? "ENG002G13_HISTORY" : "ENG002G12_HISTORY"))) {
                     throw new IllegalArgumentException("Expected exact isolated history table");
                 }
                 try (var files = Files.list(location)) {
                     var migrations = files.map(p -> p.getFileName().toString()).filter(n -> n.endsWith(".sql")).toList();
-                    if (migrations.size() != LAB_MIGRATIONS.size() || !LAB_MIGRATIONS.containsAll(migrations)) {
-                        throw new IllegalArgumentException("Expected the two approved single-schema migrations");
+                    var available = new HashSet<>(migrations);
+                    var full = new HashSet<>(LAB_MIGRATIONS);
+                    full.add(WEIGHING_MIGRATION);
+                    if (!(available.equals(full) || !target.weighing() && available.equals(LAB_MIGRATIONS))) {
+                        throw new IllegalArgumentException("Unexpected single-schema migration files");
                     }
                 }
                 phase = "catalog";
@@ -118,7 +124,7 @@ public final class Runner {
     }
 
     private static void verifyCatalog(Target target, String action, Path location) throws SQLException, IOException {
-        Map<String, TableDefinition> schema = expectedSchema(location);
+        Map<String, TableDefinition> schema = expectedSchema(location, false);
         try (var connection = target.connect();
              var statement = connection.createStatement()) {
             var tables = new HashSet<String>();
@@ -156,12 +162,12 @@ public final class Runner {
                     String type = rows.getString("type");
                     String script = rows.getString("script");
                     if (!rows.getBoolean("success") || rows.getInt("installed_rank") != versions.size() + 1
-                            || version == null || !version.matches("0{0,3}[012]")) {
+                            || version == null || !version.matches(target.weighing() ? "0{0,3}[0123]" : "0{0,3}[012]")) {
                         throw new IllegalArgumentException("Invalid migration history row");
                     }
                     int number = Integer.parseInt(version);
                     if ((number == 0 && (!versions.isEmpty() || !"BASELINE".equals(type)))
-                            || (number > 0 && (!"SQL".equals(type) || !LAB_MIGRATIONS.contains(script)
+                            || (number > 0 && (!"SQL".equals(type) || !(LAB_MIGRATIONS.contains(script) || target.weighing() && WEIGHING_MIGRATION.equals(script))
                             || !script.startsWith("V000" + number + "__")))) {
                         throw new IllegalArgumentException("Unexpected migration history item");
                     }
@@ -170,12 +176,16 @@ public final class Runner {
             }
             boolean based = !versions.isEmpty() && versions.get(0) == 0;
             var applied = versions.subList(based ? 1 : 0, versions.size());
-            if (versions.isEmpty() || !(applied.isEmpty() || applied.equals(List.of(1)) || applied.equals(List.of(1, 2)))) {
+            if (versions.isEmpty() || !(applied.isEmpty() || applied.equals(List.of(1)) || applied.equals(List.of(1, 2)) || target.weighing() && applied.equals(List.of(1, 2, 3)))) {
                 throw new IllegalArgumentException("Unexpected migration sequence");
             }
             var expected = new HashSet<String>();
             if (applied.contains(1)) expected.addAll(DEVICE_TABLES);
             if (applied.contains(2)) expected.addAll(INGEST_TABLES);
+            if (applied.contains(3)) {
+                expected.addAll(WEIGHING_TABLES);
+                schema = expectedSchema(location, true);
+            }
             var actual = new HashSet<String>();
             tables.stream().filter(t -> t.startsWith("sanitation_")).forEach(actual::add);
             if (!actual.equals(expected) || (based && !tables.containsAll(ruoyi))
@@ -188,9 +198,11 @@ public final class Runner {
         }
     }
 
-    private static Map<String, TableDefinition> expectedSchema(Path location) throws IOException {
+    private static Map<String, TableDefinition> expectedSchema(Path location, boolean weighing) throws IOException {
         var tables = new HashMap<String, TableDefinition>();
-        for (String file : LAB_MIGRATIONS) {
+        var files = new HashSet<>(LAB_MIGRATIONS);
+        if (weighing) files.add(WEIGHING_MIGRATION);
+        for (String file : files) {
             var ddl = TABLE.matcher(Files.readString(location.resolve(file)));
             while (ddl.find()) {
                 var columns = new HashMap<String, String>();
@@ -216,6 +228,21 @@ public final class Runner {
         }
         var expected = new HashSet<>(DEVICE_TABLES);
         expected.addAll(INGEST_TABLES);
+        if (weighing) {
+            expected.addAll(WEIGHING_TABLES);
+            var outbox = tables.get("sanitation_ingest_outbox");
+            var columns = new HashMap<>(outbox.columns());
+            columns.put("attempt_count", "int:NO");
+            columns.put("next_retry_at", "datetime(3):YES");
+            columns.put("claim_token", "varbinary(64):YES");
+            columns.put("claim_until", "datetime(3):YES");
+            columns.put("published_at", "datetime(3):YES");
+            columns.put("last_error_code", "varchar(64):YES");
+            var indexes = new HashMap<>(outbox.indexes());
+            indexes.put("ix_outbox_pending", "1:tenant_id,status,next_retry_at,id");
+            indexes.put("ix_outbox_claim", "1:tenant_id,status,claim_until,id");
+            tables.put("sanitation_ingest_outbox", new TableDefinition(columns, indexes, outbox.checks()));
+        }
         if (!tables.keySet().equals(expected) || tables.values().stream().anyMatch(t -> t.columns().isEmpty()
                 || !t.indexes().containsKey("PRIMARY"))) {
             throw new IllegalArgumentException("Unexpected migration table definitions");
@@ -307,11 +334,13 @@ public final class Runner {
         source.setURL(target.url());
         source.setUser(target.account());
         source.setPassword(target.password());
-        return Flyway.configure().dataSource(source).schemas(target.schema()).defaultSchema(target.schema())
+        var config = Flyway.configure().dataSource(source).schemas(target.schema()).defaultSchema(target.schema())
                 .locations("filesystem:" + location).table(target.singleSchema() ? LAB_HISTORY : "flyway_schema_history")
                 .baselineVersion(target.singleSchema() ? "0" : "1").createSchemas(false)
                 .cleanDisabled(true).baselineOnMigrate(false).outOfOrder(false).validateMigrationNaming(true)
                 .ignoreMigrationPatterns(pendingAllowed ? new String[]{"*:pending"} : new String[0])
-                .lockRetryCount(15).load();
+                .lockRetryCount(15);
+        if (target.singleSchema() && !target.weighing()) config.target("2");
+        return config.load();
     }
 }

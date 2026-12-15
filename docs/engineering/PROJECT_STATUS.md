@@ -19,3 +19,7 @@
 ## ENG-002G-12
 
 单库真实终端认证与原始事件可靠持久化进入 REVIEW_PENDING 交付阶段。固定受测提交为 `90be2ec3e3bd472ba432f469fc4c383850cbabbd`。[检查点](tasks/ENG-002G-12/CHECKPOINT.md) · [验收](tasks/ENG-002G-12/ACCEPTANCE.md) · [证据](tasks/ENG-002G-12/EVIDENCE.md)。历史成果与 BLOCK-001～007 保持原状态，正式设备协议时间解析仍待证。
+
+## ENG-002G-13
+
+单库称重后端完成 CP-04 限定实施并进入 BACKEND REVIEW_PENDING。任务为 IN_PROGRESS，FRONTEND 为 NOT_AUTHORIZED。[检查点](tasks/ENG-002G-13/CHECKPOINT.md) · [交付](tasks/ENG-002G-13/DELIVERY.md) · [恢复](tasks/ENG-002G-13/chatgpt-recovery-handoff.md)

@@ -1,0 +1,10 @@
+spring:
+  main:
+    web-application-type: none
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+yudao:
+  sanitation:
+    moba-test:
+      enabled: true
