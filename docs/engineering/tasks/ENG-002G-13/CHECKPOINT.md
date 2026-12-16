@@ -17,3 +17,7 @@
 ## CP-04
 
 固定受测提交 `49ff337cf37fd50aaa19a5bd51630df3b5d5ecec`，Tree `9613787be4c0ff4804da7ce1d1c1665e9ce296a0`。在此提交实际执行 MySQL、RabbitMQ、JDK17 及 G12 回归。后续交付提交为该受测提交的直接子提交，变更限定任务记录及两份工程状态入口。证据提交 `bf9ffd30a5bd4d4cbf557f9569c3a494a64f8765`。当前审核入口为指定任务分支的 [Draft PR 查询](https://github.com/weeleng/car_weight/pulls?q=is%3Apr+head%3Aengineering%2Feng-002g-13-weighing)。
+
+## CP-05A 前端导入
+
+本检查点的提交从固定后端合并 Base `f2f9d12a3cf72e294198136a87d1e42aa6bcaf96` 起步。方案 E 条件恢复在临时隔离环境单独通过，正式工作树随后独立完成 pnpm install --frozen-lockfile、通过回环服务生成声明、pnpm ts:check 和 pnpm build:local。全部命令退出 0，生产产物完成凭据扫描。仅读取固定私有证据基线。

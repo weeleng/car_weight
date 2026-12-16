@@ -45,3 +45,14 @@
 固定受测提交 `49ff337cf37fd50aaa19a5bd51630df3b5d5ecec`。上述 PASS 为 Codex 在授权隔离目标执行所得，待 ChatGPT 独立审核和负责人验收。管理端验证使用 Spring MVC、RuoYi 方法级权限、获批测试身份及真实 MySQL。OAuth2 登录签发、线上路由、实际设备、跨网部署、RabbitMQ 多节点故障转移均为 NOT_RUN。Confirm 响应丢失采用真实已确认发布后模拟丢失。首次权限测试源码编译失败已归档，修正后实际通过。
 
 [固定私有证据](https://github.com/weeleng/car_weight_evidence/tree/bf9ffd30a5bd4d4cbf557f9569c3a494a64f8765/evidence/ENG-002G-13/backend)
+
+## FRONTEND CP-05A
+
+| 验收 | 本检查点实际状态 |
+| --- | --- |
+| FE-AC-01 固定基线 | PASS，三套固定对象与业务及证据远端一致 |
+| FE-AC-02 官方导入 | PASS，按最终批准的 932 条路径核对 Git Blob 与 mode |
+| FE-AC-03 历史保护 | PASS，六个原始 Blob 和 mode 一致 |
+| FE-AC-04 依赖保护 | PASS，官方依赖清单、锁及 workspace 对象一致 |
+| FE-AC-05 前端构建 | PASS，正式工作树冻结安装、类型检查、全新 Vite 构建均退出 0 |
+| FE-AC-06～24 | NOT_RUN，本检查点未执行正式隔离登录、业务和最终归档验收 |
