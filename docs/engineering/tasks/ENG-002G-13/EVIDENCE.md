@@ -27,3 +27,7 @@
 受测批次退出 0，合计 139 项，包括 119 项 G12 回归。两套 G13 隔离夹具均走 V0001～V0003，G12 独立夹具验证 V0001～V0002。SQL 回读、命令、故障注入、初次编译失败、通过重试及执行日志均可在固定证据复核。
 
 [固定证据目录](https://github.com/weeleng/car_weight_evidence/tree/bf9ffd30a5bd4d4cbf557f9569c3a494a64f8765/evidence/ENG-002G-13/backend)
+
+## CP-05B 本地证据
+
+本轮保留历史 FE-STOP-06 失败包。新实例的 `db-gate.json`、`DB-RC-SHA256SUMS`、Runner 原始日志及迁移前后快照可复核 12 项数据库恢复条件。认证记录为 `auth-http.json` 和 `browser-auth.json`。保留最先观察到的 OAuth2 退出授权错误及租户名称编码错误。证据扩展归档按 CP-05E 限定授权处理。

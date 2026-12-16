@@ -56,3 +56,7 @@
 | FE-AC-04 依赖保护 | PASS，官方依赖清单、锁及 workspace 对象一致 |
 | FE-AC-05 前端构建 | PASS，正式工作树冻结安装、类型检查、全新 Vite 构建均退出 0 |
 | FE-AC-06～24 | NOT_RUN，本检查点未执行正式隔离登录、业务和最终归档验收 |
+
+## FRONTEND CP-05B
+
+FE-AC-06 通过。实际确认隔离 MySQL、Redis、RabbitMQ 及 Server 的回环端点和身份。FE-AC-07 通过。固定 V0001～V0003 摘要一致，真实 baseline 0、首次迁移、两次 validate 及重复 migrate 完成，保留首次历史 catalog 拒绝。FE-AC-09 通过，完整 Server 启动并提供真实管理端 HTTP。FE-AC-10 通过，七个身份各完成一次登录、刷新及退出。FE-AC-08 和 FE-AC-11 在本检查点已核查用户、权限和浏览器动态菜单，项目范围及页面权限指令待 CP-05D 联合验证。

@@ -21,3 +21,7 @@
 ## CP-05A 前端导入
 
 本检查点的提交从固定后端合并 Base `f2f9d12a3cf72e294198136a87d1e42aa6bcaf96` 起步。方案 E 条件恢复在临时隔离环境单独通过，正式工作树随后独立完成 pnpm install --frozen-lockfile、通过回环服务生成声明、pnpm ts:check 和 pnpm build:local。全部命令退出 0，生产产物完成凭据扫描。仅读取固定私有证据基线。
+
+## CP-05B 隔离环境与真实认证
+
+从 CP-05A 提交 `fcaeeef45e1f9c9336249af335d0d292fca1c1df` 恢复。DB-RC-01～12 实测通过。保留原失败现场，使用新隔离库、RabbitMQ、Redis 和完整 JDK17 Server。真实 RuoYi HTTP 登录、刷新与退出覆盖七个固定隔离账号。Chromium 通过正式 Vue 登录表单登录 13401，加载真实权限信息并显示环卫管理动态菜单。称重页面路由及权限指令的业务覆盖随 CP-05C～D 执行。
