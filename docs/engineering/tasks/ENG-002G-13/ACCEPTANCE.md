@@ -76,3 +76,47 @@ FE-AC-06 通过。实际确认隔离 MySQL、Redis、RabbitMQ 及 Server 的回�
 | FE-AC-19～22 | PASS | 双项目、单项目、功能权限、跨租户、伪造上下文、无项目及匿名验证 |
 | FE-AC-23 | PASS | 累计文件路径与类型核对，保护文件、锁文件和产物凭据扫描 |
 | FE-AC-24 | BLOCKED | 等待扩展证据归档范围确认，Draft PR 未创建 |
+
+
+## ChatGPT 归档前独立验收判定
+
+固定受测提交 `ffcbd6d865d1b54751992b483f0aaae6f49dc727`，Tree `70a4c5101f59becca3e5b25010e8e5988a9069e0`。审核依据为私有证据提交 `ada3638dae9ac1ef9fbabcbd24c186a680f68f0c`。结论为 `PRE_ARCHIVE_REVIEWED_WITH_LIMITATIONS`，由负责人在 CP-05E 补件中接受。
+
+| 编号 | 验收内容 | 独立审核判定 |
+|---|---|---|
+| FE-AC-01 | 固定基线及父链 | PASS_WITH_LIMITATIONS |
+| FE-AC-02 | 官方932条导入 | PASS_WITH_LIMITATIONS |
+| FE-AC-03 | 历史文件保护 | PASS_WITH_LIMITATIONS |
+| FE-AC-04 | 官方依赖及锁文件 | PASS_WITH_LIMITATIONS |
+| FE-AC-05 | 正式类型检查及构建 | PASS |
+| FE-AC-06 | 独立隔离环境 | PASS_WITH_LIMITATIONS |
+| FE-AC-07 | baseline及数据库迁移 | PASS |
+| FE-AC-08 | 七个隔离身份 | PASS_WITH_LIMITATIONS |
+| FE-AC-09 | 完整 Server | PASS |
+| FE-AC-10 | 登录、刷新及退出 | PASS |
+| FE-AC-11 | 动态菜单及页面权限 | PASS |
+| FE-AC-12 | MOBA接入及业务消费 | PASS |
+| FE-AC-13 | 分页及筛选 | PASS_WITH_LIMITATIONS |
+| FE-AC-14 | 主记录及单桶明细 | PASS_WITH_LIMITATIONS |
+| FE-AC-15 | 独立汇总统计 | PASS_WITH_LIMITATIONS |
+| FE-AC-16 | 大整数 ID | PASS |
+| FE-AC-17 | 时间、空值及零净重 | PASS |
+| FE-AC-18 | 原件下载及摘要 | PASS_WITH_LIMITATIONS |
+| FE-AC-19 | 项目范围隔离 | PASS_WITH_LIMITATIONS |
+| FE-AC-20 | 功能权限 | PASS |
+| FE-AC-21 | 跨租户及伪造上下文 | PASS_WITH_LIMITATIONS |
+| FE-AC-22 | 无项目及匿名访问 | PASS_WITH_LIMITATIONS |
+| FE-AC-23 | 范围及凭据安全 | PASS_WITH_LIMITATIONS |
+| FE-AC-24 | 最终归档及 Draft PR | BLOCKED |
+
+归档前独立审核为 9 项 PASS、14 项 PASS_WITH_LIMITATIONS、1 项 BLOCKED。表格保留归档前历史判定。最终独立审核仍待执行。
+
+| 编号 | 限制 |
+|---|---|
+| FE-LIM-01 | 未由 ChatGPT 独立重新运行完整软件测试 |
+| FE-LIM-02 | 完整业务父链及932条官方文件远端 Blob、mode 尚待最终逐项核查 |
+| FE-LIM-03 | 隔离实例、运行权限依据归档执行记录，未实时连接实例复验 |
+| FE-LIM-04 | HTTP 记录主要为脱敏路径、租户及响应码，部分请求参数、响应正文及断言上下文未完整归档 |
+| FE-LIM-05 | 浏览器下载摘要已有记录，但下载原件副本未包含于当前审核包，未独立复算下载文件 |
+| FE-LIM-06 | 329个构建产物未提供原始字节，无法独立重复安全扫描及确认 Private Key 格式候选上下文 |
+| FE-LIM-07 | 真实外部设备、生产部署、生产数据及规模化负载未验收 |

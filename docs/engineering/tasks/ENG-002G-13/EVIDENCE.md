@@ -35,3 +35,28 @@
 ## CP-05D 固定受测材料
 
 真实 HTTP 记录 `weighing-http-final.json`，Chromium 页面及原件下载记录 `weighing-browser-final.json`，仅查询账号记录 `browser-query-only.json`，实际大整数往返 `browser-big-id.json`，只读 MySQL 与 RabbitMQ 记录 `final-db-rabbit.tsv`。保留 `weighing-http-before-relay.json` 作为首次端到端失败证据。本地包包含成员长度与 SHA-256；扩展归档等待精确授权。
+
+
+## CP-05E 正式证据
+
+私有提交 `28999cebab3d6224f6ba41ec61981c14eaf7604d`，Parent `ada3638dae9ac1ef9fbabcbd24c186a680f68f0c`，Tree `8527095bd13947fe41bae436fb8e3c33c0611b63`，相对于固定父提交为 10A／1M，相对于原证据基线 `198d6c55734220157f51efde1c68b58e3f89b993` 为 13A／1M。负责人补充接受父提交中三个实际新增文件。原权限历史及验收快照保留，历史 FE-AC-24 为 BLOCKED。方案 D 证据和 RECOVERY_INDEX.md 均逐字节一致。
+
+固定运行包有 83 个成员、82 条内部摘要和 81 条内部 Manifest 记录。正式导入清单、保护清单、构建日志、HTTP 记录和浏览器记录分别逐字节取自 `cp05a/import.tsv`、`cp05a/protected.tsv`、`validation/fixed-build.log`、`validation/fixed-http.json`、`validation/weighing-browser-final.json`。浏览器 ZIP 收录实际存在的 JSON 与日志，附来源清单及成员摘要。正式审核包没有最终运行截图、录像、HAR、下载原件副本。方案 E 固定原件未重新打包，内外两层 89 条摘要通过。构建日志的 Vite 原始行尾空格按字节保留。凭据检查保留 vendor 格式候选和审核限制。
+
+前端 SHA256SUMS 覆盖新增文件、三个固定文件与方案 E 子目录的摘要入口，自身除外。附加长期规则逐字保留原有部分，唯一修改为 PROJECT_RULES.md。以下 Blob 与长度已从 GitHub Tree 回读，SHA-256 由相同 Git Blob 内容实际计算。
+
+| 属性 | 路径 | 字节 | Git Blob | SHA-256 |
+| --- | --- | ---: | --- | --- |
+| A | `evidence/ENG-002G-13/frontend/SHA256SUMS` | 1074 | `933185ff71e864e44cc897ddcb10f73cd3f94ec4` | `06746e9fbdf7b151e8c2aa0879f3afd75bc7588471f4ecf4e5cb8e5a8948ac7f` |
+| A | `evidence/ENG-002G-13/frontend/browser-evidence.zip` | 6575 | `62a540406ba07c1446061ed9a24449b1346daa2e` | `6e0a1b5eefbcaaad21c9fc8c1cb8f8d22c584927e30ce85d8a7034d0cddcf77f` |
+| A | `evidence/ENG-002G-13/frontend/browser-verification.json` | 2720 | `0060fb7875db515a21dbc5961c2fe86aa600f5e6` | `69b586b8aa50709ea034e058a0e885900a6976e8c239f0f0c54eb4877210ac7d` |
+| A | `evidence/ENG-002G-13/frontend/environment.json` | 3641 | `ebf588791a0c6236bc7555103b1252528fdfc17e` | `a3e8d2861cbc1094cdcb6b29b8291e1257e870ef632254f08b37a99842b15e8f` |
+| A | `evidence/ENG-002G-13/frontend/frontend-build.log` | 29810 | `eb846143d01a292a0bfb95e133b28d7ddcd0db21` | `498430aa48e327c372ef75ebe51d424185e556d8417532a3605fb492f14b6ea4` |
+| A | `evidence/ENG-002G-13/frontend/http-verification.json` | 6521 | `9a1bd4f0571ee1c117a6d6af8cc98c00aac1ec49` | `7cc80913e0a766aa60c7483da4d4f7b7cde908a7a1bc65f8ca8fde94aa7275f3` |
+| A | `evidence/ENG-002G-13/frontend/official-import-manifest.tsv` | 131496 | `098c1cd213d97a60fe12da10fd36a92f554829bd` | `a9e749007c9415e7cd73baad0614bbf1ceeb22b56f59f7920be2013913ddad61` |
+| A | `evidence/ENG-002G-13/frontend/plan-e-validation/SHA256SUMS` | 89 | `262806da338b09142c5e097106ca261e5261ea48` | `1973443cddfd935bb70b78c62474632877831772e0753151946f546553f5c632` |
+| A | `evidence/ENG-002G-13/frontend/plan-e-validation/validation-package.zip` | 689369 | `76637a31672388257db2b81ea0b69020757f58cc` | `c89a8c69f22c66001fa8f9774fc573e45bc28eb402e84fda92f130a5ba9004cf` |
+| A | `evidence/ENG-002G-13/frontend/protected-files.tsv` | 835 | `dea8b46ab8f80b480b6cd843cc65c0143a54a790` | `eb1878903ed57766f1810c480405099892f792deb8e0b6dc8497ff0bf4631154` |
+| M | `recovery/PROJECT_RULES.md` | 14692 | `5ba4a09f1f51876d4180d83a41fc2727d5fb0369` | `56e26cde2356d9a54c56579f7f58e42772be92abeafcb3ab7c241923a71a4e98` |
+
+[固定证据目录](https://github.com/weeleng/car_weight_evidence/tree/28999cebab3d6224f6ba41ec61981c14eaf7604d/evidence/ENG-002G-13/frontend)

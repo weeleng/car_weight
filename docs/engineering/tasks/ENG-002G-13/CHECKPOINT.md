@@ -33,3 +33,8 @@ CP-05C 提交为 `a4e4b40350b8ad506d49ad09c35a3b3564455545`。只新增四个批
 CP-05D 使用真实隔离 RuoYi、MySQL、Relay、RabbitMQ 和浏览器。最先提交的两份原件进入 INGEST，Outbox 保留在 PENDING。隔离配置随后使用固定 Quartz SQL 和独立 scheduler，通过现有 Infra API 登记唯一 Relay Job。两条 Outbox 均发布成功，两条称重主记录上报净重为 60 kg 和 0 kg。两份原件浏览器下载字节和固定 SHA-256 一致。扩大证据目录之前停在 CP-05E 归档控制点。
 
 固定复跑发现 Element Plus Statistic 的 value 声明不接受字符串计数，类型检查退出 2。保留原诊断，称重页使用文本展示计数，以保留后端返回的大整数。更正仅涉及已批准称重页面，之后以修正提交复跑类型检查、构建及浏览器。数据库恢复阶段的身份快照通过初始摘要复算。Web 启动后版本的身份文件另外包含 Redis、Server 三个字段，分别存放。
+
+
+## CP-05E 归档与交付检查
+
+固定业务受测提交 `ffcbd6d865d1b54751992b483f0aaae6f49dc727`，Tree `70a4c5101f59becca3e5b25010e8e5988a9069e0`。实际业务父链始于固定 Base `f2f9d12a3cf72e294198136a87d1e42aa6bcaf96`，经 CP-05A `fcaeeef45e1f9c9336249af335d0d292fca1c1df`、CP-05B `444b85f223a22df545379e482d0f2368ae2e77d0`、CP-05C `a4e4b40350b8ad506d49ad09c35a3b3564455545`、CP-05D `6ca768306af6ef7fe149f5efa5cc10c3b8f4ea8f` 及固定受测修正。私有证据提交 `28999cebab3d6224f6ba41ec61981c14eaf7604d` 已在远端核查。FE-AC-24 依据后续 Draft PR 实际读回结果记录。

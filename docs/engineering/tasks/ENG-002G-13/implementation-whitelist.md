@@ -108,3 +108,33 @@ A evidence/ENG-002G-13/backend/execution-logs.tar.gz
 A evidence/ENG-002G-13/backend/archive-manifest.json
 A evidence/ENG-002G-13/backend/SHA256SUMS
 ```
+
+
+## FRONTEND 最终批准白名单
+
+固定官方导入清单为 [official-import-manifest.tsv](https://github.com/weeleng/car_weight_evidence/blob/28999cebab3d6224f6ba41ec61981c14eaf7604d/evidence/ENG-002G-13/frontend/official-import-manifest.tsv)，包含 927 个原样路径和 5 个批准调整路径及各自实际 Blob、mode。六个保护路径详见 [protected-files.tsv](https://github.com/weeleng/car_weight_evidence/blob/28999cebab3d6224f6ba41ec61981c14eaf7604d/evidence/ENG-002G-13/frontend/protected-files.tsv)。加上下列有限业务路径，合计 954 条，943A／11M／0D／0R。固定受测实际 942A／5M，交付文档补齐后实际 942A／11M。可选 Server 配置未使用。
+
+```text
+A yudao-ui/yudao-ui-admin-vue3/src/api/sanitation/weighing/index.ts
+A yudao-ui/yudao-ui-admin-vue3/src/views/sanitation/weighing/index.vue
+A yudao-ui/yudao-ui-admin-vue3/src/views/sanitation/weighing/WeighingDetail.vue
+A yudao-ui/yudao-ui-admin-vue3/src/views/sanitation/weighing/WeighingOriginal.vue
+A script/database/validation/eng002g13-web-compose.yaml
+A script/database/validation/run_eng002g13_web_lab.py
+A script/database/validation/eng002g13-web-fixtures.sql
+A script/database/validation/verify_eng002g13_web.py
+A script/database/validation/ENG002G13-WEB.md
+A yudao-server/src/main/resources/application-sanitation-web-test.yaml
+A docs/engineering/tasks/ENG-002G-13/frontend-design.md
+M docs/engineering/PROJECT_STATUS.md
+M docs/engineering/TASK_REGISTER.md
+M docs/engineering/tasks/ENG-002G-13/TASK.md
+M docs/engineering/tasks/ENG-002G-13/PROGRESS.md
+M docs/engineering/tasks/ENG-002G-13/CHECKPOINT.md
+M docs/engineering/tasks/ENG-002G-13/ACCEPTANCE.md
+M docs/engineering/tasks/ENG-002G-13/DELIVERY.md
+M docs/engineering/tasks/ENG-002G-13/EVIDENCE.md
+M docs/engineering/tasks/ENG-002G-13/owner-approvals.md
+M docs/engineering/tasks/ENG-002G-13/implementation-whitelist.md
+M docs/engineering/tasks/ENG-002G-13/chatgpt-recovery-handoff.md
+```

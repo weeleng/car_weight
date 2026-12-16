@@ -22,4 +22,4 @@
 
 ## ENG-002G-13
 
-单库称重后端完成 CP-04 限定实施并进入 BACKEND REVIEW_PENDING。任务为 IN_PROGRESS，FRONTEND 为 NOT_AUTHORIZED。[检查点](tasks/ENG-002G-13/CHECKPOINT.md) · [交付](tasks/ENG-002G-13/DELIVERY.md) · [恢复](tasks/ENG-002G-13/chatgpt-recovery-handoff.md)
+单库称重后端已通过带限制验收，由 PR #44 合并。前端完成 CP-05A～D，CP-05E 已归档证据并办理 Draft PR。任务为 IN_PROGRESS，最终独立审核及负责人验收待完成。[检查点](tasks/ENG-002G-13/CHECKPOINT.md) · [交付](tasks/ENG-002G-13/DELIVERY.md) · [恢复](tasks/ENG-002G-13/chatgpt-recovery-handoff.md)

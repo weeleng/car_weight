@@ -89,4 +89,4 @@ ENG-001 与 ENG-002 为任务族，表仅登记具备实际编号证据的条目
 | 任务 | 阶段 | 固定 Base | 任务分支 | 当前入口 |
 | --- | --- | --- | --- | --- |
 | ENG-002G-12 单库真实终端认证与原始事件可靠持久化 | REVIEW_PENDING | `affef811731ee0e626af59cd7ff25a20db01aa60` | `engineering/eng-002g-12-reliable-ingest` | [授权](tasks/ENG-002G-12/owner-approvals.md) · [检查点](tasks/ENG-002G-12/CHECKPOINT.md) · [交付](tasks/ENG-002G-12/DELIVERY.md) |
-| ENG-002G-13 单库称重后端 | IN_PROGRESS · BACKEND REVIEW_PENDING · FRONTEND NOT_AUTHORIZED | `fc7ef1ba8c43c657d6bee22184cd6600e70cc99a` | `engineering/eng-002g-13-weighing` | [授权](tasks/ENG-002G-13/owner-approvals.md) · [CP-04](tasks/ENG-002G-13/CHECKPOINT.md#cp-04) · [交付](tasks/ENG-002G-13/DELIVERY.md) |
+| ENG-002G-13 单库称重 | IN_PROGRESS · BACKEND OWNER_ACCEPTED_WITH_LIMITATIONS · FRONTEND CP-05E 交付中 | `f2f9d12a3cf72e294198136a87d1e42aa6bcaf96` | `engineering/eng-002g-13-frontend` | [后端 CP-04](tasks/ENG-002G-13/CHECKPOINT.md#cp-04) · [前端交付](tasks/ENG-002G-13/DELIVERY.md#frontend-cp-05e) · [恢复](tasks/ENG-002G-13/chatgpt-recovery-handoff.md#frontend-恢复入口) |
