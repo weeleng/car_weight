@@ -21,6 +21,8 @@ ROOT = HERE.parents[2]
 REDIS_IMAGE = "redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
 BASE_SQL_DIGEST = "05af6ccb6ffe4e2f741655bb12780e28ef5f101ffa0ba2eebe255cfe23380ad6"
 USERS = range(13401, 13408)
+QUARTZ_DIGEST = "4d2753e7d5ad9c6bab343531cca372598fe09b860bc526e978a4d500636ee244"
+QUARTZ_SCHEDULER = "eng002g13WebScheduler"
 
 
 SANITATION_ROLES = {
@@ -169,6 +171,87 @@ def provision(lab, names):
     return users, database_password
 
 
+def configure_relay_scheduler(lab):
+    lab.check_database()
+    sql = (ROOT / "sql/mysql/quartz.sql").read_bytes()
+    if hashlib.sha256(sql).hexdigest() != QUARTZ_DIGEST:
+        raise RuntimeError("Quartz SQL digest mismatch")
+    text = sql.decode("utf-8")
+    pattern = r"(?im)^(?:DROP TABLE IF EXISTS|CREATE TABLE|INSERT INTO)\s+`(QRTZ_[A-Z_]+)`"
+    tables = set(re.findall(pattern, text))
+    if len(tables) != 11:
+        raise RuntimeError("Unexpected Quartz object list")
+    objects = set(lab.sql("SHOW TABLES").splitlines())
+    existing = objects & tables
+    if not existing:
+        lab.sql(text)
+    elif existing != tables:
+        raise RuntimeError("Partial Quartz catalog; preserve the isolated instance")
+    if tables - set(lab.sql("SHOW TABLES").splitlines()):
+        raise RuntimeError("Quartz catalog does not match the fixed SQL")
+    if lab.sql(f"SELECT JOB_NAME FROM QRTZ_JOB_DETAILS WHERE SCHED_NAME='{QUARTZ_SCHEDULER}'"
+               " AND JOB_NAME <> 'ingestOutboxRelayJob'"):
+        raise RuntimeError("Unexpected job in the isolated scheduler")
+    grants = [f"GRANT SELECT,INSERT,UPDATE,DELETE ON sanitation_lab.`{table}` TO 'lab_web_run'@'%';"
+              for table in sorted(tables)]
+    grants.extend(f"GRANT SELECT,INSERT,UPDATE ON sanitation_lab.`{table}` TO 'lab_web_run'@'%';"
+                  for table in ("infra_job", "infra_job_log"))
+    lab.sql("".join(grants))
+    print(json.dumps({"scheduler": QUARTZ_SCHEDULER, "quartz_sha256": QUARTZ_DIGEST,
+                      "quartz_bytes": len(sql), "quartz_tables": sorted(tables)}), flush=True)
+
+
+def register_relay_job(lab, port):
+    lab.check_database()
+    bean = "ingestOutboxRelayJob"
+    jobs = lab.sql(f"SELECT JOB_NAME FROM QRTZ_JOB_DETAILS WHERE SCHED_NAME='{QUARTZ_SCHEDULER}'")
+    if jobs == bean:
+        print("Isolated relay job already registered", flush=True)
+        return
+    if jobs or lab.sql(f"SELECT id FROM infra_job WHERE handler_name='{bean}' AND deleted=0"):
+        raise RuntimeError("Conflicting relay job registration")
+    if lab.sql("SELECT username FROM system_users WHERE id=1 AND tenant_id=1 AND status=0 AND deleted=0") != "admin":
+        raise RuntimeError("Fixed isolated setup identity was not found")
+    password = secrets.token_hex(8)
+    password_hash = bcrypt.hashpw(password.encode(), bcrypt.gensalt()).decode()
+    lab.sql(f"UPDATE system_users SET password='{password_hash}' WHERE id=1 AND tenant_id=1 AND username='admin'")
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), LocalOnly())
+    base = f"http://127.0.0.1:{port}/admin-api"
+
+    def post(endpoint, payload=None, access_token=None):
+        headers = {"tenant-id": "1", "Content-Type": "application/json"}
+        if access_token:
+            headers["Authorization"] = "Bearer " + access_token
+        body = json.dumps(payload).encode() if payload is not None else None
+        request = urllib.request.Request(base + endpoint, data=body, headers=headers, method="POST")
+        with opener.open(request, timeout=15) as response:
+            result = json.load(response)
+        if result.get("code") != 0:
+            raise RuntimeError(f"Isolated relay setup {endpoint} returned code {result.get('code')}")
+        return result.get("data")
+
+    token = None
+    try:
+        login = post("/system/auth/login", {"username": "admin", "password": password})
+        if int(login["userId"]) != 1:
+            raise RuntimeError("Unexpected isolated setup identity")
+        token = login["accessToken"]
+        job_id = post("/infra/job/create", {"name": "ENG002G13 isolated ingest relay", "handlerName": bean,
+                      "cronExpression": "0/5 * * * * ?", "handlerParam": "",
+                      "retryCount": 0, "retryInterval": 0, "monitorTimeout": 0}, token)
+        if lab.sql(f"SELECT JOB_NAME FROM QRTZ_JOB_DETAILS WHERE SCHED_NAME='{QUARTZ_SCHEDULER}'") != bean:
+            raise RuntimeError("Relay job was not registered in the isolated scheduler")
+        print(json.dumps({"isolated_relay_job": job_id, "handler": bean, "scheduler": QUARTZ_SCHEDULER}))
+    finally:
+        if token:
+            post("/system/auth/logout", access_token=token)
+
+
+class LocalOnly(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, request, fp, code, message, headers, newurl):
+        return None
+
+
 def start_redis(lab, password):
     config = lab.work / "redis.conf"
     config.write_text(f"bind 0.0.0.0\nprotected-mode yes\nrequirepass {password}\nsave \"\"\n")
@@ -197,14 +280,15 @@ def main():
     parser.add_argument("--prepare-only", action="store_true")
     parser.add_argument("--recovery-only", action="store_true")
     parser.add_argument("--configure-recovered", action="store_true")
+    parser.add_argument("--register-relay", action="store_true")
     args = parser.parse_args()
-    if sum((args.prepare_only, args.recovery_only, args.configure_recovered, args.existing)) > 1:
+    if sum((args.prepare_only, args.recovery_only, args.configure_recovered, args.existing, args.register_relay)) > 1:
         parser.error("select one lab mode")
-    if not (args.prepare_only or args.recovery_only or args.configure_recovered) and (not args.server_jar or not args.server_jar.is_file()):
+    if not (args.prepare_only or args.recovery_only or args.configure_recovered or args.register_relay) and (not args.server_jar or not args.server_jar.is_file()):
         parser.error("a built JDK17 server jar is required")
     os.umask(0o077)
     work = args.work.resolve()
-    if args.existing or args.configure_recovered:
+    if args.existing or args.configure_recovered or args.register_relay:
         if work.stat().st_mode & 0o077:
             parser.error("existing lab must be a private directory")
         identity = json.loads((work / "identity.json").read_text())
@@ -225,6 +309,12 @@ def main():
         if args.recovery_only:
             return
         identity = json.loads((lab.work / "identity.json").read_text())
+    if args.register_relay:
+        port = identity["server_port"]
+        if not 1024 < port < 65536:
+            raise RuntimeError("Prepared Web Server port is invalid")
+        register_relay_job(lab, port)
+        return
     if args.existing:
         web_secret = json.loads((work / "web-secrets.json").read_text())
         redis, redis_port, port = identity["redis_container"], identity["redis_port"], identity["server_port"]
@@ -269,10 +359,17 @@ def main():
         "ENG002G13_MOBA_TEST_ENABLED": "true",
         "ENG002G13_RELAY_ENABLED": "true",
     }
+    configure_relay_scheduler(lab)
     launch = ["java", "-jar", str(args.server_jar.resolve()), "--spring.profiles.active=local,sanitation-test",
               "--server.address=127.0.0.1", f"--server.port={port}", "--yudao.security.mock-enable=false",
               "--spring.boot.admin.client.enabled=false", "--spring.datasource.druid.stat-view-servlet.enabled=false",
               "--spring.sql.init.mode=never", "--flowable.database-schema-update=false",
+              "--spring.autoconfigure.exclude="
+              "org.springframework.ai.vectorstore.qdrant.autoconfigure.QdrantVectorStoreAutoConfiguration,"
+              "org.springframework.ai.vectorstore.milvus.autoconfigure.MilvusVectorStoreAutoConfiguration",
+              f"--spring.quartz.scheduler-name={QUARTZ_SCHEDULER}",
+              f"--spring.quartz.properties.org.quartz.scheduler.instanceName={QUARTZ_SCHEDULER}",
+              "--spring.quartz.jdbc.initialize-schema=never",
               f"--logging.file.name={lab.work / 'spring.log'}"]
     with (lab.work / "server.stdout.log").open("w") as output:
         subprocess.run(launch, env=env, stdout=output, stderr=subprocess.STDOUT, check=True)

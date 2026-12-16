@@ -11,3 +11,9 @@
 ## 验证
 
 `verify_eng002g13_web.py --work <隔离目录> --output <HTTP记录>` 验证七个固定用户 ID 的登录、功能权限、刷新、退出及退出后的拒绝。用户别名由固定 ID 派生，符合系统登录表单的字母数字校验。凭据从私有运行目录读取。输出保留方法、路径、租户和结果码。
+
+## 真实 Relay 与称重闭环
+
+完整 Server 使用专属 Quartz 调度器。若专用库没有 Quartz 表，按固定摘要导入 `sql/mysql/quartz.sql`；调度器使用与基础 SQL 中演示调度器不同的名称。Web Server 启动后，通过 `run_eng002g13_web_lab.py --work <隔离目录> --register-relay`，使用隔离初始化身份经 Infra API 注册唯一的 `ingestOutboxRelayJob`。初始化身份只用于任务登记，正式验收使用七个隔离用户。
+
+接着运行 `verify_eng002g13_web.py --work <隔离目录> --output <HTTP记录> --originals <固定样本A> <固定样本B>`，检查真实接入、分页、项目及车辆筛选、后端汇总、详情、原件和权限。两份原件以固定 SHA-256 校验。

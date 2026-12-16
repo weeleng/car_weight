@@ -25,3 +25,9 @@
 ## CP-05B 隔离环境与真实认证
 
 从 CP-05A 提交 `fcaeeef45e1f9c9336249af335d0d292fca1c1df` 恢复。DB-RC-01～12 实测通过。保留原失败现场，使用新隔离库、RabbitMQ、Redis 和完整 JDK17 Server。真实 RuoYi HTTP 登录、刷新与退出覆盖七个固定隔离账号。Chromium 通过正式 Vue 登录表单登录 13401，加载真实权限信息并显示环卫管理动态菜单。称重页面路由及权限指令的业务覆盖随 CP-05C～D 执行。
+
+## CP-05C 至 CP-05D
+
+CP-05C 提交为 `a4e4b40350b8ad506d49ad09c35a3b3564455545`。只新增四个批准的称重 Web 文件。完整类型检查及独立 Vite 构建均退出 0。
+
+CP-05D 使用真实隔离 RuoYi、MySQL、Relay、RabbitMQ 和浏览器。最先提交的两份原件进入 INGEST，Outbox 保留在 PENDING。隔离配置随后使用固定 Quartz SQL 和独立 scheduler，通过现有 Infra API 登记唯一 Relay Job。两条 Outbox 均发布成功，两条称重主记录上报净重为 60 kg 和 0 kg。两份原件浏览器下载字节和固定 SHA-256 一致。扩大证据目录之前停在 CP-05E 归档控制点。

@@ -31,3 +31,7 @@
 ## CP-05B 本地证据
 
 本轮保留历史 FE-STOP-06 失败包。新实例的 `db-gate.json`、`DB-RC-SHA256SUMS`、Runner 原始日志及迁移前后快照可复核 12 项数据库恢复条件。认证记录为 `auth-http.json` 和 `browser-auth.json`。保留最先观察到的 OAuth2 退出授权错误及租户名称编码错误。证据扩展归档按 CP-05E 限定授权处理。
+
+## CP-05D 固定受测材料
+
+真实 HTTP 记录 `weighing-http-final.json`，Chromium 页面及原件下载记录 `weighing-browser-final.json`，仅查询账号记录 `browser-query-only.json`，实际大整数往返 `browser-big-id.json`，只读 MySQL 与 RabbitMQ 记录 `final-db-rabbit.tsv`。保留 `weighing-http-before-relay.json` 作为首次端到端失败证据。本地包包含成员长度与 SHA-256；扩展归档等待精确授权。

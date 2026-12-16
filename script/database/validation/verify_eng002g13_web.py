@@ -8,6 +8,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from decimal import Decimal
 from pathlib import Path
 
 AUTH = "/admin-api/system/auth"
@@ -120,7 +121,6 @@ def verify_weighing(web, users, original_paths):
         if code == 0 and data and int(data["recordCount"]) == 2:
             break
         time.sleep(2)
-    from decimal import Decimal
     for user, (tenant, query, original, count, net) in EXPECTED.items():
         code, result = web.request(WEIGHING + "/page", tenant, users[user], dict(pageNo=1, pageSize=1))
         if not query:
@@ -131,6 +131,14 @@ def verify_weighing(web, users, original_paths):
         require(code == 0 and int(summary["recordCount"]) == count and
                 Decimal(str(summary["reportedNetWeight"])) == Decimal(net) and int(summary["confirmedCount"]) == 0,
                 f"Summary scope or amount mismatch for {user}")
+    paged_ids = []
+    for number in (1, 2):
+        code, page = web.request(WEIGHING + "/page", 1301, users[13401],
+                                 dict(pageNo=number, pageSize=1))
+        require(code == 0 and page["total"] == 2 and len(page["list"]) == 1,
+                "Real pagination did not return one row")
+        paged_ids.append(page["list"][0]["id"])
+    require(paged_ids[0] != paged_ids[1], "Adjacent pages returned the same weighing record")
     ids = []
     for project, raw in zip((13201, 13202), originals):
         code, result = web.request(WEIGHING + "/page", 1301, users[13401],
@@ -138,12 +146,18 @@ def verify_weighing(web, users, original_paths):
         require(code == 0 and int(result["total"]) == 1, "Project filter mismatch")
         record = result["list"][0]
         ids.append(record["id"])
+        vehicle = 13301 if project == 13201 else 13302
+        code, vehicle_page = web.request(WEIGHING + "/page", 1301, users[13401],
+                                        dict(pageNo=1, pageSize=10, vehicleId=vehicle))
+        require(code == 0 and vehicle_page["total"] == 1 and
+                vehicle_page["list"][0]["id"] == record["id"], "Vehicle filter mismatch")
         code, detail = web.request(WEIGHING + "/get", 1301, users[13401], dict(id=record["id"]))
         require(code == 0 and int(detail["record"]["projectId"]) == project, "Detail mismatch")
         require(len(detail["bins"]) == (1 if project == 13201 else 0), "Bin-detail count mismatch")
         code, original = web.request(WEIGHING + "/original", 1301, users[13401], dict(id=record["id"]))
         require(code == 0 and base64.b64decode(original["originalBase64"], validate=True) == raw
                 and original["sha256"] == hashlib.sha256(raw).hexdigest(), "Original bytes or SHA-256 mismatch")
+    require(set(paged_ids) == set(ids), "Paginated records did not cover both approved projects")
     for user, tenant, endpoint, item_id in [
         (13402, 1301, "/get", ids[1]), (13402, 1301, "/original", ids[1]),
         (13403, 1301, "/get", ids[0]), (13404, 1301, "/original", ids[0]),
