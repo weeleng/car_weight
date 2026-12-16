@@ -29,3 +29,6 @@ ENG-002G-13 IN_PROGRESS，BACKEND REVIEW_PENDING，FRONTEND NOT_AUTHORIZED。CP-
 私有证据 `28999cebab3d6224f6ba41ec61981c14eaf7604d`，Tree `8527095bd13947fe41bae436fb8e3c33c0611b63`。固定运行包 SHA-256 为 `6f95b2b2cec4f13d9027354e9a73923c27ba181e898b86494b7b07e480a23e1c`，方案 E 原件 SHA-256 为 `c89a8c69f22c66001fa8f9774fc573e45bc28eb402e84fda92f130a5ba9004cf`。正式前端归档目录保留实际浏览器日志和源映射。FE-AC-01～23 Codex 实测通过，ChatGPT 归档前独立审核为 9 PASS、14 PASS_WITH_LIMITATIONS，FE-LIM-01～07 待最终独立审核及负责人验收。
 
 [固定私有证据](https://github.com/weeleng/car_weight_evidence/tree/28999cebab3d6224f6ba41ec61981c14eaf7604d/evidence/ENG-002G-13/frontend) · [恢复入口](chatgpt-recovery-handoff.md#frontend-恢复入口) · [逐项验收](ACCEPTANCE.md#chatgpt-归档前独立验收判定)
+
+
+[Draft PR #45](https://github.com/weeleng/car_weight/pull/45) 已创建并核实。CP-05E 为 COMPLETED，FRONTEND 为 REVIEW_PENDING，ENG-002G-13 为 IN_PROGRESS。最终交付 SHA 和 Tree 由实际 Git 回读提供。

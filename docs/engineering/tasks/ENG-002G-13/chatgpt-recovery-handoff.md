@@ -12,3 +12,6 @@
 从 GitHub 实际核实业务目标 `master-jdk17` 和 `engineering/eng-002g-13-frontend` 的远端 HEAD 和 Tree。固定 Base `f2f9d12a3cf72e294198136a87d1e42aa6bcaf96`，Tree `e83428b7be9536593d2d3c7f34004e5f77c1eb2d`。上游 `283486dbcb8b05519c1c9ce50d9a797b86ff3e2c`，Tree `ff26feaf04cd092839b0647e87d8fbd977f9576d`。固定业务受测 `ffcbd6d865d1b54751992b483f0aaae6f49dc727`，Tree `70a4c5101f59becca3e5b25010e8e5988a9069e0`。检查点父链及首次失败见 [CHECKPOINT.md](CHECKPOINT.md)。实际 942A／11M／0D／0R，批准上限见 [白名单](implementation-whitelist.md#frontend-最终批准白名单)。
 
 私有证据固定提交 `28999cebab3d6224f6ba41ec61981c14eaf7604d`，Tree `8527095bd13947fe41bae436fb8e3c33c0611b63`。从该提交回读 [PROJECT_RULES.md](https://github.com/weeleng/car_weight_evidence/blob/28999cebab3d6224f6ba41ec61981c14eaf7604d/recovery/PROJECT_RULES.md)、[RECOVERY_INDEX.md](https://github.com/weeleng/car_weight_evidence/blob/28999cebab3d6224f6ba41ec61981c14eaf7604d/recovery/RECOVERY_INDEX.md) 和 [证据清单](https://github.com/weeleng/car_weight_evidence/tree/28999cebab3d6224f6ba41ec61981c14eaf7604d/evidence/ENG-002G-13/frontend)。比对固定受测与最终交付之间的文档差异，核查远端 Draft 状态及其实际验收边界。依据 [验收记录](ACCEPTANCE.md) 执行 ChatGPT 最终独立审核，保留归档前审核 9 PASS、14 PASS_WITH_LIMITATIONS 及 FE-LIM-01～07。负责人仍需正式验收。
+
+
+CP-05E 已完成，[Draft PR #45](https://github.com/weeleng/car_weight/pull/45) 保持 Draft。核查实际 PR Base、Head、Draft 和最终业务 Tree，验证 FE-AC-24 已完成交付而最终独立审核仍在等待。最终交付 SHA 以 PR 正文及 GitHub 实际 HEAD 回读为准。

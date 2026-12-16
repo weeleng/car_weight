@@ -38,3 +38,6 @@ CP-05D 使用真实隔离 RuoYi、MySQL、Relay、RabbitMQ 和浏览器。最先
 ## CP-05E 归档与交付检查
 
 固定业务受测提交 `ffcbd6d865d1b54751992b483f0aaae6f49dc727`，Tree `70a4c5101f59becca3e5b25010e8e5988a9069e0`。实际业务父链始于固定 Base `f2f9d12a3cf72e294198136a87d1e42aa6bcaf96`，经 CP-05A `fcaeeef45e1f9c9336249af335d0d292fca1c1df`、CP-05B `444b85f223a22df545379e482d0f2368ae2e77d0`、CP-05C `a4e4b40350b8ad506d49ad09c35a3b3564455545`、CP-05D `6ca768306af6ef7fe149f5efa5cc10c3b8f4ea8f` 及固定受测修正。私有证据提交 `28999cebab3d6224f6ba41ec61981c14eaf7604d` 已在远端核查。FE-AC-24 依据后续 Draft PR 实际读回结果记录。
+
+
+CP-05E 实际完成。已回读 [Draft PR #45](https://github.com/weeleng/car_weight/pull/45) 为 Draft、open、未合并。最后追加的交付记录均为已批准工程文档。
