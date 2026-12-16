@@ -17,3 +17,33 @@ G13 新库迁移三条，重复迁移应用 0 条。实际原件字节与固定�
 ## CP-04 管理端查询及固定受测验收
 
 完成分页、详情、汇总、原件四项只读查询。七组隔离身份通过实际 Spring MVC、RuoYi 方法权限及 MySQL 验证。两份固定原件产生 60 kg、0 kg 两条称重，上报合计 60 kg，确认有效 0。139 项 JDK17 实际通过，0 跳过。已把专用证据提交到私有仓库。ENG-002G-13 IN_PROGRESS，BACKEND REVIEW_PENDING，FRONTEND NOT_AUTHORIZED。
+
+## CP-05A 方案 E 条件式恢复
+
+RC-01～12 全部通过。固定验证包两层 89 项摘要复算一致。MobileForm 单行清空短信登录租户初值，Blob 为 `a74a63d2aef5d428633dc6dec9255240eea39016`。普通、社交、短信登录表单为空，隔离浏览器没有发出短信请求。原构建阻塞对应的 FE-STOP-03 与 FE-STOP-12 按负责人最新批准解除，后续适用条件继续执行。
+
+正式工作树纳入 932 个官方路径，927 个原样、5 个调整。正式冻结安装、全量类型检查、从零构建及产物扫描完成。正式 FE-AC-05 在此检查点通过。真实 RuoYi 登录和业务验收待 CP-05B～D。
+
+## CP-05B 隔离数据库恢复
+
+DB-RC-01～12 实测通过，DB_CONDITIONAL_RESUME_GATE=PASS。按负责人补充批准，解除本次初始化顺序导致的特定 FE-STOP-06。后续若再次出现迁移或校验异常，仍按 FE-STOP-06 处理。
+
+首次失败实例保留原状。57 张表，专用历史表有三条成功迁移记录且没有 baseline 0，导入 RuoYi 后 Runner 的 catalog 校验退出 2。新实例从空库导入固定的 48 张 RuoYi 基础表，显式 baseline 0，再依次运行 validate、migrate、validate 和重复 migrate。新实例有四条成功历史记录，共 57 张表。重复迁移 applied=0。迁移前后的 RuoYi 结构及必要数据快照摘要一致。
+
+七个实际隔离身份完成 HTTP 登录、权限查询、刷新、退出及退出后拒绝验证。浏览器动态菜单及称重业务验收在各自检查点另行记录。
+
+## CP-05D 真实称重闭环
+
+保留首次 Relay 尚未被调度时的 HTTP 失败记录。独立 Quartz 调度器启用后复验，真实 Relay 和 RabbitMQ 消费完成。A、B 两份固定原件各产生一条称重主记录及一条 Business Outbox，租户和项目限定有效。浏览器复核项目筛选、详情、独立原件权限、两个下载摘要、UTC 接收时间、空设备时间与零净重。针对超出 JavaScript 安全整数的 ID，以租户 1302 的合成夹具单独验证页面展示及 HTTP 往返后清除测试行。
+
+## CP-05E 证据归档等待
+
+本轮结果、失败历史及摘要先固定于本地。扩展归档路径等待负责人明确确认。该控制点之后进行远端证据和 Draft PR 交付。
+
+
+## CP-05E 正式归档
+
+负责人补件包含完整批准、逐项归档前审核和七项限制。证据提交 `28999cebab3d6224f6ba41ec61981c14eaf7604d` 已推送并回读。该提交新增 10 项证据、追加一份长期规则，累计 13A／1M。保留此前三份固定材料及方案 D 历史。CP-05E 受测内容固定于 `ffcbd6d865d1b54751992b483f0aaae6f49dc727`，交付提交仅调整工程文档。
+
+
+[Draft PR #45](https://github.com/weeleng/car_weight/pull/45) 已创建并回读为 Draft，Base 为 `master-jdk17`，Head 为 `engineering/eng-002g-13-frontend`。CP-05E 完成限定归档和交付，FRONTEND 进入 REVIEW_PENDING。

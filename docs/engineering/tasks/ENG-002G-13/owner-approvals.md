@@ -334,3 +334,170 @@ eng13_all 预期 2 条、上报净重 60kg；eng13_project_a 预期 1 条、60kg
 实际验收须覆盖 A/B 相互冒用设备、无效 Token、禁用或过期来源授权、未配置 ScaleId、伪造租户或业务归属、跨项目详情和原件、查询权限与原件权限分离、无功能权限、跨租户、无项目、未登录、MQ 消息租户缺失或不一致。拒绝结果不泄露业务内容。沿用 BE-AC-08、09、32、33、34。
 
 固定基线、84/15 路径、CP-00～04、BE-AC-01～38 与 STOP-01～18 保持。隔离配置及夹具仅放在现有白名单，默认关闭且不用于生产。CP-05、合并、工程关闭、生产启用、迁移、正式设备接入及协议冻结未获批准。
+
+## CP-05B 隔离数据库初始化顺序补充批准
+
+用户转交的实施指令明确记录，项目负责人已正式批准《ENG-002G-13 CP-05B 隔离数据库初始化顺序修正及条件式恢复批准》。授权在新独立隔离实例上先导入固定 RuoYi 基础 SQL，再通过现有 Runner 显式 baseline 0、校验及执行 V0001～V0003。原失败实例保留原样。DB-RC-01～12 全部通过后可连续实施 CP-05B～E。原业务白名单及其他停止条件继续有效，扩展证据归档须精确授权。原始平台消息 ID、精确时间为 UNKNOWN，字节一致性为 NOT_VERIFIED。
+
+
+## ENG-002G-13 FRONTEND CP-05E 限定证据归档及最终交付批准
+
+来源为项目负责人在本轮用户补件中提供的批准完整正文。补件记录负责人通过“批准第八节”正式批准材料 A，并接受材料 B、C。精确时间、消息 ID 及 GitHub 固定授权链接未提供。以下保留正式批准正文。
+
+作为垃圾车载称重系统项目负责人：
+
+### 一、接受归档前审核
+
+接受 ChatGPT 工程主控归档前独立审核结论：
+
+PRE_ARCHIVE_REVIEWED_WITH_LIMITATIONS。
+
+接受固定运行证据包实际 SHA-256、83个成员、82条内部摘要、81条内部 Manifest 记录、RC 及 DB-RC 专项摘要和历史失败包核查结果。
+
+接受 FE-AC-01～23 的归档前独立审核结果：9项 PASS、14项 PASS_WITH_LIMITATIONS。
+
+接受 FE-LIM-01～07 审核限制。
+
+FE-AC-24 保持 BLOCKED，直至正式交付条件实际满足。
+
+### 二、固定基线
+
+业务仓库：weeleng/car_weight
+
+正式目标：master-jdk17
+
+Base：
+f2f9d12a3cf72e294198136a87d1e42aa6bcaf96
+
+Tree：
+e83428b7be9536593d2d3c7f34004e5f77c1eb2d
+
+任务分支：
+engineering/eng-002g-13-frontend
+
+固定受测提交：
+ffcbd6d865d1b54751992b483f0aaae6f49dc727
+
+Tree：
+70a4c5101f59becca3e5b25010e8e5988a9069e0
+
+私有证据仓库：weeleng/car_weight_evidence
+
+目标：main
+
+预期 HEAD：
+ada3638dae9ac1ef9fbabcbd24c186a680f68f0c
+
+Tree：
+ace23bf4e371d5e9c7c0fb62b7d1204e84a054ca
+
+### 三、接受已有证据归档
+
+接受固定证据提交 ada3638dae9ac1ef9fbabcbd24c186a680f68f0c 实际新增的三份材料：
+
+evidence/ENG-002G-13/frontend/runtime-evidence.zip
+
+evidence/ENG-002G-13/frontend/archive-manifest.json
+
+evidence/ENG-002G-13/frontend/acceptance.md
+
+补充接受 acceptance.md 路径。
+
+保留实际归档历史，不追溯认定此前已获得扩展写入授权。
+
+禁止覆盖上述三个固定文件。
+
+### 四、批准剩余精确证据路径
+
+仅允许新增以下10条路径：
+
+evidence/ENG-002G-13/frontend/official-import-manifest.tsv
+
+evidence/ENG-002G-13/frontend/protected-files.tsv
+
+evidence/ENG-002G-13/frontend/environment.json
+
+evidence/ENG-002G-13/frontend/frontend-build.log
+
+evidence/ENG-002G-13/frontend/http-verification.json
+
+evidence/ENG-002G-13/frontend/browser-verification.json
+
+evidence/ENG-002G-13/frontend/browser-evidence.zip
+
+evidence/ENG-002G-13/frontend/SHA256SUMS
+
+evidence/ENG-002G-13/frontend/plan-e-validation/validation-package.zip
+
+evidence/ENG-002G-13/frontend/plan-e-validation/SHA256SUMS
+
+取消单独归档 conditional-resume.zip 及其摘要的候选安排。
+
+复用现有运行包中的 RC、DB-RC 和历史失败证据。
+
+### 五、批准长期规则更新
+
+仅允许修改：
+
+recovery/PROJECT_RULES.md
+
+保留已有全部长期工程规则，追加或完善：
+
+1. FE-PLAN-04～06。
+2. 官方管理端根据实际启用模块及业务需求按需导入。
+3. 固定官方版本、依赖锁及实际依赖闭包。
+4. 保护历史文件，不为未启用行业建设兼容层。
+5. 清除演示默认登录信息及硬编码凭据。
+6. 安全构建环境变量和产物凭据检查。
+7. 当前隔离验证场景下先导入固定 RuoYi 结构，再通过现有 Runner 显式 baseline 0。
+8. 保留历史失败、实际测试结果及审核限制。
+
+不得扩大为生产迁移授权。
+
+不得修改 RECOVERY_INDEX.md 或其他历史证据文件。
+
+### 六、批准证据提交
+
+允许 Codex 在核查实际远端、文件属性、来源映射、完整摘要、敏感信息及精确路径后，向私有证据仓库 main 提交一次限定归档。
+
+本次提交范围为10A／1M／0D／0R。
+
+相对于原证据基线198d6c55734220157f51efde1c68b58e3f89b993，累计范围为13A／1M。
+
+固定运行证据包 SHA-256：
+
+6f95b2b2cec4f13d9027354e9a73923c27ba181e898b86494b7b07e480a23e1c
+
+固定方案 E 历史验证包 SHA-256：
+
+c89a8c69f22c66001fa8f9774fc573e45bc28eb402e84fda92f130a5ba9004cf
+
+任一基线漂移、摘要不匹配、敏感信息异常或路径冲突立即停止。
+
+提交后核查 Commit、Parent、Tree、实际路径、Blob 及摘要。
+
+### 七、批准完成 CP-05E
+
+允许 Codex 在原954条业务白名单范围内完成最终工程记录、任务台账、验收记录、交付记录、证据索引及 ChatGPT 恢复入口。
+
+固定受测提交后的业务仓库变更仅限原批准工程文档，不修改受测软件源码、构建配置或验证脚本。
+
+保留 Codex 原验收结果及 ChatGPT 独立审核限制。
+
+不要求使用未使用的可选 Server 配置路径。
+
+允许创建 Draft PR，正式目标为 master-jdk17。
+
+在证据归档、最终恢复入口及 Draft PR 全部实际完成后，方可依据实际结果更新 FE-AC-24。
+
+最终状态为 REVIEW_PENDING，等待 ChatGPT 最终独立审核。
+
+### 八、授权边界
+
+本次不新增工程任务。
+
+不授权修改正式后端、数据库迁移工具、业务数据库结构或扩大业务功能。
+
+不授权 PR 合并、工程关闭、生产迁移或生产部署。
+
+本次归档前审核接受不替代最终工程验收批准。

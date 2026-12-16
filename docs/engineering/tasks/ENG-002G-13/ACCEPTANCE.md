@@ -45,3 +45,83 @@
 固定受测提交 `49ff337cf37fd50aaa19a5bd51630df3b5d5ecec`。上述 PASS 为 Codex 在授权隔离目标执行所得，待 ChatGPT 独立审核和负责人验收。管理端验证使用 Spring MVC、RuoYi 方法级权限、获批测试身份及真实 MySQL。OAuth2 登录签发、线上路由、实际设备、跨网部署、RabbitMQ 多节点故障转移均为 NOT_RUN。Confirm 响应丢失采用真实已确认发布后模拟丢失。首次权限测试源码编译失败已归档，修正后实际通过。
 
 [固定私有证据](https://github.com/weeleng/car_weight_evidence/tree/bf9ffd30a5bd4d4cbf557f9569c3a494a64f8765/evidence/ENG-002G-13/backend)
+
+## FRONTEND CP-05A
+
+| 验收 | 本检查点实际状态 |
+| --- | --- |
+| FE-AC-01 固定基线 | PASS，三套固定对象与业务及证据远端一致 |
+| FE-AC-02 官方导入 | PASS，按最终批准的 932 条路径核对 Git Blob 与 mode |
+| FE-AC-03 历史保护 | PASS，六个原始 Blob 和 mode 一致 |
+| FE-AC-04 依赖保护 | PASS，官方依赖清单、锁及 workspace 对象一致 |
+| FE-AC-05 前端构建 | PASS，正式工作树冻结安装、类型检查、全新 Vite 构建均退出 0 |
+| FE-AC-06～24 | NOT_RUN，本检查点未执行正式隔离登录、业务和最终归档验收 |
+
+## FRONTEND CP-05B
+
+FE-AC-06 通过。实际确认隔离 MySQL、Redis、RabbitMQ 及 Server 的回环端点和身份。FE-AC-07 通过。固定 V0001～V0003 摘要一致，真实 baseline 0、首次迁移、两次 validate 及重复 migrate 完成，保留首次历史 catalog 拒绝。FE-AC-09 通过，完整 Server 启动并提供真实管理端 HTTP。FE-AC-10 通过，七个身份各完成一次登录、刷新及退出。FE-AC-08 和 FE-AC-11 在本检查点已核查用户、权限和浏览器动态菜单，项目范围及页面权限指令待 CP-05D 联合验证。
+
+## FRONTEND CP-05D 结果
+
+| 验收 | 状态 | 核查结果 |
+| --- | --- | --- |
+| FE-AC-01～05 | PASS | 固定基线及父链、932 条官方导入、保护文件、依赖及真实前端构建 |
+| FE-AC-06～10 | PASS | 隔离实例、固定迁移、七个真实身份、完整 Server、登录及刷新退出 |
+| FE-AC-11 | PASS | 浏览器授权菜单进入真实路由，仅查询账号没有原件操作 |
+| FE-AC-12 | PASS | 两个固定 MOBA 原件真实接入，Relay 发布、RabbitMQ 消费及业务持久化 |
+| FE-AC-13～15 | PASS | 两个相邻分页、项目和车辆筛选、详情及明细、独立统计 |
+| FE-AC-16 | PASS | 独立合成夹具 ID 9007199254740993 在实际浏览器及真实 HTTP 请求和响应中保持十进制字串 |
+| FE-AC-17 | PASS | 浏览器 UTC 接收时间、空设备时间和真实零净重对照实际 HTTP |
+| FE-AC-18 | PASS | 浏览器原件下载分别为 747 与 516 字节，固定 SHA-256 一致 |
+| FE-AC-19～22 | PASS | 双项目、单项目、功能权限、跨租户、伪造上下文、无项目及匿名验证 |
+| FE-AC-23 | PASS | 累计文件路径与类型核对，保护文件、锁文件和产物凭据扫描 |
+| FE-AC-24 | BLOCKED | 等待扩展证据归档范围确认，Draft PR 未创建 |
+
+
+## ChatGPT 归档前独立验收判定
+
+固定受测提交 `ffcbd6d865d1b54751992b483f0aaae6f49dc727`，Tree `70a4c5101f59becca3e5b25010e8e5988a9069e0`。审核依据为私有证据提交 `ada3638dae9ac1ef9fbabcbd24c186a680f68f0c`。结论为 `PRE_ARCHIVE_REVIEWED_WITH_LIMITATIONS`，由负责人在 CP-05E 补件中接受。
+
+| 编号 | 验收内容 | 独立审核判定 |
+|---|---|---|
+| FE-AC-01 | 固定基线及父链 | PASS_WITH_LIMITATIONS |
+| FE-AC-02 | 官方932条导入 | PASS_WITH_LIMITATIONS |
+| FE-AC-03 | 历史文件保护 | PASS_WITH_LIMITATIONS |
+| FE-AC-04 | 官方依赖及锁文件 | PASS_WITH_LIMITATIONS |
+| FE-AC-05 | 正式类型检查及构建 | PASS |
+| FE-AC-06 | 独立隔离环境 | PASS_WITH_LIMITATIONS |
+| FE-AC-07 | baseline及数据库迁移 | PASS |
+| FE-AC-08 | 七个隔离身份 | PASS_WITH_LIMITATIONS |
+| FE-AC-09 | 完整 Server | PASS |
+| FE-AC-10 | 登录、刷新及退出 | PASS |
+| FE-AC-11 | 动态菜单及页面权限 | PASS |
+| FE-AC-12 | MOBA接入及业务消费 | PASS |
+| FE-AC-13 | 分页及筛选 | PASS_WITH_LIMITATIONS |
+| FE-AC-14 | 主记录及单桶明细 | PASS_WITH_LIMITATIONS |
+| FE-AC-15 | 独立汇总统计 | PASS_WITH_LIMITATIONS |
+| FE-AC-16 | 大整数 ID | PASS |
+| FE-AC-17 | 时间、空值及零净重 | PASS |
+| FE-AC-18 | 原件下载及摘要 | PASS_WITH_LIMITATIONS |
+| FE-AC-19 | 项目范围隔离 | PASS_WITH_LIMITATIONS |
+| FE-AC-20 | 功能权限 | PASS |
+| FE-AC-21 | 跨租户及伪造上下文 | PASS_WITH_LIMITATIONS |
+| FE-AC-22 | 无项目及匿名访问 | PASS_WITH_LIMITATIONS |
+| FE-AC-23 | 范围及凭据安全 | PASS_WITH_LIMITATIONS |
+| FE-AC-24 | 最终归档及 Draft PR | BLOCKED |
+
+归档前独立审核为 9 项 PASS、14 项 PASS_WITH_LIMITATIONS、1 项 BLOCKED。表格保留归档前历史判定。最终独立审核仍待执行。
+
+| 编号 | 限制 |
+|---|---|
+| FE-LIM-01 | 未由 ChatGPT 独立重新运行完整软件测试 |
+| FE-LIM-02 | 完整业务父链及932条官方文件远端 Blob、mode 尚待最终逐项核查 |
+| FE-LIM-03 | 隔离实例、运行权限依据归档执行记录，未实时连接实例复验 |
+| FE-LIM-04 | HTTP 记录主要为脱敏路径、租户及响应码，部分请求参数、响应正文及断言上下文未完整归档 |
+| FE-LIM-05 | 浏览器下载摘要已有记录，但下载原件副本未包含于当前审核包，未独立复算下载文件 |
+| FE-LIM-06 | 329个构建产物未提供原始字节，无法独立重复安全扫描及确认 Private Key 格式候选上下文 |
+| FE-LIM-07 | 真实外部设备、生产部署、生产数据及规模化负载未验收 |
+
+
+## FE-AC-24 正式交付执行结果
+
+Codex 交付核验为 **PASS**。私有证据 `28999cebab3d6224f6ba41ec61981c14eaf7604d` 已正式推送及回读。前端恢复入口已归档，[Draft PR #45](https://github.com/weeleng/car_weight/pull/45) 已创建并回读为 Draft，Base 为 `master-jdk17`，Head 为 `engineering/eng-002g-13-frontend`。归档前的 FE-AC-24 BLOCKED 判定属于历史快照，最终 ChatGPT 独立审核和负责人验收仍待完成。

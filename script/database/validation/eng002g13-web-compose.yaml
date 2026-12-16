@@ -1,0 +1,14 @@
+services:
+  redis:
+    image: redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    pull_policy: never
+    command: ["redis-server", "/run/eng13-redis.conf"]
+    ports:
+      - "127.0.0.1::6379"
+    labels:
+      org.weeleng.eng002g13: web-isolated
+    volumes:
+      - type: bind
+        source: "${ENG13_WEB_REDIS_CONFIG:?isolated redis configuration required}"
+        target: /run/eng13-redis.conf
+        read_only: true
