@@ -31,3 +31,5 @@
 CP-05C 提交为 `a4e4b40350b8ad506d49ad09c35a3b3564455545`。只新增四个批准的称重 Web 文件。完整类型检查及独立 Vite 构建均退出 0。
 
 CP-05D 使用真实隔离 RuoYi、MySQL、Relay、RabbitMQ 和浏览器。最先提交的两份原件进入 INGEST，Outbox 保留在 PENDING。隔离配置随后使用固定 Quartz SQL 和独立 scheduler，通过现有 Infra API 登记唯一 Relay Job。两条 Outbox 均发布成功，两条称重主记录上报净重为 60 kg 和 0 kg。两份原件浏览器下载字节和固定 SHA-256 一致。扩大证据目录之前停在 CP-05E 归档控制点。
+
+固定复跑发现 Element Plus Statistic 的 value 声明不接受字符串计数，类型检查退出 2。保留原诊断，称重页使用文本展示计数，以保留后端返回的大整数。更正仅涉及已批准称重页面，之后以修正提交复跑类型检查、构建及浏览器。数据库恢复阶段的身份快照通过初始摘要复算。Web 启动后版本的身份文件另外包含 Redis、Server 三个字段，分别存放。

@@ -15,14 +15,18 @@
       </el-form-item>
     </el-form>
     <el-row v-if="summary" :gutter="16" class="pb-16px">
-      <el-col :span="8"><el-statistic title="记录数" :value="summary.recordCount" /></el-col>
+      <el-col :span="8">
+        <p class="m-0 text-14px">记录数</p>
+        <p class="m-0 text-20px">{{ summary.recordCount }}</p>
+      </el-col>
       <el-col :span="8">
         <p class="m-0 text-14px">上报净重合计 (kg)</p>
         <p class="m-0 text-20px">{{ summary.reportedNetWeight ?? '—' }}</p>
       </el-col>
-      <el-col :span="8"
-        ><el-statistic title="确认计量记录数" :value="summary.confirmedCount"
-      /></el-col>
+      <el-col :span="8">
+        <p class="m-0 text-14px">确认计量记录数</p>
+        <p class="m-0 text-20px">{{ summary.confirmedCount }}</p>
+      </el-col>
     </el-row>
     <el-table v-loading="loading" :data="records" row-key="id">
       <el-table-column label="称重 ID" prop="id" min-width="130" />
