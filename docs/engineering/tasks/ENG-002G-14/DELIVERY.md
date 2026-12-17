@@ -6,8 +6,10 @@
 
 业务变更 102A／21M／0D／0R，共 123 条。136 条白名单中的 13 条允许修改路径未使用。受测后仅任务文档。证据实现清单固定在归档前的文档状态，最终工程文档差异可从受测 SHA 到最终 HEAD 核查。
 
-验收实测与限制见私有验收表。AC-40 等待 Draft PR 和最终分支回读。独立审核使用固定恢复入口。
+验收实测与限制见私有验收表。AC-40 PASS。私有归档、摘要、恢复入口和 Draft PR #46 已实际回读。固定验收包的 AC-40 交付前快照继续保留。独立审核使用固定恢复入口。
 
 - [实际验收](https://github.com/weeleng/car_weight_evidence/blob/aed3a992ff6e2ff6f58b6a85c1a0f4bb95e4132f/evidence/ENG-002G-14/acceptance.md)
 - [证据摘要](https://github.com/weeleng/car_weight_evidence/blob/aed3a992ff6e2ff6f58b6a85c1a0f4bb95e4132f/evidence/ENG-002G-14/SHA256SUMS)
 - [审核恢复入口](chatgpt-recovery-handoff.md)
+
+[Draft PR #46](https://github.com/weeleng/car_weight/pull/46) 为 open/draft，目标 master-jdk17，源分支 engineering/eng-002g-14-business-base。本次 CP-FINAL 交付完成。任务状态 REVIEW_PENDING。ChatGPT 最终独立审核和负责人验收仍待完成。最终提交以 PR 实际 Head 及 Git 回读为准。

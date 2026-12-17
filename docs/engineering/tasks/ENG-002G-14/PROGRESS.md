@@ -7,3 +7,5 @@ CP-00 核查固定 Git 对象、最终附件和补件，确认 RFID 编号、规
 V0004 已完成新库、V0003 升级及历史 weighing 目标兼容性验证。实际档案 API、真实 RuoYi 权限、RFID 并发与历史归属、设备换装、两份固定 MOBA 原件闭环、Vue 类型检查、构建和 Chromium 隔离验证均已执行。详细覆盖和待补证事项随固定受测提交交付。
 
 固定受测候选完成专项验收。十项 G14 真 MySQL 或完整 Server 测试全部通过。两固定 MOBA 原件经过真实 RabbitMQ 闭环，RabbitMQ 重投后历史不变。Chromium 真实登录并完成七类档案操作、称重详情和权限核查。原失败及复验全部保留。交付步骤包含私有证据回读、任务分支和 Draft PR。
+
+CP-FINAL 已记录，Draft PR #46 已创建，任务处于 REVIEW_PENDING。等待工程主控独立审核及负责人验收。
