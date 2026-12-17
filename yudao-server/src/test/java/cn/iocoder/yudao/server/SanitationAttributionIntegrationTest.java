@@ -148,6 +148,58 @@ class SanitationAttributionIntegrationTest {
         }
     }
 
+    @Test
+    void rejectsOverlappingHistoricalMatchesAndUsesTheVehicleAtEventTime() {
+        var nonce = UUID.randomUUID().toString().replace("-", "");
+        long first = createProducer("overlap-a-" + nonce, "Overlap A");
+        long second = createProducer("overlap-b-" + nonce, "Overlap B");
+        byte[] key = HexFormat.of().parseHex("e0" + nonce.substring(0, 14));
+        var start = Instant.now().minusSeconds(90).truncatedTo(ChronoUnit.MILLIS);
+        binding(key, first, 1, 120, start, start.plusSeconds(20));
+        binding(key, second, 2, 240, start.plusSeconds(10), start.plusSeconds(30));
+
+        jdbc.update("INSERT INTO sanitation_vehicle(tenant_id,vehicle_code,status) VALUES (1301,?,0)", nonce);
+        long vehicle = jdbc.queryForObject("SELECT id FROM sanitation_vehicle WHERE tenant_id=1301 AND vehicle_code=?",
+                Long.class, nonce);
+        jdbc.update("""
+                INSERT INTO sanitation_vehicle_history(tenant_id,vehicle_id,project_id,plate_number,waste_type,version,valid_from,valid_to)
+                VALUES (1301,?,13201,'Old plate','KITCHEN',1,?,?),
+                       (1301,?,13201,'New plate','OTHER',2,?,NULL)
+                """, vehicle, utc(start), utc(start.plusSeconds(40)), vehicle, utc(start.plusSeconds(40)));
+        TenantContextHolder.setTenantId(1301L);
+        try {
+            long corrupted = original(nonce, 1, vehicle);
+            assertThrows(IllegalStateException.class,
+                    () -> service.record(event(corrupted, start.plusSeconds(15), key, vehicle)));
+            assertEquals(0, jdbc.queryForObject("""
+                    SELECT COUNT(*) FROM sanitation_business_inbox WHERE tenant_id=1301 AND source_event_id=?
+                    """, Integer.class, corrupted));
+            byte[] unknown = HexFormat.of().parseHex("e0" + nonce.substring(14, 28));
+            long previous = original(nonce, 2, vehicle);
+            assertEquals(WeighingPersistenceService.Result.RECORDED,
+                    service.record(event(previous, start.plusSeconds(10), unknown, vehicle)));
+            assertEquals("?:?:UNBOUND", attribution(previous));
+            assertEquals("Old plate:KITCHEN", vehicleSnapshot(previous));
+            long next = original(nonce, 3, vehicle);
+            assertEquals(WeighingPersistenceService.Result.RECORDED,
+                    service.record(event(next, start.plusSeconds(40), unknown, vehicle)));
+            assertEquals("New plate:OTHER", vehicleSnapshot(next));
+        } finally {
+            TenantContextHolder.clear();
+        }
+    }
+
+    private String vehicleSnapshot(long source) {
+        return jdbc.queryForObject("""
+                SELECT CONCAT(vehicle_plate_snapshot, ':', waste_type) FROM sanitation_weighing_record
+                WHERE tenant_id=1301 AND source_event_id=?
+                """, String.class, source);
+    }
+
+    private static LocalDateTime utc(Instant instant) {
+        return LocalDateTime.ofInstant(instant, ZoneOffset.UTC);
+    }
+
     private long createProducer(String key, String name) {
         jdbc.update("""
                 INSERT INTO sanitation_producer(tenant_id,project_id,producer_code,producer_name,producer_type,status)
@@ -167,13 +219,17 @@ class SanitationAttributionIntegrationTest {
     }
 
     private long original(String nonce, int seq) {
+        return original(nonce, seq, 13301);
+    }
+
+    private long original(String nonce, int seq, long vehicle) {
         jdbc.update("""
                 INSERT INTO sanitation_ingest_event(issuer,device_uid,epoch,event_seq,raw_payload,payload_sha256,
                 api_major,message_version,device_event_version,server_observed_time,terminal_id,source_grant_id,project_id,
                 vehicle_id,credential_version,grant_version,tenant_id)
                 VALUES ('G14-SYNTHETIC',?,0,?,'isolated-authenticated-fixture',
-                UNHEX(SHA2('isolated-authenticated-fixture',256)),1,'1','1',UTC_TIMESTAMP(3),13001,13101,13201,13301,1,1,1301)
-                """, nonce, seq);
+                UNHEX(SHA2('isolated-authenticated-fixture',256)),1,'1','1',UTC_TIMESTAMP(3),13001,13101,13201,?,1,1,1301)
+                """, nonce, seq, vehicle);
         long id = jdbc.queryForObject("""
                 SELECT id FROM sanitation_ingest_event WHERE issuer='G14-SYNTHETIC' AND device_uid=? AND event_seq=?
                 """, Long.class, nonce, seq);
@@ -185,9 +241,13 @@ class SanitationAttributionIntegrationTest {
     }
 
     private static StandardWeighingEvent event(long id, Instant time, byte[] uid) {
+        return event(id, time, uid, 13301L);
+    }
+
+    private static StandardWeighingEvent event(long id, Instant time, byte[] uid, long vehicle) {
         var none = new WeightMeasurement(null, null, null);
         var detail = new BinMeasurement(1, null, "ISO15693_UID", uid, "VERIFIED", null, null, "UNATTRIBUTED", none);
-        return new StandardWeighingEvent(id, 1301L, 13201L, 13301L, time, null, Instant.now(),
+        return new StandardWeighingEvent(id, 1301L, 13201L, vehicle, time, null, Instant.now(),
                 time == null ? "UNVERIFIED" : "VERIFIED_DEVICE_TIME", none, WeighingMode.SINGLE_BIN,
                 MeasurementStatus.UNVERIFIED, null, null, null, null, null, "g14-isolated", List.of(detail));
     }
