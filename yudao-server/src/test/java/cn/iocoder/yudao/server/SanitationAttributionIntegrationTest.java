@@ -187,6 +187,22 @@ class SanitationAttributionIntegrationTest {
             assertEquals(WeighingPersistenceService.Result.RECORDED,
                     service.record(event(next, start.plusSeconds(40), unknown, vehicle)));
             assertEquals("New plate:OTHER", vehicleSnapshot(next));
+
+            jdbc.update("""
+                    INSERT INTO sanitation_producer(tenant_id,project_id,producer_code,producer_name,producer_type,status)
+                    VALUES (1301,13202,?,'Other project','MERCHANT',0)
+                    """, nonce);
+            jdbc.update("""
+                    INSERT INTO sanitation_rfid_binding(tenant_id,project_id,identification_type,identification_namespace,
+                    identification_value,producer_id,capacity_liter,version,valid_from)
+                    SELECT tenant_id,project_id,'ISO15693_UID','GLOBAL',?,id,120,1,?
+                    FROM sanitation_producer WHERE tenant_id=1301 AND project_id=13202 AND producer_code=?
+                    """, unknown, utc(start), nonce);
+            long otherProject = original(nonce, 4, vehicle);
+            assertEquals(WeighingPersistenceService.Result.RECORDED,
+                    service.record(event(otherProject, start.plusSeconds(40), unknown, vehicle)));
+            assertEquals("?:?:PROJECT_MISMATCH", attribution(otherProject));
+            assertEquals("?:?:UNBOUND", attribution(previous));
         } finally {
             TenantContextHolder.clear();
         }
