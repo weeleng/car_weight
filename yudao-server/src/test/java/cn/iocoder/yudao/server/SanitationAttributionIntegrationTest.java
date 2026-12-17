@@ -13,6 +13,8 @@ import cn.iocoder.yudao.module.sanitation.base.dal.mysql.rfidbinding.RfidBinding
 import cn.iocoder.yudao.module.sanitation.base.dal.mysql.servicepoint.ServicePointMapper;
 import cn.iocoder.yudao.module.sanitation.device.api.VehicleAttributionApiImpl;
 import cn.iocoder.yudao.module.sanitation.device.dal.mysql.vehiclehistory.VehicleHistoryMapper;
+import cn.iocoder.yudao.module.sanitation.device.dal.mysql.terminal.TerminalMapper;
+import cn.iocoder.yudao.module.sanitation.device.service.terminal.TerminalIngressServiceImpl;
 import cn.iocoder.yudao.module.sanitation.event.api.ingest.IngestEventApiImpl;
 import cn.iocoder.yudao.module.sanitation.event.api.message.OriginalIngestedMessage;
 import cn.iocoder.yudao.module.sanitation.event.dal.mysql.ingest.IngestEventMapper;
@@ -55,6 +57,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class SanitationAttributionIntegrationTest {
     @Autowired JdbcTemplate jdbc;
     @Autowired WeighingPersistenceService service;
+    @Autowired TerminalIngressServiceImpl terminals;
 
     @Test
     void resolvesHalfOpenHistoryAndNeverRewritesAnAcceptedSnapshot() {
@@ -189,6 +192,63 @@ class SanitationAttributionIntegrationTest {
         }
     }
 
+    @Test
+    void snapshotsPropertySourceAndRejectsRevokedSourceGrants() {
+        var nonce = UUID.randomUUID().toString().replace("-", "");
+        long property = createProducer("property-" + nonce, "Property");
+        jdbc.update("UPDATE sanitation_producer SET producer_type='PROPERTY' WHERE tenant_id=1301 AND id=?", property);
+        jdbc.update("""
+                INSERT INTO sanitation_service_point(tenant_id,project_id,producer_id,point_code,point_name,point_type,status)
+                VALUES (1301,13201,?,?, 'Original unit', 'TENANT_UNIT',0)
+                """, property, nonce);
+        long point = jdbc.queryForObject("""
+                SELECT id FROM sanitation_service_point WHERE tenant_id=1301 AND producer_id=? AND point_code=?
+                """, Long.class, property, nonce);
+        byte[] withSource = HexFormat.of().parseHex("e0" + nonce.substring(0, 14));
+        byte[] onlyProperty = HexFormat.of().parseHex("e0" + nonce.substring(14, 28));
+        var at = Instant.now().minusSeconds(3).truncatedTo(ChronoUnit.MILLIS);
+        binding(withSource, property, 1, 120, at, null);
+        binding(onlyProperty, property, 1, 120, at, null);
+        jdbc.update("""
+                UPDATE sanitation_rfid_binding SET service_point_id=?
+                WHERE tenant_id=1301 AND project_id=13201 AND identification_value=? AND producer_id=?
+                """, point, withSource, property);
+
+        String store = "G14-SOURCE-" + nonce;
+        jdbc.update("""
+                INSERT INTO sanitation_source_grant(terminal_id,issuer,device_uid,project_id,vehicle_id,grant_version,
+                expires_at,enabled,tenant_id) VALUES (13001,'G14-TEST',?,13201,13301,1,UTC_TIMESTAMP(3)+INTERVAL 1 HOUR,0,1301),
+                (13002,'G14-TEST',?,13201,13301,2,UTC_TIMESTAMP(3)+INTERVAL 1 HOUR,1,1301)
+                """, store, store);
+        assertTrue(terminals.findSource(13001, 1301, "G14-TEST", store).isEmpty());
+        assertEquals(2, terminals.findSource(13002, 1301, "G14-TEST", store).orElseThrow().grantVersion());
+        assertTrue(terminals.findSource(13002, 1302, "G14-TEST", store).isEmpty());
+
+        TenantContextHolder.setTenantId(1301L);
+        try {
+            long id = original(nonce, 1);
+            assertEquals(WeighingPersistenceService.Result.RECORDED, service.record(event(id, at, withSource)));
+            assertEquals("Original unit", sourceSnapshot(id));
+            jdbc.update("UPDATE sanitation_service_point SET point_name='Renamed unit' WHERE tenant_id=1301 AND id=?", point);
+            assertEquals(WeighingPersistenceService.Result.DUPLICATE, service.record(event(id, at, withSource)));
+            assertEquals("Original unit", sourceSnapshot(id));
+            long withoutPoint = original(nonce, 2);
+            assertEquals(WeighingPersistenceService.Result.RECORDED, service.record(event(withoutPoint, at, onlyProperty)));
+            assertEquals("120:Property:RESOLVED", attribution(withoutPoint));
+            assertNull(sourceSnapshot(withoutPoint));
+        } finally {
+            TenantContextHolder.clear();
+        }
+    }
+
+    private String sourceSnapshot(long source) {
+        return jdbc.queryForObject("""
+                SELECT d.service_point_name_snapshot FROM sanitation_weighing_detail d
+                JOIN sanitation_weighing_record w ON w.id=d.weighing_id AND w.tenant_id=d.tenant_id
+                WHERE w.tenant_id=1301 AND w.source_event_id=?
+                """, String.class, source);
+    }
+
     private String vehicleSnapshot(long source) {
         return jdbc.queryForObject("""
                 SELECT CONCAT(vehicle_plate_snapshot, ':', waste_type) FROM sanitation_weighing_record
@@ -263,10 +323,10 @@ class SanitationAttributionIntegrationTest {
     @Configuration(proxyBeanMethods = false)
     @ImportAutoConfiguration(MybatisPlusAutoConfiguration.class)
     @Import({IngestEventApiImpl.class, RfidAttributionApiImpl.class, VehicleAttributionApiImpl.class,
-            WeighingPersistenceService.class, WeighingAttributionService.class})
+            WeighingPersistenceService.class, WeighingAttributionService.class, TerminalIngressServiceImpl.class})
     @MapperScan(basePackageClasses = {IngestEventMapper.class, RfidBindingMapper.class, ProjectMapper.class,
             ProducerMapper.class, ServicePointMapper.class, VehicleHistoryMapper.class,
-            WeighingRecordMapper.class, BusinessInboxMapper.class})
+            WeighingRecordMapper.class, BusinessInboxMapper.class, TerminalMapper.class})
     static class Fixture {
         @Bean ProjectAccessApi projectAccess(ProjectMapper projects) {
             return new ProjectAccessApiImpl(null, projects);
