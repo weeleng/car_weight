@@ -13,7 +13,7 @@ record Target(String domain, String url, String uuid, String account, String pas
     static final String MARKER = "eng002c02-isolated";
 
     static Target from(Map<String, String> env, String domain, String role) {
-        if ("lab".equals(domain) || "weighing".equals(domain)) {
+        if (Set.of("lab", "weighing", "base").contains(domain)) {
             return singleSchema(env, role, domain);
         }
         if (!DOMAINS.contains(domain) || !"isolated".equals(env.get("ENG002C_ENV"))) {
@@ -36,8 +36,8 @@ record Target(String domain, String url, String uuid, String account, String pas
     }
 
     private static Target singleSchema(Map<String, String> env, String role, String domain) {
-        String prefix = "weighing".equals(domain) ? "ENG002G13_" : "ENG002G12_";
-        String marker = "weighing".equals(domain) ? "eng002g13-isolated" : "eng002g12-isolated";
+        String prefix = schemaPrefix(domain);
+        String marker = singleSchemaMarker(domain);
         if (!marker.equals(env.get(prefix + "ENV")) || !"migrator".equals(role)) {
             throw new IllegalArgumentException("Single-schema migration requires the isolated marker and migration role");
         }
@@ -60,16 +60,43 @@ record Target(String domain, String url, String uuid, String account, String pas
                 + "&connectionTimeZone=UTC&preserveInstants=true", uuid, "lab_migrate", password);
     }
 
-    boolean singleSchema() {
-        return "lab".equals(domain) || weighing();
+    private static String schemaPrefix(String domain) {
+        return switch (domain) {
+            case "lab" -> "ENG002G12_";
+            case "weighing" -> "ENG002G13_";
+            case "base" -> "ENG002G14_";
+            default -> throw new IllegalArgumentException("Not an isolated single-schema target");
+        };
     }
 
-    boolean weighing() {
-        return "weighing".equals(domain);
+    private static String singleSchemaMarker(String domain) {
+        return switch (domain) {
+            case "lab" -> "eng002g12-isolated";
+            case "weighing" -> "eng002g13-isolated";
+            case "base" -> "eng002g14-isolated";
+            default -> throw new IllegalArgumentException("Not an isolated single-schema target");
+        };
+    }
+
+    boolean singleSchema() {
+        return migrationLimit() > 0;
+    }
+
+    int migrationLimit() {
+        return switch (domain) {
+            case "lab" -> 2;
+            case "weighing" -> 3;
+            case "base" -> 4;
+            default -> 0;
+        };
+    }
+
+    String historyKey() {
+        return schemaPrefix(domain) + "HISTORY";
     }
 
     private String marker() {
-        return weighing() ? "eng002g13-isolated" : singleSchema() ? "eng002g12-isolated" : MARKER;
+        return singleSchema() ? singleSchemaMarker(domain) : MARKER;
     }
 
     @Override
