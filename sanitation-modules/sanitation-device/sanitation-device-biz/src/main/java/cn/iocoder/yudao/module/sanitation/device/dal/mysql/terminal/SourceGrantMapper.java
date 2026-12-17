@@ -29,4 +29,10 @@ public interface SourceGrantMapper extends BaseMapperX<SourceGrantDO> {
                 .eq(SourceGrantDO::getEnabled, true)
                 .gt(SourceGrantDO::getExpiresAt, now)) > 0;
     }
+
+    default boolean activeForVehicle(long tenant, long vehicle, LocalDateTime now) {
+        return exists(Wrappers.<SourceGrantDO>lambdaQuery()
+                .eq(SourceGrantDO::getTenantId, tenant).eq(SourceGrantDO::getVehicleId, vehicle)
+                .eq(SourceGrantDO::getEnabled, true).gt(SourceGrantDO::getExpiresAt, now));
+    }
 }

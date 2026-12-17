@@ -7,6 +7,12 @@
       <el-form-item label="车辆 ID">
         <el-input v-model.trim="vehicleText" clearable inputmode="numeric" maxlength="19" />
       </el-form-item>
+      <el-form-item label="责任主体 ID">
+        <el-input v-model.trim="producerText" clearable inputmode="numeric" maxlength="19" />
+      </el-form-item>
+      <el-form-item label="来源单元 ID">
+        <el-input v-model.trim="sourceText" clearable inputmode="numeric" maxlength="19" />
+      </el-form-item>
       <el-form-item>
         <el-button type="primary" native-type="submit" v-hasPermi="['sanitation:weighing:query']">
           查询
@@ -32,6 +38,12 @@
       <el-table-column label="称重 ID" prop="id" min-width="130" />
       <el-table-column label="项目 ID" prop="projectId" min-width="110" />
       <el-table-column label="车辆 ID" prop="vehicleId" min-width="110" />
+      <el-table-column label="项目快照" min-width="130">
+        <template #default="{ row }">{{ row.projectNameSnapshot ?? '—' }}</template>
+      </el-table-column>
+      <el-table-column label="垃圾类别" min-width="110">
+        <template #default="{ row }">{{ row.wasteType ?? '—' }}</template>
+      </el-table-column>
       <el-table-column label="称重时间" min-width="160">
         <template #default="{ row }">{{ dateText(row.occurredAt) }}</template>
       </el-table-column>
@@ -87,6 +99,8 @@ defineOptions({ name: 'SanitationWeighing' })
 const message = useMessage()
 const projectText = ref('')
 const vehicleText = ref('')
+const producerText = ref('')
+const sourceText = ref('')
 const pageNo = ref(1)
 const pageSize = ref(10)
 const total = ref(0)
@@ -95,7 +109,7 @@ const summary = ref<WeighingSummary>()
 const loading = ref(false)
 const detail = ref<InstanceType<typeof WeighingDetail>>()
 const original = ref<InstanceType<typeof WeighingOriginal>>()
-let filters: Pick<WeighingQuery, 'projectId' | 'vehicleId'> = {}
+let filters: Pick<WeighingQuery, 'projectId' | 'vehicleId' | 'producerId' | 'servicePointId'> = {}
 let requestNumber = 0
 
 const dateText = (time: WeighingTime) => (time == null ? '—' : formatDate(time))
@@ -121,8 +135,10 @@ async function load() {
 }
 
 function search() {
-  if (!validId(projectText.value) || !validId(vehicleText.value)) {
-    message.warning('项目和车辆 ID 必须是正整数')
+  if (
+    ![projectText.value, vehicleText.value, producerText.value, sourceText.value].every(validId)
+  ) {
+    message.warning('筛选 ID 必须是正整数')
     return
   }
   filters = { projectId: projectText.value || undefined, vehicleId: vehicleText.value || undefined }
@@ -133,6 +149,8 @@ function search() {
 function reset() {
   projectText.value = ''
   vehicleText.value = ''
+  producerText.value = ''
+  sourceText.value = ''
   return search()
 }
 

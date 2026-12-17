@@ -305,7 +305,7 @@ public final class Runner {
             throws SQLException {
         if (!IDENTIFIER.matcher(table).matches()) throw new IllegalArgumentException("Invalid table name");
         try (var query = connection.prepareStatement(
-                "SELECT C.COLUMN_NAME,C.COLUMN_TYPE,C.IS_NULLABLE,T.ENGINE,C.GENERATION_EXPRESSION FROM information_schema.COLUMNS C "
+                "SELECT C.COLUMN_NAME,C.COLUMN_TYPE,C.IS_NULLABLE,T.ENGINE,C.GENERATION_EXPRESSION,C.EXTRA,C.COLLATION_NAME FROM information_schema.COLUMNS C "
                         + "JOIN information_schema.TABLES T USING (TABLE_SCHEMA,TABLE_NAME) "
                         + "WHERE C.TABLE_SCHEMA=DATABASE() AND C.TABLE_NAME=?")) {
             query.setString(1, table);
@@ -319,7 +319,15 @@ public final class Runner {
                     actual.put(rows.getString(1), rows.getString(2).toLowerCase(Locale.ROOT) + ":" + rows.getString(3));
                     String expression = rows.getString(5);
                     if (expression != null && !expression.isEmpty()) {
+                        if (!"STORED GENERATED".equals(rows.getString(6))) {
+                            throw new IllegalArgumentException("Unexpected generated column storage: " + table);
+                        }
                         generated.put(rows.getString(1), canonicalCheck(expression));
+                    }
+                    String column = rows.getString(1);
+                    if (("sanitation_rfid_binding".equals(table) && "identification_type".equals(column)
+                            || "identification_namespace".equals(column)) && !"ascii_bin".equals(rows.getString(7))) {
+                        throw new IllegalArgumentException("Unexpected identification collation: " + table);
                     }
                 }
             }

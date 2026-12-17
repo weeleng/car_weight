@@ -9,6 +9,8 @@ export interface WeighingQuery {
   pageSize: number
   projectId?: string
   vehicleId?: string
+  producerId?: string
+  servicePointId?: string
 }
 
 export interface WeighingRecord {
@@ -25,6 +27,10 @@ export interface WeighingRecord {
   weighingMode: string
   measurementStatus: string
   projectionVersion: string
+  vehicleHistoryId: WeighingId | null
+  wasteType: string | null
+  vehiclePlateSnapshot: string | null
+  projectNameSnapshot: string | null
 }
 
 export interface WeighingBin {
@@ -36,6 +42,12 @@ export interface WeighingBin {
   producerId: WeighingId | null
   servicePointId: WeighingId | null
   attributionStatus: string | null
+  identificationNamespace: string | null
+  normalizedIdentificationValue: string | null
+  rfidBindingId: WeighingId | null
+  capacityLiter: number | null
+  producerNameSnapshot: string | null
+  servicePointNameSnapshot: string | null
   grossWeight: Weight
   tareWeight: Weight
   netWeight: Weight
@@ -65,8 +77,9 @@ export const WeighingApi = {
   page: (params: WeighingQuery) =>
     request.get<{ list: WeighingRecord[]; total: number }>({ url: prefix + '/page', params }),
   get: (id: WeighingId) => request.get<WeighingDetail>({ url: prefix + '/get', params: { id } }),
-  summary: (params: Pick<WeighingQuery, 'projectId' | 'vehicleId'>) =>
-    request.get<WeighingSummary>({ url: prefix + '/summary', params }),
+  summary: (
+    params: Pick<WeighingQuery, 'projectId' | 'vehicleId' | 'producerId' | 'servicePointId'>
+  ) => request.get<WeighingSummary>({ url: prefix + '/summary', params }),
   original: (id: WeighingId) =>
     request.get<WeighingOriginal>({ url: prefix + '/original', params: { id } })
 }

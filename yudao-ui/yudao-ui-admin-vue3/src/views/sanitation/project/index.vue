@@ -1,0 +1,85 @@
+<template>
+  <ContentWrap>
+    <el-form inline @submit.prevent="search">
+      <el-form-item label="项目名称"
+        ><el-input v-model.trim="name" clearable @keyup.enter="search"
+      /></el-form-item>
+      <el-form-item>
+        <el-button type="primary" native-type="submit">查询</el-button>
+
+        <el-button
+          v-hasPermi="['sanitation:project:create']"
+          @click="form?.open('create', { projectId: projectId || undefined })"
+          >新增</el-button
+        >
+      </el-form-item>
+    </el-form>
+    <el-table v-loading="loading" :data="records" row-key="id">
+      <el-table-column label="项目编码" prop="projectCode" min-width="105" />
+      <el-table-column label="项目名称" prop="projectName" min-width="105" />
+      <el-table-column label="状态" min-width="115">
+        <template #default="{ row }">{{ valueLabel('status', row['status']) }}</template>
+      </el-table-column>
+      <el-table-column label="备注" prop="remark" min-width="105" />
+      <el-table-column fixed="right" label="操作" min-width="220">
+        <template #default="{ row }">
+          <el-button
+            link
+            v-hasPermi="['sanitation:project:update']"
+            @click="form?.open('update', row)"
+            >修改</el-button
+          >
+        </template>
+      </el-table-column>
+    </el-table>
+    <Pagination v-model:page="page" v-model:limit="limit" :total="total" @pagination="load" />
+    <ArchiveForm ref="form" @saved="load" />
+  </ContentWrap>
+</template>
+
+<script setup lang="ts">
+import { ArchiveApi, type ArchiveRow } from '@/api/sanitation/project'
+import ArchiveForm from './ArchiveForm.vue'
+
+const name = ref('')
+const projectId = ''
+const form = ref<InstanceType<typeof ArchiveForm>>()
+const page = ref(1)
+const limit = ref(10)
+const records = ref<ArchiveRow[]>([])
+const total = ref(0)
+const loading = ref(false)
+let sequence = 0
+
+const options: Record<string, Array<[number | string, string]>> = {
+  status: [
+    [0, '启用'],
+    [1, '停用']
+  ]
+}
+function valueLabel(field: string, value: string | number | null | undefined) {
+  return options[field]?.find(([candidate]) => candidate === value)?.[1] ?? value ?? '—'
+}
+async function load() {
+  const id = ++sequence
+  loading.value = true
+  try {
+    const data = await ArchiveApi.page({
+      pageNo: page.value,
+      pageSize: limit.value,
+      name: name.value || undefined
+    })
+    if (sequence !== id) return
+    records.value = data.list
+    total.value = data.total
+  } finally {
+    if (sequence === id) loading.value = false
+  }
+}
+function search() {
+  page.value = 1
+  void load()
+}
+
+onMounted(load)
+</script>
