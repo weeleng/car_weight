@@ -274,6 +274,7 @@ public class DeviceServiceImpl implements DeviceService {
     }
 
     @Override
+    @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
     public PageResult<DeviceRespVO> page(DevicePageReqVO input, boolean history) {
         var scope = access.currentScope().orElseThrow(() -> exception(GlobalErrorCodeConstants.FORBIDDEN));
         if (scope.projects().isEmpty()) return PageResult.empty();
