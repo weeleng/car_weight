@@ -33,4 +33,8 @@ public class WeighingRecordDO extends TenantBaseDO {
     private String sourceStatus;
     private String sourceErrorCode;
     private String projectionVersion;
+    private Long vehicleHistoryId;
+    private String wasteType;
+    private String vehiclePlateSnapshot;
+    private String projectNameSnapshot;
 }

@@ -10,4 +10,6 @@ import lombok.Setter;
 public class WeighingPageReqVO extends PageParam {
     @Positive private Long projectId;
     @Positive private Long vehicleId;
+    @Positive private Long producerId;
+    @Positive private Long servicePointId;
 }

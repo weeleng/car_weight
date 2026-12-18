@@ -16,7 +16,7 @@ class WeighingMigrationTest {
                 "ENG002G13_UUID", "12345678-aaaa-bbbb-cccc-123456789abc",
                 "ENG002G13_MIGRATOR_PASSWORD", "0".repeat(64)));
         var target = Target.from(env, "weighing", "migrator");
-        assertTrue(target.weighing());
+        assertEquals(3, target.migrationLimit());
         assertEquals("sanitation_lab", target.schema());
         assertEquals("lab_migrate", target.account());
         assertThrows(IllegalArgumentException.class, () -> Target.from(env, "lab", "migrator"));

@@ -9,6 +9,10 @@ import cn.iocoder.yudao.module.sanitation.operation.dal.mysql.weighing.*;
 import cn.iocoder.yudao.module.sanitation.operation.model.weighing.*;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import org.springframework.dao.DuplicateKeyException;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.core.env.Environment;
+import org.springframework.core.env.Profiles;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
@@ -30,15 +34,33 @@ public class WeighingPersistenceService {
     private final WeighingRecordMapper records;
     private final WeighingDetailMapper details;
     private final BusinessOutboxMapper outbox;
+    private final WeighingAttributionService attribution;
 
     public WeighingPersistenceService(PlatformTransactionManager manager, BusinessInboxMapper inbox,
                                     WeighingRecordMapper records, WeighingDetailMapper details,
                                     BusinessOutboxMapper outbox) {
+        this(manager, inbox, records, details, outbox, (WeighingAttributionService) null);
+    }
+
+    @Autowired
+    public WeighingPersistenceService(PlatformTransactionManager manager, BusinessInboxMapper inbox,
+                                     WeighingRecordMapper records, WeighingDetailMapper details,
+                                     BusinessOutboxMapper outbox, ObjectProvider<WeighingAttributionService> provider,
+                                     Environment environment) {
+        this(manager, inbox, records, details, outbox, environment.acceptsProfiles(
+                Profiles.of("eng002g13-test & !eng002g14-test & !prod & !production"))
+                ? provider.getIfAvailable() : provider.getObject());
+    }
+
+    WeighingPersistenceService(PlatformTransactionManager manager, BusinessInboxMapper inbox,
+                               WeighingRecordMapper records, WeighingDetailMapper details,
+                               BusinessOutboxMapper outbox, WeighingAttributionService attribution) {
         transaction = new TransactionTemplate(manager);
         this.inbox = inbox;
         this.records = records;
         this.details = details;
         this.outbox = outbox;
+        this.attribution = attribution;
     }
 
     public Result record(StandardWeighingEvent event) {
@@ -101,7 +123,14 @@ public class WeighingPersistenceService {
     }
 
     private void writeWeighing(StandardWeighingEvent event, LocalDateTime audit) {
+        var vehicle = attribution == null ? null : attribution.vehicle(event);
         var row = new WeighingRecordDO();
+        if (vehicle != null) {
+            row.setVehicleHistoryId(vehicle.historyId());
+            row.setWasteType(vehicle.wasteType());
+            row.setVehiclePlateSnapshot(vehicle.plateNumber());
+            row.setProjectNameSnapshot(vehicle.projectName());
+        }
         row.setTenantId(event.tenantId());
         row.setSourceEventId(event.sourceEventId());
         row.setProjectId(event.projectId());
@@ -134,9 +163,24 @@ public class WeighingPersistenceService {
             child.setIdentificationType(bin.identificationType());
             child.setIdentificationValue(bin.identificationValue());
             child.setIdentificationStatus(bin.identificationStatus());
-            child.setProducerId(bin.producerId());
-            child.setServicePointId(bin.servicePointId());
-            child.setAttributionStatus(bin.attributionStatus());
+            child.setAttributionStatus("UNATTRIBUTED");
+            if (attribution != null) {
+                var result = attribution.bin(event, bin, vehicle);
+                child.setIdentificationStatus(result.identificationStatus());
+                child.setAttributionStatus(result.status());
+                if (result.key() != null) {
+                    child.setIdentificationNamespace(result.key().namespace());
+                    child.setNormalizedIdentificationValue(result.key().value());
+                }
+                if (result.binding() != null) {
+                    child.setRfidBindingId(result.binding().id());
+                    child.setProducerId(result.binding().producerId());
+                    child.setServicePointId(result.binding().servicePointId());
+                    child.setCapacityLiter(result.binding().capacityLiter());
+                    child.setProducerNameSnapshot(result.binding().producerName());
+                    child.setServicePointNameSnapshot(result.binding().servicePointName());
+                }
+            }
             child.setGrossWeight(WeightMeasurement.kilograms(bin.weights().grossGrams()));
             child.setTareWeight(WeightMeasurement.kilograms(bin.weights().tareGrams()));
             child.setNetWeight(WeightMeasurement.kilograms(bin.weights().netGrams()));

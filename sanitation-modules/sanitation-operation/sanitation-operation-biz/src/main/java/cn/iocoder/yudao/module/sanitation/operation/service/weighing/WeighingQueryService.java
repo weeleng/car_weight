@@ -55,17 +55,32 @@ public final class WeighingQueryService {
         return new Detail(toResponse(row),bins.stream().map(x -> new WeighingDetailRespVO(x.getDetailNo(),
                 x.getBinPosition(),x.getIdentificationType(),base64(x.getIdentificationValue()),x.getIdentificationStatus(),
                 x.getProducerId(),x.getServicePointId(),x.getAttributionStatus(),x.getGrossWeight(),
-                x.getTareWeight(),x.getNetWeight())).toList());
+                x.getTareWeight(), x.getNetWeight(), x.getIdentificationNamespace(),
+                x.getNormalizedIdentificationValue() == null ? null : java.util.HexFormat.of().withUpperCase()
+                        .formatHex(x.getNormalizedIdentificationValue()),
+                x.getRfidBindingId(), x.getCapacityLiter(), x.getProducerNameSnapshot(), x.getServicePointNameSnapshot())).toList());
     }
 
     public WeighingSummaryRespVO summary(WeighingPageReqVO filters) {
         var scope = access.currentScope();
         if (scope.isEmpty()) return new WeighingSummaryRespVO(0, BigDecimal.ZERO,0);
-        var result = records.selectMaps(filters(scope.orElseThrow(),filters).select("COUNT(*) AS record_count",
+        var query = filters(scope.orElseThrow(), filters);
+        if (filters.getProducerId() != null || filters.getServicePointId() != null) {
+            var result = records.selectAttributionSummary(query.eq("deleted", false),
+                    filters.getProducerId(), filters.getServicePointId());
+            return summaryResponse(result);
+        }
+        var result = records.selectMaps(query.select("COUNT(*) AS record_count",
                 "COALESCE(SUM(net_weight),0) AS net_total",
                 "COALESCE(SUM(CASE WHEN measurement_status='CONFIRMED' THEN 1 ELSE 0 END),0) AS confirmed_count")).get(0);
-        return new WeighingSummaryRespVO(((Number)result.get("record_count")).longValue(),
-                new BigDecimal(result.get("net_total").toString()),((Number)result.get("confirmed_count")).longValue());
+        return summaryResponse(result);
+    }
+
+    private static WeighingSummaryRespVO summaryResponse(java.util.Map<String, Object> result) {
+        var net = result.get("net_total");
+        return new WeighingSummaryRespVO(((Number) result.get("record_count")).longValue(),
+                net == null ? null : new BigDecimal(net.toString()),
+                ((Number) result.get("confirmed_count")).longValue());
     }
 
     public WeighingOriginalRespVO original(long id) {
@@ -85,16 +100,29 @@ public final class WeighingQueryService {
     }
 
     private static QueryWrapper<WeighingRecordDO> filters(Scope scope, WeighingPageReqVO filters) {
-        return new QueryWrapper<WeighingRecordDO>().eq("tenant_id", scope.tenantId())
+        var query = new QueryWrapper<WeighingRecordDO>().eq("tenant_id", scope.tenantId())
                 .in("project_id", scope.projects())
-                .eq(filters.getProjectId()!=null,"project_id",filters.getProjectId())
-                .eq(filters.getVehicleId()!=null,"vehicle_id",filters.getVehicleId());
+                .eq(filters.getProjectId() != null, "project_id", filters.getProjectId())
+                .eq(filters.getVehicleId() != null, "vehicle_id", filters.getVehicleId());
+        String exists = "EXISTS (SELECT 1 FROM sanitation_weighing_detail d "
+                + "WHERE d.tenant_id = sanitation_weighing_record.tenant_id "
+                + "AND d.weighing_id = sanitation_weighing_record.id AND d.deleted = 0";
+        if (filters.getProducerId() != null && filters.getServicePointId() != null) {
+            query.apply(exists + " AND d.producer_id={0} AND d.service_point_id={1})",
+                    filters.getProducerId(), filters.getServicePointId());
+        } else if (filters.getProducerId() != null) {
+            query.apply(exists + " AND d.producer_id={0})", filters.getProducerId());
+        } else if (filters.getServicePointId() != null) {
+            query.apply(exists + " AND d.service_point_id={0})", filters.getServicePointId());
+        }
+        return query;
     }
 
     private static WeighingRespVO toResponse(WeighingRecordDO row) {
         return new WeighingRespVO(row.getId(),row.getSourceEventId(),row.getProjectId(),row.getVehicleId(),
                 utc(row.getOccurredAt()),utc(row.getReceivedAt()),row.getTimeQuality(),row.getGrossWeight(),
-                row.getTareWeight(),row.getNetWeight(),row.getWeighingMode(),row.getMeasurementStatus(),row.getProjectionVersion());
+                row.getTareWeight(),row.getNetWeight(),row.getWeighingMode(),row.getMeasurementStatus(),row.getProjectionVersion(),
+                row.getVehicleHistoryId(), row.getWasteType(), row.getVehiclePlateSnapshot(), row.getProjectNameSnapshot());
     }
 
     private static Instant utc(LocalDateTime date) {

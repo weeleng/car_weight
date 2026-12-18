@@ -9,6 +9,18 @@
           }}</el-descriptions-item>
           <el-descriptions-item label="项目 ID">{{ data.record.projectId }}</el-descriptions-item>
           <el-descriptions-item label="车辆 ID">{{ data.record.vehicleId }}</el-descriptions-item>
+          <el-descriptions-item label="车辆历史 ID">{{
+            data.record.vehicleHistoryId ?? '—'
+          }}</el-descriptions-item>
+          <el-descriptions-item label="项目名称快照">{{
+            data.record.projectNameSnapshot ?? '—'
+          }}</el-descriptions-item>
+          <el-descriptions-item label="车牌快照">{{
+            data.record.vehiclePlateSnapshot ?? '—'
+          }}</el-descriptions-item>
+          <el-descriptions-item label="垃圾类别">{{
+            data.record.wasteType ?? '—'
+          }}</el-descriptions-item>
           <el-descriptions-item label="称重时间">{{
             dateText(data.record.occurredAt)
           }}</el-descriptions-item>
@@ -36,6 +48,15 @@
         </el-descriptions>
         <h3>单桶明细</h3>
         <el-table :data="data.bins" empty-text="无单桶明细">
+          <el-table-column label="绑定历史 ID" prop="rfidBindingId" min-width="130" />
+          <el-table-column label="责任主体快照" prop="producerNameSnapshot" min-width="145" />
+          <el-table-column label="来源单元快照" prop="servicePointNameSnapshot" min-width="145" />
+          <el-table-column label="容量 (L)" prop="capacityLiter" min-width="95" />
+          <el-table-column
+            label="标准化标识"
+            prop="normalizedIdentificationValue"
+            min-width="170"
+          />
           <el-table-column prop="detailNo" label="序号" width="65" />
           <el-table-column label="桶位"
             ><template #default="{ row }">{{ row.binPosition ?? '—' }}</template></el-table-column

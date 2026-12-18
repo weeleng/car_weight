@@ -17,9 +17,13 @@ import org.flywaydb.core.api.FlywayException;
 
 public final class Runner {
     private static final String LAB_HISTORY = "flyway_sanitation_schema_history";
-    private static final Set<String> LAB_MIGRATIONS =
-            Set.of("V0001__sanitation_device.sql", "V0002__sanitation_ingest.sql");
     private static final String WEIGHING_MIGRATION = "V0003__sanitation_weighing.sql";
+    private static final String BASE_MIGRATION = "V0004__sanitation_base.sql";
+    private static final List<String> SCRIPTS = List.of(
+            "V0001__sanitation_device.sql", "V0002__sanitation_ingest.sql", WEIGHING_MIGRATION, BASE_MIGRATION);
+    private static final Set<String> BASE_TABLES = Set.of("sanitation_project", "sanitation_project_user",
+            "sanitation_producer", "sanitation_service_point", "sanitation_rfid_binding", "sanitation_vehicle",
+            "sanitation_vehicle_history", "sanitation_device", "sanitation_device_installation");
     private static final Set<String> WEIGHING_TABLES = Set.of("sanitation_weighing_record",
             "sanitation_weighing_detail", "sanitation_business_inbox", "sanitation_business_outbox");
     private static final Set<String> DEVICE_TABLES = Set.of("sanitation_terminal", "sanitation_source_grant");
@@ -32,8 +36,14 @@ public final class Runner {
     private static final Pattern CHECK = Pattern.compile("^ {4}CONSTRAINT ([a-z_0-9]+) CHECK \\((.+)\\),?$",
             Pattern.MULTILINE);
 
+    private static final Pattern ALTER = Pattern.compile("ALTER TABLE (sanitation_[a-z_]+)\n(.*?);", Pattern.DOTALL);
+    private static final Pattern GENERATED = Pattern.compile(" GENERATED ALWAYS AS \\((.+)\\) STORED");
+    private static final Pattern FOREIGN = Pattern.compile(
+            "^ {4}CONSTRAINT ([a-z_0-9]+) FOREIGN KEY \\(([a-z_0-9, ]+)\\) REFERENCES "
+                    + "(sanitation_[a-z_]+)\\(([a-z_0-9, ]+)\\),?$", Pattern.MULTILINE);
+
     private record TableDefinition(Map<String, String> columns, Map<String, String> indexes,
-                                   Map<String, String> checks) { }
+                                   Map<String, String> checks, Map<String, String> generated, Map<String, String> foreignKeys) { }
     private Runner() { }
 
     public static void main(String[] arguments) {
@@ -42,8 +52,8 @@ public final class Runner {
 
     static int run(String[] arguments, Map<String, String> env) {
         if (arguments.length != 3 || !("validate".equals(arguments[0]) || "migrate".equals(arguments[0])
-                || ("baseline".equals(arguments[0]) && Set.of("lab", "weighing").contains(arguments[1])))) {
-            System.err.println("Usage: Runner validate|migrate ingest|business|track|lab|weighing <migration-root>; baseline lab|weighing <migration-root>");
+                || ("baseline".equals(arguments[0]) && Set.of("lab", "weighing", "base").contains(arguments[1])))) {
+            System.err.println("Usage: Runner validate|migrate ingest|business|track|lab|weighing|base <migration-root>; baseline lab|weighing|base <migration-root>");
             return 2;
         }
         String phase = "target";
@@ -63,15 +73,15 @@ public final class Runner {
                 }
             }
             if (target.singleSchema()) {
-                if (!LAB_HISTORY.equals(env.get(target.weighing() ? "ENG002G13_HISTORY" : "ENG002G12_HISTORY"))) {
+                if (!LAB_HISTORY.equals(env.get(target.historyKey()))) {
                     throw new IllegalArgumentException("Expected exact isolated history table");
                 }
                 try (var files = Files.list(location)) {
-                    var migrations = files.map(p -> p.getFileName().toString()).filter(n -> n.endsWith(".sql")).toList();
-                    var available = new HashSet<>(migrations);
-                    var full = new HashSet<>(LAB_MIGRATIONS);
-                    full.add(WEIGHING_MIGRATION);
-                    if (!(available.equals(full) || !target.weighing() && available.equals(LAB_MIGRATIONS))) {
+                    var scripts = new HashSet<>(files.map(p -> p.getFileName().toString())
+                            .filter(n -> n.endsWith(".sql")).toList());
+                    int count = scripts.size();
+                    if (count < target.migrationLimit() || count > SCRIPTS.size()
+                            || !scripts.equals(new HashSet<>(SCRIPTS.subList(0, count)))) {
                         throw new IllegalArgumentException("Unexpected single-schema migration files");
                     }
                 }
@@ -92,6 +102,10 @@ public final class Runner {
                 var result = flyway.migrate();
                 phase = "validate-after-migrate";
                 configured(target, location, false).validate();
+                if (target.singleSchema()) {
+                    phase = "catalog-after-migrate";
+                    verifyCatalog(target, "validate", location);
+                }
                 System.out.printf("%s applied=%d target=%s%n", target.schema(), result.migrationsExecuted,
                         result.targetSchemaVersion);
             } else {
@@ -124,7 +138,7 @@ public final class Runner {
     }
 
     private static void verifyCatalog(Target target, String action, Path location) throws SQLException, IOException {
-        Map<String, TableDefinition> schema = expectedSchema(location, false);
+        Map<String, TableDefinition> schema = expectedSchema(location, 2);
         try (var connection = target.connect();
              var statement = connection.createStatement()) {
             var tables = new HashSet<String>();
@@ -149,7 +163,7 @@ public final class Runner {
                 return;
             }
             if (!history) {
-                if (!tables.isEmpty()) {
+                if (!tables.isEmpty() || target.migrationLimit() == 4) {
                     throw new IllegalArgumentException("Expected a blank uninitialized catalog");
                 }
                 return;
@@ -162,13 +176,12 @@ public final class Runner {
                     String type = rows.getString("type");
                     String script = rows.getString("script");
                     if (!rows.getBoolean("success") || rows.getInt("installed_rank") != versions.size() + 1
-                            || version == null || !version.matches(target.weighing() ? "0{0,3}[0123]" : "0{0,3}[012]")) {
+                            || version == null || !version.matches("0{0,3}[0-4]")) {
                         throw new IllegalArgumentException("Invalid migration history row");
                     }
                     int number = Integer.parseInt(version);
-                    if ((number == 0 && (!versions.isEmpty() || !"BASELINE".equals(type)))
-                            || (number > 0 && (!"SQL".equals(type) || !(LAB_MIGRATIONS.contains(script) || target.weighing() && WEIGHING_MIGRATION.equals(script))
-                            || !script.startsWith("V000" + number + "__")))) {
+                    if (number > target.migrationLimit() || (number == 0 && (!versions.isEmpty() || !"BASELINE".equals(type)))
+                            || (number > 0 && (!"SQL".equals(type) || !SCRIPTS.get(number - 1).equals(script)))) {
                         throw new IllegalArgumentException("Unexpected migration history item");
                     }
                     versions.add(number);
@@ -176,7 +189,8 @@ public final class Runner {
             }
             boolean based = !versions.isEmpty() && versions.get(0) == 0;
             var applied = versions.subList(based ? 1 : 0, versions.size());
-            if (versions.isEmpty() || !(applied.isEmpty() || applied.equals(List.of(1)) || applied.equals(List.of(1, 2)) || target.weighing() && applied.equals(List.of(1, 2, 3)))) {
+            if (versions.isEmpty() || target.migrationLimit() == 4 && !based
+                    || !applied.equals(java.util.stream.IntStream.rangeClosed(1, applied.size()).boxed().toList())) {
                 throw new IllegalArgumentException("Unexpected migration sequence");
             }
             var expected = new HashSet<String>();
@@ -184,7 +198,10 @@ public final class Runner {
             if (applied.contains(2)) expected.addAll(INGEST_TABLES);
             if (applied.contains(3)) {
                 expected.addAll(WEIGHING_TABLES);
-                schema = expectedSchema(location, true);
+                schema = expectedSchema(location, applied.size());
+            }
+            if (applied.contains(4)) {
+                expected.addAll(BASE_TABLES);
             }
             var actual = new HashSet<String>();
             tables.stream().filter(t -> t.startsWith("sanitation_")).forEach(actual::add);
@@ -198,37 +215,52 @@ public final class Runner {
         }
     }
 
-    private static Map<String, TableDefinition> expectedSchema(Path location, boolean weighing) throws IOException {
+    private static TableDefinition readDefinition(String body, TableDefinition prior) {
+        var columns = new HashMap<String, String>(prior.columns());
+        var generated = new HashMap<String, String>(prior.generated());
+        var definitions = COLUMN.matcher(body);
+        while (definitions.find()) {
+            String name = definitions.group(1);
+            String tail = definitions.group(3);
+            columns.put(name, definitions.group(2).toLowerCase(Locale.ROOT)
+                    + (tail.contains("NOT NULL") ? ":NO" : ":YES"));
+            var expression = GENERATED.matcher(tail);
+            if (expression.find()) generated.put(name, canonicalCheck(expression.group(1)));
+        }
+        var indexes = new HashMap<String, String>(prior.indexes());
+        var keys = INDEX.matcher(body);
+        while (keys.find()) {
+            boolean primary = keys.group(1) != null;
+            indexes.put(primary ? "PRIMARY" : keys.group(3), (primary || keys.group(2) != null ? "0:" : "1:")
+                    + keys.group(4).replace(" ", ""));
+        }
+        var checks = new HashMap<String, String>(prior.checks());
+        var constraints = CHECK.matcher(body);
+        while (constraints.find()) {
+            checks.put(constraints.group(1), canonicalCheck(constraints.group(2)));
+        }
+        var foreignKeys = new HashMap<String, String>(prior.foreignKeys());
+        var references = FOREIGN.matcher(body);
+        while (references.find()) {
+            foreignKeys.put(references.group(1), references.group(2).replace(" ", "") + ":"
+                    + references.group(3) + ":" + references.group(4).replace(" ", "") + ":NO ACTION:NO ACTION");
+        }
+        return new TableDefinition(columns, indexes, checks, generated, foreignKeys);
+    }
+
+    private static Map<String, TableDefinition> expectedSchema(Path location, int level) throws IOException {
         var tables = new HashMap<String, TableDefinition>();
-        var files = new HashSet<>(LAB_MIGRATIONS);
-        if (weighing) files.add(WEIGHING_MIGRATION);
+        var files = SCRIPTS.subList(0, level);
+        var empty = new TableDefinition(Map.of(), Map.of(), Map.of(), Map.of(), Map.of());
         for (String file : files) {
             var ddl = TABLE.matcher(Files.readString(location.resolve(file)));
             while (ddl.find()) {
-                var columns = new HashMap<String, String>();
-                var definitions = COLUMN.matcher(ddl.group(2));
-                while (definitions.find()) {
-                    columns.put(definitions.group(1), definitions.group(2).toLowerCase(Locale.ROOT)
-                            + (definitions.group(3).contains("NOT NULL") ? ":NO" : ":YES"));
-                }
-                var indexes = new HashMap<String, String>();
-                var keys = INDEX.matcher(ddl.group(2));
-                while (keys.find()) {
-                    boolean primary = keys.group(1) != null;
-                    indexes.put(primary ? "PRIMARY" : keys.group(3), (primary || keys.group(2) != null ? "0:" : "1:")
-                            + keys.group(4).replace(" ", ""));
-                }
-                var checks = new HashMap<String, String>();
-                var constraints = CHECK.matcher(ddl.group(2));
-                while (constraints.find()) {
-                    checks.put(constraints.group(1), canonicalCheck(constraints.group(2)));
-                }
-                tables.put(ddl.group(1), new TableDefinition(columns, indexes, checks));
+                tables.put(ddl.group(1), readDefinition(ddl.group(2), empty));
             }
         }
         var expected = new HashSet<>(DEVICE_TABLES);
         expected.addAll(INGEST_TABLES);
-        if (weighing) {
+        if (level >= 3) {
             expected.addAll(WEIGHING_TABLES);
             var outbox = tables.get("sanitation_ingest_outbox");
             var columns = new HashMap<>(outbox.columns());
@@ -241,7 +273,22 @@ public final class Runner {
             var indexes = new HashMap<>(outbox.indexes());
             indexes.put("ix_outbox_pending", "1:tenant_id,status,next_retry_at,id");
             indexes.put("ix_outbox_claim", "1:tenant_id,status,claim_until,id");
-            tables.put("sanitation_ingest_outbox", new TableDefinition(columns, indexes, outbox.checks()));
+            tables.put("sanitation_ingest_outbox", new TableDefinition(columns, indexes, outbox.checks(), outbox.generated(), outbox.foreignKeys()));
+        }
+        if (level == 4) {
+            expected.addAll(BASE_TABLES);
+            var additions = ALTER.matcher(Files.readString(location.resolve(BASE_MIGRATION)));
+            var altered = new HashSet<String>();
+            while (additions.find()) {
+                String table = additions.group(1);
+                if (!Set.of("sanitation_weighing_record", "sanitation_weighing_detail").contains(table)
+                        || !altered.add(table)) {
+                    throw new IllegalArgumentException("Unexpected V0004 alteration");
+                }
+                tables.put(table, readDefinition(additions.group(2).replaceAll(
+                        "(?m)^ {4}(?:ADD COLUMN|ADD) ", "    "), tables.get(table)));
+            }
+            if (altered.size() != 2) throw new IllegalArgumentException("Missing V0004 alterations");
         }
         if (!tables.keySet().equals(expected) || tables.values().stream().anyMatch(t -> t.columns().isEmpty()
                 || !t.indexes().containsKey("PRIMARY"))) {
@@ -251,27 +298,42 @@ public final class Runner {
     }
 
     private static String canonicalCheck(String clause) {
-        return clause.replaceAll("[`()\\s]", "").toLowerCase(Locale.ROOT);
+        return clause.replaceAll("[`()\\s]", "").toLowerCase(Locale.ROOT).replace("b'0'", "0x00");
     }
 
     private static void requireStructure(Connection connection, String table, TableDefinition expected)
             throws SQLException {
         if (!IDENTIFIER.matcher(table).matches()) throw new IllegalArgumentException("Invalid table name");
         try (var query = connection.prepareStatement(
-                "SELECT C.COLUMN_NAME,C.COLUMN_TYPE,C.IS_NULLABLE,T.ENGINE FROM information_schema.COLUMNS C "
+                "SELECT C.COLUMN_NAME,C.COLUMN_TYPE,C.IS_NULLABLE,T.ENGINE,C.GENERATION_EXPRESSION,C.EXTRA,C.COLLATION_NAME FROM information_schema.COLUMNS C "
                         + "JOIN information_schema.TABLES T USING (TABLE_SCHEMA,TABLE_NAME) "
                         + "WHERE C.TABLE_SCHEMA=DATABASE() AND C.TABLE_NAME=?")) {
             query.setString(1, table);
             var actual = new HashMap<String, String>();
+            var generated = new HashMap<String, String>();
             try (var rows = query.executeQuery()) {
                 while (rows.next()) {
                     if (!"InnoDB".equals(rows.getString(4))) {
                         throw new IllegalArgumentException("Unexpected table engine");
                     }
                     actual.put(rows.getString(1), rows.getString(2).toLowerCase(Locale.ROOT) + ":" + rows.getString(3));
+                    String expression = rows.getString(5);
+                    if (expression != null && !expression.isEmpty()) {
+                        if (!"STORED GENERATED".equals(rows.getString(6))) {
+                            throw new IllegalArgumentException("Unexpected generated column storage: " + table);
+                        }
+                        generated.put(rows.getString(1), canonicalCheck(expression));
+                    }
+                    String column = rows.getString(1);
+                    if (("sanitation_rfid_binding".equals(table) && "identification_type".equals(column)
+                            || "identification_namespace".equals(column)) && !"ascii_bin".equals(rows.getString(7))) {
+                        throw new IllegalArgumentException("Unexpected identification collation: " + table);
+                    }
                 }
             }
-            if (!actual.equals(expected.columns())) throw new IllegalArgumentException("Unexpected migrated column definitions");
+            if (!actual.equals(expected.columns()) || !generated.equals(expected.generated())) {
+                throw new IllegalArgumentException("Unexpected migrated column definitions: " + table);
+            }
         }
         try (var query = connection.prepareStatement(
                 "SELECT INDEX_NAME, NON_UNIQUE, COLUMN_NAME, SUB_PART, EXPRESSION FROM information_schema.STATISTICS "
@@ -310,6 +372,30 @@ public final class Runner {
             }
             if (!actual.equals(expected.checks())) throw new IllegalArgumentException("Unexpected check constraints");
         }
+        try (var query = connection.prepareStatement("""
+                SELECT k.CONSTRAINT_NAME, GROUP_CONCAT(k.COLUMN_NAME ORDER BY k.ORDINAL_POSITION),
+                       k.REFERENCED_TABLE_NAME, GROUP_CONCAT(k.REFERENCED_COLUMN_NAME ORDER BY k.ORDINAL_POSITION),
+                       r.UPDATE_RULE, r.DELETE_RULE
+                  FROM information_schema.KEY_COLUMN_USAGE k
+                  JOIN information_schema.REFERENTIAL_CONSTRAINTS r
+                    ON r.CONSTRAINT_SCHEMA = k.CONSTRAINT_SCHEMA AND r.CONSTRAINT_NAME = k.CONSTRAINT_NAME
+                   AND r.TABLE_NAME = k.TABLE_NAME
+                 WHERE k.TABLE_SCHEMA=DATABASE() AND k.TABLE_NAME=?
+                   AND k.REFERENCED_TABLE_SCHEMA=DATABASE()
+                 GROUP BY k.CONSTRAINT_NAME,k.REFERENCED_TABLE_NAME,r.UPDATE_RULE,r.DELETE_RULE
+                """)) {
+            query.setString(1, table);
+            var actual = new HashMap<String, String>();
+            try (var rows = query.executeQuery()) {
+                while (rows.next()) {
+                    actual.put(rows.getString(1), String.join(":", rows.getString(2), rows.getString(3),
+                            rows.getString(4), rows.getString(5), rows.getString(6)));
+                }
+            }
+            if (!actual.equals(expected.foreignKeys())) {
+                throw new IllegalArgumentException("Unexpected migrated foreign keys: " + table);
+            }
+        }
     }
 
     static Flyway configured(Target target, Path location) {
@@ -340,7 +426,7 @@ public final class Runner {
                 .cleanDisabled(true).baselineOnMigrate(false).outOfOrder(false).validateMigrationNaming(true)
                 .ignoreMigrationPatterns(pendingAllowed ? new String[]{"*:pending"} : new String[0])
                 .lockRetryCount(15);
-        if (target.singleSchema() && !target.weighing()) config.target("2");
+        if (target.singleSchema()) config.target(Integer.toString(target.migrationLimit()));
         return config.load();
     }
 }

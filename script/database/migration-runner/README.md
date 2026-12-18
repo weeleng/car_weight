@@ -31,3 +31,7 @@ java -cp "script/database/migration-runner/target/classes:$runtime_libs/*" \
 ## ENG-002G-13 隔离称重模式
 
 使用 Runner validate|migrate weighing <migration-root>，需要 ENG002G13_ENV=eng002g13-isolated、ENG002G13_URL、ENG002G13_UUID、ENG002G13_HISTORY 和安全注入的 ENG002G13_MIGRATOR_PASSWORD。原 lab 模式限制目标版本为 2，weighing 模式采用独立 G13 标记并允许 V0003。共享禁止自动 baseline、repair、clean 和未知残留的约束。不得在生产环境运行。
+
+## ENG-002G-14 组合隔离库
+
+`base` 目标使用 `ENG002G14_` 环境键、`eng002g14-isolated` 报告主机和原有回环 TLS、UTC、UUID、账号及历史表校验。导入固定 RuoYi 基础 SQL 后执行 `baseline base`，再依次执行 validate、migrate、validate 和重复 migrate。目标上限为 lab=2、weighing=3、base=4，低版本目标拒绝已执行高版本的历史。V0004 的表、扩展字段、版本生成表达式、CHECK 和组合外键在迁移前后按实际历史核对。

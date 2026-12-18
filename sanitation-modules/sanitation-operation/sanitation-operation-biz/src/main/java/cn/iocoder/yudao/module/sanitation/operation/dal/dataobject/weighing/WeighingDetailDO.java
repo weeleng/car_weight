@@ -26,4 +26,10 @@ public class WeighingDetailDO extends TenantBaseDO {
     private BigDecimal grossWeight;
     private BigDecimal tareWeight;
     private BigDecimal netWeight;
+    private String identificationNamespace;
+    private byte[] normalizedIdentificationValue;
+    private Long rfidBindingId;
+    private Integer capacityLiter;
+    private String producerNameSnapshot;
+    private String servicePointNameSnapshot;
 }

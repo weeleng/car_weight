@@ -7,6 +7,12 @@
       <el-form-item label="车辆 ID">
         <el-input v-model.trim="vehicleText" clearable inputmode="numeric" maxlength="19" />
       </el-form-item>
+      <el-form-item label="责任主体 ID">
+        <el-input v-model.trim="producerText" clearable inputmode="numeric" maxlength="19" />
+      </el-form-item>
+      <el-form-item label="来源单元 ID">
+        <el-input v-model.trim="sourceText" clearable inputmode="numeric" maxlength="19" />
+      </el-form-item>
       <el-form-item>
         <el-button type="primary" native-type="submit" v-hasPermi="['sanitation:weighing:query']">
           查询
@@ -20,7 +26,10 @@
         <p class="m-0 text-20px">{{ summary.recordCount }}</p>
       </el-col>
       <el-col :span="8">
-        <p class="m-0 text-14px">上报净重合计 (kg)</p>
+        <p class="m-0 text-14px">{{ attributionFiltered ? '归属净重合计 (kg)' : '事件上报净重合计 (kg)' }}</p>
+        <p v-if="attributionFiltered && summary.reportedNetWeight == null" class="m-0 text-12px">
+          匹配记录包含无法分摊或缺少净重的明细
+        </p>
         <p class="m-0 text-20px">{{ summary.reportedNetWeight ?? '—' }}</p>
       </el-col>
       <el-col :span="8">
@@ -32,6 +41,12 @@
       <el-table-column label="称重 ID" prop="id" min-width="130" />
       <el-table-column label="项目 ID" prop="projectId" min-width="110" />
       <el-table-column label="车辆 ID" prop="vehicleId" min-width="110" />
+      <el-table-column label="项目快照" min-width="130">
+        <template #default="{ row }">{{ row.projectNameSnapshot ?? '—' }}</template>
+      </el-table-column>
+      <el-table-column label="垃圾类别" min-width="110">
+        <template #default="{ row }">{{ row.wasteType ?? '—' }}</template>
+      </el-table-column>
       <el-table-column label="称重时间" min-width="160">
         <template #default="{ row }">{{ dateText(row.occurredAt) }}</template>
       </el-table-column>
@@ -87,15 +102,18 @@ defineOptions({ name: 'SanitationWeighing' })
 const message = useMessage()
 const projectText = ref('')
 const vehicleText = ref('')
+const producerText = ref('')
+const sourceText = ref('')
 const pageNo = ref(1)
 const pageSize = ref(10)
 const total = ref(0)
 const records = ref<WeighingRecord[]>([])
 const summary = ref<WeighingSummary>()
 const loading = ref(false)
+const attributionFiltered = ref(false)
 const detail = ref<InstanceType<typeof WeighingDetail>>()
 const original = ref<InstanceType<typeof WeighingOriginal>>()
-let filters: Pick<WeighingQuery, 'projectId' | 'vehicleId'> = {}
+let filters: Pick<WeighingQuery, 'projectId' | 'vehicleId' | 'producerId' | 'servicePointId'> = {}
 let requestNumber = 0
 
 const dateText = (time: WeighingTime) => (time == null ? '—' : formatDate(time))
@@ -115,17 +133,25 @@ async function load() {
     records.value = page.list
     total.value = page.total
     summary.value = totals
+    attributionFiltered.value = Boolean(filters.producerId || filters.servicePointId)
   } finally {
     if (number === requestNumber) loading.value = false
   }
 }
 
 function search() {
-  if (!validId(projectText.value) || !validId(vehicleText.value)) {
-    message.warning('项目和车辆 ID 必须是正整数')
+  if (
+    ![projectText.value, vehicleText.value, producerText.value, sourceText.value].every(validId)
+  ) {
+    message.warning('筛选 ID 必须是正整数')
     return
   }
-  filters = { projectId: projectText.value || undefined, vehicleId: vehicleText.value || undefined }
+  filters = {
+    projectId: projectText.value || undefined,
+    vehicleId: vehicleText.value || undefined,
+    producerId: producerText.value || undefined,
+    servicePointId: sourceText.value || undefined
+  }
   pageNo.value = 1
   return load()
 }
@@ -133,6 +159,8 @@ function search() {
 function reset() {
   projectText.value = ''
   vehicleText.value = ''
+  producerText.value = ''
+  sourceText.value = ''
   return search()
 }
 
