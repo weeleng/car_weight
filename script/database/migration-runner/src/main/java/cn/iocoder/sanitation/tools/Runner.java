@@ -44,6 +44,15 @@ public final class Runner {
             "^ {4}CONSTRAINT ([a-z_0-9]+) FOREIGN KEY \\(([a-z_0-9, ]+)\\) REFERENCES "
                     + "(sanitation_[a-z_]+)\\(([a-z_0-9, ]+)\\),?$", Pattern.MULTILINE);
 
+    private static final Map<String, String> REVIEW_ENUM_COLUMNS = Map.of(
+            "ck_review_decision", "decision",
+            "ck_review_attr_origin", "attribution_origin",
+            "ck_review_attr_state", "attribution_state");
+    private static final Pattern ENUM_IN = Pattern.compile(
+            "(?:`([a-z_]+)`|([a-z_]+))\\s+(?i:IN)\\s*\\((.*)\\)");
+    private static final Pattern ENUM_VALUE = Pattern.compile(
+            "(?:_utf8mb4\\s*)?'([A-Za-z_0-9]+)'|_utf8mb4\\s*\\\\'([A-Za-z_0-9]+)\\\\'");
+
     private record TableDefinition(Map<String, String> columns, Map<String, String> indexes,
                                    Map<String, String> checks, Map<String, String> generated, Map<String, String> foreignKeys) { }
     private Runner() { }
@@ -242,7 +251,7 @@ public final class Runner {
         var checks = new HashMap<String, String>(prior.checks());
         var constraints = CHECK.matcher(body);
         while (constraints.find()) {
-            checks.put(constraints.group(1), canonicalCheck(constraints.group(2)));
+            checks.put(constraints.group(1), canonicalConstraint(constraints.group(1), constraints.group(2)));
         }
         var foreignKeys = new HashMap<String, String>(prior.foreignKeys());
         var references = FOREIGN.matcher(body);
@@ -309,11 +318,39 @@ public final class Runner {
         return clause.replaceAll("[`()\\s]", "").toLowerCase(Locale.ROOT).replace("b'0'", "0x00");
     }
 
+    private static String canonicalConstraint(String name, String clause) {
+        String column = REVIEW_ENUM_COLUMNS.get(name);
+        if (column == null) return canonicalCheck(clause);
+        String expression = clause.strip();
+        // MySQL reports a surrounding pair of parentheses and explicit character-set introducers.
+        if (expression.startsWith("(") && expression.endsWith(")")) {
+            expression = expression.substring(1, expression.length() - 1).strip();
+        }
+        var predicate = ENUM_IN.matcher(expression);
+        if (!predicate.matches() || !(column.equals(predicate.group(1)) || column.equals(predicate.group(2)))) {
+            throw new IllegalArgumentException("Unexpected review enum predicate: " + name);
+        }
+        var values = new java.util.ArrayList<String>();
+        for (String token : predicate.group(3).split(",", -1)) {
+            var literal = ENUM_VALUE.matcher(token.strip());
+            if (!literal.matches()) throw new IllegalArgumentException("Unexpected review enum literal: " + name);
+            values.add(literal.group(1) == null ? literal.group(2) : literal.group(1));
+        }
+        values.sort(String::compareTo);
+        return column + " IN (" + String.join(",", values) + ")";
+    }
+
+    private static boolean reviewEnumColumn(String table, String column) {
+        return "sanitation_weighing_review".equals(table) && "decision".equals(column)
+                || "sanitation_weighing_review_detail".equals(table)
+                && Set.of("attribution_origin", "attribution_state").contains(column);
+    }
+
     private static void requireStructure(Connection connection, String table, TableDefinition expected)
             throws SQLException {
         if (!IDENTIFIER.matcher(table).matches()) throw new IllegalArgumentException("Invalid table name");
         try (var query = connection.prepareStatement(
-                "SELECT C.COLUMN_NAME,C.COLUMN_TYPE,C.IS_NULLABLE,T.ENGINE,C.GENERATION_EXPRESSION,C.EXTRA,C.COLLATION_NAME FROM information_schema.COLUMNS C "
+                "SELECT C.COLUMN_NAME,C.COLUMN_TYPE,C.IS_NULLABLE,T.ENGINE,C.GENERATION_EXPRESSION,C.EXTRA,C.COLLATION_NAME,C.CHARACTER_SET_NAME FROM information_schema.COLUMNS C "
                         + "JOIN information_schema.TABLES T USING (TABLE_SCHEMA,TABLE_NAME) "
                         + "WHERE C.TABLE_SCHEMA=DATABASE() AND C.TABLE_NAME=?")) {
             query.setString(1, table);
@@ -339,6 +376,10 @@ public final class Runner {
                             && Set.of("request_id", "request_sha256").contains(column);
                     if (asciiBinRequired && !"ascii_bin".equals(rows.getString(7))) {
                         throw new IllegalArgumentException("Unexpected binary collation: " + table + "." + column);
+                    }
+                    if (reviewEnumColumn(table, column)
+                            && !("utf8mb4".equals(rows.getString(8)) && "utf8mb4_unicode_ci".equals(rows.getString(7)))) {
+                        throw new IllegalArgumentException("Unexpected review enum collation: " + table + "." + column);
                     }
                 }
             }
@@ -378,7 +419,7 @@ public final class Runner {
             try (var rows = query.executeQuery()) {
                 while (rows.next()) {
                     if (!"YES".equals(rows.getString(3))) throw new IllegalArgumentException("Disabled check constraint");
-                    actual.put(rows.getString(1), canonicalCheck(rows.getString(2)));
+                    actual.put(rows.getString(1), canonicalConstraint(rows.getString(1), rows.getString(2)));
                 }
             }
             if (!actual.equals(expected.checks())) throw new IllegalArgumentException("Unexpected check constraints");

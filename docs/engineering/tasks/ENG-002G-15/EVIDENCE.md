@@ -65,3 +65,27 @@ readonly-catalog-diagnostic=IllegalArgumentException: Unexpected check constrain
 7d90f60724b3b12d39b9dfc102b0210d65daa088df792eb0678670936db4f7c0  review-readonly-old-records.sha256
 59e318248eacb0cab35b5c850db49533ffe920f815b8ee938b3cfb026edb937f  db-snapshot-harness-failure.log
 ```
+
+## STOP-05 恢复证据
+
+新隔离库迁移及 Flyway／Runner 校验退出 0，重复应用 0 条。lab、weighing、base 独立真实环境首次分别应用 2、3、4 条且重复应用 0。原 V0005 DDL 与 seed 按批准字节复算。
+
+保留原始失败记录及本轮两类诊断。MySQL 枚举 CHECK 的目录字段包含真实反斜杠字节，限定匹配已通过。另有首轮结构夹具的 mysql CLI 默认 latin1，Runner 正确拒绝该改变；后续夹具显式使用 utf8mb4 并通过正确等价表达和全部负例。并行启动碰到宿主原生 AIO 配额，新隔离容器使用 innodb-use-native-aio=OFF 后通过，宿主配置及历史实例保持原状。
+
+定向复验日志 SHA-256
+
+```text
+fde19ea5c23cf9806c616a8b6e82f68389cff738650ee1d058c9670002f18d2c  review-migrate.log
+417e0e8ce065edbf90ac1111a99bdb21c9716e2f6a7ddf72ce82d70aea2c59b1  review-post-validate.log
+95f2f65d2a635cdf802d82272abd37f9cc96994b5a56f1d9a0346dc11b6ee0d8  review-repeat.log
+b878e38e144f879285fbb46b16efc8cec8f3c07b1e00c49883db742c40c95753  enum-reordered.log
+7750c7b48ff650488fffa0a2eadf54290f12f5716ad4cdbc724a39e999173d3c  enum-removed.log
+7750c7b48ff650488fffa0a2eadf54290f12f5716ad4cdbc724a39e999173d3c  enum-added.log
+7750c7b48ff650488fffa0a2eadf54290f12f5716ad4cdbc724a39e999173d3c  enum-replaced-case.log
+7750c7b48ff650488fffa0a2eadf54290f12f5716ad4cdbc724a39e999173d3c  disabled-check.log
+7eece64e0f31b6fec1bfcdd33c41bd5ece6978ab10d4dc6f30f5b4708a325466  review-final-validate.log
+596c14d2e296eab6551c823859b5846c281d9698226438ed0c37e2f475bcff4c  history-before.tsv
+83c5aab648749a474bbeb5de3768f2e02492d69419ee7ac91672c1aef68d4534  history-after.tsv
+e24e433193bbe0002d7d0ff5d635c11dfe06810d8bf71979320effbdee42c8cb  upgrade-old-before.tsv
+e24e433193bbe0002d7d0ff5d635c11dfe06810d8bf71979320effbdee42c8cb  upgrade-old-after.tsv
+```
