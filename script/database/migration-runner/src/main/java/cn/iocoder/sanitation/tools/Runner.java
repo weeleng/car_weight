@@ -19,8 +19,10 @@ public final class Runner {
     private static final String LAB_HISTORY = "flyway_sanitation_schema_history";
     private static final String WEIGHING_MIGRATION = "V0003__sanitation_weighing.sql";
     private static final String BASE_MIGRATION = "V0004__sanitation_base.sql";
+    private static final String REVIEW_MIGRATION = "V0005__sanitation_weighing_review.sql";
+    private static final Set<String> REVIEW_TABLES = Set.of("sanitation_weighing_review", "sanitation_weighing_review_detail");
     private static final List<String> SCRIPTS = List.of(
-            "V0001__sanitation_device.sql", "V0002__sanitation_ingest.sql", WEIGHING_MIGRATION, BASE_MIGRATION);
+            "V0001__sanitation_device.sql", "V0002__sanitation_ingest.sql", WEIGHING_MIGRATION, BASE_MIGRATION, REVIEW_MIGRATION);
     private static final Set<String> BASE_TABLES = Set.of("sanitation_project", "sanitation_project_user",
             "sanitation_producer", "sanitation_service_point", "sanitation_rfid_binding", "sanitation_vehicle",
             "sanitation_vehicle_history", "sanitation_device", "sanitation_device_installation");
@@ -52,8 +54,8 @@ public final class Runner {
 
     static int run(String[] arguments, Map<String, String> env) {
         if (arguments.length != 3 || !("validate".equals(arguments[0]) || "migrate".equals(arguments[0])
-                || ("baseline".equals(arguments[0]) && Set.of("lab", "weighing", "base").contains(arguments[1])))) {
-            System.err.println("Usage: Runner validate|migrate ingest|business|track|lab|weighing|base <migration-root>; baseline lab|weighing|base <migration-root>");
+                || ("baseline".equals(arguments[0]) && Set.of("lab", "weighing", "base", "review").contains(arguments[1])))) {
+            System.err.println("Usage: Runner validate|migrate ingest|business|track|lab|weighing|base|review <migration-root>; baseline lab|weighing|base|review <migration-root>");
             return 2;
         }
         String phase = "target";
@@ -163,7 +165,7 @@ public final class Runner {
                 return;
             }
             if (!history) {
-                if (!tables.isEmpty() || target.migrationLimit() == 4) {
+                if (!tables.isEmpty() || target.migrationLimit() >= 4) {
                     throw new IllegalArgumentException("Expected a blank uninitialized catalog");
                 }
                 return;
@@ -176,7 +178,7 @@ public final class Runner {
                     String type = rows.getString("type");
                     String script = rows.getString("script");
                     if (!rows.getBoolean("success") || rows.getInt("installed_rank") != versions.size() + 1
-                            || version == null || !version.matches("0{0,3}[0-4]")) {
+                            || version == null || !version.matches("0{0,3}[0-5]")) {
                         throw new IllegalArgumentException("Invalid migration history row");
                     }
                     int number = Integer.parseInt(version);
@@ -189,7 +191,7 @@ public final class Runner {
             }
             boolean based = !versions.isEmpty() && versions.get(0) == 0;
             var applied = versions.subList(based ? 1 : 0, versions.size());
-            if (versions.isEmpty() || target.migrationLimit() == 4 && !based
+            if (versions.isEmpty() || target.migrationLimit() >= 4 && !based
                     || !applied.equals(java.util.stream.IntStream.rangeClosed(1, applied.size()).boxed().toList())) {
                 throw new IllegalArgumentException("Unexpected migration sequence");
             }
@@ -202,6 +204,9 @@ public final class Runner {
             }
             if (applied.contains(4)) {
                 expected.addAll(BASE_TABLES);
+            }
+            if (applied.contains(5)) {
+                expected.addAll(REVIEW_TABLES);
             }
             var actual = new HashSet<String>();
             tables.stream().filter(t -> t.startsWith("sanitation_")).forEach(actual::add);
@@ -275,7 +280,7 @@ public final class Runner {
             indexes.put("ix_outbox_claim", "1:tenant_id,status,claim_until,id");
             tables.put("sanitation_ingest_outbox", new TableDefinition(columns, indexes, outbox.checks(), outbox.generated(), outbox.foreignKeys()));
         }
-        if (level == 4) {
+        if (level >= 4) {
             expected.addAll(BASE_TABLES);
             var additions = ALTER.matcher(Files.readString(location.resolve(BASE_MIGRATION)));
             var altered = new HashSet<String>();
@@ -289,6 +294,9 @@ public final class Runner {
                         "(?m)^ {4}(?:ADD COLUMN|ADD) ", "    "), tables.get(table)));
             }
             if (altered.size() != 2) throw new IllegalArgumentException("Missing V0004 alterations");
+        }
+        if (level >= 5) {
+            expected.addAll(REVIEW_TABLES);
         }
         if (!tables.keySet().equals(expected) || tables.values().stream().anyMatch(t -> t.columns().isEmpty()
                 || !t.indexes().containsKey("PRIMARY"))) {
@@ -325,9 +333,12 @@ public final class Runner {
                         generated.put(rows.getString(1), canonicalCheck(expression));
                     }
                     String column = rows.getString(1);
-                    if (("sanitation_rfid_binding".equals(table) && "identification_type".equals(column)
-                            || "identification_namespace".equals(column)) && !"ascii_bin".equals(rows.getString(7))) {
-                        throw new IllegalArgumentException("Unexpected identification collation: " + table);
+                    boolean asciiBinRequired = "sanitation_rfid_binding".equals(table) && "identification_type".equals(column)
+                            || "identification_namespace".equals(column)
+                            || "sanitation_weighing_review".equals(table)
+                            && Set.of("request_id", "request_sha256").contains(column);
+                    if (asciiBinRequired && !"ascii_bin".equals(rows.getString(7))) {
+                        throw new IllegalArgumentException("Unexpected binary collation: " + table + "." + column);
                     }
                 }
             }

@@ -35,3 +35,7 @@ java -cp "script/database/migration-runner/target/classes:$runtime_libs/*" \
 ## ENG-002G-14 组合隔离库
 
 `base` 目标使用 `ENG002G14_` 环境键、`eng002g14-isolated` 报告主机和原有回环 TLS、UTC、UUID、账号及历史表校验。导入固定 RuoYi 基础 SQL 后执行 `baseline base`，再依次执行 validate、migrate、validate 和重复 migrate。目标上限为 lab=2、weighing=3、base=4，低版本目标拒绝已执行高版本的历史。V0004 的表、扩展字段、版本生成表达式、CHECK 和组合外键在迁移前后按实际历史核对。
+
+## ENG-002G-15 review 隔离目标
+
+`Runner baseline|validate|migrate review <migration-root>` 仅使用 `ENG002G15_ENV=eng002g15-isolated`、`ENG002G15_URL`、`ENG002G15_UUID`、`ENG002G15_HISTORY=flyway_sanitation_schema_history` 和隔离迁移账号秘密 `ENG002G15_MIGRATOR_PASSWORD`。保持回环非默认端口、TLS、UTC、显式 baseline 0 和 V0001～V0005 定序。旧目标上限继续为 lab 2、weighing 3、base 4。

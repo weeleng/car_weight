@@ -1,0 +1,67 @@
+# G15 CP-01 停止证据
+
+固定业务 Base `d62227c97554393a5191839a863f28659a78e798`，Tree `ab5d1d88e3fbd4521e659a379ccfd99927e7c600`。设计归档 `9c83aab4352894bc8d8988dc85e6d3c529269034`，Tree `95d16faa3b7b74920eb3f603e69104936780497d`。固定设计外层清单 SHA-256 `a480b2b899d456996b0f1fbf26b5e6b80540ab2d328213e67decdc03a78b44ef`。
+
+JDK 21.0.13.1 和 Maven 3.9.12 可用。隔离 MySQL 8.4.13，独立回环端口 32804，UUID `b0b6e827-facc-11f1-8fc0-82f972ba2d07`，marker `eng002g15-isolated`，schema `sanitation_lab`。旧目标到 V0004 成功。同独立数据卷经容器重建，实际 UUID 一致并切换为 review 隔离标识。错误 UUID、默认端口与错误标识均退出 2。V4→V5 前的 review validate 退出 0。
+
+执行命令为 `java -cp <固定隔离 Runner 依赖> cn.iocoder.sanitation.tools.Runner migrate review db/migration`。Flyway 应用 V0005，后置 Flyway validate 已通过。Runner `catalog-after-migrate` 出现 IllegalArgumentException，退出 2。单独只读调用原 Runner 的目录检查，结果 `Unexpected check constraints`。实际 MySQL 信息架构对枚举 CHECK 的字符串常量附带 `_utf8mb4`，与固定 SQL 文本表达不同。常量集合及旧结构保护必须继续纳入复验。后续未执行 migrate、repair 或清理。
+
+原有 17 张环卫业务表的行快照在迁移前与只读复核时 SHA-256 一致 `472cb628cfcb8e1b335eb94cab90b3b71ba1eb2e48dc8cb4d5cfe493cafe68e5`。历史前缀 0～4 的脚本、CRC 与成功标记一致，V0005 已记一条成功记录，CRC `1331733901`。第一次验证的二进制快照采集错误作为独立脚本故障保留。
+
+## Runner 原始失败日志
+
+```text
+Dec 18, 2026 6:21:11 PM org.flywaydb.core.FlywayExecutor init
+INFO: Database: jdbc:mysql://127.0.0.1:32804/sanitation_lab?sslMode=REQUIRED&connectTimeout=3000&socketTimeout=30000&connectionTimeZone=UTC&preserveInstants=true (MySQL 8.4)
+Dec 18, 2026 6:21:11 PM org.flywaydb.core.internal.command.DbValidate validate
+INFO: Successfully validated 6 migrations (execution time 00:00.022s)
+Dec 18, 2026 6:21:11 PM org.flywaydb.core.FlywayExecutor init
+INFO: Database: jdbc:mysql://127.0.0.1:32804/sanitation_lab?sslMode=REQUIRED&connectTimeout=3000&socketTimeout=30000&connectionTimeZone=UTC&preserveInstants=true (MySQL 8.4)
+Dec 18, 2026 6:21:11 PM org.flywaydb.core.internal.command.DbValidate validate
+INFO: Successfully validated 6 migrations (execution time 00:00.006s)
+Dec 18, 2026 6:21:11 PM org.flywaydb.core.internal.command.DbMigrate migrateGroup
+INFO: Current version of schema `sanitation_lab`: 0004
+Dec 18, 2026 6:21:11 PM org.flywaydb.core.internal.command.DbMigrate doMigrateGroup
+INFO: Migrating schema `sanitation_lab` to version "0005 - sanitation weighing review"
+Dec 18, 2026 6:21:11 PM org.flywaydb.core.internal.command.DbMigrate logSummary
+INFO: Successfully applied 1 migration to schema `sanitation_lab`, now at version v0005 (execution time 00:00.206s)
+Dec 18, 2026 6:21:11 PM org.flywaydb.core.FlywayExecutor init
+INFO: Database: jdbc:mysql://127.0.0.1:32804/sanitation_lab?sslMode=REQUIRED&connectTimeout=3000&socketTimeout=30000&connectionTimeZone=UTC&preserveInstants=true (MySQL 8.4)
+Dec 18, 2026 6:21:11 PM org.flywaydb.core.internal.command.DbValidate validate
+INFO: Successfully validated 6 migrations (execution time 00:00.005s)
+Input refused: phase=catalog-after-migrate type=IllegalArgumentException SQLState=UNKNOWN vendorCode=UNKNOWN migrationVersion=NOT_AVAILABLE
+
+EXIT=2
+```
+
+## 只读实际 CHECK 与 Flyway 历史
+
+```text
+sanitation_weighing_review	ck_review_decision	(`decision` in (_utf8mb4\\'CONFIRMED\\',_utf8mb4\\'CORRECTED\\',_utf8mb4\\'EXCLUDED\\',_utf8mb4\\'NEEDS_EVIDENCE\\'))
+sanitation_weighing_review	ck_review_deleted	(`deleted` = 0x00)
+sanitation_weighing_review	ck_review_revision	(`revision` > 0)
+sanitation_weighing_review	ck_review_weight	((`reviewed_net_weight` is null) or (`reviewed_net_weight` >= 0))
+sanitation_weighing_review_detail	ck_review_attr_origin	(`attribution_origin` in (_utf8mb4\\'SOURCE_SNAPSHOT\\',_utf8mb4\\'MANUAL_EVIDENCE\\',_utf8mb4\\'NONE\\'))
+sanitation_weighing_review_detail	ck_review_attr_state	(`attribution_state` in (_utf8mb4\\'CONFIRMED\\',_utf8mb4\\'UNRESOLVED\\'))
+sanitation_weighing_review_detail	ck_review_detail_deleted	(`deleted` = 0x00)
+sanitation_weighing_review_detail	ck_review_detail_weight	((`reviewed_net_weight` is null) or (`reviewed_net_weight` >= 0))
+1	0	<< Flyway Baseline >>	NULL	1
+2	0001	V0001__sanitation_device.sql	-1046717372	1
+3	0002	V0002__sanitation_ingest.sql	1353495242	1
+4	0003	V0003__sanitation_weighing.sql	1700484054	1
+5	0004	V0004__sanitation_base.sql	45781620	1
+6	0005	V0005__sanitation_weighing_review.sql	1331733901	1
+readonly-catalog-diagnostic=IllegalArgumentException: Unexpected check constraints
+```
+
+## 本地故障证据摘要
+
+```text
+15c2db6017af885e4d9692c63cbcba23b353dd72379c4b878df817b0f70f04fd  review-migrate.log
+2127ee29de8cbc9c8603992043f80ca08e7409c1c05ec7ac1e9820de2e37cc58  review-readonly-checks.tsv
+83c5aab648749a474bbeb5de3768f2e02492d69419ee7ac91672c1aef68d4534  review-readonly-history.tsv
+5553ba8996025cddc0f966653ba3e15289527d0bbf2fbce21147a7957e18eafb  review-readonly-ddl.tsv
+60fa16887dd0b170f9426df56bbb3f57ba94104060627ae4b6325b20343566e6  review-catalog-reason.log
+7d90f60724b3b12d39b9dfc102b0210d65daa088df792eb0678670936db4f7c0  review-readonly-old-records.sha256
+59e318248eacb0cab35b5c850db49533ffe920f815b8ee938b3cfb026edb937f  db-snapshot-harness-failure.log
+```
