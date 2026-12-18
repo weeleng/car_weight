@@ -1,5 +1,6 @@
 <template>
-  <ContentWrap>
+  <WeighingReview v-if="reviewMode" @exit="reviewMode = false" />
+  <ContentWrap v-else>
     <el-form inline label-width="90px" @submit.prevent="search">
       <el-form-item label="项目 ID">
         <el-input v-model.trim="projectText" clearable inputmode="numeric" maxlength="19" />
@@ -18,6 +19,7 @@
           查询
         </el-button>
         <el-button @click="reset">重置</el-button>
+        <el-button v-if="canReview" @click="reviewMode = true">审核工作台</el-button>
       </el-form-item>
     </el-form>
     <el-row v-if="summary" :gutter="16" class="pb-16px">
@@ -26,7 +28,7 @@
         <p class="m-0 text-20px">{{ summary.recordCount }}</p>
       </el-col>
       <el-col :span="8">
-        <p class="m-0 text-14px">{{ attributionFiltered ? '归属净重合计 (kg)' : '事件上报净重合计 (kg)' }}</p>
+        <p class="m-0 text-14px">{{ attributionFiltered ? '归属净重合计 (kg)' : '原始事件上报净重合计 (kg)' }}</p>
         <p v-if="attributionFiltered && summary.reportedNetWeight == null" class="m-0 text-12px">
           匹配记录包含无法分摊或缺少净重的明细
         </p>
@@ -97,9 +99,12 @@ import {
 } from '@/api/sanitation/weighing'
 import WeighingDetail from './WeighingDetail.vue'
 import WeighingOriginal from './WeighingOriginal.vue'
+import WeighingReview from './WeighingReview.vue'
 
 defineOptions({ name: 'SanitationWeighing' })
 const message = useMessage()
+const reviewMode = ref(false)
+const canReview = checkPermi(['sanitation:weighing:query']) && checkPermi(['sanitation:weighing-review:query'])
 const projectText = ref('')
 const vehicleText = ref('')
 const producerText = ref('')

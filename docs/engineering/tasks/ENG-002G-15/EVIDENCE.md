@@ -89,3 +89,28 @@ b878e38e144f879285fbb46b16efc8cec8f3c07b1e00c49883db742c40c95753  enum-reordered
 e24e433193bbe0002d7d0ff5d635c11dfe06810d8bf71979320effbdee42c8cb  upgrade-old-before.tsv
 e24e433193bbe0002d7d0ff5d635c11dfe06810d8bf71979320effbdee42c8cb  upgrade-old-after.tsv
 ```
+
+## CP-02 STOP-09 只读对照
+
+独立 G15 回环 MySQL 的 UUID `7e5465d6-fad0-11f1-ad8e-464e000f6299`、报告主机 `eng002g15-isolated`、库 `sanitation_lab`。测试账号、项目及记录均为隔离夹具。撤权与审核两个真实 HTTP 请求均返回业务码 0。只读回查关联了相同租户、项目和审核人，成员结束时间早于审核时间 28 毫秒。以下记录为原只读输出。
+
+```text
+7e5465d6-fad0-11f1-ad8e-464e000f6299	eng002g15-isolated	sanitation_lab
+190012	13403	2026-12-18 11:02:40.208	2026-12-18 10:49:22.218	2026-12-18 11:02:40.180	-28000
+```
+
+G15 Java 单元 2 项通过，首轮 HTTP 集成 7 项中 6 项通过且 1 项登录超时。权限套件单独复验 2 项通过。独立撤权竞争随后揭示 STOP-09，与先前同版本提交及同 token 竞争通过的证据分别保留。MySQL 子行故障注入后头/明细无残留，夹具 trigger 已移除；runtime 审核 UPDATE/DELETE 均被数据库拒绝。该故障验证前后的受保护合成原数据快照 SHA-256 相同。
+
+Chromium 已实际打开审核详情、查询原件、以字符串 12.345 提交并查看版本。另一个会话将版本推进后，当前窗口收到 423 并提示重新载入，未自动重提。只读角色路径的定位等待超时，浏览器整体验收未通过。固定 MOBA 样本回归尚有 HTTP 503。主要日志保持各次实际结果。
+
+暂停证据摘要
+
+```text
+8fd5cbaf98e3a8d43782289c313579cb558cdbe23457689f0cc58b3d5f0dc922  revocation-race.log
+18c68e593c70f86b072b18f6d38cc2fbf357bdb9be3b1beae1717ead50aa3b92  revocation-order-first.tsv
+83cf08bb03596ba1291c0570caef4ae6d2ab031b87eef144e88dcb7c32c55682  g15-tests-first.log
+db6074cf3fc12eb7bbc595f0f67d6200ea08fd3d1ea683ab68779c99f10534db  g15-security-recheck.log
+5aa9297d086795262cac5d81885f5cbb677845d4e6ddd8785a7ec80a362b288f  review-native-verification.json
+4c4ac33cee428a09e2472c222f25b4b2b959893f5886693dc30cc32a0b9ea7dd  browser-g15.json
+fc687a9697dc0d6a65a145984d58ebe9c81e661066f234f1c05b54569c9569e3  moba-verification.json
+```

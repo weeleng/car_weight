@@ -54,10 +54,10 @@ public interface WeighingReviewMapper {
             <if test="c.toUtc != null">AND w.received_at &lt; #{c.toUtc}</if>
             <if test="c.status != null">AND COALESCE(v.decision,'PENDING')=#{c.status}</if>
             """
-            + "<if test="c.exception == 'MEASUREMENT'">AND " + MEASUREMENT + "</if>"
-            + "<if test="c.exception == 'TIME_OR_VEHICLE'">AND " + TIME + "</if>"
-            + "<if test="c.exception == 'ATTRIBUTION'">AND " + ATTRIBUTION + "</if>"
-            + "<if test="c.exception == 'UNALLOCATABLE'">AND " + UNALLOCATABLE + "</if>";
+            + "<if test=\"c.exception == 'MEASUREMENT'\">AND " + MEASUREMENT + "</if>"
+            + "<if test=\"c.exception == 'TIME_OR_VEHICLE'\">AND " + TIME + "</if>"
+            + "<if test=\"c.exception == 'ATTRIBUTION'\">AND " + ATTRIBUTION + "</if>"
+            + "<if test=\"c.exception == 'UNALLOCATABLE'\">AND " + UNALLOCATABLE + "</if>";
 
     @Select("<script>SELECT w.id,w.source_event_id,w.project_id,w.vehicle_id,w.occurred_at,w.source_record_at,"
             + "w.received_at,w.time_quality,w.vehicle_history_id,w.project_name_snapshot,w.vehicle_plate_snapshot,"
