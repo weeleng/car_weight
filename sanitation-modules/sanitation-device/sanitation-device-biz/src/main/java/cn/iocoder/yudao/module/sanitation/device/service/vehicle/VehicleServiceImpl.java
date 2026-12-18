@@ -44,7 +44,7 @@ public class VehicleServiceImpl implements VehicleService {
     }
 
     @Override
-    @Transactional(rollbackFor = Exception.class)
+    @Transactional(isolation = Isolation.READ_COMMITTED, rollbackFor = Exception.class)
     public long create(VehicleSaveReqVO req) {
         validateAssignment(req);
         if (req.id() != null || req.vehicleCode() == null || req.vehicleCode().isBlank()

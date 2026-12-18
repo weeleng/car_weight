@@ -26,7 +26,10 @@
         <p class="m-0 text-20px">{{ summary.recordCount }}</p>
       </el-col>
       <el-col :span="8">
-        <p class="m-0 text-14px">上报净重合计 (kg)</p>
+        <p class="m-0 text-14px">{{ attributionFiltered ? '归属净重合计 (kg)' : '事件上报净重合计 (kg)' }}</p>
+        <p v-if="attributionFiltered && summary.reportedNetWeight == null" class="m-0 text-12px">
+          匹配记录包含无法分摊或缺少净重的明细
+        </p>
         <p class="m-0 text-20px">{{ summary.reportedNetWeight ?? '—' }}</p>
       </el-col>
       <el-col :span="8">
@@ -107,6 +110,7 @@ const total = ref(0)
 const records = ref<WeighingRecord[]>([])
 const summary = ref<WeighingSummary>()
 const loading = ref(false)
+const attributionFiltered = ref(false)
 const detail = ref<InstanceType<typeof WeighingDetail>>()
 const original = ref<InstanceType<typeof WeighingOriginal>>()
 let filters: Pick<WeighingQuery, 'projectId' | 'vehicleId' | 'producerId' | 'servicePointId'> = {}
@@ -129,6 +133,7 @@ async function load() {
     records.value = page.list
     total.value = page.total
     summary.value = totals
+    attributionFiltered.value = Boolean(filters.producerId || filters.servicePointId)
   } finally {
     if (number === requestNumber) loading.value = false
   }
@@ -141,7 +146,12 @@ function search() {
     message.warning('筛选 ID 必须是正整数')
     return
   }
-  filters = { projectId: projectText.value || undefined, vehicleId: vehicleText.value || undefined }
+  filters = {
+    projectId: projectText.value || undefined,
+    vehicleId: vehicleText.value || undefined,
+    producerId: producerText.value || undefined,
+    servicePointId: sourceText.value || undefined
+  }
   pageNo.value = 1
   return load()
 }

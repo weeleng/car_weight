@@ -10,6 +10,7 @@ import cn.iocoder.yudao.module.sanitation.base.dal.mysql.producer.ProducerMapper
 import cn.iocoder.yudao.module.sanitation.base.dal.mysql.project.ProjectMapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Set;
@@ -29,7 +30,7 @@ public class ProducerServiceImpl implements ProducerService {
     }
 
     @Override
-    @Transactional(rollbackFor = Exception.class)
+    @Transactional(isolation = Isolation.READ_COMMITTED, rollbackFor = Exception.class)
     public long create(ProducerSaveReqVO input) {
         long tenant = checkedTenant(input);
         if (input.id() != null) throw exception(GlobalErrorCodeConstants.BAD_REQUEST);
@@ -50,7 +51,7 @@ public class ProducerServiceImpl implements ProducerService {
     }
 
     @Override
-    @Transactional(rollbackFor = Exception.class)
+    @Transactional(isolation = Isolation.READ_COMMITTED, rollbackFor = Exception.class)
     public void update(ProducerSaveReqVO input) {
         long tenant = checkedTenant(input);
         if (input.id() == null) throw exception(GlobalErrorCodeConstants.BAD_REQUEST);

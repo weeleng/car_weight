@@ -64,11 +64,23 @@ public final class WeighingQueryService {
     public WeighingSummaryRespVO summary(WeighingPageReqVO filters) {
         var scope = access.currentScope();
         if (scope.isEmpty()) return new WeighingSummaryRespVO(0, BigDecimal.ZERO,0);
-        var result = records.selectMaps(filters(scope.orElseThrow(),filters).select("COUNT(*) AS record_count",
+        var query = filters(scope.orElseThrow(), filters);
+        if (filters.getProducerId() != null || filters.getServicePointId() != null) {
+            var result = records.selectAttributionSummary(query.eq("deleted", false),
+                    filters.getProducerId(), filters.getServicePointId());
+            return summaryResponse(result);
+        }
+        var result = records.selectMaps(query.select("COUNT(*) AS record_count",
                 "COALESCE(SUM(net_weight),0) AS net_total",
                 "COALESCE(SUM(CASE WHEN measurement_status='CONFIRMED' THEN 1 ELSE 0 END),0) AS confirmed_count")).get(0);
-        return new WeighingSummaryRespVO(((Number)result.get("record_count")).longValue(),
-                new BigDecimal(result.get("net_total").toString()),((Number)result.get("confirmed_count")).longValue());
+        return summaryResponse(result);
+    }
+
+    private static WeighingSummaryRespVO summaryResponse(java.util.Map<String, Object> result) {
+        var net = result.get("net_total");
+        return new WeighingSummaryRespVO(((Number) result.get("record_count")).longValue(),
+                net == null ? null : new BigDecimal(net.toString()),
+                ((Number) result.get("confirmed_count")).longValue());
     }
 
     public WeighingOriginalRespVO original(long id) {

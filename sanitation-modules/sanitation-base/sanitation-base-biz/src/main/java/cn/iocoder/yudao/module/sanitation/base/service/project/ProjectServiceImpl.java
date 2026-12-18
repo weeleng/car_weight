@@ -9,6 +9,7 @@ import cn.iocoder.yudao.module.sanitation.base.dal.mysql.project.ProjectMapper;
 import cn.iocoder.yudao.module.sanitation.base.service.projectuser.ProjectUserService;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 
 import static cn.iocoder.yudao.framework.common.exception.util.ServiceExceptionUtil.exception;
@@ -24,7 +25,7 @@ public class ProjectServiceImpl implements ProjectService {
     }
 
     @Override
-    @Transactional(rollbackFor = Exception.class)
+    @Transactional(isolation = Isolation.READ_COMMITTED, rollbackFor = Exception.class)
     public long create(ProjectSaveReqVO input) {
         if (input.id() != null || input.status() != null && input.status() != 0) {
             throw exception(GlobalErrorCodeConstants.BAD_REQUEST);
@@ -41,7 +42,7 @@ public class ProjectServiceImpl implements ProjectService {
     }
 
     @Override
-    @Transactional(rollbackFor = Exception.class)
+    @Transactional(isolation = Isolation.READ_COMMITTED, rollbackFor = Exception.class)
     public void update(ProjectSaveReqVO input) {
         long tenant = members.requireTenant();
         if (input.id() == null) throw exception(GlobalErrorCodeConstants.BAD_REQUEST);

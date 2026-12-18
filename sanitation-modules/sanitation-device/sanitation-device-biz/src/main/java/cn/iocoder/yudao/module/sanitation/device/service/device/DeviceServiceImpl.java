@@ -54,7 +54,7 @@ public class DeviceServiceImpl implements DeviceService {
     }
 
     @Override
-    @Transactional(rollbackFor = Exception.class)
+    @Transactional(isolation = Isolation.READ_COMMITTED, rollbackFor = Exception.class)
     public long create(DeviceSaveReqVO input) {
         access.lockProject(input.projectId());
         if (input.id() != null || input.deviceCode() == null || input.deviceCode().isBlank()
