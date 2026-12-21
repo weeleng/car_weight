@@ -118,3 +118,11 @@ fc687a9697dc0d6a65a145984d58ebe9c81e661066f234f1c05b54569c9569e3  moba-verificat
 ## STOP-09 中断后证据回读
 
 `targeted-tests.log` 前次工具输出显示 `WeighingReviewRulesTest` 2 项、`SanitationWeighingReviewSecurityTest` 2 项、`SanitationWeighingReviewConcurrencyTest` 3 项、`SanitationWeighingReviewIntegrationTest` 3 项通过。原始日志、JUnit XML 及受测 WIP 本次均未找到，证据状态为 `NOT_VERIFIED`。本次可核对的 MySQL 复验容器 ID 前缀为 `c55f14b6bd13`，状态为 `Exited (255)`。容器清单不能证明 Maven 测试结果。未归档替代日志或伪造摘要。
+
+## STOP-09 重建版定向证据
+
+固定受测输入 `ae2400930c12da4df94a0bf019b04342471f0841`，Tree `1e817f68596a14f6932671fd8dac2a325080e3c6`。两项规则测试、两项真实权限测试、三项并发、三项集成共 10 项通过。原始结果与校正夹具前失败分开保存在持久目录 `/home/jimmy/workspace/eng002g15-stop09-evidence`，摘要见 `STOP09-targeted-SHA256SUMS`。MySQL 锁等待目录分别证实项目先由撤权事务和审核事务持有时的真实阻塞关系。
+
+使用同版本 MyBatis 与 Spring JDBC 在该隔离库执行只读事务探针。在 SESSION 缓存及 READ COMMITTED 下，物理连接 43 值及事务 SqlSession 保持相同，锁前映射时间为 UTC 08:17:53.217，锁后实际数据库时间为 08:17:53.235，清缓存前映射仍是 08:17:53.217，清理后映射为 08:17:53.236。探针复现缓存机制；应用授权行为由固定修复构建上的真实 HTTP 和锁等待独立验证。
+
+本次 MOBA 隔离回归实际应用固定样本 SHA-256，两个样本均由可靠 INGEST 接收且 Outbox 为 PUBLISHED、Inbox 为 RECORDED。投影上报净重 60.000／0.000，时间仍为 UNVERIFIED_SOURCE_ZONE，无可信事件时间，原件 HTTP 回读原始字节一致，重复提交返回 DUPLICATE_COMMITTED 且未产生额外投影。使用过往独立隔离账号的终端行锁所需权限，本次实验的成功不替代旧 HTTP 503 原始诊断。保留旧 FAIL。探针及 MOBA 结果摘要见 `root-and-moba-SHA256SUMS`。
