@@ -43,3 +43,7 @@ STOP-05 整改提交 `687997309f6b364f0a5f1ec496ee6768cb8463e8`，Tree `1b488c8f
 ## CP-03 和 CP-FINAL 归档
 
 验证继续使用固定受测提交 `ae2400930c12da4df94a0bf019b04342471f0841`。前端运行验证及构建通过，CP-03 结果保存在固定证据包。STOP-09 定向测试通过，历史失败保留。原 STOP-11 所欠实测补齐，包括 Markdown 归档索引所列的旧流程、真实浏览器、Maven 和 MySQL。固定受测提交之后只修改本任务批准文档。CP-FINAL 的私有证据已经推送并回读，后续记录真实 Draft PR。
+
+## CP-FINAL 实际交付确认
+
+Draft PR [#47](https://github.com/weeleng/car_weight/pull/47) 已创建并回读。AC-26 完成，状态为 `REVIEW_PENDING`。等待工程主控独立审核。

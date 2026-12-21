@@ -11,3 +11,7 @@ STOP-05 恢复后完成审核实现、隔离菜单、Java 定向测试和前端�
 ## CP-02 至 CP-FINAL
 
 本轮完成 STOP-09 持锁鉴权，CP-02 的定向 HTTP 与真实数据库验证通过。保留首轮重建夹具的失败日志，修正夹具后覆盖全部 10 项。完成 CP-03 的冻结安装、前端类型检查、Vite 构建和真实 Chromium 验收。原版本、跨租户、只读权限和原件字节已实际核查。G13/G14 定向 10 项通过，首次缺参数的 3 个 SKIPPED 单独补跑通过。余下旧查询、比较、约束、回滚、保护快照和 MOBA 数据链均实际执行。CP-FINAL 的私有证据已固定；Draft PR 实际状态在远端创建后回记。
+
+## 最终交接
+
+受测代码及证据固定，Draft PR [#47](https://github.com/weeleng/car_weight/pull/47) 已创建，`REVIEW_PENDING`。
