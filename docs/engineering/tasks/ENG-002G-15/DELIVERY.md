@@ -104,3 +104,14 @@ STOP-09 已触发。必要回归未完成，STOP-11 交付门槛尚未满足。S
 停止条件核查：STOP-01/02/03 授权、基线、范围通过。STOP-04 隔离目标验证通过。STOP-05 历史迁移目录故障已定向恢复，原 FAIL 保留。STOP-06 重量精度、分摊约束实测通过。STOP-07 原件、称重事实及非空档案历史受保护。STOP-08 幂等、版本、回滚复验通过。STOP-09 撤权及项目锁复验通过，历史 AC-17/21 FAIL 保留。STOP-10 原技术契约无扩展。STOP-11 必要复验已完成。STOP-12 私有摘要、实际 Git 推送及 Draft PR #47 回读均通过。
 
 Draft PR [#47](https://github.com/weeleng/car_weight/pull/47) 已打开，提交目标为 `master-jdk17`。CP-FINAL 完成，任务状态为 `REVIEW_PENDING`。固定受测提交之后的仅文档差异以远端实际 Head 为准。
+
+
+## CP-PRE-MERGE 最新验收与 CI 状态（2026-12-21）
+
+本节为当前最新状态记录；上文 CP-01、CP-02 的历史失败、暂停和当时验收状态均为历史快照，继续原样保留，不因后续通过而删除或改写。
+
+- 负责人已明确批准本任务限定工程验收及开发环境调整正文，当前状态：`OWNER_ACCEPTED_WITH_LIMITATIONS`。
+- 接受 AC-01～26：19 项 PASS、7 项 PASS_WITH_LIMITATIONS；接受 LIM-01～09。所有历史 FAIL 与 STOP 触发记录继续保留。
+- GitHub Actions [Run #50779088240](https://github.com/weeleng/car_weight/actions/runs/50779088240)：Java CI with Maven，`workflow_dispatch`，分支 `engineering/eng-002g-15-weighing-review`，固定受测最终交付 SHA `511ee87c9adf8b3212eaf589893ff284c21c31de`，Tree `d25c7906ac322035131bb932afcc8dabfc47d6b7`，结果 `completed / success`。Job `build` 的全部步骤成功；运行使用 JDK 21 与 Maven 3.9.12，Java 编译目标按任务证据为 17。
+- CI 直接验证的是上述固定代码交付提交。后续本次归档仅允许修改已批准的任务状态文档，不改变业务源码、迁移、菜单 SQL 或前端代码；本次归档提交与固定交付提交之间的差异须单独核查。
+- 当前仅进入合并前核查。PR #47 仍保持 OPEN、Draft；未合并。合并、关闭及任何 V0005 日常开发库或生产库迁移均未获授权。

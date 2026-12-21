@@ -25,3 +25,14 @@ CP-01 STOP-05 已按负责人限定指令解决。整改提交 `687997309f6b364f
 ## 远端审核入口
 
 Draft PR [#47](https://github.com/weeleng/car_weight/pull/47)，目标 `master-jdk17`，源分支 `engineering/eng-002g-15-weighing-review`。以 PR 实际 Head 核对最终交付提交，以 `ae2400930c12da4df94a0bf019b04342471f0841` 核对受测软件。实施复验与最终交付 `PASS` 分项见 DELIVERY。当前 `REVIEW_PENDING`。
+
+
+## 最新恢复状态：OWNER_ACCEPTED_WITH_LIMITATIONS / CI SUCCESS
+
+负责人已明确批准 ENG-002G-15 限定工程验收及开发环境调整正文。当前状态为 `OWNER_ACCEPTED_WITH_LIMITATIONS`；AC-01～26 接受为 19 PASS、7 PASS_WITH_LIMITATIONS，LIM-01～09 全部接受。历史 STOP-05、STOP-09、STOP-11、历史 FAIL、夹具失败及原临时证据遗失说明均继续保留。
+
+固定交付提交 `511ee87c9adf8b3212eaf589893ff284c21c31de` 的 GitHub Actions [Run #50779088240](https://github.com/weeleng/car_weight/actions/runs/50779088240) 已实际核实为 Java CI with Maven、workflow_dispatch、completed / success。受测分支为 `engineering/eng-002g-15-weighing-review`，Tree `d25c7906ac322035131bb932afcc8dabfc47d6b7`；JDK 21、Maven 3.9.12，唯一 build Job 全步骤成功。
+
+本次归档提交仅可改变本任务已批准的状态文档，不改变软件源码、数据库迁移、菜单 SQL 或前端文件。固定 CI 绑定原固定交付代码提交；恢复时必须分别核对该 CI 证据和本次后续文档提交差异。
+
+当前下一步为合并前独立核查并形成负责人限定合并批准正文。PR #47 保持 OPEN、Draft。未授权合并、关闭、V0005 日常开发库迁移或生产迁移。

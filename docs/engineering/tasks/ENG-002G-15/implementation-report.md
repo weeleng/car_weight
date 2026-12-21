@@ -11,3 +11,12 @@ STOP-09 隔离实测证明，撤权先完成时在途审核仍能追加。实际
 审核写事务通过当前事务的 SqlSessionHolder 清除本地缓存，并在项目锁内复核当前成员；授权在幂等读取前完成。定向 HTTP 使用数据库真实连接间等待关系验证两个先后顺序。独立只读同版本探针证实缓存旧数据库时间的机制，固定修复构建的实际授权判断由本轮真实 HTTP、锁图和持久行数验证。
 
 已运行绝对及空值重量口径、旧查询对照、固定样本与 RabbitMQ、真实浏览器角色、项目及租户边界。历史 503 原始服务器日志缺失，过去记录与本轮固定镜像权限差异不宜写成唯一因果证明。本轮确认现有 Runtime 的终端锁定读取所需表级权限可满足可靠链路，同时保持审核表禁 UPDATE/DELETE。
+
+
+## CP-PRE-MERGE 负责人验收与 CI 结果
+
+负责人已明确批准 ENG-002G-15 限定工程验收及开发环境调整正文。验收状态为 `OWNER_ACCEPTED_WITH_LIMITATIONS`，接受 AC-01～26 的 19 项 PASS、7 项 PASS_WITH_LIMITATIONS 和 LIM-01～09。历史 FAIL 与停止条件记录保持不变。
+
+固定最终交付提交 `511ee87c9adf8b3212eaf589893ff284c21c31de` 对应 GitHub Actions [Run #50779088240](https://github.com/weeleng/car_weight/actions/runs/50779088240) 实际结果为 `completed / success`。唯一 build Job 的 Checkout、JDK 21 设置、Maven 3.9.12 安装、工具链检查和 Maven Build 全部成功。
+
+本次状态归档只更新任务工程记录；不改变受测业务代码。PR #47 仍 OPEN、Draft，合并、任务关闭及数据库迁移均未授权。

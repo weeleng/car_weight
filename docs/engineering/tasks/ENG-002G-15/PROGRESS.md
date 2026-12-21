@@ -15,3 +15,12 @@ STOP-05 恢复后完成审核实现、隔离菜单、Java 定向测试和前端�
 ## 最终交接
 
 受测代码及证据固定，Draft PR [#47](https://github.com/weeleng/car_weight/pull/47) 已创建，`REVIEW_PENDING`。
+
+
+## CP-PRE-MERGE 负责人验收及 CI
+
+负责人已明确批准限定工程验收及开发环境调整，ENG-002G-15 当前状态为 `OWNER_ACCEPTED_WITH_LIMITATIONS`。接受 AC-01～26 的 19 项 PASS、7 项 PASS_WITH_LIMITATIONS 及 LIM-01～09；历史 FAIL 和停止条件记录全部保留。
+
+固定交付提交 `511ee87c9adf8b3212eaf589893ff284c21c31de` 的 GitHub Actions [Run #50779088240](https://github.com/weeleng/car_weight/actions/runs/50779088240) 已完成且 success。工作流 Java CI with Maven，事件 workflow_dispatch，JDK 21、Maven 3.9.12，唯一 build Job 全步骤通过。
+
+当前进入合并前独立核查。PR #47 仍为 OPEN、Draft；未授权合并、关闭或执行 V0005 迁移。

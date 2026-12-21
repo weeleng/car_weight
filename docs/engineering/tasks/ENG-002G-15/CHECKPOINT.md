@@ -47,3 +47,12 @@ STOP-05 整改提交 `687997309f6b364f0a5f1ec496ee6768cb8463e8`，Tree `1b488c8f
 ## CP-FINAL 实际交付确认
 
 Draft PR [#47](https://github.com/weeleng/car_weight/pull/47) 已创建并回读。AC-26 完成，状态为 `REVIEW_PENDING`。等待工程主控独立审核。
+
+
+## CP-PRE-MERGE 负责人验收与固定提交 CI
+
+负责人已明确批准 ENG-002G-15 限定工程验收及开发环境调整正文。当前验收状态为 `OWNER_ACCEPTED_WITH_LIMITATIONS`，接受 AC-01～26 的 19 项 PASS、7 项 PASS_WITH_LIMITATIONS，以及 LIM-01～09；所有历史 FAIL、停止条件触发和原始证据缺失记录继续保留，不追溯改写。
+
+GitHub Actions [Run #50779088240](https://github.com/weeleng/car_weight/actions/runs/50779088240) 已实际回读：工作流 Java CI with Maven，事件 `workflow_dispatch`，分支 `engineering/eng-002g-15-weighing-review`，受测 SHA `511ee87c9adf8b3212eaf589893ff284c21c31de`，Tree `d25c7906ac322035131bb932afcc8dabfc47d6b7`，Run completed / success。唯一 build Job 的 Checkout、JDK 21、Maven 3.9.12、工具链检查及 Maven Build 步骤均成功。
+
+负责人已授权归档本状态及完成合并前独立核查。尚未授权 PR 合并、任务关闭或 V0005 日常开发库/生产库迁移。
