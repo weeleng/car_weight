@@ -114,3 +114,7 @@ db6074cf3fc12eb7bbc595f0f67d6200ea08fd3d1ea683ab68779c99f10534db  g15-security-r
 4c4ac33cee428a09e2472c222f25b4b2b959893f5886693dc30cc32a0b9ea7dd  browser-g15.json
 fc687a9697dc0d6a65a145984d58ebe9c81e661066f234f1c05b54569c9569e3  moba-verification.json
 ```
+
+## STOP-09 中断后证据回读
+
+`targeted-tests.log` 前次工具输出显示 `WeighingReviewRulesTest` 2 项、`SanitationWeighingReviewSecurityTest` 2 项、`SanitationWeighingReviewConcurrencyTest` 3 项、`SanitationWeighingReviewIntegrationTest` 3 项通过。原始日志、JUnit XML 及受测 WIP 本次均未找到，证据状态为 `NOT_VERIFIED`。本次可核对的 MySQL 复验容器 ID 前缀为 `c55f14b6bd13`，状态为 `Exited (255)`。容器清单不能证明 Maven 测试结果。未归档替代日志或伪造摘要。
