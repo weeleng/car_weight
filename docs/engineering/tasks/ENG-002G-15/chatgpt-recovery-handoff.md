@@ -15,3 +15,9 @@ CP-01 STOP-05 已按负责人限定指令解决。整改提交 `687997309f6b364f
 ## STOP-09 会话中断后的当前恢复入口
 
 当前为 CP-02，`RECOVERY_INCOMPLETE`，STOP-09 保持打开且必要证据不足触发 STOP-11。读取本目录 CHECKPOINT.md、EVIDENCE.md 及保留历史失败的暂停提交 `94e64e6798fc6e119e286bc4abd4e1884c2508a2`。固定设计证据见 `weeleng/car_weight_evidence@9c83aab4352894bc8d8988dc85e6d3c529269034`。上次报告的 10 项通过暂缺原始证据和对应源码。本次未建立固定受测提交、最终证据归档或 Draft PR。
+
+## CP-FINAL 独立审核入口
+
+业务 Base `d62227c97554393a5191839a863f28659a78e798`，固定受测 `ae2400930c12da4df94a0bf019b04342471f0841`，Tree `1e817f68596a14f6932671fd8dac2a325080e3c6`。指定分支 `engineering/eng-002g-15-weighing-review`，目标 `master-jdk17`。固定受测提交之后只有本任务批准的工程记录。私有证据固定提交 `a7c546467c66942a203f18fa7d2c0fc9b50dcd3b`，Tree `0cf3287647bb449025ab432fab195a3d7f5e8a2f`，在 `evidence/ENG-002G-15/` 读取 `SHA256SUMS`（文件 SHA-256 `918086c2d95ffa141fdef51b6c7373b75ba6595a85d3bca1675f2bd85615f2a2`）、成员清单、验收记录及原始日志。规则继续从固定设计归档 `9c83aab4352894bc8d8988dc85e6d3c529269034` 回读。最终 PR 见本文件后续实际回读记录。
+
+请针对固定代码和原始证据独立审核，保留历史 STOP-05、STOP-09、夹具失败以及原临时证据遗失说明。生产和实机不在本轮范围。负责人验收、合并、关闭均须另行决定。

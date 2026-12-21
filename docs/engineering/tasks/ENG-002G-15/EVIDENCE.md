@@ -126,3 +126,9 @@ fc687a9697dc0d6a65a145984d58ebe9c81e661066f234f1c05b54569c9569e3  moba-verificat
 使用同版本 MyBatis 与 Spring JDBC 在该隔离库执行只读事务探针。在 SESSION 缓存及 READ COMMITTED 下，物理连接 43 值及事务 SqlSession 保持相同，锁前映射时间为 UTC 08:17:53.217，锁后实际数据库时间为 08:17:53.235，清缓存前映射仍是 08:17:53.217，清理后映射为 08:17:53.236。探针复现缓存机制；应用授权行为由固定修复构建上的真实 HTTP 和锁等待独立验证。
 
 本次 MOBA 隔离回归实际应用固定样本 SHA-256，两个样本均由可靠 INGEST 接收且 Outbox 为 PUBLISHED、Inbox 为 RECORDED。投影上报净重 60.000／0.000，时间仍为 UNVERIFIED_SOURCE_ZONE，无可信事件时间，原件 HTTP 回读原始字节一致，重复提交返回 DUPLICATE_COMMITTED 且未产生额外投影。使用过往独立隔离账号的终端行锁所需权限，本次实验的成功不替代旧 HTTP 503 原始诊断。保留旧 FAIL。探针及 MOBA 结果摘要见 `root-and-moba-SHA256SUMS`。
+
+## CP-FINAL 私有正式证据
+
+私有证据 `weeleng/car_weight_evidence@a7c546467c66942a203f18fa7d2c0fc9b50dcd3b`，Parent `9c83aab4352894bc8d8988dc85e6d3c529269034`，Tree `0cf3287647bb449025ab432fab195a3d7f5e8a2f`，6A。目录为 `evidence/ENG-002G-15/`，外层 `SHA256SUMS` 摘要 `918086c2d95ffa141fdef51b6c7373b75ba6595a85d3bca1675f2bd85615f2a2`，覆盖其余五件。运行 ZIP 246400 字节，114 个成员，其中 113 条成员摘要和 1 份清单。检验了 ZIP 全部原始字节及成员完整性，已对当前隔离凭据值和常见密钥格式扫描。私有服务器原日志、凭据文件以及含会话数据的调试材料排除在归档之外。
+
+证据成员包括原始 Maven/Surefire、MySQL 约束与锁目录验证、时钟探针、固定样本、前端及浏览器结果，以及首次夹具和浏览器定位失败。历史临时文件遗失由固定 Git 快照、当时已有摘要及新的独立运行结果如实说明。
