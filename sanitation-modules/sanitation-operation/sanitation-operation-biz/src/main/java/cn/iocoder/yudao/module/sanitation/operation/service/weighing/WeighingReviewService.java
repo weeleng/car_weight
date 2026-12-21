@@ -17,9 +17,12 @@ import cn.iocoder.yudao.module.sanitation.operation.dal.mysql.weighing.WeighingR
 import cn.iocoder.yudao.module.sanitation.operation.dal.mysql.weighing.WeighingReviewDetailMapper;
 import cn.iocoder.yudao.module.sanitation.operation.dal.mysql.weighing.WeighingReviewMapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import org.mybatis.spring.SqlSessionHolder;
+import org.mybatis.spring.SqlSessionTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -46,10 +49,12 @@ public class WeighingReviewService {
     private final WeighingDetailMapper details;
     private final WeighingReviewMapper reviews;
     private final WeighingReviewDetailMapper reviewDetails;
+    private final SqlSessionTemplate sqlSessions;
 
     public WeighingReviewService(ProjectAccessApi access, WeighingReviewAttributionApi attribution,
                                  IngestEventApi originals, WeighingRecordMapper records, WeighingDetailMapper details,
-                                 WeighingReviewMapper reviews, WeighingReviewDetailMapper reviewDetails) {
+                                 WeighingReviewMapper reviews, WeighingReviewDetailMapper reviewDetails,
+                                 SqlSessionTemplate sqlSessions) {
         this.access = access;
         this.attribution = attribution;
         this.originals = originals;
@@ -57,6 +62,18 @@ public class WeighingReviewService {
         this.details = details;
         this.reviews = reviews;
         this.reviewDetails = reviewDetails;
+        this.sqlSessions = sqlSessions;
+    }
+
+    private void recheckProjectUnderLock(long project) {
+        var resource = TransactionSynchronizationManager.getResource(sqlSessions.getSqlSessionFactory());
+        if (!TransactionSynchronizationManager.isActualTransactionActive()
+                || !(resource instanceof SqlSessionHolder holder) || !holder.isSynchronizedWithTransaction()) {
+            throw new IllegalStateException("Review project authorization requires a transactional MyBatis session");
+        }
+        // Discard pre-lock reads, including the cached database clock used for membership validity.
+        holder.getSqlSession().clearCache();
+        access.requireProject(project);
     }
 
     @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
@@ -115,6 +132,7 @@ public class WeighingReviewService {
         long weighing = input.weighingId();
         long project = source(tenant, scope.projects(), weighing).getProjectId();
         access.lockProject(project);
+        recheckProjectUnderLock(project);
         var source = source(tenant, Set.of(project), weighing);
         var bins = bins(source);
         if (input.decision().accepted()) {
