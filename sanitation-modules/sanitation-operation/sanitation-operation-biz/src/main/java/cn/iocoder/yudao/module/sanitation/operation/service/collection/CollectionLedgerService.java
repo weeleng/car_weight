@@ -17,6 +17,8 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.*;
 import java.util.*;
 
+import static cn.iocoder.yudao.framework.common.exception.enums.GlobalErrorCodeConstants.FORBIDDEN;
+import static cn.iocoder.yudao.framework.common.exception.util.ServiceExceptionUtil.exception;
 import static cn.iocoder.yudao.module.sanitation.operation.service.collection.CollectionRules.*;
 
 @Service
@@ -50,7 +52,9 @@ public class CollectionLedgerService {
 
     public CollectionPlanRespVO plan(long id) {
         var plan = plans.selectById(id);
-        check(plan != null);
+        if (plan == null) {
+            throw exception(FORBIDDEN);
+        }
         access.requireProject(plan.getProjectId());
         return planView(plan);
     }
@@ -190,7 +194,9 @@ public class CollectionLedgerService {
 
     private CollectionTaskDO authorizedTask(long id) {
         var row = tasks.selectById(id);
-        check(row != null);
+        if (row == null) {
+            throw exception(FORBIDDEN);
+        }
         access.requireProject(row.getProjectId());
         return row;
     }

@@ -9,11 +9,18 @@
       </el-form-item>
       <el-form-item label="状态">
         <el-select v-model="query.status" clearable class="!w-28">
-          <el-option v-for="(item, index) in taskStates" :key="index" :value="index" :label="item" />
+          <el-option
+            v-for="(item, index) in taskStates"
+            :key="index"
+            :value="index"
+            :label="item"
+          />
         </el-select>
       </el-form-item>
       <el-button type="primary" @click="search">查询</el-button>
-      <el-button v-hasPermi="['sanitation:collection:dispatch']" @click="dialog?.open()">新建独立任务</el-button>
+      <el-button v-hasPermi="['sanitation:collection:dispatch']" @click="dialog?.open()"
+        >新建独立任务</el-button
+      >
     </el-form>
   </ContentWrap>
   <ContentWrap>
@@ -22,18 +29,49 @@
       <el-table-column prop="name" label="任务名称" min-width="150" />
       <el-table-column prop="plate" label="车辆快照" />
       <el-table-column prop="workDate" label="计划日期" width="125" />
-      <el-table-column label="状态"><template #default="{ row }">{{ taskStates[row.status] }}</template></el-table-column>
+      <el-table-column label="状态"
+        ><template #default="{ row }">{{ taskStates[row.status] }}</template></el-table-column
+      >
       <el-table-column label="操作" width="290">
         <template #default="{ row }">
           <el-button link type="primary" @click="detail?.open(row)">详情</el-button>
-          <el-button v-if="row.status === 0" v-hasPermi="['sanitation:collection:dispatch']" link @click="dialog?.open(row)">调整</el-button>
-          <el-button v-if="row.status === 0" v-hasPermi="['sanitation:collection:execute']" link @click="act(row, 'start')">开始</el-button>
-          <el-button v-if="row.status === 1" v-hasPermi="['sanitation:collection:execute']" link @click="act(row, 'complete')">完成</el-button>
-          <el-button v-if="row.status < 2" v-hasPermi="['sanitation:collection:dispatch']" link @click="act(row, 'cancel')">取消</el-button>
+          <el-button
+            v-if="row.status === 0"
+            v-hasPermi="['sanitation:collection:dispatch']"
+            link
+            @click="dialog?.open(row)"
+            >调整</el-button
+          >
+          <el-button
+            v-if="row.status === 0"
+            v-hasPermi="['sanitation:collection:execute']"
+            link
+            @click="act(row, 'start')"
+            >开始</el-button
+          >
+          <el-button
+            v-if="row.status === 1"
+            v-hasPermi="['sanitation:collection:execute']"
+            link
+            @click="act(row, 'complete')"
+            >完成</el-button
+          >
+          <el-button
+            v-if="row.status < 2"
+            v-hasPermi="['sanitation:collection:dispatch']"
+            link
+            @click="act(row, 'cancel')"
+            >取消</el-button
+          >
         </template>
       </el-table-column>
     </el-table>
-    <Pagination v-model:page="query.pageNo" v-model:limit="query.pageSize" :total="total" @pagination="load" />
+    <Pagination
+      v-model:page="query.pageNo"
+      v-model:limit="query.pageSize"
+      :total="total"
+      @pagination="load"
+    />
   </ContentWrap>
   <TaskDialog ref="dialog" @saved="load" />
   <TaskDetail ref="detail" @saved="load" />

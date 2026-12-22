@@ -19,8 +19,8 @@ class SanitationCollectionTaskConcurrencyTest {
         var first = login(13401, 1301);
         var second = login(13401, 1301);
         var start = businessNow().plusDays(3).withHour(10);
-        var a = task(start, 13304, null);
-        var b = task(start, 13304, null);
+        var a = task(start, 13301, null);
+        var b = task(start, 13301, null);
         var together = new CyclicBarrier(2);
         var pool = Executors.newFixedThreadPool(2);
         try {
@@ -39,7 +39,7 @@ class SanitationCollectionTaskConcurrencyTest {
             var modified = new HashMap<>(successful);
             modified.put("name", "更改载荷");
             denied(second.post("/task/create", modified));
-            ok(second.post("/task/create", task(start.plusMinutes(20), 13304, null)));
+            ok(second.post("/task/create", task(start.plusMinutes(20), 13301, null)));
         } finally {
             pool.shutdownNow();
             assertTrue(pool.awaitTermination(10, TimeUnit.SECONDS));

@@ -101,7 +101,8 @@ class SanitationCollectionTaskIntegrationTest {
     }
 
     static ZonedDateTime businessNow() {
-        return ZonedDateTime.now(ZoneId.of("Asia/Shanghai"));
+        int dayOffset = Integer.parseInt(System.getenv().getOrDefault("ENG002G17_TEST_DAY_OFFSET", "0"));
+        return ZonedDateTime.now(ZoneId.of("Asia/Shanghai")).plusDays(dayOffset);
     }
 
     @Test

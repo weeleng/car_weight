@@ -11,14 +11,24 @@ export const pointValues = ['COLLECTED', 'NO_WASTE', 'CLOSED', 'INCOMPLETE'] as 
 export const businessDate = (value = new Date()) =>
   new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai' }).format(value)
 export const displayTime = (value?: string) =>
-  value ? new Intl.DateTimeFormat('sv-SE', {
-    timeZone: 'Asia/Shanghai', dateStyle: 'short', timeStyle: 'medium'
-  }).format(new Date(value)) : '—'
+  value
+    ? new Intl.DateTimeFormat('sv-SE', {
+        timeZone: 'Asia/Shanghai',
+        dateStyle: 'short',
+        timeStyle: 'medium'
+      }).format(new Date(value))
+    : '—'
 export const editableTime = (value?: string) =>
   value ? displayTime(value).replace(' ', 'T') : formatDate(new Date(), 'YYYY-MM-DDTHH:mm:ss')
 export const filters = (): Filters => ({
-  workDateFrom: businessDate(), workDateTo: businessDate(), pageNo: 1, pageSize: 20
+  workDateFrom: businessDate(),
+  workDateTo: businessDate(),
+  pageNo: 1,
+  pageSize: 20
 })
 export const command = (row: { projectId: string; id?: string; version?: number }): Command => ({
-  projectId: row.projectId, id: row.id, expectedVersion: row.version, requestId: crypto.randomUUID()
+  projectId: row.projectId,
+  id: row.id,
+  expectedVersion: row.version,
+  requestId: crypto.randomUUID()
 })

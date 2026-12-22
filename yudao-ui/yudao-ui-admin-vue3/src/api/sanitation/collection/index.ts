@@ -112,7 +112,10 @@ export const CollectionApi = {
     request.get({ url: prefix + (ledger ? '/ledger/page' : '/task/page'), params }),
   plan: (id: string): Promise<Plan> => request.get({ url: prefix + '/plan/get', params: { id } }),
   task: (id: string, paging: Paging, ledger = false): Promise<Detail> =>
-    request.get({ url: prefix + (ledger ? '/ledger/detail' : '/task/get'), params: { ...paging, id } }),
+    request.get({
+      url: prefix + (ledger ? '/ledger/detail' : '/task/get'),
+      params: { ...paging, id }
+    }),
   savePlan: (data: Command & PlanInput) =>
     request.post({ url: prefix + (data.id ? '/plan/update' : '/plan/create'), data }),
   planAction: (action: 'copy' | 'publish' | 'cancel', data: Command & { workDate?: string }) =>

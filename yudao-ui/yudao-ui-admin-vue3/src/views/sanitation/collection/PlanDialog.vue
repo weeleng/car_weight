@@ -8,7 +8,12 @@
         <el-input v-model="data.name" maxlength="128" :disabled="copy" />
       </el-form-item>
       <el-form-item label="作业日期" prop="workDate">
-        <el-date-picker v-model="data.workDate" type="date" value-format="YYYY-MM-DD" :disabled="!!row && !copy" />
+        <el-date-picker
+          v-model="data.workDate"
+          type="date"
+          value-format="YYYY-MM-DD"
+          :disabled="!!row && !copy"
+        />
       </el-form-item>
       <el-form-item label="类型">
         <el-select v-model="data.type" :disabled="copy">
@@ -50,20 +55,36 @@ const emit = defineEmits<{ saved: [] }>()
 function open(plan?: Plan, cloning = false) {
   row.value = plan
   copy.value = cloning
-  Object.assign(data, { projectId: plan?.projectId ?? '', name: plan?.name ?? '',
-    workDate: plan?.workDate ?? businessDate(), type: plan?.type ?? 0, remark: plan?.remark ?? '', reason: '' })
+  Object.assign(data, {
+    projectId: plan?.projectId ?? '',
+    name: plan?.name ?? '',
+    workDate: plan?.workDate ?? businessDate(),
+    type: plan?.type ?? 0,
+    remark: plan?.remark ?? '',
+    reason: ''
+  })
   visible.value = true
 }
 async function submit() {
   await form.value?.validate()
   saving.value = true
   try {
-    const meta = command({ projectId: data.projectId, id: row.value?.id, version: row.value?.version })
+    const meta = command({
+      projectId: data.projectId,
+      id: row.value?.id,
+      version: row.value?.version
+    })
     if (copy.value) {
       await CollectionApi.planAction('copy', { ...meta, workDate: data.workDate })
     } else {
-      await CollectionApi.savePlan({ ...meta, name: data.name, workDate: data.workDate,
-        type: kinds[data.type], remark: data.remark, reason: data.reason })
+      await CollectionApi.savePlan({
+        ...meta,
+        name: data.name,
+        workDate: data.workDate,
+        type: kinds[data.type],
+        remark: data.remark,
+        reason: data.reason
+      })
     }
     visible.value = false
     emit('saved')

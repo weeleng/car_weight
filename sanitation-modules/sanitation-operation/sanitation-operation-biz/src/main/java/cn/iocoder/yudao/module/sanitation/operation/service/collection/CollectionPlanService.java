@@ -71,8 +71,7 @@ public class CollectionPlanService {
             } else {
                 reason(req.reason());
             }
-            for (var child : children) {
-                var row = taskService.lock(req.projectId(), child.getId(), child.getVersion());
+            for (var row : lockChildren(req.projectId(), children)) {
                 if (publish) {
                     var snapshot = snapshots.get(row.getVehicleId());
                     check(row.getStatus() == WAITING && row.getPlannedVehicleHistoryId() == snapshot.historyId());
@@ -117,8 +116,7 @@ public class CollectionPlanService {
             plans.insert(plan);
             int pointCount = 0;
             var generated = new ArrayList<Object>();
-            for (var child : children) {
-                var row = taskService.lock(req.projectId(), child.getId(), child.getVersion());
+            for (var row : lockChildren(req.projectId(), children)) {
                 var selected = taskService.listPoints(row.getId(), false);
                 pointCount += selected.size();
                 check(selected.size() <= 100 && pointCount <= 1000);
@@ -149,6 +147,10 @@ public class CollectionPlanService {
             return new Change(Result.of(plan.getId(), 1), state(source),
                     Map.of("plan", state(plan), "copies", generated));
         });
+    }
+
+    private List<CollectionTaskDO> lockChildren(long project, List<CollectionTaskDO> children) {
+        return children.stream().map(child -> taskService.lock(project, child.getId(), child.getVersion())).toList();
     }
 
     private List<CollectionTaskDO> children(long id) {
