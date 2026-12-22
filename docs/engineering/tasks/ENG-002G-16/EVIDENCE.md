@@ -9,3 +9,9 @@
 - frontend-types.command、frontend-types.exit、frontend-build.command、frontend-build.log。Node.js 24.24.0、pnpm 10.33.2，冻结锁文件。Vite 构建提示部分现有产物 chunk 较大，退出 0。
 - browser-final.exit、browser-verification.json、overview.png。Playwright Chromium，真实登录、动态路由、日期筛选、三个页面、两种台账明细及既有审核 API。证据不包含登录凭据或会话数据。
 - SHA256SUMS 为本机精选证据摘要。固定材料、原始临时记录及 Git 提交边界以最终交付为准。
+
+## CP-02 追加非导出验证
+
+- rfid-history-comparison.json。通过旧 G14 接口对任务专用 RFID 从项目 13201 调拨至 13202，实际历史版本 1 与 2 首尾相接。统计明细在调拨前后完全一致，9.123 kg 仍归属原主体和来源单元。
+- read-during-review.json。两个真实独立 HTTP 会话同时审核与查询，捕获请求重叠。审核前有效记录 0、重量缺失，提交后有效记录 1、重量为确切零值，各响应内部一致。
+- explain-runtime-provider.log。对当前 Mapper 生成并参数化的实际概览、企业和车辆统计执行 EXPLAIN ANALYZE。在 45 条受控窗口的样本中，根节点结束时间约为 3.30、0.28、0.94 ms。该量级只记录隔离样本，不据此推断生产 SLA。
