@@ -60,3 +60,20 @@
 | STOP-13 | 隔离初版构建发现演示默认值，清空三项安全环境变量后，正式产物凭据扫描和浏览器复验通过。 |
 
 交付状态 REVIEW_PENDING。恢复入口、测试和证据均以固定提交为准。
+
+## G17-FIND-01 限定整改交付
+
+固定受测 `5dd0a0db5436ce258a74e90d4b9fbab29f6099c2`，Tree `649f89adebf5eae08678ff11ca47b91147a1bf70`。代码差异为 `CollectionTaskService.java` 和 `SanitationCollectionTaskIntegrationTest.java` 两个修改，之后仅四份获准文档追加。相对原 Base 的累计范围仍为 53A / 4M / 0D / 0R。
+
+| 项目 | 结果 |
+|---|---|
+| R1 | PASS。同项目同类别可登记和修正对象结果。 |
+| R2 | PASS。跨项目调拨后，旧任务首次登记及修正均拒绝。 |
+| R3 | PASS。同项目改类后，旧任务首次登记及修正均拒绝。 |
+| R4 | PASS。任务版本、对象结果及审计记录在拒绝前后完全一致。 |
+| R5 | PASS。未完成对象阻止完成，旧任务仍可正常取消；对象已完成的旧任务可结束。 |
+| R6 | PASS。合成迟到称重按可信历史、实际时间窗关联到旧任务，原件、称重字段、Outbox 和对象结果核对一致。 |
+| R7 | PASS。新项目在旧任务执行期间不能开始同车第二任务；结束旧执行后可正常开始。现有同车并发调度测试通过。 |
+| R8 | PASS。完整 Server 打包与 5 项定向 JUnit 通过，失败、错误、跳过均为 0。使用 JDK 21 编译 release 17。 |
+
+AC-14、AC-12 相关执行保护、AC-16 与 AC-20 已定向复验，其余实际验收及原有限制继承。复用现有 G17 独立 MySQL 8.4.13，未执行候选、共享或生产迁移。G17-FIND-01 为 `REMEDIATED`，交付状态 `REVIEW_PENDING`。继续使用 [Draft PR #49](https://github.com/weeleng/car_weight/pull/49)。

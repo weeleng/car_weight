@@ -29,3 +29,11 @@ MySQL 8.4.13 独立空库实际执行 baseline 0、validate、首次 migrate（6
 固定受测 `d0f6fbeeb3092642b5b102c734e83061db291693`，Tree `143ec50b0ea1f4fd7ab804c87ec750ed7dee9b07`。已对照附件 F 执行 AC-01～29。真实空范围、不同操作者重放、停用对象、跨午夜、范围非法匹配、稳定分页及各模式合成计量通过定向复验。固定 MOBA 两条原件处理 PUBLISHED/RECORDED，净重 60.000/0.000 kg，原件字节和重复提交一致。正式私有归档及摘要已核查，预备 Draft PR 回读。
 
 Draft PR [#49](https://github.com/weeleng/car_weight/pull/49) 已创建并核实为 OPEN/DRAFT，目标 master-jdk17。CP-FINAL 的 AC-30 在证据 main、摘要和恢复入口核查后完成。当前 REVIEW_PENDING。
+
+## G17-FIND-01 限定整改
+
+负责人在当前会话批准继续原任务、原分支及 Draft PR #49。原始消息 ID 及精确时间 UNKNOWN。整改起点 `48c9c115b584ef00b8d68efe1ca799fc649991f9`，原 Base `752fd469e4fd86f3fb0cbf1844cf19ddb7fe89bf`，原批准材料 `e2082e620623f3066bbae7885fea6c0a05f630c0`。
+
+在现有项目锁、车辆行锁及 READ_COMMITTED 事务内，对象结果写入复用 `lockCurrent` 校验当前项目，并比较当前类别和任务开始快照。已有结束、取消及可信历史称重关联继续使用各自的原路径。代码和现有集成测试在 `5dd0a0db5436ce258a74e90d4b9fbab29f6099c2` 固定受测，Tree `649f89adebf5eae08678ff11ca47b91147a1bf70`。
+
+R1～R8 全部通过。确认申请拒绝不改变任务版本、对象结果和日志，旧任务完成条件和历史关联层不受影响。定向验收完成，G17-FIND-01 `REMEDIATED`，待 ChatGPT 独立复审。
