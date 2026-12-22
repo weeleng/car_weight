@@ -21,3 +21,8 @@ STOP-02 仅阻塞 Excel。固定设计要求复用 ExcelUtils，但实际 sanita
 真实企业和车辆的汇总、明细分别生成 Excel；与同条件查询独立逐行对照。无查询、无导出、跨项目、跨租户和匿名被拒绝；无项目默认范围导出为空。10000 行完整下载，10001 行在写响应前拒绝。BigDecimal 重量及超 JS 安全整数的号码经工作簿原始单元格验证为精确文本。故障轮次保留。
 
 AC-25 与 AC-26 实测通过。后者包括真实重叠的独立审核与下载，工作簿只显示完整的旧版本重量或新版本重量。STOP-02 解除。私有证据已固定并回读。AC-30 仍待业务远端和 Draft PR 实际回读。
+
+
+## CP-FINAL Draft 交付
+
+Draft PR [#48](https://github.com/weeleng/car_weight/pull/48) 已实际创建回读，目标为 master-jdk17，AC-30 通过。当前 `REVIEW_PENDING`，等待工程主控独立审核。

@@ -9,3 +9,8 @@
 受测 `6a2cfe1d4360a2882ddcae71f5bfb6d30ec03b5a`（Tree `3894edae1b376ef64db05e70cd32839ec1643614`）。业务 Base、批准材料提交及长期规则见本文件上段和 TASK.md。当前源码范围 21A／1M。唯一已有文件调整为获准的 Excel starter 依赖。固定受测之后只允许 G16 工程文档。
 
 [私有归档固定入口](https://github.com/weeleng/car_weight_evidence/tree/b066033d2f45a04c21599b3d4b489887be2d9414/evidence/ENG-002G-16)，Tree `4ec4a5e6df89b6014fd0f05913e00d6c64845032`，SHA256SUMS 自身摘要 `8e4ef4a0f7d8974cf68b41a6656cdee28a764cfb745e86131fa625f6e26b72d7`。回读六条路径、ZIP 清单和真实 Excel 验证。原 27 PASS、1 PARTIAL、2 BLOCKED 作为历史阶段记录保留。最新验收见 DELIVERY。生产规模、生产操作及历史 BLOCK 延续既有批准边界。
+
+
+## 实际 Draft PR 与验收状态
+
+Draft PR [#48](https://github.com/weeleng/car_weight/pull/48)，目标 `master-jdk17`、源分支 `engineering/eng-002g-16-collection-statistics`。以 PR 实际 Head 核对最终交付，以固定受测提交核对软件差异。当前 `REVIEW_PENDING`。请复核 AC-01～30、STOP-02 的历史触发和恢复、私有包摘要、STOP-12 的最终回读。

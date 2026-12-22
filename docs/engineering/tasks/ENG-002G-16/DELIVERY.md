@@ -47,6 +47,8 @@ STOP-02 已触发且只影响 Excel，最小补充范围见 CHECKPOINT。STOP-01
 | AC-02 | PASS | 最终 21A／1M／0D／0R，唯一已有文件 POM 仅新增获准依赖 |
 | AC-25 | PASS | 四种 Excel、精确文本、功能与项目租户权限、查询条件及 10000／10001 边界 |
 | AC-26 | PASS | 原统计读取验收与本次实际并发审核、工作簿版本及重量一致性 |
-| AC-30 | 待 Draft 回读 | 固定受测及六项私有证据已确认 |
+| AC-30 | PASS | 固定受测、六项私有证据、Draft PR #48、业务范围和恢复入口实际回读 |
 
-STOP-01 固定基线与补充批准核对。STOP-02 已按批准整改并实测解除。STOP-03 仅使用现有 BOM 管理的 Excel starter，数据库结构、其它依赖和服务边界核对。STOP-04～09 沿用原真实验收并补充授权、精度和一致性复验。STOP-10 定向回归完成，失败尝试已保留。STOP-11 AC-29 原受控样本 EXPLAIN 证据及生产规模未验证限制保持。STOP-12 已确认六份证据、摘要与 ZIP，待最终业务 Head、Draft 及恢复入口回读。
+STOP-01 固定基线与补充批准核对。STOP-02 已按批准整改并实测解除。STOP-03 仅使用现有 BOM 管理的 Excel starter，数据库结构、其它依赖和服务边界核对。STOP-04～09 沿用原真实验收并补充授权、精度和一致性复验。STOP-10 定向回归完成，失败尝试已保留。STOP-11 AC-29 原受控样本 EXPLAIN 证据及生产规模未验证限制保持。STOP-12 通过六份证据、摘要及成员校验，业务远端、Draft PR #48 及恢复入口已核查。
+
+CP-FINAL 已完成，AC-01～30 均为实施实测 PASS。状态 `REVIEW_PENDING`。Draft PR [#48](https://github.com/weeleng/car_weight/pull/48) 目标 `master-jdk17`。受测之后的最终文档提交以 PR 实际 Head 为准。
