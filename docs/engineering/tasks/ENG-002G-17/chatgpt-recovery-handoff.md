@@ -9,3 +9,5 @@
 - 实际执行记录见 CHECKPOINT.md、DELIVERY.md、EVIDENCE.md。
 
 独立审核重点是项目与租户隔离、项目及车辆锁顺序、原业务事实保护、可信时间匹配和最新审核重量。保留历史生产阻断和原任务状态，合并、关闭及生产部署等待项目负责人批准。
+
+固定受测 `d0f6fbeeb3092642b5b102c734e83061db291693`，Tree `143ec50b0ea1f4fd7ab804c87ec750ed7dee9b07`。固定证据 [af42e43](https://github.com/weeleng/car_weight_evidence/tree/af42e430e0776a4ae10a3a81d9cfa3f24eb41197/evidence/ENG-002G-17)，Tree `8976635cbf0a3824d00cd9c6820cbe08d9e6c855`，原归档父提交 `e2082e620623f3066bbae7885fea6c0a05f630c0`。优先核查 SHA256SUMS、validation-evidence.zip 的 58 条成员摘要、测试矩阵、固定受测至交付的文档差异和 Draft PR 状态。此轮实际数据来自受控隔离样本，应用 JDK 21 release 17，原生 JDK 17 及生产规模未验收。
