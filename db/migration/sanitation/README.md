@@ -17,3 +17,7 @@ V0004 新增项目及版本化授权、责任主体及来源单元、厂商无�
 ## ENG-002G-15 审核版本
 
 V0005 增加追加式审核版本及对应明细。未审核以无版本表示。有效收运重量取最新接受版本，保留原始称重查询和原件。V0005 使用隔离 `review` 目标验证，已有 RuoYi 基线使用显式 baseline 0，已有 V0004 库保留历史校验和后升级。
+
+V0006 adds the five collection planning and execution tables. Use the isolated
+`collection` target for a fixed RuoYi catalog with baseline 0 or for a verified
+V0005 catalog. The older targets remain capped at their existing versions.
