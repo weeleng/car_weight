@@ -2,6 +2,7 @@ import request from '@/config/axios'
 
 export type Granularity = 'DAY' | 'WEEK' | 'MONTH'
 export type Ledger = 'producer' | 'vehicle'
+export type LedgerGrain = 'summary' | 'detail'
 export interface StatisticsQuery {
   projectId?: string
   vehicleId?: string
@@ -40,5 +41,7 @@ export const CollectionStatisticsApi = {
   trend: (params: StatisticsQuery) => query('/trend', params),
   quality: (params: StatisticsQuery) => query('/quality', params),
   summary: (kind: Ledger, params: StatisticsQuery) => query('/' + kind + '/page', params),
-  detail: (kind: Ledger, params: StatisticsQuery) => query('/' + kind + '/detail-page', params)
+  detail: (kind: Ledger, params: StatisticsQuery) => query('/' + kind + '/detail-page', params),
+  exportLedger: (kind: Ledger, grain: LedgerGrain, params: StatisticsQuery) =>
+    request.download<Blob>({ url: endpoint + '/' + kind + '/export', params: { ...params, grain } })
 }

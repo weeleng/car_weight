@@ -5,6 +5,8 @@
       <el-radio-button value="summary">汇总</el-radio-button>
       <el-radio-button value="detail">称重明细</el-radio-button>
     </el-radio-group>
+    <el-button v-hasPermi="['sanitation:statistics:export']" class="ml-12px"
+      :disabled="!current" :loading="exporting" @click="exportLedger">导出当前{{ view === 'summary' ? '汇总' : '明细' }}</el-button>
     <el-table v-loading="loading" :data="rows">
       <el-table-column v-if="view === 'detail'" label="称重 ID" prop="weighingId" min-width="150" />
       <el-table-column v-if="kind === 'producer'" label="责任主体" min-width="160">
@@ -55,7 +57,8 @@
 
 <script setup lang="ts">
 import type { EChartsOption } from 'echarts'
-import { CollectionStatisticsApi, type Cell, type Ledger, type StatisticsQuery, type StatisticsRow } from '@/api/sanitation/statistics'
+import { CollectionStatisticsApi, type Cell, type Ledger, type LedgerGrain, type StatisticsQuery, type StatisticsRow } from '@/api/sanitation/statistics'
+import download from '@/utils/download'
 import CollectionFilters from './CollectionFilters.vue'
 import { reviewNames, shanghaiTime, wasteNames } from './labels'
 import WeighingDetail from '../weighing/WeighingDetail.vue'
@@ -67,7 +70,8 @@ const detail = ref<InstanceType<typeof WeighingDetail>>()
 const original = ref<InstanceType<typeof WeighingOriginal>>()
 const review = ref<InstanceType<typeof WeighingReviewDialog>>()
 const current = ref<StatisticsQuery>()
-const view = ref<'summary' | 'detail'>('summary')
+const view = ref<LedgerGrain>('summary')
+const exporting = ref(false)
 const loading = ref(false)
 const pageNo = ref(1)
 const pageSize = ref(20)
@@ -94,6 +98,20 @@ function showPage() {
   rows.value = []
   total.value = 0
   void load()
+}
+
+async function exportLedger() {
+  if (!current.value || exporting.value) return
+  const grain = view.value
+  const query = { ...current.value }
+  exporting.value = true
+  try {
+    const workbook = await CollectionStatisticsApi.exportLedger(props.kind, grain, query)
+    const title = props.kind === 'producer' ? '企业收运台账' : '车辆收运台账'
+    download.excel(workbook, title + (grain === 'summary' ? '汇总' : '明细') + '.xlsx')
+  } finally {
+    exporting.value = false
+  }
 }
 
 async function load() {

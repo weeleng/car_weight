@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
+import org.junit.jupiter.api.io.TempDir;
 
 import java.math.BigDecimal;
 import java.net.URI;
@@ -12,6 +13,9 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.Map;
+import java.util.zip.ZipFile;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -53,6 +57,36 @@ class SanitationCollectionStatisticsIntegrationTest {
         assertEquals("0", ok(request(other, ROUTE + "/overview?" + WINDOW)).path("summary").path("recordCount").asText());
     }
 
+    @Test
+    void writesAnActualWorkbookAndRequiresSeparateExportPermission(@TempDir Path work) throws Exception {
+        var admin = login(1301, 13401);
+        String path = ROUTE + "/vehicle/export?grain=summary&" + WINDOW;
+        var exported = bytes(admin, path);
+        assertEquals(200, exported.statusCode());
+        assertTrue(exported.headers().firstValue("Content-Disposition").orElse("").startsWith("attachment;"));
+        assertEquals("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                exported.headers().firstValue("Content-Type").orElse("").split(";", 2)[0]);
+        var workbook = Files.write(work.resolve("ledger.xlsx"), exported.body());
+        try (var zip = new ZipFile(workbook.toFile())) {
+            var sheet = zip.getEntry("xl/worksheets/sheet1.xml");
+            assertNotNull(sheet, "ExcelUtils must produce an actual XLSX worksheet");
+            try (var contents = zip.getInputStream(sheet)) {
+                assertTrue(contents.readAllBytes().length > 0);
+            }
+        }
+        var readOnly = login(1301, 13402);
+        var refused = MAPPER.readTree(bytes(readOnly, path).body());
+        assertEquals(403, refused.path("code").asInt());
+        assertTrue(refused.path("data").isNull());
+    }
+
+    private static HttpResponse<byte[]> bytes(Actor actor, String path) throws Exception {
+        var request = HttpRequest.newBuilder(endpoint(path)).timeout(Duration.ofSeconds(12))
+                .header("tenant-id", Integer.toString(actor.tenant()))
+                .header("Authorization", "Bearer " + actor.token()).build();
+        return HTTP.send(request, HttpResponse.BodyHandlers.ofByteArray());
+    }
+
     private static BigDecimal sum(JsonNode rows) {
         BigDecimal result = BigDecimal.ZERO;
         for (var row : rows) if (!row.path("effectiveKg").isNull()) result = result.add(kg(row, "effectiveKg"));
@@ -81,10 +115,14 @@ class SanitationCollectionStatisticsIntegrationTest {
         return call(actor, path, null);
     }
 
-    private static JsonNode call(Actor actor, String path, String body) throws Exception {
+    private static URI endpoint(String path) {
         int port = Integer.parseInt(System.getenv("ENG002G16_HTTP_PORT"));
         assertTrue(port > 1024 && port <= 65535 && port != 3306);
-        var request = HttpRequest.newBuilder(URI.create("http://127.0.0.1:"+port+path)).timeout(Duration.ofSeconds(10))
+        return URI.create("http://127.0.0.1:" + port + path);
+    }
+
+    private static JsonNode call(Actor actor, String path, String body) throws Exception {
+        var request = HttpRequest.newBuilder(endpoint(path)).timeout(Duration.ofSeconds(10))
                 .header("tenant-id", Integer.toString(actor.tenant()));
         if (actor.token() != null) request.header("Authorization","Bearer "+actor.token());
         if (body != null) request.header("Content-Type","application/json").POST(HttpRequest.BodyPublishers.ofString(body));

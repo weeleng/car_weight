@@ -21,10 +21,12 @@ import java.util.Set;
 import static cn.iocoder.yudao.framework.common.exception.enums.GlobalErrorCodeConstants.BAD_REQUEST;
 import static cn.iocoder.yudao.framework.common.exception.enums.GlobalErrorCodeConstants.FORBIDDEN;
 import static cn.iocoder.yudao.framework.common.exception.util.ServiceExceptionUtil.exception;
+import static cn.iocoder.yudao.framework.common.exception.util.ServiceExceptionUtil.invalidParamException;
 
 @Service
 @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
 public class CollectionStatisticsService {
+    private static final int MAX_EXPORT_ROWS = 10_000;
     public record Result(StatisticsQuery.Window window, String timeBasis, String zone,
                          Map<String, Object> summary, List<Map<String, Object>> list, Long total) {}
 
@@ -66,7 +68,20 @@ public class CollectionStatisticsService {
         return result(window, "OCCURRED_AT", Map.of(), rows, total);
     }
 
+    public Result export(StatisticsQuery query, View view) {
+        if (view == View.VEHICLES || view == View.VEHICLE_DETAILS) requireNoEnterpriseFilter(query);
+        var window = query.window(Clock.systemUTC());
+        var rows = mapper.select(filter(query, window, false, MAX_EXPORT_ROWS + 1), view, false);
+        if (rows.size() > MAX_EXPORT_ROWS) throw invalidParamException("导出超过 10000 行，请缩小查询范围");
+        return result(window, "OCCURRED_AT", Map.of(), mapped(rows), (long) rows.size());
+    }
+
     private StatisticsQuery.Filter filter(StatisticsQuery query, StatisticsQuery.Window window, boolean trend) {
+        return filter(query, window, trend, null);
+    }
+
+    private StatisticsQuery.Filter filter(StatisticsQuery query, StatisticsQuery.Window window, boolean trend,
+                                          Integer exportLimit) {
         var actor = SecurityFrameworkUtils.getLoginUser();
         var tenant = TenantContextHolder.getTenantId();
         if (actor == null || actor.getId() == null || actor.getId() <= 0 || tenant == null || tenant <= 0
@@ -78,7 +93,7 @@ public class CollectionStatisticsService {
             if (!scope.contains(project)) throw exception(FORBIDDEN);
             scope = Set.of(project);
         }
-        return query.filter(tenant, scope, window, trend, null);
+        return query.filter(tenant, scope, window, trend, exportLimit);
     }
 
     private static void requireNoEnterpriseFilter(StatisticsQuery query) {
