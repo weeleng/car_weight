@@ -140,9 +140,10 @@ public class CollectionTaskService {
         long id = existing(req.id(), req.expectedVersion());
         return commands.command(req.projectId(), req.requestId(), 1, "POINT_RESULT", req.reason(), false, req, () -> {
             var initial = read(req.projectId(), id);
-            vehicles.lockAssignedTaskVehicle(req.projectId(), initial.getVehicleId());
+            var current = vehicles.lockCurrent(req.projectId(), initial.getVehicleId());
             var task = lock(req.projectId(), id, req.expectedVersion());
-            check(task.getStatus() == RUNNING && req.result() != PointResult.PENDING);
+            check(task.getStatus() == RUNNING && req.result() != PointResult.PENDING
+                    && Objects.equals(task.getStartWasteType(), current.wasteType()));
             if (req.result() != PointResult.COLLECTED) {
                 reason(req.reason());
             }

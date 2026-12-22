@@ -141,4 +141,113 @@ class SanitationCollectionTaskIntegrationTest {
         assertTrue(ledger.path("totals").path("effectiveKg").isNull());
         assertEquals(2, ledger.path("points").path("list").get(0).path("result").asInt(-1));
     }
+
+    @Test
+    @EnabledIfEnvironmentVariable(named = "ENG002G17_FIND01_VEHICLE_BASE", matches = "[1-9][0-9]*")
+    void pointResultsFollowCurrentProjectAndWasteTypeWhileOldTasksCanClose() throws Exception {
+        var admin = login(13401, 1301);
+        long vehicle = Long.parseLong(System.getenv("ENG002G17_FIND01_VEHICLE_BASE"));
+        verifyPointResultBoundary(admin, vehicle, true);
+        verifyPointResultBoundary(admin, vehicle + 1, false);
+
+        var complete = createPointTask(admin, vehicle + 2, false);
+        var point = pointIds(admin, complete).get(0);
+        var recorded = ok(admin.post("/task/point-result", pointResult(complete, point, "COLLECTED")));
+        assign(admin, vehicle + 2, PROJECT, "KITCHEN");
+        var finished = ok(admin.post("/task/complete", input(recorded)));
+        assertEquals(recorded.path("version").asInt() + 1, finished.path("version").asInt());
+        assertEquals(2, view(admin, finished).path("task").path("status").asInt());
+        assertEquals("OTHER", view(admin, finished).path("task").path("wasteType").asText());
+    }
+
+    private static void verifyPointResultBoundary(Session admin, long vehicle, boolean transfer) throws Exception {
+        var running = createPointTask(admin, vehicle, true);
+        var ids = pointIds(admin, running);
+        var recorded = ok(admin.post("/task/point-result", pointResult(running, ids.get(0), "COLLECTED")));
+        var corrected = ok(admin.post("/task/point-result", pointResult(recorded, ids.get(0), "NO_WASTE")));
+        var before = view(admin, corrected);
+        var logsBefore = logs(admin, corrected);
+        assertEquals(2, before.path("points").path("list").get(0).path("result").asInt());
+        assertEquals(0, before.path("points").path("list").get(1).path("result").asInt());
+
+        assign(admin, vehicle, transfer ? 13202 : PROJECT, transfer ? "OTHER" : "KITCHEN");
+        for (String id : ids) {
+            var deniedResult = admin.post("/task/point-result", pointResult(corrected, id, "COLLECTED"));
+            denied(deniedResult);
+            assertTrue(deniedResult.path("data").isNull());
+        }
+        denied(admin.post("/task/complete", input(corrected)));
+        assertEquals(before, view(admin, corrected));
+        assertEquals(logsBefore, logs(admin, corrected));
+
+        if (transfer) {
+            var other = login(13401, 1301);
+            var next = task(businessNow().plusDays(11).withHour(10), vehicle, null);
+            next.put("projectId", 13202L);
+            var newTask = ok(other.post("/task/create", next));
+            var start = input(newTask);
+            start.put("projectId", 13202L);
+            var conflict = other.post("/task/start", start);
+            denied(conflict);
+            assertTrue(conflict.path("data").isNull());
+
+            cancel(admin, corrected);
+            var newRunning = ok(other.post("/task/start", start));
+            var finish = input(newRunning);
+            finish.put("projectId", 13202L);
+            ok(other.post("/task/complete", finish));
+        } else {
+            cancel(admin, corrected);
+        }
+    }
+
+    private static JsonNode createPointTask(Session admin, long vehicle, boolean secondPoint) throws Exception {
+        var request = task(businessNow().plusDays(10).withHour(10), vehicle, null);
+        var points = new ArrayList<Map<String, Object>>();
+        points.add(Map.of("producerId", "13501", "servicePointId", "13601", "sequenceNo", 1));
+        if (secondPoint) {
+            points.add(Map.of("producerId", "13502", "servicePointId", "13602", "sequenceNo", 2));
+        }
+        request.put("points", points);
+        return ok(admin.post("/task/start", input(ok(admin.post("/task/create", request)))));
+    }
+
+    private static List<String> pointIds(Session admin, JsonNode task) throws Exception {
+        var ids = new ArrayList<String>();
+        for (var point : view(admin, task).path("points").path("list")) {
+            ids.add(point.path("id").asText());
+        }
+        return ids;
+    }
+
+    private static Map<String, Object> pointResult(JsonNode task, String point, String result) {
+        var input = input(task);
+        input.put("pointId", point);
+        input.put("result", result);
+        input.put("reason", "G17-FIND-01 隔离验收");
+        return input;
+    }
+
+    private static void assign(Session admin, long vehicle, long project, String wasteType) throws Exception {
+        assertTrue(ok(exchange(admin.tenant(), admin.token(), "/admin-api/sanitation/vehicle/assign",
+                Map.of("id", vehicle, "projectId", project, "plateNumber", "G17-F01-" + vehicle,
+                        "wasteType", wasteType, "expectedVersion", 1))).asBoolean());
+    }
+
+    private static void cancel(Session admin, JsonNode task) throws Exception {
+        var request = input(task);
+        request.put("reason", "保留历史结果并取消旧任务");
+        var cancelled = ok(admin.post("/task/cancel", request));
+        var detail = view(admin, cancelled).path("task");
+        assertEquals(3, detail.path("status").asInt());
+        assertFalse(detail.path("actualEnd").isNull());
+    }
+
+    private static JsonNode view(Session admin, JsonNode task) throws Exception {
+        return ok(admin.get("/task/get?id=" + task.path("id").asText()));
+    }
+
+    private static JsonNode logs(Session admin, JsonNode task) throws Exception {
+        return ok(admin.get("/task/logs?id=" + task.path("id").asText()));
+    }
 }
