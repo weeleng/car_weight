@@ -27,3 +27,5 @@ MySQL 8.4.13 独立空库实际执行 baseline 0、validate、首次 migrate（6
 ## CP-FINAL 固定受测和归档
 
 固定受测 `d0f6fbeeb3092642b5b102c734e83061db291693`，Tree `143ec50b0ea1f4fd7ab804c87ec750ed7dee9b07`。已对照附件 F 执行 AC-01～29。真实空范围、不同操作者重放、停用对象、跨午夜、范围非法匹配、稳定分页及各模式合成计量通过定向复验。固定 MOBA 两条原件处理 PUBLISHED/RECORDED，净重 60.000/0.000 kg，原件字节和重复提交一致。正式私有归档及摘要已核查，预备 Draft PR 回读。
+
+Draft PR [#49](https://github.com/weeleng/car_weight/pull/49) 已创建并核实为 OPEN/DRAFT，目标 master-jdk17。CP-FINAL 的 AC-30 在证据 main、摘要和恢复入口核查后完成。当前 REVIEW_PENDING。

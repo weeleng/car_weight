@@ -39,7 +39,7 @@
 | AC-27 | PASS | Chromium 真实登录、三个动态页面、台账详情、关联列表和旧审核入口；真实 HTTP 权限同时验证。 |
 | AC-28 | PASS | 定向运行旧车辆调拨/历史、G15 审核、G16 统计接口及 G13 固定 MOBA/Outbox/RabbitMQ 回归。 |
 | AC-29 | PASS | Maven release 17 构建、5 项定向 JUnit、类型检查、Vite、Chromium 和样本 EXPLAIN 已执行；规模为隔离样本。 |
-| AC-30 | PENDING_READBACK | 此归档切片在 Draft PR 回读前固定。最终业务 DELIVERY.md 记录证据和 PR 的实际核查结果。 |
+| AC-30 | PASS | 私有证据 6A，外层 5 条及 ZIP 58 条摘要核验；固定受测后仅四份工程文档；GitHub [Draft PR #49](https://github.com/weeleng/car_weight/pull/49) 已验证，目标 master-jdk17。 |
 
 ## 停止条件核查
 
@@ -56,5 +56,7 @@
 | STOP-09 | 未触发。最新审核、精确重量、主记录去重与快照验证通过。 |
 | STOP-10 | 实际编译及夹具联调失败已保留，范围内修复后重验通过。构建、JUnit、浏览器与 MOBA 测试均有实际结果。 |
 | STOP-11 | 隔离代表性样本通过必要索引核查。生产规模负载未验收。 |
-| STOP-12 | 私有证据已推送并复核，等待 Draft PR 最终回读。 |
+| STOP-12 | 未触发。私有证据已实际远端回读，Draft PR #49 已创建并核查。 |
 | STOP-13 | 隔离初版构建发现演示默认值，清空三项安全环境变量后，正式产物凭据扫描和浏览器复验通过。 |
+
+交付状态 REVIEW_PENDING。恢复入口、测试和证据均以固定提交为准。
