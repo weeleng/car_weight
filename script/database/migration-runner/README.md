@@ -39,3 +39,14 @@ java -cp "script/database/migration-runner/target/classes:$runtime_libs/*" \
 ## ENG-002G-15 review 隔离目标
 
 `Runner baseline|validate|migrate review <migration-root>` 仅使用 `ENG002G15_ENV=eng002g15-isolated`、`ENG002G15_URL`、`ENG002G15_UUID`、`ENG002G15_HISTORY=flyway_sanitation_schema_history` 和隔离迁移账号秘密 `ENG002G15_MIGRATOR_PASSWORD`。保持回环非默认端口、TLS、UTC、显式 baseline 0 和 V0001～V0005 定序。旧目标上限继续为 lab 2、weighing 3、base 4。
+
+### Collection target
+
+Use `collection` for V0006. It requires the isolated marker
+`eng002g17-isolated`, `ENG002G17_ENV`, `ENG002G17_URL`, `ENG002G17_UUID`,
+`ENG002G17_HISTORY` and `ENG002G17_MIGRATOR_PASSWORD`. Use the existing
+loopback, TLS, UUID and exact catalog restrictions. For a fresh test instance,
+import the fixed RuoYi base, run `baseline collection`, then validate, migrate,
+validate and repeat migrate. For a V0005 upgrade, retain and verify the existing
+baseline and migration history. Shared development databases are outside this
+target.
