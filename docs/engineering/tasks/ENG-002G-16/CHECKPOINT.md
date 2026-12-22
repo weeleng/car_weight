@@ -13,3 +13,11 @@
 三个统计页面、查询、分页、趋势、数据质量、明细和原审核入口已实现。真实 Chromium 三页验证、类型检查及 Vite 构建均通过。隔离 SQL 对照、正反版本路径、毫秒边界及性能样本见 EVIDENCE。
 
 STOP-02 仅阻塞 Excel。固定设计要求复用 ExcelUtils，但实际 sanitation-operation-biz 编译及 Surefire 类路径无 yudao-spring-boot-starter-excel、Fesod 或 POI。Server 运行聚合通过 Infra/System 使用该既有 starter，不向统计模块提供编译依赖。最小补充范围为在 `sanitation-modules/sanitation-operation/sanitation-operation-biz/pom.xml` 增加对现有 BOM 管理的 `cn.iocoder.boot:yudao-spring-boot-starter-excel` 的依赖。随后在已批准新增目录补齐 Excel 路径、权限和验证。现有文件本次无修改。须由负责人授权后继续受影响部分。CP-FINAL 与 Draft PR 尚未完成。
+
+## CP-FINAL Excel 实际整改
+
+本次仅新增获准 BOM 管理的已有 Excel starter 依赖。固定受测 `6a2cfe1d4360a2882ddcae71f5bfb6d30ec03b5a`，Tree `3894edae1b376ef64db05e70cd32839ec1643614`。实际累计 21A／1M。
+
+真实企业和车辆的汇总、明细分别生成 Excel；与同条件查询独立逐行对照。无查询、无导出、跨项目、跨租户和匿名被拒绝；无项目默认范围导出为空。10000 行完整下载，10001 行在写响应前拒绝。BigDecimal 重量及超 JS 安全整数的号码经工作簿原始单元格验证为精确文本。故障轮次保留。
+
+AC-25 与 AC-26 实测通过。后者包括真实重叠的独立审核与下载，工作簿只显示完整的旧版本重量或新版本重量。STOP-02 解除。私有证据已固定并回读。AC-30 仍待业务远端和 Draft PR 实际回读。

@@ -15,3 +15,11 @@
 - rfid-history-comparison.json。通过旧 G14 接口对任务专用 RFID 从项目 13201 调拨至 13202，实际历史版本 1 与 2 首尾相接。统计明细在调拨前后完全一致，9.123 kg 仍归属原主体和来源单元。
 - read-during-review.json。两个真实独立 HTTP 会话同时审核与查询，捕获请求重叠。审核前有效记录 0、重量缺失，提交后有效记录 1、重量为确切零值，各响应内部一致。
 - explain-runtime-provider.log。对当前 Mapper 生成并参数化的实际概览、企业和车辆统计执行 EXPLAIN ANALYZE。在 45 条受控窗口的样本中，根节点结束时间约为 3.30、0.28、0.94 ms。该量级只记录隔离样本，不据此推断生产 SLA。
+
+## CP-FINAL 正式私有实施证据
+
+提交 `b066033d2f45a04c21599b3d4b489887be2d9414`，Parent `a647d9db6c52ed6925683c7bea94d71b8d849a46`，Tree `4ec4a5e6df89b6014fd0f05913e00d6c64845032`，实际 6A。目录 `evidence/ENG-002G-16/`。外层 SHA256SUMS 文件自身 SHA-256 `8e4ef4a0f7d8974cf68b41a6656cdee28a764cfb745e86131fa625f6e26b72d7`，覆盖其余五项。
+
+validation-evidence.zip 长度 241740 字节，SHA-256 `8365d292ddf8e870360f4310813479dfddb8c069c7013c6f6df5d30e742b1931`，包含 75 个证据成员及 1 份成员摘要清单。包含实体 Excel、JUnit、隔离 HTTP、受控 SQL、浏览器及构建、POM 差异、不可变 STOP-02 前快照。私有服务器原始调试日志与认证配置未进入包。对归档文件、ZIP 及内嵌 XLSX 执行完整读取、摘要与凭据扫描。
+
+限定回归最终执行 5 项通过。原四项在同一轮通过，新增导出 JUnit 因 JDK 流式 ZIP 测试读取器的行为首轮失败，改用中央目录读取的 ZipFile 后单项通过。此失败及首轮下载头、媒体类型断言记录保留。Python ZIP 独立读取及 Chromium 实际下载均通过。
