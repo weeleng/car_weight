@@ -13,3 +13,9 @@ CP-00 提交 `e334c428d98b6c8eb05941d4654067376e6a7d39`。独立空库和 V0006 
 固定私有证据提交 `93a9f5ff99fbc8014b6af2b4076d27cd358aa56d`，Tree `6eb64dad1cf8181a7ab22623f12e32c911786354`，Parent `06c389f599110ea84b085e3b09e800cdbc396da0`。独立回读固定批准归档和规则提交 `7223cd4cee0dba698aaeeb78c7625314ec5810e7`。核对证据摘要、受测提交、[Draft PR #50](https://github.com/weeleng/car_weight/pull/50) 与已记录限制，再形成独立审核意见。当前状态 REVIEW_PENDING。
 
 [固定私有证据](https://github.com/weeleng/car_weight_evidence/tree/93a9f5ff99fbc8014b6af2b4076d27cd358aa56d/evidence/ENG-002G-18)
+
+## G18-FIND-01
+
+继续使用 [Draft PR #50](https://github.com/weeleng/car_weight/pull/50)。本轮受测 `7682c01e1f9cbc16cbf0ffe0b50e545c2dfcadc8`，Tree `9764c64027d8a0866b504e7a5b04fea126b71f42`，受测后仅追加获准交付文档。对照固定证据复核候选最新审核、原计量质量以及未审核仍可关联的真实运行证据。有限复审范围为 G18-FIND-01、AC-09、AC-20 和直接影响。状态 REVIEW_PENDING。
+
+[固定整改证据](https://github.com/weeleng/car_weight_evidence/tree/1561859d9aa120a8e45bbcf00983642e5b4f7d22/evidence/ENG-002G-18/finding-01)

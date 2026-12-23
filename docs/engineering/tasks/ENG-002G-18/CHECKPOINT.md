@@ -21,3 +21,9 @@ CP-01 完成七表 V0007、独立空库及 V0006 升级验证。CP-02 完成真�
 ## CP-FINAL 归档
 
 私有证据已提交并回读，证据提交 `93a9f5ff99fbc8014b6af2b4076d27cd358aa56d`。交付提交在固定受测提交后仅修改原批准的四份工程文档。已回读 [Draft PR #50](https://github.com/weeleng/car_weight/pull/50)，目标 `master-jdk17`，任务分支 `engineering/eng-002g-18-delivery`，状态 OPEN、DRAFT。CP-FINAL 进入 REVIEW_PENDING，等待工程主控独立审核。
+
+## G18-FIND-01
+
+负责人已批准 G18-FIND-01 和 EFF-01～08，固定规则提交 `8ef39cd22a5737c6fe61fd0ffd3345af0be8acff`。从 `7176f692ebf68935d048a897f454492ff4ff07d2` 实施限定改动，固定受测为 `7682c01e1f9cbc16cbf0ffe0b50e545c2dfcadc8`，Tree `9764c64027d8a0866b504e7a5b04fea126b71f42`。累计白名单仍为 56A／4M。整改定向复验通过。
+
+[固定整改证据](https://github.com/weeleng/car_weight_evidence/tree/1561859d9aa120a8e45bbcf00983642e5b4f7d22/evidence/ENG-002G-18/finding-01)

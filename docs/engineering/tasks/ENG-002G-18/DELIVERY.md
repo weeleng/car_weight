@@ -57,3 +57,9 @@ Base `241bfa9c3b22a127ff7473a6fd0ef75ff7e8f225`，Tree `745a659d43c8d38647d60b7c
 后端使用 JDK 21，编译目标 release 17。未验证原生 JDK 17 运行或生产规模吞吐。浏览器采用真实隔离登录，业务为隔离测试夹具，MOBA 使用固定原件。新七表迁移仅施加于 G18 隔离目标。历史回归限定于直接受影响路径。负责人正式验收及工程主控独立审核待进行。
 
 [固定私有证据](https://github.com/weeleng/car_weight_evidence/tree/93a9f5ff99fbc8014b6af2b4076d27cd358aa56d/evidence/ENG-002G-18)
+
+## G18-FIND-01
+
+G18-FIND-01 实施完成，待限定独立复审。AC-09 定向验证最新审核状态、原计量质量、未审核关联、可信时间及已关联排除、跨租户与项目限制。AC-20 真实 Chromium 验证两列状态及未审核补关联。2 项 DeliveryRulesTest、后端打包、前端类型检查及构建通过。沿用原批准验收、历史失败及限制。
+
+[固定整改证据](https://github.com/weeleng/car_weight_evidence/tree/1561859d9aa120a8e45bbcf00983642e5b4f7d22/evidence/ENG-002G-18/finding-01)
