@@ -104,22 +104,12 @@ class SanitationDeliveryIntegrationTest {
         input.put("batchId",batch.path("id").asText());
         input.put("batchVersion",delivery.path("batchVersion").asInt());
         var body=new ByteArrayOutputStream();
-        for (var e:input.entrySet()) body.write(("--"+boundary+"
-Content-Disposition: form-data; name=""+e.getKey()
-                +""
-
-"+e.getValue()+"
-").getBytes(StandardCharsets.UTF_8));
-        body.write(("--"+boundary+"
-Content-Disposition: form-data; name="file"; filename=""+name
-                +""
-Content-Type: "+type+"
-
-").getBytes(StandardCharsets.UTF_8));
+        for (var e:input.entrySet()) body.write(("--"+boundary+"\r\nContent-Disposition: form-data; name=\""+e.getKey()
+                +"\"\r\n\r\n"+e.getValue()+"\r\n").getBytes(StandardCharsets.UTF_8));
+        body.write(("--"+boundary+"\r\nContent-Disposition: form-data; name=\"file\"; filename=\""+name
+                +"\"\r\nContent-Type: "+type+"\r\n\r\n").getBytes(StandardCharsets.UTF_8));
         body.write(content);
-        body.write(("
---"+boundary+"--
-").getBytes(StandardCharsets.UTF_8));
+        body.write(("\r\n--"+boundary+"--\r\n").getBytes(StandardCharsets.UTF_8));
         var res=HTTP.send(request(DELIVERY+"/attachment/upload",actor.tenant(),actor.token())
                 .header("Content-Type","multipart/form-data; boundary="+boundary)
                 .POST(HttpRequest.BodyPublishers.ofByteArray(body.toByteArray())).build(),HttpResponse.BodyHandlers.ofString());
