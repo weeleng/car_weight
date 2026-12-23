@@ -25,3 +25,7 @@ V0005 catalog. The older targets remain capped at their existing versions.
 V0007 adds the seven delivery and transport tables. Run it with the isolated
 `delivery` target on a verified V0006 catalog or the fixed RuoYi catalog after
 explicit baseline 0. Existing targets retain their existing version limits.
+
+## ENG-002G-19 计费隔离迁移
+
+`billing` 目标上限为 V0008，使用 `ENG002G19_*` 与 `eng002g19-isolated`，沿用回环、TLS、UUID、迁移用户及固定历史表保护。空隔离库先导入固定 RuoYi 基础结构，再显式 baseline 0、validate、migrate、validate 及重复 migrate。既有 V0007 隔离库保持原历史，执行 validate、migrate、validate 及重复 migrate。
