@@ -171,6 +171,14 @@
             :total="revisionTotal"
             @pagination="loadTab"
           />
+          <el-collapse>
+            <el-collapse-item title="当前对账依据">
+              <p class="break-all">{{ model.preview.digest }}</p>
+              <pre class="whitespace-pre-wrap break-all max-h-48 overflow-auto">{{
+                model.currentBasis
+              }}</pre>
+            </el-collapse-item>
+          </el-collapse>
           <template v-if="version">
             <p>版本 {{ version.revision }} · 依据摘要 {{ version.basisSha256 }}</p>
             <pre class="whitespace-pre-wrap break-all max-h-48 overflow-auto">{{

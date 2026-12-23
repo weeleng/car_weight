@@ -50,7 +50,7 @@ public class DeliveryLedgerService {
     public record Preview(String digest,int records,int effective,int pending,int excluded,String effectiveKg,
                           String differenceKg,String differenceRate,boolean basisChanged,boolean exceedsReminder) {}
     public record Detail(TransportBatchDO batch,DeliveryRecordDO delivery,DeliveryRevisionDO latest,
-                         DeliveryRevisionDO accepted,DeliveryRevisionDO reconciled,Preview preview,
+                         DeliveryRevisionDO accepted,DeliveryRevisionDO reconciled,Preview preview,String currentBasis,
                          PageResult<TransportBatchWeighingDO> links) {}
     public record LedgerRow(String batchId,String projectId,String vehicleId,String plate,String facility,
                             String wasteType,LocalDate workDate,int batchStatus,String deliveryId,Integer deliveryStatus,
@@ -132,7 +132,7 @@ public class DeliveryLedgerService {
         boolean valid=delivery!=null && delivery.getStatus()==ACCEPTED;
         return new Detail(batch,delivery,latest,accepted,reconciled,
                 preview(basis,valid?latest.getReceivedNetWeight():null,valid?latest.getBasisSha256():null,
-                        valid?latest.getReminderPct():null),links(batchId,page,size));
+                        valid?latest.getReminderPct():null),basis.json(),links(batchId,page,size));
     }
 
     private static Preview preview(Basis b,BigDecimal received,String original,BigDecimal threshold) {
@@ -179,16 +179,20 @@ public class DeliveryLedgerService {
         var result=new ArrayList<Line>();
         long count=0;
         long skip=(long)(req.getPageNo()-1)*req.getPageSize();
-        Long cursor=null;
+        WeighingRecordDO cursor=null;
         for (;;) {
+            var after=cursor;
             var raw=records.selectList(Wrappers.<WeighingRecordDO>lambdaQuery()
                     .eq(WeighingRecordDO::getProjectId,batch.getProjectId()).eq(WeighingRecordDO::getVehicleId,batch.getVehicleId())
                     .eq(WeighingRecordDO::getWasteType,batch.getWasteType())
                     .eq(WeighingRecordDO::getTimeQuality,"VERIFIED_DEVICE_TIME")
                     .ge(WeighingRecordDO::getOccurredAt,start).lt(WeighingRecordDO::getOccurredAt,end)
-                    .gt(cursor!=null,WeighingRecordDO::getId,cursor).orderByAsc(WeighingRecordDO::getId).last("LIMIT 100"));
+                    .and(after!=null, q -> q.gt(WeighingRecordDO::getOccurredAt,after.getOccurredAt())
+                            .or(tie -> tie.eq(WeighingRecordDO::getOccurredAt,after.getOccurredAt())
+                                    .gt(WeighingRecordDO::getId,after.getId())))
+                    .orderByAsc(WeighingRecordDO::getOccurredAt,WeighingRecordDO::getId).last("LIMIT 100"));
             if (raw.isEmpty()) break;
-            cursor=raw.get(raw.size()-1).getId();
+            cursor=raw.get(raw.size()-1);
             var active=new HashSet<Long>();
             for (var link : links.selectList(Wrappers.<TransportBatchWeighingDO>lambdaQuery()
                     .eq(TransportBatchWeighingDO::getStatus,1)

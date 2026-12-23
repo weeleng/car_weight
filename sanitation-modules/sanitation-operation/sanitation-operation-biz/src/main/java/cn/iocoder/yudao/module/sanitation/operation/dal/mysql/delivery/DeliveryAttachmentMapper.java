@@ -11,7 +11,9 @@ public interface DeliveryAttachmentMapper extends BaseMapperX<DeliveryAttachment
             SELECT file_content FROM sanitation_delivery_attachment
             WHERE tenant_id=#{tenant} AND project_id=#{project} AND delivery_id=#{delivery} AND id=#{id} AND deleted=0
             """)
-    byte[] content(@org.apache.ibatis.annotations.Param("tenant") long tenant,
+    @org.apache.ibatis.annotations.Results(@org.apache.ibatis.annotations.Result(column = "file_content",
+            property = "fileContent", typeHandler = org.apache.ibatis.type.ByteArrayTypeHandler.class))
+    DeliveryAttachmentDO content(@org.apache.ibatis.annotations.Param("tenant") long tenant,
                    @org.apache.ibatis.annotations.Param("project") long project,
                    @org.apache.ibatis.annotations.Param("delivery") long delivery,
                    @org.apache.ibatis.annotations.Param("id") long id);

@@ -76,7 +76,7 @@ public class TransportBatchController {
         var start = utc(windowStart);
         var end = utc(windowEnd);
         var depart = utc(departedAt);
-        if (!start.isBefore(end) || end.isAfter(depart) || java.time.Duration.between(start,end).toHours()>24)
+        if (!start.isBefore(end) || end.isAfter(depart) || java.time.Duration.between(start,end).compareTo(java.time.Duration.ofDays(1))>0)
             throw exception(BAD_REQUEST);
         return success(vehicleHistory.options(projectId,start,depart,page,size));
     }

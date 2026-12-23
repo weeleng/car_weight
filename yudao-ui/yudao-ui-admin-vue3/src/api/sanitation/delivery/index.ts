@@ -123,6 +123,7 @@ export interface Detail {
   accepted?: Revision
   reconciled?: Revision
   preview: Preview
+  currentBasis: string
   links: Page<Link>
 }
 export interface LedgerRow {

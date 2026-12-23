@@ -87,7 +87,8 @@ public class DeliveryAttachmentService {
         var row=attachments.selectById(id);
         if (row==null) throw exception(FORBIDDEN);
         access.requireProject(row.getProjectId());
-        var bytes=attachments.content(tenant,row.getProjectId(),row.getDeliveryId(),id);
+        var blob=attachments.content(tenant,row.getProjectId(),row.getDeliveryId(),id);
+        var bytes=blob==null?null:blob.getFileContent();
         if (bytes==null || bytes.length!=row.getByteLength() || !hash(bytes).equals(row.getSha256()))
             throw new IllegalStateException("Stored delivery attachment integrity mismatch");
         return new Download(row.getFileName(),row.getMediaType(),row.getSha256(),bytes);

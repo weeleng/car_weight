@@ -11,7 +11,8 @@ import java.nio.charset.StandardCharsets;
 import java.time.*;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
-import java.util.zip.ZipInputStream;
+import java.util.zip.ZipFile;
+import java.nio.file.Files;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -175,17 +176,34 @@ class SanitationDeliveryIntegrationTest {
         assertEquals("30.000",zeroDetail.path("accepted").path("receivedNetWeight").asText());
         var from=LocalDate.now(ZoneId.of("Asia/Shanghai"));
         var excel=admin.binary(DELIVERY+"/ledger/export?dateFrom="+from.minusDays(1)+"&dateTo="+from);
-        boolean sheet=false;
-        try (var zip=new ZipInputStream(new ByteArrayInputStream(excel.body()))) {
-            for (var entry=zip.getNextEntry();entry!=null;entry=zip.getNextEntry()) {
-                if (entry.getName().equals("xl/worksheets/sheet1.xml")) {
-                    var xml=new String(zip.readAllBytes(),StandardCharsets.UTF_8);
-                    assertTrue(xml.contains("0.000"));
-                    sheet=true;
-                }
+        var workbook=Files.createTempFile("g18-delivery-", ".xlsx");
+        try {
+            Files.write(workbook,excel.body());
+            try (var zip=new ZipFile(workbook.toFile())) {
+                var sheet=zip.getEntry("xl/worksheets/sheet1.xml");
+                assertNotNull(sheet);
+                var sheetXml=new String(zip.getInputStream(sheet).readAllBytes(),StandardCharsets.UTF_8);
+                var strings=zip.getEntry("xl/sharedStrings.xml");
+                var stringXml=strings==null?"":new String(zip.getInputStream(strings).readAllBytes(),StandardCharsets.UTF_8);
+                assertTrue((sheetXml+stringXml).contains("0.000"));
             }
+        } finally {
+            Files.deleteIfExists(workbook);
         }
-        assertTrue(sheet);
+        var updated=ok(admin.post("/sanitation/weighing/review/submit",Map.of(
+                "weighingId",weighing,"expectedRevision",1,"decision","EXCLUDED",
+                "requestId",UUID.randomUUID().toString(),"reason","隔离样本后续排除")));
+        assertEquals(2,updated.path("revision").asInt());
+        var shifted=ok(admin.get(DELIVERY+"/ledger/detail?id="+transit.path("id").asText()));
+        assertTrue(shifted.path("preview").path("basisChanged").asBoolean());
+        assertTrue(shifted.path("preview").path("effectiveKg").isNull());
+        assertEquals("20.000",shifted.path("accepted").path("effectiveKg").asText());
+        var stale=record(transit,zero,null);
+        stale.put("expectedBasisSha256",zeroDetail.path("preview").path("digest").asText());
+        denied(admin.post(DELIVERY+"/record/reconcile",stale));
+        var quality=ok(admin.get("/sanitation/statistics/quality?projectId=13201&from="
+                +start.toInstant()+"&to="+start.plusDays(1).toInstant()));
+        assertNotNull(quality);
         var voided=ok(admin.post(DELIVERY+"/record/void",record(transit,zero,null)));
         var noWeigh=ok(admin.post(DELIVERY+"/record/accept",record(transit,voided,facts(0,at,List.of(file)))));
         var finalDetail=ok(admin.get(DELIVERY+"/record/get?id="+noWeigh.path("id").asText()));
