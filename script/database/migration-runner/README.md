@@ -50,3 +50,13 @@ import the fixed RuoYi base, run `baseline collection`, then validate, migrate,
 validate and repeat migrate. For a V0005 upgrade, retain and verify the existing
 baseline and migration history. Shared development databases are outside this
 target.
+
+### Delivery target
+
+Use `delivery` for V0007. Set the isolated marker `eng002g18-isolated` and
+the `ENG002G18_ENV`, `ENG002G18_URL`, `ENG002G18_UUID`,
+`ENG002G18_HISTORY` and `ENG002G18_MIGRATOR_PASSWORD` inputs. Use a
+private MySQL 8.4 loopback instance with TLS and its verified server UUID.
+For the fixed RuoYi baseline use explicit `baseline delivery`, then validate,
+migrate, validate and repeat migrate. For a V0006 upgrade retain the existing
+history. Shared development databases are outside this target.
