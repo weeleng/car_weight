@@ -20,4 +20,4 @@ CP-01 完成七表 V0007、独立空库及 V0006 升级验证。CP-02 完成真�
 
 ## CP-FINAL 归档
 
-私有证据已提交并回读，证据提交 `93a9f5ff99fbc8014b6af2b4076d27cd358aa56d`。交付提交在固定受测提交后仅修改原批准的四份工程文档。AC-24 等待 Draft PR 回读。
+私有证据已提交并回读，证据提交 `93a9f5ff99fbc8014b6af2b4076d27cd358aa56d`。交付提交在固定受测提交后仅修改原批准的四份工程文档。已回读 [Draft PR #50](https://github.com/weeleng/car_weight/pull/50)，目标 `master-jdk17`，任务分支 `engineering/eng-002g-18-delivery`，状态 OPEN、DRAFT。CP-FINAL 进入 REVIEW_PENDING，等待工程主控独立审核。

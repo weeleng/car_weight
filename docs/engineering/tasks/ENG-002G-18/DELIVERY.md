@@ -33,7 +33,7 @@ Base `241bfa9c3b22a127ff7473a6fd0ef75ff7e8f225`，Tree `745a659d43c8d38647d60b7c
 | AC-21 | PASS | 既有车辆调拨、最新审核、统计接口、原任务页及任务关联回归，MOBA 原件、Outbox 与业务消费实际通过。 |
 | AC-22 | PASS | 完整 Spring 环境，5 项定向 JUnit 通过，前端类型检查及 Vite 构建通过。实际 JDK 21 编译 release 17。 |
 | AC-23 | PASS | 1000 条合成记录候选验证，每页实际返回 100 条，最终构建隔离环境约 645 ms；记录实际索引 EXPLAIN。生产吞吐未验收。 |
-| AC-24 | PENDING_READBACK | 私有证据在创建 Draft PR 前固定，最终业务交付记录补齐实际远端回读。 |
+| AC-24 | PASS | 已回读私有证据、恢复入口及 [Draft PR #50](https://github.com/weeleng/car_weight/pull/50)。固定受测提交后仅四份获准工程文档变化。 |
 
 ## 停止条件记录
 
@@ -50,7 +50,7 @@ Base `241bfa9c3b22a127ff7473a6fd0ef75ff7e8f225`，Tree `745a659d43c8d38647d60b7c
 | STOP-09 | 首次凭证下载映射失败，修复后经真实 HTTP 和浏览器复验，原始失败保留。 |
 | STOP-10 | 首次编译、工作簿读取及部分验证夹具出现失败，修正后完成相应定向复验，原始失败保留。 |
 | STOP-11 | 候选迁移和验证均使用实际隔离实例。 |
-| STOP-12 | 私有归档提交与摘要已核对，最终 Draft PR 回读待完成。 |
+| STOP-12 | 私有归档、摘要、固定受测差异及 Draft PR 已核对。 |
 
 ## 验证边界
 

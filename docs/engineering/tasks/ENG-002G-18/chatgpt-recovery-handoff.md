@@ -2,7 +2,7 @@
 
 按 TASK.md 回读固定批准、Base、长期规则和远端。核对 60 条业务白名单、实际检查点及定向验收。审批与代码、运行证据分别复核。
 
-CP-00 提交 `e334c428d98b6c8eb05941d4654067376e6a7d39`。独立空库和 V0006 升级实测见 CHECKPOINT.md。最终受测、私有证据和 Draft PR 待 CP-FINAL 固定。
+CP-00 提交 `e334c428d98b6c8eb05941d4654067376e6a7d39`。独立空库和 V0006 升级实测见 CHECKPOINT.md。最终受测、私有证据及 Draft PR 见本文件 CP-FINAL 记录。
 
 ## CP-FINAL 独立审核入口
 
@@ -10,6 +10,6 @@ CP-00 提交 `e334c428d98b6c8eb05941d4654067376e6a7d39`。独立空库和 V0006 
 
 固定受测提交 `49b0d15b29ad08b1f38c0a664bcbb5bc443ac656`，Tree `bfc6fda89924d99ad4b4d94a2341d00054229487`。后续差异限 CHECKPOINT.md、DELIVERY.md、EVIDENCE.md、chatgpt-recovery-handoff.md。实际验收、历史失败处理与限制见 DELIVERY.md，证据来源及摘要见 EVIDENCE.md。
 
-固定私有证据提交 `93a9f5ff99fbc8014b6af2b4076d27cd358aa56d`，Tree `6eb64dad1cf8181a7ab22623f12e32c911786354`，Parent `06c389f599110ea84b085e3b09e800cdbc396da0`。独立回读固定批准归档和规则提交 `7223cd4cee0dba698aaeeb78c7625314ec5810e7`。核对证据摘要、受测提交、实际 Draft PR 与已记录限制，再形成独立审核意见。
+固定私有证据提交 `93a9f5ff99fbc8014b6af2b4076d27cd358aa56d`，Tree `6eb64dad1cf8181a7ab22623f12e32c911786354`，Parent `06c389f599110ea84b085e3b09e800cdbc396da0`。独立回读固定批准归档和规则提交 `7223cd4cee0dba698aaeeb78c7625314ec5810e7`。核对证据摘要、受测提交、[Draft PR #50](https://github.com/weeleng/car_weight/pull/50) 与已记录限制，再形成独立审核意见。当前状态 REVIEW_PENDING。
 
 [固定私有证据](https://github.com/weeleng/car_weight_evidence/tree/93a9f5ff99fbc8014b6af2b4076d27cd358aa56d/evidence/ENG-002G-18)
