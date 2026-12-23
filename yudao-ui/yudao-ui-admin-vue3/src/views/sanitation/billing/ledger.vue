@@ -7,6 +7,11 @@
       <el-button type="primary" native-type="submit">查询</el-button>
       <el-button v-hasPermi="['sanitation:billing:export']" @click="exportSheet">导出 Excel</el-button>
     </el-form>
+    <el-descriptions v-if="totals" border :column="3">
+      <el-descriptions-item label="已确认原计费（元）">{{ totals.confirmedOriginal }}</el-descriptions-item>
+      <el-descriptions-item label="已确认调整（元）">{{ totals.confirmedAdjustment }}</el-descriptions-item>
+      <el-descriptions-item label="已确认应收（元）">{{ totals.confirmedReceivable }}</el-descriptions-item>
+    </el-descriptions>
     <el-table v-loading="loading" :data="rows">
       <el-table-column prop="id" label="账单编号" /><el-table-column prop="producer" label="责任主体" />
       <el-table-column prop="month" label="服务月" />
@@ -44,6 +49,7 @@ import { BillingApi, statuses, type Basis, type BillRow, type Line, type Query }
 import download from '@/utils/download'
 const query = reactive<Query>({ projectId: '', month: '', producerId: '', pageNo: 1, pageSize: 20 })
 const rows = ref<BillRow[]>([])
+const totals = ref<Awaited<ReturnType<typeof BillingApi.bills>>>()
 const total = ref(0)
 const loadedQuery = ref<Query>()
 const loading = ref(false)
@@ -69,6 +75,7 @@ async function load() {
   try {
     const filters = params()
     const result = await BillingApi.bills(filters)
+    totals.value = result
     rows.value = result.list
     total.value = result.total
     loadedQuery.value = filters

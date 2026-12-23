@@ -13,7 +13,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.time.*;
 import java.util.*;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import static cn.iocoder.yudao.module.sanitation.billing.service.BillingCommandSupport.*;
@@ -84,13 +83,27 @@ public class BillingRunService {
 
     public record Adjustment(Command command, String originalLineId, String reference, String amount,
                              String evidence, String currentSourceReference, String expectedBalance) {}
-    public record AdjustmentPreview(String digest, String balance, String originalAmount, String serviceMonth) {}
+    public record AdjustmentPreview(String digest, String balance, String originalAmount, String serviceMonth,
+                                    String originalUnitPrice, String estimatedDifference) {}
     private record Original(BillingLineDO line, BillingBillDO bill, BillingRunDO run, AdjustmentPreview preview) {}
 
     @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
-    public AdjustmentPreview adjustmentPreview(long project, long originalLine) {
+    public AdjustmentPreview adjustmentPreview(long project, long originalLine, String weightDifference) {
         access.requireAdministrator(project);
-        return original(access.requireTenant(), project, originalLine).preview();
+        var original = original(access.requireTenant(), project, originalLine);
+        var p = original.preview();
+        if (weightDifference == null || weightDifference.isBlank()) return p;
+        require(original.line().getUnitPrice() != null);
+        try {
+            var delta = decimal(weightDifference, 18, 3, true);
+            var amount = bounded(delta.multiply(original.line().getUnitPrice())
+                    .setScale(2, java.math.RoundingMode.HALF_UP), 18, 2);
+            return new AdjustmentPreview(p.digest(), p.balance(), p.originalAmount(), p.serviceMonth(),
+                    p.originalUnitPrice(), amount.toPlainString());
+        } catch (IllegalArgumentException invalid) {
+            require(false);
+            throw invalid;
+        }
     }
 
     @Transactional(isolation = Isolation.READ_COMMITTED, rollbackFor = Exception.class)
@@ -161,10 +174,15 @@ public class BillingRunService {
             for (var w : current) {
                 require(Objects.equals(w.wasteType(), line.getWasteType()));
                 var originalClaim = occupied.stream().filter(c -> c.getWeighingId() == w.weighingId()).findFirst().orElseThrow();
-                var allowed = new HashSet<Long>();
-                for (var allocation : commands.decode(originalClaim.getSourceSnapshot()).get("allocations"))
-                    allowed.add(id(allocation.get("source").get("producerId").asText()));
-                require(w.details().stream().filter(d -> d.producerId() != null).allMatch(d -> allowed.contains(d.producerId())));
+                var originalProducers = new HashMap<Long, Long>();
+                for (var allocation : commands.decode(originalClaim.getSourceSnapshot()).get("allocations")) {
+                    var saved = allocation.get("source");
+                    long producer = id(saved.get("producerId").asText());
+                    for (var detail : saved.get("details")) originalProducers.put(id(detail.get("id").asText()), producer);
+                }
+                require(w.details().size() == originalProducers.size() && w.details().stream()
+                        .allMatch(d -> originalProducers.containsKey(d.id())
+                                && (d.producerId() == null || d.producerId().equals(originalProducers.get(d.id())))));
                 sourceState.add(Arrays.asList(Long.toString(w.weighingId()), Objects.toString(w.reviewId(), null),
                         w.reviewRevision(), w.decision(), deliverySnapshot(w)));
             }
@@ -177,7 +195,8 @@ public class BillingRunService {
                 line.getRuleSnapshot(), balance.toPlainString(), sourceState, adjustments.stream().map(a ->
                         List.of(Long.toString(a.id()), a.amount().toPlainString())).toList()), 8 * 1024 * 1024));
         return new Original(line, bill, run, new AdjustmentPreview(digest, balance.toPlainString(),
-                line.getAmount().toPlainString(), YearMonth.from(run.getServiceMonth()).toString()));
+                line.getAmount().toPlainString(), YearMonth.from(run.getServiceMonth()).toString(),
+                line.getUnitPrice() == null ? null : line.getUnitPrice().toPlainString(), null));
     }
 
     @Transactional(isolation = Isolation.READ_COMMITTED, rollbackFor = Exception.class)
@@ -262,13 +281,16 @@ public class BillingRunService {
         var items = new ArrayList<Item>();
         var blocked = new ArrayList<Block>();
         var claimSnapshot = new ArrayList<Object>();
+        var riskSnapshot = new ArrayList<Object>();
+        var fixedSources = new ArrayList<Object>();
         int excluded = 0;
         int claimed = 0;
         int qualified = 0;
         var sourceRows = source.listScope(tenant, project, utcStart(month), utcStart(month.plusMonths(1)), 10001);
         require(sourceRows.size() <= 10000);
         Map<Long, BillingClaimDO> existing = activeClaims(tenant, project, sourceRows, ownDraft);
-        Map<Long, BillingContractDO> contractCache = new LinkedHashMap<>();
+        var contractCache = configs.contractsById(tenant, project, configured.stream().map(BillingRuleDO::getContractId)
+                .filter(Objects::nonNull).toList());
         for (Header header : sourceRows) {
             var active = existing.get(header.weighingId());
             if (active != null) {
@@ -283,6 +305,7 @@ public class BillingRunService {
             }
             var eligibility = classify(header);
             if (eligibility.exclusion() != null) {
+                riskSnapshot.add(sourceFingerprint(header));
                 if (eligibility.blocked()) blocked.add(new Block(Long.toString(header.weighingId()), eligibility.exclusion()));
                 else excluded++;
                 continue;
@@ -297,7 +320,7 @@ public class BillingRunService {
                                 && !occurred.isBefore(rule.getValidFrom()) && occurred.isBefore(rule.getValidUntil())).toList();
                 if (matching.size() != 1) { failure = matching.isEmpty() ? "NO_RULE" : "RULE_CONFLICT"; break; }
                 var rule = matching.get(0);
-                var contract = contractFor(tenant, project, rule, contractCache);
+                var contract = contractCache.get(rule.getContractId());
                 if (rule.getContractId() != null && !validContract(rule, contract)) { failure = "INVALID_CONTRACT"; break; }
                 if (rule.getPricingMode() == FIXED && (rule.getValidFrom().isAfter(first) || rule.getValidUntil().isBefore(last))) {
                     failure = "PARTIAL_FIXED_MONTH"; break;
@@ -310,6 +333,7 @@ public class BillingRunService {
                         part.producerId(), part.producer(), part.weight(), rule, commands.encode(fact, 65535)));
             }
             if (failure != null) {
+                riskSnapshot.add(sourceFingerprint(header));
                 blocked.add(new Block(Long.toString(header.weighingId()), failure));
                 continue;
             }
@@ -326,13 +350,15 @@ public class BillingRunService {
                 snapshot.put("allocations", selected);
                 parents.put(header.weighingId(), new Parent(header, commands.encode(snapshot, 8 * 1024 * 1024)));
                 items.addAll(allocated);
+            } else {
+                fixedSources.add(List.of(sourceFingerprint(header), selected));
             }
         }
 
         var occupiedFixed = bases.activeFixedKeys(tenant, project, first, ownDraft);
         for (var rule : configured) {
             if (rule.getPricingMode() != FIXED) continue;
-            var contract = contractFor(tenant, project, rule, contractCache);
+            var contract = contractCache.get(rule.getContractId());
             if (rule.getValidFrom().isAfter(first) || rule.getValidUntil().isBefore(last)
                     || rule.getContractId() != null && !validContract(rule, contract)) {
                 blocked.add(new Block(null, "PARTIAL_FIXED_MONTH_RULE_" + rule.getId()));
@@ -358,7 +384,7 @@ public class BillingRunService {
             BigDecimal kg = rule.getPricingMode() == FIXED ? null : bounded(
                     sources.stream().map(Item::weight).reduce(BigDecimal.ZERO, BigDecimal::add), 18, 3);
             BigDecimal charge = kg == null ? rule.getMonthlyAmount() : incremental(prior.kg(), prior.amount(), kg, rule.getUnitPrice());
-            var snap = new TreeMap<>(ruleSnapshot(rule, contractFor(tenant, project, rule, contractCache)));
+            var snap = new TreeMap<>(ruleSnapshot(rule, contractCache.get(rule.getContractId())));
             snap.put("previousKg", prior.kg().toPlainString());
             snap.put("previousAmount", prior.amount().toPlainString());
             snap.put("incrementalKg", kg == null ? null : kg.toPlainString());
@@ -368,7 +394,7 @@ public class BillingRunService {
         }
         var digestParts = List.of(Long.toString(tenant), Long.toString(project), month.toString(), type,
                 parents.values().stream().map(Parent::snapshot).toList(), blocked, excluded, claimed, claimSnapshot,
-                occupiedFixed, configured.stream().map(rule -> ruleSnapshot(rule, contractFor(tenant, project, rule, contractCache))).toList(),
+                occupiedFixed, riskSnapshot, fixedSources, configured.stream().map(rule -> ruleSnapshot(rule, contractCache.get(rule.getContractId()))).toList(),
                 charges.stream().map(x -> List.of(x.ruleSnapshot(), x.items().stream().map(Item::key).sorted().toList())).toList());
         String digest = hash(commands.encode(digestParts, 8 * 1024 * 1024));
         return new Plan(new Preview(digest, amount.toPlainString(), qualified, excluded, blocked.size(),
@@ -386,11 +412,6 @@ public class BillingRunService {
             for (var row : page) result.put(row.getWeighingId(), row);
         }
         return result;
-    }
-
-    private BillingContractDO contractFor(long tenant, long project, BillingRuleDO rule, Map<Long, BillingContractDO> cache) {
-        return rule.getContractId() == null ? null
-                : cache.computeIfAbsent(rule.getContractId(), id -> configs.contract(tenant, project, id));
     }
 
     private static boolean validContract(BillingRuleDO rule, BillingContractDO contract) {
@@ -413,6 +434,19 @@ public class BillingRunService {
                 contract.getContractCode(), "revision", contract.getRevision(), "from", contract.getValidFrom().toString(),
                 "until", contract.getValidUntil().toString(), "evidence", contract.getEvidenceRef()));
         return value;
+    }
+
+    private static Object sourceFingerprint(Header h) {
+        return Arrays.asList(Long.toString(h.weighingId()),
+                h.occurredAt() == null ? null : h.occurredAt().toInstant(ZoneOffset.UTC).toString(),
+                h.receivedAt() == null ? null : h.receivedAt().toInstant(ZoneOffset.UTC).toString(), h.timeQuality(),
+                h.trustedVehicle(), h.wasteType(), h.mode(), Objects.toString(h.reviewId(), null), h.reviewRevision(),
+                h.decision(), h.reviewedWeight() == null ? null : h.reviewedWeight().toPlainString(),
+                h.reviewDetailCount(), deliverySnapshot(h), h.details().stream().map(d -> Arrays.asList(
+                        Long.toString(d.id()), d.detailNo(), d.reviewedDetailNo(),
+                        d.reviewedWeight() == null ? null : d.reviewedWeight().toPlainString(), d.attributionState(),
+                        Objects.toString(d.producerId(), null), d.producerName(), Objects.toString(d.servicePointId(), null),
+                        d.servicePointName())).toList());
     }
 
     private static Object deliverySnapshot(Header header) {

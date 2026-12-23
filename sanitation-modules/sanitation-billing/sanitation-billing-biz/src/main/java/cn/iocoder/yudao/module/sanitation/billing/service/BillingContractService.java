@@ -16,6 +16,9 @@ import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
@@ -163,6 +166,18 @@ public class BillingContractService {
                 .eq(BillingRuleDO::getTenantId, tenant).eq(BillingRuleDO::getProjectId, project)
                 .lt(BillingRuleDO::getValidFrom, last).gt(BillingRuleDO::getValidUntil, first)
                 .orderByAsc(BillingRuleDO::getId));
+    }
+
+    Map<Long, BillingContractDO> contractsById(long tenant, long project, Collection<Long> sourceIds) {
+        var ids = sourceIds.stream().distinct().toList();
+        var result = new HashMap<Long, BillingContractDO>();
+        for (int start = 0; start < ids.size(); start += 500) {
+            var page = contracts.selectList(Wrappers.<BillingContractDO>lambdaQuery()
+                    .eq(BillingContractDO::getTenantId, tenant).eq(BillingContractDO::getProjectId, project)
+                    .in(BillingContractDO::getId, ids.subList(start, Math.min(start + 500, ids.size()))));
+            for (var row : page) result.put(row.getId(), row);
+        }
+        return result;
     }
 
     BillingContractDO contract(long tenant, long project, long id) {

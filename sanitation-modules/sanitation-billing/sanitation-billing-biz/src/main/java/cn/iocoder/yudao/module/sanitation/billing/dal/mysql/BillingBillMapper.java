@@ -22,4 +22,11 @@ public interface BillingBillMapper extends BaseMapperX<BillingBillDO> {
                    @org.apache.ibatis.annotations.Param("project") long project,
                    @org.apache.ibatis.annotations.Param("month") java.time.LocalDate month,
                    @org.apache.ibatis.annotations.Param("producer") Long producer);
+    record Totals(java.math.BigDecimal original, java.math.BigDecimal adjustment) {}
+
+    @org.apache.ibatis.annotations.Select(BillingSql.TOTALS)
+    Totals totals(@org.apache.ibatis.annotations.Param("tenant") long tenant,
+                  @org.apache.ibatis.annotations.Param("project") long project,
+                  @org.apache.ibatis.annotations.Param("month") java.time.LocalDate month,
+                  @org.apache.ibatis.annotations.Param("producer") Long producer);
 }

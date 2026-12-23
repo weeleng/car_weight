@@ -40,8 +40,9 @@ public class BillingController {
     @GetMapping("/preview") @PreAuthorize(QUERY + " && @ss.hasPermission('sanitation:billing:preview')")
     public CommonResult<?> preview(@Valid Query q, @RequestParam int runType,
                                    @RequestParam(required=false) String runId,
-                                   @RequestParam(required=false) String originalLineId) {
-        if (runType == 2) return success(workbench.adjustmentPreview(id(q.getProjectId()), id(originalLineId)));
+                                   @RequestParam(required=false) String originalLineId,
+                                   @RequestParam(required=false) String weightDifference) {
+        if (runType == 2) return success(workbench.adjustmentPreview(id(q.getProjectId()), id(originalLineId), weightDifference));
         return success(workbench.preview(id(q.getProjectId()), month(q.getMonth()), runType, q.getPageNo(),
                 q.getPageSize(), runId == null ? null : id(runId)));
     }
@@ -68,7 +69,7 @@ public class BillingController {
 
     @GetMapping("/export") @PreAuthorize(QUERY + " && @ss.hasPermission('sanitation:billing:export')")
     public void export(@Valid Query q, HttpServletResponse response) throws IOException {
-        var rows = ledger.bills(id(q.getProjectId()), month(q.getMonth()), producer(q), 1, 100, true).getList()
+        var rows = ledger.bills(id(q.getProjectId()), month(q.getMonth()), producer(q), 1, 100, true).list()
                 .stream().map(x -> new BillingExportRow(x.id(), BillingExportRow.safeText(x.producer()), x.month(),
                     switch (x.status()) { case 0 -> "草稿"; case 1 -> "确认"; default -> "作废"; },
                     x.originalAmount(), x.adjustmentAmount())).toList();

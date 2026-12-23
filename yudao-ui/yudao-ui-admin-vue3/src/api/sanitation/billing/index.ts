@@ -26,7 +26,7 @@ export interface Basis {
   basis: { sourceKey: string; sourceSnapshot: string; weightKg?: string }
   originalReviewId?: string; originalReviewVersion?: number; currentReviewId?: string; currentReviewVersion?: number; changed: boolean
 }
-interface AdjustmentPreview { digest: string; balance: string; originalAmount: string; serviceMonth: string }
+interface AdjustmentPreview { digest: string; balance: string; originalAmount: string; serviceMonth: string; originalUnitPrice?: string; estimatedDifference?: string }
 const url = '/sanitation/billing'
 export const BillingApi = {
   contracts: (params: Query) => request.get<Page<Contract>>({ url: url + '/contracts', params }),
@@ -37,9 +37,9 @@ export const BillingApi = {
   runs: (params: Query) => request.get<Page<Run>>({ url: url + '/runs', params }),
   generate: (data: object) => request.post({ url: url + '/run/generate', data }),
   transition: (confirm: boolean, data: Command) => request.post({ url: url + (confirm ? '/run/confirm' : '/run/void'), data }),
-  adjustmentPreview: (params: Query & { originalLineId: string }) => request.get<AdjustmentPreview>({ url: url + '/preview', params: { ...params, runType: 2 } }),
+  adjustmentPreview: (params: Query & { originalLineId: string; weightDifference?: string }) => request.get<AdjustmentPreview>({ url: url + '/preview', params: { ...params, runType: 2 } }),
   adjust: (data: object) => request.post({ url: url + '/run/adjust', data }),
-  bills: (params: Query) => request.get<Page<BillRow>>({ url: url + '/bills', params }),
+  bills: (params: Query) => request.get<Page<BillRow> & { confirmedOriginal: string; confirmedAdjustment: string; confirmedReceivable: string }>({ url: url + '/bills', params }),
   bill: (params: Query & { id: string }) => request.get<{ run: Run; lines: Page<Line> }>({ url: url + '/bill-detail', params }),
   basis: (params: Query & { lineId: string }) => request.get<Page<Basis>>({ url: url + '/basis', params }),
   export: (params: Query) => request.download({ url: url + '/export', params })

@@ -18,4 +18,8 @@ final class BillingSql {
             ORDER BY b.id DESC LIMIT #{size} OFFSET #{offset}
             """;
     static final String COUNT = "SELECT COUNT(*) " + SCOPE;
+    static final String TOTALS = """
+            SELECT COALESCE(SUM(CASE WHEN r.run_type IN (0,1) THEN b.amount END),0) AS original,
+                   COALESCE(SUM(CASE WHEN r.run_type=2 THEN b.amount END),0) AS adjustment
+            """ + SCOPE + " AND r.status=1";
 }

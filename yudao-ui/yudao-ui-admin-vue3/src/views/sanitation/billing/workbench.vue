@@ -43,7 +43,9 @@
   <Dialog v-model="adjustVisible" title="签名金额调整" width="620px">
     <el-form label-width="145px">
       <el-form-item label="原确认行编号"><el-input v-model.trim="adjustment.originalLineId" @change="adjustPlan=undefined" /></el-form-item>
+      <el-form-item label="重量变化参考（kg）"><el-input v-model.trim="weightDifference" @change="adjustPlan=undefined" /></el-form-item>
       <el-button v-hasPermi="['sanitation:billing:preview']" @click="readAdjustment">校验原行</el-button>
+      <el-form-item v-if="adjustPlan?.estimatedDifference != null" label="按原价估算（元）">{{ adjustPlan.estimatedDifference }}</el-form-item>
       <el-form-item v-if="adjustPlan" label="原行剩余金额（元）">{{ adjustPlan.balance }}</el-form-item>
       <el-form-item label="调整金额（元）"><el-input v-model.trim="adjustment.amount" placeholder="补收填正数，冲减填负数" /></el-form-item>
       <el-form-item label="调整编号"><el-input v-model.trim="adjustment.reference" /></el-form-item>
@@ -67,6 +69,7 @@ const previewPage = ref(1)
 const acknowledge = ref(false)
 const adjustVisible = ref(false)
 const adjustProject = ref('')
+const weightDifference = ref('')
 const adjustPlan = ref<Awaited<ReturnType<typeof BillingApi.adjustmentPreview>>>()
 const adjustment = reactive({ originalLineId: '', amount: '', reference: '', evidence: '', currentSourceReference: '', reason: '' })
 const message = useMessage()
@@ -116,11 +119,12 @@ function startAdjustment() {
   if (!query.projectId) return message.warning('请输入项目编号')
   adjustProject.value = query.projectId
   adjustPlan.value = undefined
+  weightDifference.value = ''
   Object.assign(adjustment, { originalLineId: '', amount: '', reference: '', evidence: '', currentSourceReference: '', reason: '' })
   adjustVisible.value = true
 }
 async function readAdjustment() {
-  adjustPlan.value = await BillingApi.adjustmentPreview({ ...query, projectId: adjustProject.value, originalLineId: adjustment.originalLineId })
+  adjustPlan.value = await BillingApi.adjustmentPreview({ ...query, projectId: adjustProject.value, originalLineId: adjustment.originalLineId, weightDifference: weightDifference.value || undefined })
 }
 async function adjust() {
   const p = adjustPlan.value

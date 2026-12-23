@@ -412,7 +412,16 @@ public final class Runner {
                             || "sanitation_delivery_revision".equals(table) && "basis_sha256".equals(column)
                             || "sanitation_delivery_attachment".equals(table) && "sha256".equals(column)
                             || "sanitation_delivery_log".equals(table)
-                            && Set.of("request_id", "request_sha256").contains(column);
+                            && Set.of("request_id", "request_sha256").contains(column)
+                            || "sanitation_billing_run".equals(table) && "basis_sha256".equals(column)
+                            || "sanitation_billing_claim".equals(table) && "source_sha256".equals(column)
+                            || "sanitation_billing_basis".equals(table) && "source_key".equals(column)
+                            || "sanitation_billing_command".equals(table)
+                            && Set.of("request_id", "request_sha256", "action").contains(column);
+                    if ("sanitation_billing_line".equals(table) && "adjustment_ref".equals(column)
+                            && !("utf8mb4".equals(rows.getString(8)) && "utf8mb4_bin".equals(rows.getString(7)))) {
+                        throw new IllegalArgumentException("Unexpected billing adjustment reference collation");
+                    }
                     if (asciiBinRequired && !("ascii_bin".equals(rows.getString(7)) && "ascii".equals(rows.getString(8)))) {
                         throw new IllegalArgumentException("Unexpected binary collation: " + table + "." + column);
                     }

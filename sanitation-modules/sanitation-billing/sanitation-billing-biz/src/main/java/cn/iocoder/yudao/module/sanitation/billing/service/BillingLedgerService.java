@@ -33,6 +33,8 @@ public class BillingLedgerService {
 
     public record BillRow(String id, String producerId, String producer, String runId, int runType, int status,
                           String month, String originalAmount, String adjustmentAmount) {}
+    public record BillPage(List<BillRow> list, long total, String confirmedOriginal,
+                           String confirmedAdjustment, String confirmedReceivable) {}
     public record BillDetail(BillingBillDO bill, BillingRunDO run, PageResult<BillingLineDO> lines) {}
     public record BasisRow(BillingBasisDO basis, String originalReviewId, Integer originalReviewVersion,
                            String currentReviewId, Integer currentReviewVersion, boolean changed) {}
@@ -45,7 +47,7 @@ public class BillingLedgerService {
         return new PageResult<>(result.getRecords(), result.getTotal());
     }
 
-    public PageResult<BillRow> bills(long project, YearMonth month, Long producer, int page, int size, boolean export) {
+    public BillPage bills(long project, YearMonth month, Long producer, int page, int size, boolean export) {
         access.requireProject(project);
         long tenant = access.requireTenant();
         long total = bills.countRows(tenant, project, month.atDay(1), producer);
@@ -53,9 +55,12 @@ public class BillingLedgerService {
         var rows = bills.pageRows(tenant, project, month.atDay(1), producer, export ? 10001 : size,
                 export ? 0 : (long) (page - 1) * size);
         require(!export || rows.size() <= 10000);
-        return new PageResult<>(rows.stream().map(r -> new BillRow(Long.toString(r.id()), Long.toString(r.producerId()),
+        var totals = bills.totals(tenant, project, month.atDay(1), producer);
+        return new BillPage(rows.stream().map(r -> new BillRow(Long.toString(r.id()), Long.toString(r.producerId()),
                 r.producer(), Long.toString(r.runId()), r.runType(), r.status(), YearMonth.from(r.serviceMonth()).toString(),
-                r.runType() == 2 ? null : r.amount().toPlainString(), r.runType() == 2 ? r.amount().toPlainString() : null)).toList(), total);
+                r.runType() == 2 ? null : r.amount().toPlainString(), r.runType() == 2 ? r.amount().toPlainString() : null)).toList(), total,
+                totals.original().setScale(2).toPlainString(), totals.adjustment().setScale(2).toPlainString(),
+                totals.original().add(totals.adjustment()).setScale(2).toPlainString());
     }
 
     public BillDetail bill(long project, long id, int page, int size) {
