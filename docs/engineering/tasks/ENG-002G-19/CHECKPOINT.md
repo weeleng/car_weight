@@ -15,4 +15,4 @@
 
 ## CP-FINAL 固定证据
 
-受测提交 `32d34fa6795d04088277ffc3dd74bfd4ec10cac0`，Tree `7183393a3b2c2a6b5ecf53c921948c42f8cf9db7`。固定证据六路径已归档和回读，私有提交 `8bec4058570c58f77553a4c1afd41f834c65a7e0`。工作区后续仅四份批准工程文档。Draft PR 回读待补记。
+受测提交 `32d34fa6795d04088277ffc3dd74bfd4ec10cac0`，Tree `7183393a3b2c2a6b5ecf53c921948c42f8cf9db7`。固定证据六路径已归档和回读，私有提交 `8bec4058570c58f77553a4c1afd41f834c65a7e0`。工作区后续仅四份批准工程文档。[Draft PR #51](https://github.com/weeleng/car_weight/pull/51) 已回读，状态 OPEN、DRAFT，目标 master-jdk17。CP-FINAL 状态 REVIEW_PENDING。
