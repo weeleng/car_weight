@@ -46,7 +46,7 @@ public class DeliveryLedgerService {
     private final DeliveryCommandSupport commands;
 
     record Basis(String digest,String json,int records,int effective,int pending,int excluded,BigDecimal kg) {}
-    public record Line(String id,String occurredAt) {}
+    public record Line(String id, String occurredAt, String reviewStatus, String measurementStatus, String timeQuality) {}
     public record Preview(String digest,int records,int effective,int pending,int excluded,String effectiveKg,
                           String differenceKg,String differenceRate,boolean basisChanged,boolean exceedsReminder) {}
     public record Detail(TransportBatchDO batch,DeliveryRecordDO delivery,DeliveryRevisionDO latest,
@@ -176,7 +176,7 @@ public class DeliveryLedgerService {
         if (start.isBefore(batch.getWindowStart())) start=batch.getWindowStart();
         if (end.isAfter(batch.getWindowEnd())) end=batch.getWindowEnd();
         if (!start.isBefore(end)) return new PageResult<>(0L);
-        var result=new ArrayList<Line>();
+        var page = new ArrayList<WeighingRecordDO>();
         long count=0;
         long skip=(long)(req.getPageNo()-1)*req.getPageSize();
         WeighingRecordDO cursor=null;
@@ -200,11 +200,19 @@ public class DeliveryLedgerService {
                 active.add(link.getWeighingId());
             }
             for (var record : raw) if (!active.contains(record.getId()) && transport.eligible(tenant,batch,record)) {
-                if (count++>=skip && result.size()<req.getPageSize()) result.add(new Line(s(record.getId()),time(record.getOccurredAt())));
+                if (count++>=skip && page.size()<req.getPageSize()) page.add(record);
             }
             if (raw.size()<100) break;
         }
-        return new PageResult<>(result,count);
+        if (page.isEmpty()) return new PageResult<>(List.of(), count);
+        var statuses = new HashMap<Long, String>();
+        for (var review : ledger.candidateReviews(tenant, batch.getProjectId(),
+                page.stream().map(WeighingRecordDO::getId).toList())) {
+            statuses.put(review.weighingId(), review.reviewStatus());
+        }
+        var result = page.stream().map(record -> new Line(s(record.getId()), time(record.getOccurredAt()),
+                statuses.get(record.getId()), record.getMeasurementStatus(), record.getTimeQuality())).toList();
+        return new PageResult<>(result, count);
     }
 
     public PageResult<LedgerRow> ledger(DeliveryVO.Page req, boolean export) {

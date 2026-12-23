@@ -3,16 +3,30 @@ package cn.iocoder.yudao.module.sanitation.operation.dal.mysql.delivery;
 final class DeliveryLedgerSql {
     private DeliveryLedgerSql() {}
 
+    private static final String LATEST_REVIEW = """
+            LEFT JOIN sanitation_weighing_review v ON v.weighing_id=w.id AND v.tenant_id=w.tenant_id
+                AND v.project_id=w.project_id AND v.deleted=0 AND v.revision=(
+                   SELECT MAX(n.revision) FROM sanitation_weighing_review n
+                   WHERE n.tenant_id=w.tenant_id AND n.project_id=w.project_id AND n.weighing_id=w.id AND n.deleted=0)
+            """;
+
+    static final String CANDIDATE_REVIEWS = """
+            <script>
+            SELECT w.id AS weighing_id, COALESCE(v.decision,'PENDING') AS review_status
+            FROM sanitation_weighing_record w
+            """ + LATEST_REVIEW + """
+            WHERE w.tenant_id=#{tenant} AND w.project_id=#{project} AND w.deleted=0 AND w.id IN
+            <foreach collection="ids" item="id" open="(" separator="," close=")">#{id}</foreach>
+            </script>
+            """;
+
     static final String BASIS = """
             SELECT l.weighing_id,l.id AS link_id,w.occurred_at,v.id AS review_id,
                    v.revision,v.decision,v.reviewed_net_weight AS weight
             FROM sanitation_transport_batch_weighing l
             JOIN sanitation_weighing_record w ON w.id=l.weighing_id AND w.tenant_id=l.tenant_id
                 AND w.project_id=l.project_id AND w.deleted=0
-            LEFT JOIN sanitation_weighing_review v ON v.weighing_id=w.id AND v.tenant_id=w.tenant_id
-                AND v.project_id=w.project_id AND v.deleted=0 AND v.revision=(
-                   SELECT MAX(n.revision) FROM sanitation_weighing_review n
-                   WHERE n.tenant_id=w.tenant_id AND n.project_id=w.project_id AND n.weighing_id=w.id AND n.deleted=0)
+            """ + LATEST_REVIEW + """
             WHERE l.tenant_id=#{tenant} AND l.project_id=#{project} AND l.batch_id=#{batch}
                 AND l.status=1 AND l.deleted=0 ORDER BY l.weighing_id LIMIT 1001
             """;

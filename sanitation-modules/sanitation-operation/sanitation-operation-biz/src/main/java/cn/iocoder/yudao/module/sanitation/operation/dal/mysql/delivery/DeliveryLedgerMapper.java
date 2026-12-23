@@ -8,6 +8,12 @@ import java.util.*;
 
 @Mapper
 public interface DeliveryLedgerMapper {
+    record CandidateReview(long weighingId, String reviewStatus) {}
+
+    @Select(DeliveryLedgerSql.CANDIDATE_REVIEWS)
+    List<CandidateReview> candidateReviews(@Param("tenant") long tenant, @Param("project") long project,
+                                           @Param("ids") List<Long> ids);
+
     record BasisRow(long weighingId,long linkId,LocalDateTime occurredAt,Long reviewId,Integer revision,
                     String decision,BigDecimal weight) {}
 

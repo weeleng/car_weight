@@ -1,4 +1,13 @@
+import type { ReviewStatus } from '@/api/sanitation/weighing/review'
 import request from '@/config/axios'
+export interface Candidate {
+  id: string
+  occurredAt: string
+  reviewStatus: ReviewStatus
+  measurementStatus: 'UNVERIFIED' | 'CONFIRMED' | 'REJECTED'
+  timeQuality: string
+}
+
 export interface Page<T> {
   list: T[]
   total: number
@@ -166,7 +175,7 @@ export const DeliveryApi = {
   batchAction: (action: 'dispatch' | 'cancel', data: Command) =>
     request.post({ url: prefix + '/batch/' + action, data }),
   candidates: (id: string, params: Filter) =>
-    request.get<Page<{ id: string; occurredAt: string }>>({
+    request.get<Page<Candidate>>({
       url: prefix + '/batch/candidates',
       params: { ...params, id }
     }),

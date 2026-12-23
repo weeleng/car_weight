@@ -126,6 +126,16 @@
                 timeText(row.occurredAt)
               }}</template></el-table-column
             >
+            <el-table-column label="计量审核">
+              <template #default="{ row }: { row: Candidate }">
+                {{ reviewLabels[row.reviewStatus] ?? row.reviewStatus ?? '未知' }}
+              </template>
+            </el-table-column>
+            <el-table-column label="计量质量">
+              <template #default="{ row }: { row: Candidate }">
+                {{ measurementLabels[row.measurementStatus] ?? row.measurementStatus ?? '未知' }}
+              </template>
+            </el-table-column>
           </el-table>
           <el-button
             v-if="model.batch.status !== 2"
@@ -239,11 +249,13 @@ import { checkPermi } from '@/utils/permission'
 import {
   DeliveryApi,
   type Attachment,
+  type Candidate,
   type Detail,
   type Link,
   type RecordAction,
   type Revision
 } from '@/api/sanitation/delivery'
+import { reviewLabels } from '@/api/sanitation/weighing/review'
 import DeliveryDialog from './DeliveryDialog.vue'
 import {
   actions,
@@ -262,7 +274,12 @@ const id = ref('')
 const model = ref<Detail>()
 const dialog = ref<InstanceType<typeof DeliveryDialog>>()
 const links = ref<Link[]>([])
-const candidates = ref<Array<{ id: string; occurredAt: string }>>([])
+const candidates = ref<Candidate[]>([])
+const measurementLabels: Record<Candidate['measurementStatus'], string> = {
+  UNVERIFIED: '未验证',
+  CONFIRMED: '已确认',
+  REJECTED: '已拒绝'
+}
 const selection = ref<string[]>([])
 const attachments = ref<Attachment[]>([])
 const versions = ref<Revision[]>([])
