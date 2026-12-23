@@ -21,3 +21,7 @@ V0005 增加追加式审核版本及对应明细。未审核以无版本表示�
 V0006 adds the five collection planning and execution tables. Use the isolated
 `collection` target for a fixed RuoYi catalog with baseline 0 or for a verified
 V0005 catalog. The older targets remain capped at their existing versions.
+
+V0007 adds the seven delivery and transport tables. Run it with the isolated
+`delivery` target on a verified V0006 catalog or the fixed RuoYi catalog after
+explicit baseline 0. Existing targets retain their existing version limits.
