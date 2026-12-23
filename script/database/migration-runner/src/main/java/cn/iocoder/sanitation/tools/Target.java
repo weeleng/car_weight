@@ -13,7 +13,7 @@ record Target(String domain, String url, String uuid, String account, String pas
     static final String MARKER = "eng002c02-isolated";
 
     static Target from(Map<String, String> env, String domain, String role) {
-        if (Set.of("lab", "weighing", "base", "review", "collection", "delivery").contains(domain)) {
+        if (Set.of("lab", "weighing", "base", "review", "collection", "delivery", "billing").contains(domain)) {
             return singleSchema(env, role, domain);
         }
         if (!DOMAINS.contains(domain) || !"isolated".equals(env.get("ENG002C_ENV"))) {
@@ -68,6 +68,7 @@ record Target(String domain, String url, String uuid, String account, String pas
             case "review" -> "ENG002G15_";
             case "collection" -> "ENG002G17_";
             case "delivery" -> "ENG002G18_";
+            case "billing" -> "ENG002G19_";
             default -> throw new IllegalArgumentException("Not an isolated single-schema target");
         };
     }
@@ -80,6 +81,7 @@ record Target(String domain, String url, String uuid, String account, String pas
             case "review" -> "eng002g15-isolated";
             case "collection" -> "eng002g17-isolated";
             case "delivery" -> "eng002g18-isolated";
+            case "billing" -> "eng002g19-isolated";
             default -> throw new IllegalArgumentException("Not an isolated single-schema target");
         };
     }
@@ -96,6 +98,7 @@ record Target(String domain, String url, String uuid, String account, String pas
             case "review" -> 5;
             case "collection" -> 6;
             case "delivery" -> 7;
+            case "billing" -> 8;
             default -> 0;
         };
     }

@@ -29,9 +29,13 @@ public final class Runner {
     private static final Set<String> DELIVERY_TABLES = Set.of("sanitation_disposal_facility",
             "sanitation_transport_batch", "sanitation_transport_batch_weighing", "sanitation_delivery_record",
             "sanitation_delivery_revision", "sanitation_delivery_attachment", "sanitation_delivery_log");
+    private static final String BILLING_MIGRATION = "V0008__sanitation_billing.sql";
+    private static final Set<String> BILLING_TABLES = Set.of("sanitation_billing_contract", "sanitation_billing_rule",
+            "sanitation_billing_run", "sanitation_billing_claim", "sanitation_billing_bill",
+            "sanitation_billing_line", "sanitation_billing_basis", "sanitation_billing_command");
     private static final List<String> SCRIPTS = List.of(
             "V0001__sanitation_device.sql", "V0002__sanitation_ingest.sql", WEIGHING_MIGRATION, BASE_MIGRATION, REVIEW_MIGRATION,
-            COLLECTION_MIGRATION, DELIVERY_MIGRATION);
+            COLLECTION_MIGRATION, DELIVERY_MIGRATION, BILLING_MIGRATION);
     private static final Set<String> BASE_TABLES = Set.of("sanitation_project", "sanitation_project_user",
             "sanitation_producer", "sanitation_service_point", "sanitation_rfid_binding", "sanitation_vehicle",
             "sanitation_vehicle_history", "sanitation_device", "sanitation_device_installation");
@@ -72,8 +76,8 @@ public final class Runner {
 
     static int run(String[] arguments, Map<String, String> env) {
         if (arguments.length != 3 || !("validate".equals(arguments[0]) || "migrate".equals(arguments[0])
-                || ("baseline".equals(arguments[0]) && Set.of("lab", "weighing", "base", "review", "collection", "delivery").contains(arguments[1])))) {
-            System.err.println("Usage: Runner validate|migrate ingest|business|track|lab|weighing|base|review|collection|delivery <migration-root>; baseline lab|weighing|base|review|collection|delivery <migration-root>");
+                || ("baseline".equals(arguments[0]) && Set.of("lab", "weighing", "base", "review", "collection", "delivery", "billing").contains(arguments[1])))) {
+            System.err.println("Usage: Runner validate|migrate ingest|business|track|lab|weighing|base|review|collection|delivery|billing <migration-root>; baseline lab|weighing|base|review|collection|delivery|billing <migration-root>");
             return 2;
         }
         String phase = "target";
@@ -196,7 +200,7 @@ public final class Runner {
                     String type = rows.getString("type");
                     String script = rows.getString("script");
                     if (!rows.getBoolean("success") || rows.getInt("installed_rank") != versions.size() + 1
-                            || version == null || !version.matches("0{0,3}[0-7]")) {
+                            || version == null || !version.matches("0{0,3}[0-8]")) {
                         throw new IllegalArgumentException("Invalid migration history row");
                     }
                     int number = Integer.parseInt(version);
@@ -231,6 +235,9 @@ public final class Runner {
             }
             if (applied.contains(7)) {
                 expected.addAll(DELIVERY_TABLES);
+            }
+            if (applied.contains(8)) {
+                expected.addAll(BILLING_TABLES);
             }
             var actual = new HashSet<String>();
             tables.stream().filter(t -> t.startsWith("sanitation_")).forEach(actual::add);
@@ -328,6 +335,9 @@ public final class Runner {
         if (level >= 7) {
             expected.addAll(DELIVERY_TABLES);
         }
+        if (level >= 8) {
+            expected.addAll(BILLING_TABLES);
+        }
         if (!tables.keySet().equals(expected) || tables.values().stream().anyMatch(t -> t.columns().isEmpty()
                 || !t.indexes().containsKey("PRIMARY"))) {
             throw new IllegalArgumentException("Unexpected migration table definitions");
@@ -402,7 +412,16 @@ public final class Runner {
                             || "sanitation_delivery_revision".equals(table) && "basis_sha256".equals(column)
                             || "sanitation_delivery_attachment".equals(table) && "sha256".equals(column)
                             || "sanitation_delivery_log".equals(table)
-                            && Set.of("request_id", "request_sha256").contains(column);
+                            && Set.of("request_id", "request_sha256").contains(column)
+                            || "sanitation_billing_run".equals(table) && "basis_sha256".equals(column)
+                            || "sanitation_billing_claim".equals(table) && "source_sha256".equals(column)
+                            || "sanitation_billing_basis".equals(table) && "source_key".equals(column)
+                            || "sanitation_billing_command".equals(table)
+                            && Set.of("request_id", "request_sha256", "action").contains(column);
+                    if ("sanitation_billing_line".equals(table) && "adjustment_ref".equals(column)
+                            && !("utf8mb4".equals(rows.getString(8)) && "utf8mb4_bin".equals(rows.getString(7)))) {
+                        throw new IllegalArgumentException("Unexpected billing adjustment reference collation");
+                    }
                     if (asciiBinRequired && !("ascii_bin".equals(rows.getString(7)) && "ascii".equals(rows.getString(8)))) {
                         throw new IllegalArgumentException("Unexpected binary collation: " + table + "." + column);
                     }
