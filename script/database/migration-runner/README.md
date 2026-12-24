@@ -64,3 +64,7 @@ history. Shared development databases are outside this target.
 ## ENG-002G-19 计费隔离迁移
 
 `billing` 目标上限为 V0008，使用 `ENG002G19_*` 与 `eng002g19-isolated`，沿用回环、TLS、UUID、迁移用户及固定历史表保护。空隔离库先导入固定 RuoYi 基础结构，再显式 baseline 0、validate、migrate、validate 及重复 migrate。既有 V0007 隔离库保持原历史，执行 validate、migrate、validate 及重复 migrate。
+
+## ENG-002G-20 定位隔离目标
+
+`tracklab` 使用 `ENG002G20_*`、`eng002g20-isolated` 及现有固定 Flyway 历史表，版本上限为 V0009。使用经过核实的隔离实例执行 validate、migrate、validate 和重复 migrate。空库先导入固定 RuoYi 表和显式 baseline 0。既有目标保持原版本上限。

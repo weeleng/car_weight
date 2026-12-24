@@ -1,6 +1,7 @@
 package cn.iocoder.yudao.module.sanitation.event.service.relay;
 
 import cn.iocoder.yudao.module.sanitation.event.api.message.OriginalIngestedMessage;
+import cn.iocoder.yudao.module.sanitation.event.api.message.TrackIngestRoute;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.amqp.AmqpException;
@@ -32,6 +33,14 @@ public class IngestOutboxPublisher {
     }
 
     public Result publish(long outboxId, OriginalIngestedMessage original) {
+        return send(exchange, route, outboxId, original);
+    }
+
+    public Result publishTrack(long outboxId, OriginalIngestedMessage original) {
+        return send(OriginalIngestedMessage.EXCHANGE, TrackIngestRoute.ROUTING_KEY, outboxId, original);
+    }
+
+    private Result send(String exchange, String route, long outboxId, OriginalIngestedMessage original) {
         try {
             var properties = new MessageProperties();
             properties.setMessageId("ingest:" + outboxId);

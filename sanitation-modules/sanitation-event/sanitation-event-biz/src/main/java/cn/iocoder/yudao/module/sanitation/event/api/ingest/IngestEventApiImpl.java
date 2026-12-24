@@ -5,6 +5,7 @@ import cn.iocoder.yudao.module.sanitation.common.http.OriginalBytes;
 import cn.iocoder.yudao.module.sanitation.common.http.Sha256Digest;
 import cn.iocoder.yudao.module.sanitation.event.api.ingest.dto.IngestEventDTO;
 import cn.iocoder.yudao.module.sanitation.event.api.message.OriginalIngestedMessage;
+import cn.iocoder.yudao.module.sanitation.event.api.message.TrackIngestRoute;
 import cn.iocoder.yudao.module.sanitation.event.dal.mysql.ingest.IngestEventMapper;
 import cn.iocoder.yudao.module.sanitation.event.dal.mysql.ingest.IngestOutboxMapper;
 import org.springframework.stereotype.Service;
@@ -17,7 +18,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 @Service
-public final class IngestEventApiImpl implements IngestEventApi {
+public final class IngestEventApiImpl implements IngestEventApi, TrackOriginalApi {
     private final IngestEventMapper events;
     private final IngestOutboxMapper outbox;
 
@@ -43,5 +44,16 @@ public final class IngestEventApiImpl implements IngestEventApi {
                 new String(row.getIssuer(), StandardCharsets.US_ASCII),
                 new String(row.getDeviceUid(), StandardCharsets.US_ASCII),
                 row.getRawPayload(), digest, row.getServerObservedTime().toInstant(ZoneOffset.UTC)));
+    }
+    @Override
+    public Optional<TrackOriginal> findTrackOriginal(long tenantId, long sourceEventId) {
+        return findCommitted(tenantId, sourceEventId)
+                .filter(original -> TrackIngestRoute.sourceKind(original.issuer()) >= 0)
+                .map(original -> {
+                    var row = events.findTenantEvent(tenantId, sourceEventId);
+                    return new TrackOriginal(sourceEventId, tenantId, row.getProjectId(), row.getVehicleId(),
+                            row.getTerminalId(), row.getSourceGrantId(), original.issuer(), original.deviceUid(),
+                            row.getRawPayload(), original.sha256(), row.getServerObservedTime().toInstant(ZoneOffset.UTC));
+                });
     }
 }

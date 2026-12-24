@@ -29,3 +29,7 @@ explicit baseline 0. Existing targets retain their existing version limits.
 ## ENG-002G-19 计费隔离迁移
 
 `billing` 目标上限为 V0008，使用 `ENG002G19_*` 与 `eng002g19-isolated`，沿用回环、TLS、UUID、迁移用户及固定历史表保护。空隔离库先导入固定 RuoYi 基础结构，再显式 baseline 0、validate、migrate、validate 及重复 migrate。既有 V0007 隔离库保持原历史，执行 validate、migrate、validate 及重复 migrate。
+
+## ENG-002G-20 定位隔离迁移
+
+V0009 新增定位 Inbox、不可变历史点和车辆最新定位指针。`tracklab` 隔离目标支持从固定 RuoYi 结构显式 baseline 0 后迁移，以及从已验证的 V0008 升级。V0001～V0008 和既有目标版本上限保持原样。
