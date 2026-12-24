@@ -17,7 +17,7 @@
 | 模块与依赖 | `sanitation-analysis-biz` 已在 Reactor，尚未被 `yudao-server` 装配；计划仅增加 operation-api、billing-api、base-api 与现有 RuoYi web/security/tenant/excel/test 依赖，无新数据源/循环/DDL |
 | 既有业务入口 | 称重 `/sanitation-archives/weighing`；任务 `/sanitation-archives/collection-task`；交付 `/sanitation-archives/delivery-ledger`；账单 `/sanitation-archives/billing-ledger`。既有页面未读取本页项目/月份参数，前端将明确提示跳转后重新筛选 |
 | 保护迁移 | V0001～V0009 原 SHA-256 已记录；本轮不修改任何历史迁移 |
-| 模型运行配置 | 运行时记录：`model=deepseek-flash`、`model_provider=deepseek`、`reasoning_effort=max`；配置目录声明 `DeepSeek-Flash` 且支持 `max`。本次正式指令指定的 V4.1-Flash-1214 对应 Codex 的 `deepseek-flash` 别名；本记录不含凭据。 |
+| 模型运行配置 | 运行时记录：`model=deepseek-flash`、`model_provider=deepseek`、`model_reasoning_effort=max`；配置目录显示 `DeepSeek-Flash` 且支持 `max`，运行时会话元数据与配置一致。最新正式指令指定 `DeepSeek-V4.1-Flash-1214 Max`，固定设计 §6/§7 文本为 `DeepSeek-V4-Pro Max`；本地可核实配置为上述别名且推理强度为 `max`，无法独立观测上游版本后缀，不记录凭据。 |
 | 工具链 | 运行时 JDK 17.0.21.1；编译环境同时可用 JDK 21；Maven 3.8.7；Node v24.24.0；pnpm 10.33.2 |
 | 隔离环境 | 本机可用独立 `mysql:8.4`、`redis:7.4-alpine`、`rabbitmq` 镜像；CP-03 仅在隔离容器/测试库写入，不写共享开发库或生产库 |
 
@@ -51,8 +51,13 @@ CP-00 未触发 STOP-01～10。固定设计 §6/§7 文本中的模型名称为 
 - 浏览器：Windows Microsoft Edge 125.0.2535.67 真实登录、项目/月份选择、四板块、图表、跳转、项目切换清除、延迟响应忽略、受限板块隐藏/不查询、无分析权限不发请求均通过；仅同源 `/admin-api` 请求。
 - 保护事实：20 张核心表（称重/审核、任务/点位、批次/交付/对账、合同/账单/行、轨迹等）在全部验证前后摘要一致；V0001～V0009 原字节不变。
 
-## CP-FINAL 交付
+## CP-FINAL 交付（REVIEW_PENDING）
 
-固定受测提交 `a72898a007f821416f1eaabb575da956beb88631`，Tree `5bbfd1c7cfc3c522e4775f18bd662b4407dd8a12`。固定受测后仅允许更新 `CHECKPOINT.md`、`DELIVERY.md`、`EVIDENCE.md`、`chatgpt-recovery-handoff.md` 四份文档。
+固定受测提交 `a72898a007f821416f1eaabb575da956beb88631`，Tree `5bbfd1c7cfc3c522e4775f18bd662b4407dd8a12`。固定受测后仅更新 `CHECKPOINT.md`、`DELIVERY.md`、`EVIDENCE.md`、`chatgpt-recovery-handoff.md` 四份文档；本次 CP-FINAL 文档更新提交即最终交付提交，推送后由远端任务分支 head 及 Draft PR #53 head 固定，相对固定受测提交仍只有上述四份文档差异。
 
-[Draft PR #53](https://github.com/weeleng/car_weight/pull/53) 已创建并回读：base `master-jdk17`、head `engineering/eng-002g-21-analysis`、draft=true、未合并。六条私有实施证据与最终证据提交正在固定归档；完成回读后在本节补记证据 Commit/Tree、ZIP 与 SHA256SUMS，并保持最终状态 `REVIEW_PENDING`。
+- 私有证据：[evidence/ENG-002G-21](https://github.com/weeleng/car_weight_evidence/tree/1911ca8aee2490f0a400e6584098fa988b5c75e7/evidence/ENG-002G-21)，证据 Commit `1911ca8aee2490f0a400e6584098fa988b5c75e7`，Tree `a14ff2f3bf1f1afcb1a44c10d615a563f2b4fa33`，六条限定路径齐全。
+- 证据摘要：外层 `SHA256SUMS` 文件 SHA-256 `135c51c8008b00542d4773d735f064b64c2b2e5022c5e3d11d78f0627f538031`；`validation-evidence.zip` 为 672,479 字节、SHA-256 `a4ef06d85fd14bbb3898d667617f59d0908de84c7071cd74463119c5dcf97839`，共 44 个成员（43 个内容成员 + `members.json`），成员长度与摘要逐项校验通过；外层 `implementation-manifest.tsv` 28 条（26A/2M），`protected-files.tsv` 12,353 条。
+- 验收与保留记录：AC-01～22 全部 PASS；STOP-01～08、STOP-10 未触发，STOP-09 出现真实失败后已复验关闭，详见证据内 `acceptance.md`。JUnit 16/16 通过（0 失败/0 错误/0 跳过）；20 张核心事实表前后摘要一致；V0001～V0009 原字节不变。迁移 classpath、空月趋势预期、夹具缺任务、隔离账号权限、校验脚本恢复及浏览器选择器失败均保留历史记录并真实复验。
+- 开发计量：证据打包快照实测开发约 51.2 分钟；累计 Token 为 139,603,473（input 139,156,631、cached_input 138,619,648、output 446,842、reasoning_output 275,170；后续编排轮次未计入）；费用 `UNKNOWN`，未估算。实际配置 provider=`deepseek`、model=`deepseek-flash`、effort=`max`；模型文字差异已如实记录，未触发 STOP-08。
+- [Draft PR #53](https://github.com/weeleng/car_weight/pull/53) 已创建并回读：base `master-jdk17`、head `engineering/eng-002g-21-analysis`、draft=true、merged=false、changed_files=28。证据归档时点 CI 未运行；后续结果以远端实际回读为准。
+- 最终状态：`REVIEW_PENDING`。等待 ChatGPT 工程主控独立审核及负责人验收，不自动合并、关闭或部署生产；G12～G20 历史限制与 BLOCK-001～007 继续继承。
