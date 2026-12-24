@@ -3,6 +3,7 @@ package cn.iocoder.yudao.module.sanitation.event.service.relay;
 import cn.iocoder.yudao.framework.tenant.core.util.TenantUtils;
 import cn.iocoder.yudao.module.sanitation.event.api.ingest.IngestEventApi;
 import cn.iocoder.yudao.module.sanitation.event.api.message.OriginalIngestedMessage;
+import cn.iocoder.yudao.module.sanitation.event.api.message.TrackIngestRoute;
 import cn.iocoder.yudao.module.sanitation.event.config.IngestRelayProperties;
 import cn.iocoder.yudao.module.sanitation.event.dal.mysql.ingest.IngestOutboxMapper;
 import org.springframework.transaction.PlatformTransactionManager;
@@ -53,8 +54,13 @@ public final class IngestOutboxRelay {
             IngestOutboxPublisher.Result outcome;
             try {
                 var original = events.findCommitted(tenantId, claim.event()).orElse(null);
-                outcome = original == null ? IngestOutboxPublisher.Result.INVALID_MESSAGE
-                        : publisher.publish(claim.id(), new OriginalIngestedMessage(tenantId, claim.event(), original.sha256()));
+                if (original == null) {
+                    outcome = IngestOutboxPublisher.Result.INVALID_MESSAGE;
+                } else {
+                    var event = new OriginalIngestedMessage(tenantId, claim.event(), original.sha256());
+                    outcome = TrackIngestRoute.sourceKind(original.issuer()) >= 0
+                            ? publisher.publishTrack(claim.id(), event) : publisher.publish(claim.id(), event);
+                }
             } catch (RuntimeException transientFailure) {
                 outcome = IngestOutboxPublisher.Result.TRANSPORT_FAILURE;
             }
