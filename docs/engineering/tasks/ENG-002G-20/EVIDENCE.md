@@ -9,3 +9,7 @@
 - `implementation-manifest.tsv` 为固定受测树的 53 条逐路径校验，`protected-files.tsv` 为其余 12302 个固定基线路径的 Blob 和 mode 比较。
 
 原失败、定向复验、真实测试与合成数据说明见归档验收及 ZIP。正式测试只使用模拟设备来源。
+
+## 远端完成证据
+
+[Draft PR #52](https://github.com/weeleng/car_weight/pull/52) 已创建，目标、任务分支及 Draft 已回读。AC-24 实际交付通过。归档中的 AC-24 仍保留 PR 创建前的审核快照。

@@ -10,3 +10,7 @@
 - 已完成 AC-01～23 的实施验证，AC-24 待 Draft 回读。10,000 点为合成查询夹具，未验证现场硬件或生产容量。Vite 报告大块提示。
 
 [固定私有证据](https://github.com/weeleng/car_weight_evidence/tree/d008142ec5677fb30b5ed5d74008c8ab27d03d37/evidence/ENG-002G-20)。
+
+## 远端交付
+
+[Draft PR #52](https://github.com/weeleng/car_weight/pull/52) 指向 `master-jdk17`，状态 Draft。AC-01～24 的 Codex 实施验证均已完成，AC-24 按实际 PR 和证据回读判定 PASS。等候 ChatGPT 独立审核和负责人验收，状态 `REVIEW_PENDING`。

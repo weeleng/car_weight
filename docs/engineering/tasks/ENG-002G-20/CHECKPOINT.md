@@ -15,3 +15,7 @@ V0009 已在独立 MySQL 8.4.13 新库及 V0008 升级库验证，初次分别�
 ## CP-FINAL 交付
 
 私有证据 Commit `d008142ec5677fb30b5ed5d74008c8ab27d03d37`。固定受测后仅更新四份获准工程文档。Draft PR 读回后补记 AC-24。
+
+## CP-FINAL 完成
+
+六份私有实施证据、任务分支固定受测差异和 [Draft PR #52](https://github.com/weeleng/car_weight/pull/52) 已回读。AC-24 PASS，STOP-12 核查无阻塞。状态 `REVIEW_PENDING`。
