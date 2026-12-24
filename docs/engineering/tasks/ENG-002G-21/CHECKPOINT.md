@@ -53,6 +53,6 @@ CP-00 未触发 STOP-01～10。固定设计 §6/§7 文本中的模型名称为 
 
 ## CP-FINAL 交付
 
-固定受测提交 `a72898a007f821416f1eaabb575da956b88631`，Tree `5bbfd1c7cfc3c522e4775f18bd662b4407dd8a12`。固定受测后仅允许更新 `CHECKPOINT.md`、`DELIVERY.md`、`EVIDENCE.md`、`chatgpt-recovery-handoff.md` 四份文档。
+固定受测提交 `a72898a007f821416f1eaabb575da956beb88631`，Tree `5bbfd1c7cfc3c522e4775f18bd662b4407dd8a12`。固定受测后仅允许更新 `CHECKPOINT.md`、`DELIVERY.md`、`EVIDENCE.md`、`chatgpt-recovery-handoff.md` 四份文档。
 
 [Draft PR #53](https://github.com/weeleng/car_weight/pull/53) 已创建并回读：base `master-jdk17`、head `engineering/eng-002g-21-analysis`、draft=true、未合并。六条私有实施证据与最终证据提交正在固定归档；完成回读后在本节补记证据 Commit/Tree、ZIP 与 SHA256SUMS，并保持最终状态 `REVIEW_PENDING`。
