@@ -68,3 +68,14 @@ CP-03 首次失败、修复及复验：
 5. 根工程全量离线 `mvn -o -DskipTests package` 因本地缓存缺少与本任务无关的 BOM 元数据提前失败；按授权边界改用 `mvn -o -pl yudao-server -am -DskipTests package`，44 个必需 reactor 模块全部 BUILD SUCCESS。
 
 截至 CP-03，未触发 STOP-01～12；以上失败均已保留并在授权范围内完成隔离纠正或测试驱动修正。下一步固定实际受测 Commit/Tree 并执行 CP-FINAL。
+
+## CP-FINAL 固定受测、证据与最终交付（REVIEW_PENDING）
+
+- 固定受测 Commit `bb4d7f2b356135a281702bd2c09c873ed8f57ac1`，Tree `41d31ff64eed56d7de466aa3eb9e4ca33eda9083`。固定受测后只修改 `CHECKPOINT.md`、`DELIVERY.md`、`EVIDENCE.md`、`chatgpt-recovery-handoff.md` 四份文档，业务代码 Tree 不变。
+- 私有证据 Commit `{{PRIVATE_EVIDENCE_COMMIT}}`，Tree `{{PRIVATE_EVIDENCE_TREE}}`；六条限定路径集中归档于 `evidence/ENG-002G-22/`。`SHA256SUMS` SHA-256 `{{EVIDENCE_SHA256SUMS_SHA256}}`，ZIP SHA-256 `{{EVIDENCE_ZIP_SHA256}}`，ZIP 成员 `{{EVIDENCE_MEMBER_COUNT}}`。
+- 34 条业务白名单最终 34/34 存在；固定受测时为 31 条（其余 3 条为受测后新增交付文档），受测后仅 4 份文档变化；12,376 条保护路径 mode/Blob 全部一致，V0001～V0009 共 9 份原字节未变。
+- AC-01～22 逐项 PASS，详见 [DELIVERY.md](DELIVERY.md) 与 [EVIDENCE.md](EVIDENCE.md)；STOP-01～12 无未关闭触发项，STOP-09 的历史失败均保留并复验关闭。
+- Draft PR [#54](https://github.com/weeleng/car_weight/pull/54) 保持 Draft、目标 `master-jdk17`；未合并、未关闭、未部署生产。
+- 模型、耗时、Token 与费用记录见 [EVIDENCE.md](EVIDENCE.md) 及私有证据 `environment.json`；固定恢复入口为 [chatgpt-recovery-handoff.md](chatgpt-recovery-handoff.md)。
+
+最终状态：`REVIEW_PENDING`，等待 ChatGPT 工程主控独立审核。
