@@ -33,3 +33,7 @@ explicit baseline 0. Existing targets retain their existing version limits.
 ## ENG-002G-20 定位隔离迁移
 
 V0009 新增定位 Inbox、不可变历史点和车辆最新定位指针。`tracklab` 隔离目标支持从固定 RuoYi 结构显式 baseline 0 后迁移，以及从已验证的 V0008 升级。V0001～V0008 和既有目标版本上限保持原样。
+
+## ENG-002G-22 运营异常中心
+
+V0010 新增 `sanitation_operation_exception` 与追加式 `sanitation_operation_exception_log` 两表。`exceptionlab` 隔离目标使用 `ENG002G22_*` 与 `eng002g22-isolated`，版本上限为 V0010。空隔离库先导入固定 RuoYi 结构并显式 baseline 0，再执行 validate、migrate、validate 和重复 migrate；已验证 V0009 独立库保留原 9 条迁移历史及既有数据，仅应用 V0010。V0001～V0009 原字节及既有目标版本上限保持不变。
