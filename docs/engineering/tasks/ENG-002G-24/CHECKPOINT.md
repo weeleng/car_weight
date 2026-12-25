@@ -77,9 +77,12 @@ CP-03 首次失败、修复与复验：
 11. API 边界脚本首次把纯数字 requestId 调用 `.upper()`，并未真正测试大写 UUID；删除误建临时线路并改用含十六进制字母的大写 UUID 后 10/10 PASS。
 12. 浏览器历经车辆车牌 fixture 错误、编辑弹窗异步回填竞态、截图加载动画时序；先后修正 fixture 与真实前端竞态、重建/格式化前端，最终 attempts 05/06 与超大 ID 浏览器复验通过。
 
-## CP-FINAL 固定受测与归档时交付 D1
+## CP-FINAL 固定受测、私有证据及最终交付
 
 - 固定实际受测 Commit：`2e74cb6e90bdda185cffaee9c3abcf8daabd0b9f`；Tree：`549dd989faf2142fb3eefa5a5ccbd6fdfa6d89f1`。
-- 本提交为归档时交付 D1，相对固定受测仅修改/新增 `CHECKPOINT.md`、`DELIVERY.md`、`EVIDENCE.md`、`chatgpt-recovery-handoff.md` 四份交付文档。
-- Draft PR 将在 D1 推送后创建；私有证据六路径随后集中归档。实际证据 Commit/Tree、ZIP 摘要、成员数、Draft PR 编号及最终交付 D2 锚点将在 D2 中仅通过上述四份文档回填，不伪造尚不存在的未来提交 SHA。
-- 业务、测试、V0012、VUE、POM、保护路径及固定受测代码 Blob 保持不变；最终状态保持 `REVIEW_PENDING`。
+- 归档时交付 D1：`22b40ac3f8e357000eca9afaec97f0e2923fac0a`；Tree：`8f0c2c1f2c5f370ee9ef3c85b5fd7aba11896e62`。D1 相对固定受测仅修改/新增 `CHECKPOINT.md`、`DELIVERY.md`、`EVIDENCE.md`、`chatgpt-recovery-handoff.md` 四份交付文档。
+- 私有证据 Commit：`3233ab0d41ca8c278e0fd4fcd08acd768ed76339`；Tree：`f889d59e512940fe3cb0444d6511368414eb955c`。相对父提交 `1642c7a971746124dd076206e82467960a8a1fc7` 仅在 `evidence/ENG-002G-24/` 新增批准的六条路径；原 G12～G23 证据、固定设计与授权文件未覆盖。
+- 私有证据 `SHA256SUMS` 自身 SHA-256：`d4b0b7ed8198fb35567c32928a88d002417e915616f846079f5a76685fa699d2`。`validation-evidence.zip`：`746111` 字节，SHA-256 `c30c005b69d908ccdfff3751a716e303386681a034b78040fd358feab17a6fd1`，共 `105` 成员（`104` 内容成员 + `members.json`）；所有成员长度与哈希逐项匹配。
+- Draft PR [#56](https://github.com/weeleng/car_weight/pull/56)：目标 `master-jdk17`，D1 Head `22b40ac3f8e357000eca9afaec97f0e2923fac0a`，状态 `OPEN`、Draft、未合并，变更 43 条批准路径。
+- 最终交付 D2 为本提交，相对固定受测仍仅四份交付文档变化；D2 不伪造自引用提交 SHA，固定远端链接由推送后的 D2 Commit 回读。
+- 业务、测试、V0012、Vue、POM、保护路径及固定受测代码 Blob 保持不变；V0001～V0011 原字节保持；最终状态保持 `REVIEW_PENDING`。

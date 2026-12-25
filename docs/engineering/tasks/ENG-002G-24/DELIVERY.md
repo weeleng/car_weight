@@ -13,9 +13,11 @@
 | 生效授权 / Tree | `1642c7a971746124dd076206e82467960a8a1fc7` / `6e542dec232edcf9d94ff2934b239178ed35f0f9` |
 | 原固定设计 / Tree | `ee50210ff3f8ffaf16775b571065802773031540` / `f34af5b0fbe49393151121ba45ac2666b1b2a8c2` |
 | 固定受测 / Tree | `2e74cb6e90bdda185cffaee9c3abcf8daabd0b9f` / `549dd989faf2142fb3eefa5a5ccbd6fdfa6d89f1` |
-| 归档时交付 D1 | 本提交；相对固定受测仅四份交付文档变化 |
-| 最终交付 D2 | D1 推送及证据归档后，仅四份交付文档回填实际 D1、证据与 Draft PR 锚点；代码 Tree 与固定受测一致 |
-| 私有证据 | 固定设计六路径以外的 `evidence/ENG-002G-24/` 六条新增路径；实际 Commit/Tree/摘要见 D2 与私有证据 `acceptance.md` |
+| 归档时交付 D1 / Tree | `22b40ac3f8e357000eca9afaec97f0e2923fac0a` / `8f0c2c1f2c5f370ee9ef3c85b5fd7aba11896e62`；相对固定受测仅四份交付文档变化 |
+| 最终交付 D2 | 本提交；仅上述四份交付文档回填实际 D1、私有证据与 Draft PR 锚点，代码 Tree 与固定受测一致 |
+| 私有证据 Commit / Tree | `3233ab0d41ca8c278e0fd4fcd08acd768ed76339` / `f889d59e512940fe3cb0444d6511368414eb955c`；[归档目录](https://github.com/weeleng/car_weight_evidence/tree/3233ab0d41ca8c278e0fd4fcd08acd768ed76339/evidence/ENG-002G-24) |
+| 证据摘要 | `SHA256SUMS` SHA-256 `d4b0b7ed8198fb35567c32928a88d002417e915616f846079f5a76685fa699d2`；ZIP `746111` 字节、SHA-256 `c30c005b69d908ccdfff3751a716e303386681a034b78040fd358feab17a6fd1`、105 成员 |
+| Draft PR | [#56](https://github.com/weeleng/car_weight/pull/56)，目标 `master-jdk17`，状态 `OPEN`、Draft、未合并 |
 
 ## 实现范围
 
@@ -87,4 +89,4 @@
 
 ## 私有证据
 
-固定私有证据为 `weeleng/car_weight_evidence` 的 `evidence/ENG-002G-24/` 六条新增路径：`acceptance.md`、`environment.json`、`implementation-manifest.tsv`、`protected-files.tsv`、`validation-evidence.zip`、`SHA256SUMS`。实际 Commit/Tree、ZIP 摘要、字节数和成员数量在最终 D2 中固定，并可由 `SHA256SUMS` 和 `members.json` 独立复核。
+固定私有证据为 `weeleng/car_weight_evidence` 的 `evidence/ENG-002G-24/` 六条新增路径：`acceptance.md`、`environment.json`、`implementation-manifest.tsv`、`protected-files.tsv`、`validation-evidence.zip`、`SHA256SUMS`，固定于 Commit `3233ab0d41ca8c278e0fd4fcd08acd768ed76339` / Tree `f889d59e512940fe3cb0444d6511368414eb955c`。`SHA256SUMS` 自身 SHA-256 为 `d4b0b7ed8198fb35567c32928a88d002417e915616f846079f5a76685fa699d2`；`validation-evidence.zip` 为 `746111` 字节、SHA-256 `c30c005b69d908ccdfff3751a716e303386681a034b78040fd358feab17a6fd1`，共 `105` 成员（104 内容成员 + `members.json`），可由 `SHA256SUMS` 和 `members.json` 独立复核。

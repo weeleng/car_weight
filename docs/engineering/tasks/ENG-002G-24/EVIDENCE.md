@@ -4,9 +4,11 @@
 
 ## 证据入口
 
-私有证据仓库为 `weeleng/car_weight_evidence`；本任务仅新增 `evidence/ENG-002G-24/` 六条路径：`acceptance.md`、`environment.json`、`implementation-manifest.tsv`、`protected-files.tsv`、`validation-evidence.zip`、`SHA256SUMS`。固定受测为 `2e74cb6e90bdda185cffaee9c3abcf8daabd0b9f` / Tree `549dd989faf2142fb3eefa5a5ccbd6fdfa6d89f1`；归档 D1 为本提交前四文档提交。
+私有证据仓库为 `weeleng/car_weight_evidence`；本任务仅新增 `evidence/ENG-002G-24/` 六条路径：`acceptance.md`、`environment.json`、`implementation-manifest.tsv`、`protected-files.tsv`、`validation-evidence.zip`、`SHA256SUMS`。固定受测为 `2e74cb6e90bdda185cffaee9c3abcf8daabd0b9f` / Tree `549dd989faf2142fb3eefa5a5ccbd6fdfa6d89f1`；归档 D1 为 `22b40ac3f8e357000eca9afaec97f0e2923fac0a` / Tree `8f0c2c1f2c5f370ee9ef3c85b5fd7aba11896e62`，最终 D2 为本提交。
 
-`validation-evidence.zip` 将包含：
+私有证据固定于 Commit `3233ab0d41ca8c278e0fd4fcd08acd768ed76339` / Tree `f889d59e512940fe3cb0444d6511368414eb955c`；集中提交相对父提交 `1642c7a` 仅新增六条受限路径，未覆盖固定设计、授权或历史证据。`SHA256SUMS` 自身 SHA-256 为 `d4b0b7ed8198fb35567c32928a88d002417e915616f846079f5a76685fa699d2`。
+
+`validation-evidence.zip`（`746111` 字节，SHA-256 `c30c005b69d908ccdfff3751a716e303386681a034b78040fd358feab17a6fd1`，105 成员）包含：
 
 - `results/`：CP-00 白名单/保护路径、迁移验证、45 项数据库约束、三阶段故障注入、预览状态、权限锁、调拨/点位并发、跨项目/复制冲突、G17 冒烟、220 行历史保护、规模/EXPLAIN、API/浏览器及直接 Spring 验证结果；
 - `surefire/`：四个 JUnit XML（共 16/16）；
@@ -45,6 +47,6 @@
 
 ## 模型与边界
 
-实际会话可观测 `provider=deepseek`、`model alias=deepseek-flash`、`reasoning effort=max`；上游精确 `V4.1-Flash-1214` 后缀不可本机独立观测。最终墙钟、Token 与费用 `UNKNOWN` 将在 D2/`environment.json` 固定。未包含数据库/账号口令、认证 Token、API Key、原始 Spring 调试日志或生产数据；继承全部历史限制、未批准技术决定与 BLOCK-001～007。
+实际会话可观测 `provider=deepseek`、`model alias=deepseek-flash`、`reasoning effort=max`；上游精确 `V4.1-Flash-1214` 后缀不可本机独立观测。证据打包快照 `2026-12-25T13:11:23.852201+00:00`；自 G24 指令进入/最近 turn context `2026-12-25T11:37:48.029000+00:00` 起实际墙钟耗时 `5615.823` 秒（`93.597` 分钟，不代表模型有效推理时间）。Token 增量：input `183265034`、cached_input `182984704`、cache_write_input `0`、output `441396`、reasoning_output `217941`、total `183706430`（cached/reasoning 未重复累计）；费用 `UNKNOWN`，未估算。详情固定于 `environment.json`。未包含数据库/账号口令、认证 Token、API Key、原始 Spring 调试日志或生产数据；继承全部历史限制、未批准技术决定与 BLOCK-001～007。
 
 当前状态保持 `REVIEW_PENDING`，不得自行合并 PR、关闭任务或执行生产迁移/部署。
