@@ -76,3 +76,10 @@ CP-03 首次失败、修复与复验：
 10. 规模 SQL 提取首次仅匹配 1/6（MySQL general_log 规范化运算符空格）；保留 `scale-verification-attempt01.json`，按实际日志原文修正提取后六类 SQL/EXPLAIN 完整，核心规模操作首次即通过。
 11. API 边界脚本首次把纯数字 requestId 调用 `.upper()`，并未真正测试大写 UUID；删除误建临时线路并改用含十六进制字母的大写 UUID 后 10/10 PASS。
 12. 浏览器历经车辆车牌 fixture 错误、编辑弹窗异步回填竞态、截图加载动画时序；先后修正 fixture 与真实前端竞态、重建/格式化前端，最终 attempts 05/06 与超大 ID 浏览器复验通过。
+
+## CP-FINAL 固定受测与归档时交付 D1
+
+- 固定实际受测 Commit：`2e74cb6e90bdda185cffaee9c3abcf8daabd0b9f`；Tree：`549dd989faf2142fb3eefa5a5ccbd6fdfa6d89f1`。
+- 本提交为归档时交付 D1，相对固定受测仅修改/新增 `CHECKPOINT.md`、`DELIVERY.md`、`EVIDENCE.md`、`chatgpt-recovery-handoff.md` 四份交付文档。
+- Draft PR 将在 D1 推送后创建；私有证据六路径随后集中归档。实际证据 Commit/Tree、ZIP 摘要、成员数、Draft PR 编号及最终交付 D2 锚点将在 D2 中仅通过上述四份文档回填，不伪造尚不存在的未来提交 SHA。
+- 业务、测试、V0012、VUE、POM、保护路径及固定受测代码 Blob 保持不变；最终状态保持 `REVIEW_PENDING`。
