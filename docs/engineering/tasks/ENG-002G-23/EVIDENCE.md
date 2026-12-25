@@ -4,9 +4,9 @@
 
 ## 证据入口与结构
 
-私有证据最终固定于 `evidence/ENG-002G-23/` 六条路径：`acceptance.md`、`environment.json`、`implementation-manifest.tsv`、`protected-files.tsv`、`validation-evidence.zip`、`SHA256SUMS`。D1 阶段尚未提交私有证据；实际 Commit/Tree、摘要与成员数由最终 D2 文档回填。
+私有证据固定于 `car_weight_evidence` Commit `ba4ec537184307fdb060e1afa2f5ac6154864e76`，Tree `1384bfeb8fe920289d4d6b1a44c33b04bc83bd6c`，仅新增 `evidence/ENG-002G-23/` 六条路径：`acceptance.md`、`environment.json`、`implementation-manifest.tsv`、`protected-files.tsv`、`validation-evidence.zip`、`SHA256SUMS`。`SHA256SUMS` SHA-256 为 `a9ec9a74ebfd822552bf4d396bc57d24d82833f99e4a026d25e407dcfde6f2df`；ZIP 为 831,474 字节、SHA-256 `601ea74af965e878e000893f49ce984e9085eb8b8d457c014af14d6c827b12df`，含 98 个内容成员与 `members.json` 共 99 项。
 
-`validation-evidence.zip` 计划包含：
+`validation-evidence.zip` 包含：
 
 - `results/`：全新/升级迁移、17 项负向约束、保护前后摘要、实际 Mapper SQL 与 EXPLAIN、1,000 条规模耗时、额外边界/在途快照、G19/G21 冒烟、真实 Spring 领域权限、浏览器汇总。
 - `logs/`：最终 Maven/Vue/Runner 构建、JUnit 失败与通过、浏览器失败与通过、Runner 迁移日志。
@@ -58,6 +58,7 @@
 | 前端实现 | Axios 业务 403 被拒绝为 `'error'`，旧实现未完整清屏/刷新 scopes | 修正四份前端文件的业务错误清理与重试；TS/Vite 构建及 Edge 全流程通过。 |
 | 浏览器驱动 | 预览端口、嵌套弹窗 Escape、多响应等待/上下文资源问题 | 同源 48080、日期输入与响应等待方式修正；attempt-06 PASS。 |
 | 领域验证 | 首轮与预览争用 48080 | 释放预览并强制临时端口；15/15 PASS。 |
+| 证据打包 | `members.json` 是否存在断言写反 | 修正为必须存在且 98 内容成员 + 清单共 99 项；外层 `SHA256SUMS` 与 ZIP 全部校验通过。 |
 
 所有日志仅含隔离合成数据，不含密码、认证 Token、API Key 或数据库凭据。原始 Spring 调试日志不作为公开证据。
 
@@ -65,4 +66,4 @@
 
 证据打包快照 `2026-12-25T08:42:32Z`（Asia/Shanghai `2026-12-25T16:42:32Z`）；从 G23 指令进入 `2026-12-25T06:58:00Z` 起真实墙钟耗时 6272.679 秒（104.545 分钟，不代表模型有效推理时间）。实际会话可观测 provider `deepseek`、model alias `deepseek-flash`、reasoning effort `max`；上游精确 `DeepSeek-V4.1-Flash-1214` 后缀无法本机独立观测。截至快照的 Token 增量：input `212,563,454`、cached_input `211,383,168`、cache_write_input `0`、output `337,059`、reasoning_output `150,743`、total `212,900,513`；cached_input 与 reasoning_output 按提供方字段单列，未重复累计至 total。费用为 `UNKNOWN`（无法取得实际账单金额，未估算）。
 
-最终独立审核入口由 D2 在 `chatgpt-recovery-handoff.md` 固定。当前状态保持 `REVIEW_PENDING`。
+最终独立审核入口已固定于 [chatgpt-recovery-handoff.md](chatgpt-recovery-handoff.md)。当前状态保持 `REVIEW_PENDING`。

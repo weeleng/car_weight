@@ -55,12 +55,15 @@ CP-03 首次失败、修复与复验：
 3. 并发首次失败源于 `performance_schema.data_locks` 只读观测权限不足，以及测试在等待锁前撤回成员导致 403 提前返回；补齐只读观测权限并按“请求先等待项目锁→等待期间撤权→释放”顺序修正后 4/4 通过。
 4. 浏览器首次预览端口与构建的 `VITE_BASE_URL=48080` 不一致；改在同源 48080 运行。随后发现 Axios 拦截器把业务 403 拒绝为 `'error'`，前端仅按 HTTP 状态判断导致错误提示和 scopes 刷新不完整；按实际拦截器契约修复客户页、台账页、授权页与结算面板的失败清屏。日期输入关闭嵌套弹窗及多响应等待方式属驱动问题，修正后 Edge 全流程通过。
 5. 独立 Spring 领域验证首次因 48080 与预览服务冲突失败；释放预览并强制临时端口后 15/15 通过。
+6. 证据打包脚本首次把 `members.json` 应存在的断言写反；修正后 ZIP 含 98 个内容成员及 `members.json` 共 99 项，成员字节长度和 SHA-256 全部校验通过。
 
 ## CP-FINAL 固定受测与归档时交付 D1
 
 - 固定实际受测 Commit：`f26b88eef25628b0441d2882ad1f4830ea965c18`；Tree：`46a107dd06d8c954cb9b8b0a2e8421d4075af5e5`。
-- 本提交为归档时交付 D1，相对固定受测仅修改四份交付文档。Draft PR 将在 D1 推送后创建；私有证据六路径随后集中归档。
-- 私有证据 Commit/Tree、SHA256SUMS、ZIP 摘要、成员数量及 Draft PR 实际编号将在最终交付 D2 中仅通过本文件、`DELIVERY.md`、`EVIDENCE.md`、`chatgpt-recovery-handoff.md` 四份文档回填；不得伪造未来 SHA。
+- 归档时交付 D1：`7a5be72603618dd8e73f1e5cfe021f01b687133b`，Tree `e776876c6d3bf69ad565a7c6648dc9f4215e7c49`；相对固定受测仅修改四份交付文档。
+- Draft PR [#55](https://github.com/weeleng/car_weight/pull/55)：目标 `master-jdk17`，归档时 Head `7a5be72603618dd8e73f1e5cfe021f01b687133b`，状态 `OPEN`、Draft、未合并，变更 39 条白名单路径。
+- 私有证据 Commit `ba4ec537184307fdb060e1afa2f5ac6154864e76`，Tree `1384bfeb8fe920289d4d6b1a44c33b04bc83bd6c`，链接 `https://github.com/weeleng/car_weight_evidence/tree/ba4ec537184307fdb060e1afa2f5ac6154864e76/evidence/ENG-002G-23`；仅新增批准六路径。`SHA256SUMS` SHA-256 `a9ec9a74ebfd822552bf4d396bc57d24d82833f99e4a026d25e407dcfde6f2df`；ZIP SHA-256 `601ea74af965e878e000893f49ce984e9085eb8b8d457c014af14d6c827b12df`，831,474 字节，99 成员（98 个内容成员 + `members.json`）。
+- 最终交付 D2 为本提交：固定受测后累计仅四份限定交付文档变化；业务、测试、V0011、POM、Vue 与固定受测代码 Tree 完全一致。
 - 实际模型、耗时、Token 与费用记录：
 
 证据打包快照 `2026-12-25T08:42:32Z`（Asia/Shanghai `2026-12-25T16:42:32Z`）；从 G23 指令进入 `2026-12-25T06:58:00Z` 起真实墙钟耗时 6272.679 秒（104.545 分钟，不代表模型有效推理时间）。实际会话可观测 provider `deepseek`、model alias `deepseek-flash`、reasoning effort `max`；上游精确 `DeepSeek-V4.1-Flash-1214` 后缀无法本机独立观测。截至快照的 Token 增量：input `212,563,454`、cached_input `211,383,168`、cache_write_input `0`、output `337,059`、reasoning_output `150,743`、total `212,900,513`；cached_input 与 reasoning_output 按提供方字段单列，未重复累计至 total。费用为 `UNKNOWN`（无法取得实际账单金额，未估算）。

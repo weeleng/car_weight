@@ -12,8 +12,10 @@
 | 固定 Base / Tree | `5c82673c3ad8bf2229a2042bdac1958ce83763ac` / `77cd54465586a289f634a1acb8dec5e03d0b52b0` |
 | 固定设计 / Tree | `26e2bc19620b605c98bc67febf92298f2138f878` / `b1422ee5dc34ae3fb9442a63ce3f146a7f9a95a2` |
 | 固定受测 / Tree | `f26b88eef25628b0441d2882ad1f4830ea965c18` / `46a107dd06d8c954cb9b8b0a2e8421d4075af5e5` |
-| 归档时交付 D1 | 本提交；受测后仅四份交付文档变化 |
-| 最终交付 D2 | 私有证据归档后仅在四份文档回填实际证据与 PR 锚点 |
+| 归档时交付 D1 | `7a5be72603618dd8e73f1e5cfe021f01b687133b` / Tree `e776876c6d3bf69ad565a7c6648dc9f4215e7c49` |
+| 最终交付 D2 | 本提交；相对固定受测累计仅四份交付文档变化，代码 Tree 与固定受测一致 |
+| 私有证据 | `ba4ec537184307fdb060e1afa2f5ac6154864e76` / Tree `1384bfeb8fe920289d4d6b1a44c33b04bc83bd6c`，`evidence/ENG-002G-23/` 六条新增路径 |
+| Draft PR | [#55](https://github.com/weeleng/car_weight/pull/55)，目标 `master-jdk17`，归档时 D1 Head，`OPEN` / Draft / 未合并，39 条变更 |
 
 ## 实现范围
 
@@ -49,7 +51,7 @@
 | AC-21 | PASS | 1,000 条确认账单真实 API 分页/COUNT/汇总/100 项 batch/约 1,000 条 G19 页通过；实际 Mapper SQL 与 EXPLAIN 固定。主表小规模扫描客观记录，未跨项目全量加载；不代表生产容量或 SLA。 |
 | AC-22 | PASS | G19 台账、明细、原 Excel 导出及 G21 原确认应收 `203.52` 真实冒烟一致；G19/G21 源码和原口径未修改，未重跑未受影响历史全量验收。 |
 | AC-23 | PASS | 模型实际为 provider `deepseek` / `deepseek-flash` / effort `max`，上游精确 1214 后缀限制如实记录；墙钟、Token 与费用 UNKNOWN 固定。 |
-| AC-24 | PASS | 固定受测 f26b…、D1 与最终 D2 仅四文档差异；六条私有证据、ZIP/members/SHA256SUMS、Draft PR 目标/Head/状态与实际路径均在最终 D2 回读固定。 |
+| AC-24 | PASS | 固定受测 `f26b…`、D1 `7a5be…` 与最终 D2 本提交累计仅四文档差异；私有证据 `ba4ec…` 六路径、ZIP 99 成员、`SHA256SUMS`、Draft PR #55 目标/Head/状态与实际 39 路径均已回读固定。 |
 
 ## STOP-01～12
 
@@ -75,3 +77,9 @@
 证据打包快照 `2026-12-25T08:42:32Z`（Asia/Shanghai `2026-12-25T16:42:32Z`）；从 G23 指令进入 `2026-12-25T06:58:00Z` 起真实墙钟耗时 6272.679 秒（104.545 分钟，不代表模型有效推理时间）。实际会话可观测 provider `deepseek`、model alias `deepseek-flash`、reasoning effort `max`；上游精确 `DeepSeek-V4.1-Flash-1214` 后缀无法本机独立观测。截至快照的 Token 增量：input `212,563,454`、cached_input `211,383,168`、cache_write_input `0`、output `337,059`、reasoning_output `150,743`、total `212,900,513`；cached_input 与 reasoning_output 按提供方字段单列，未重复累计至 total。费用为 `UNKNOWN`（无法取得实际账单金额，未估算）。
 
 本交付保持 `REVIEW_PENDING`，不得自行合并、关闭任务或解除生产阻断。
+
+## 私有证据摘要
+
+- 链接：`https://github.com/weeleng/car_weight_evidence/tree/ba4ec537184307fdb060e1afa2f5ac6154864e76/evidence/ENG-002G-23`
+- `SHA256SUMS` SHA-256：`a9ec9a74ebfd822552bf4d396bc57d24d82833f99e4a026d25e407dcfde6f2df`
+- `validation-evidence.zip`：831,474 字节，SHA-256 `601ea74af965e878e000893f49ce984e9085eb8b8d457c014af14d6c827b12df`，99 成员（98 内容成员 + `members.json`）。
