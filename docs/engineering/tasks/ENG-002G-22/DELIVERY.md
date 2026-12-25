@@ -14,7 +14,7 @@
 | 固定受测 Commit | `bb4d7f2b356135a281702bd2c09c873ed8f57ac1` |
 | 固定受测 Tree | `41d31ff64eed56d7de466aa3eb9e4ca33eda9083` |
 | Draft PR | [#54](https://github.com/weeleng/car_weight/pull/54)，目标 `master-jdk17` |
-| 私有证据 Commit / Tree | `{{PRIVATE_EVIDENCE_COMMIT}}` / `{{PRIVATE_EVIDENCE_TREE}}` |
+| 私有证据 Commit / Tree | `ee95eb146edba5fe4b859dc9023620b780940868` / `a335d25afdc33ea361add874241269173ba40d84` |
 | 恢复入口 | [chatgpt-recovery-handoff.md](chatgpt-recovery-handoff.md) |
 
 固定受测后只修改四份允许文档：`CHECKPOINT.md`、`DELIVERY.md`、`EVIDENCE.md`、`chatgpt-recovery-handoff.md`。所有业务代码、测试代码、迁移、菜单 seed 和构建配置与固定受测提交保持一致。

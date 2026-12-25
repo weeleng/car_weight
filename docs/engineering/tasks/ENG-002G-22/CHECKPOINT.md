@@ -72,7 +72,7 @@ CP-03 首次失败、修复及复验：
 ## CP-FINAL 固定受测、证据与最终交付（REVIEW_PENDING）
 
 - 固定受测 Commit `bb4d7f2b356135a281702bd2c09c873ed8f57ac1`，Tree `41d31ff64eed56d7de466aa3eb9e4ca33eda9083`。固定受测后只修改 `CHECKPOINT.md`、`DELIVERY.md`、`EVIDENCE.md`、`chatgpt-recovery-handoff.md` 四份文档，业务代码 Tree 不变。
-- 私有证据 Commit `{{PRIVATE_EVIDENCE_COMMIT}}`，Tree `{{PRIVATE_EVIDENCE_TREE}}`；六条限定路径集中归档于 `evidence/ENG-002G-22/`。`SHA256SUMS` SHA-256 `{{EVIDENCE_SHA256SUMS_SHA256}}`，ZIP SHA-256 `{{EVIDENCE_ZIP_SHA256}}`，ZIP 成员 `{{EVIDENCE_MEMBER_COUNT}}`。
+- 私有证据 Commit `ee95eb146edba5fe4b859dc9023620b780940868`，Tree `a335d25afdc33ea361add874241269173ba40d84`；六条限定路径集中归档于 `evidence/ENG-002G-22/`。`SHA256SUMS` SHA-256 `4b528368f23af736cf1fc06700d1cdee3d58c7dce27f0ad3e1cc3860103b92c4`，ZIP SHA-256 `bc9dc1976eb7220ac19e84cf9c15532df17f08facf7aa2a9850bd50e82d429ae`，ZIP 成员 `82`。
 - 34 条业务白名单最终 34/34 存在；固定受测时为 31 条（其余 3 条为受测后新增交付文档），受测后仅 4 份文档变化；12,376 条保护路径 mode/Blob 全部一致，V0001～V0009 共 9 份原字节未变。
 - AC-01～22 逐项 PASS，详见 [DELIVERY.md](DELIVERY.md) 与 [EVIDENCE.md](EVIDENCE.md)；STOP-01～12 无未关闭触发项，STOP-09 的历史失败均保留并复验关闭。
 - Draft PR [#54](https://github.com/weeleng/car_weight/pull/54) 保持 Draft、目标 `master-jdk17`；未合并、未关闭、未部署生产。
