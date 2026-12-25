@@ -68,3 +68,7 @@ history. Shared development databases are outside this target.
 ## ENG-002G-20 定位隔离目标
 
 `tracklab` 使用 `ENG002G20_*`、`eng002g20-isolated` 及现有固定 Flyway 历史表，版本上限为 V0009。使用经过核实的隔离实例执行 validate、migrate、validate 和重复 migrate。空库先导入固定 RuoYi 表和显式 baseline 0。既有目标保持原版本上限。
+
+## ENG-002G-22 异常中心隔离目标
+
+`exceptionlab` 使用 `ENG002G22_*`、`eng002g22-isolated` 及现有固定 Flyway 历史表，版本上限为 V0010（10）。Runner 显式接受 V0010 迁移版本并兼容既有 V0001～V0009 历史格式，拒绝无法识别的版本形式；既有目标仍保持原版本上限。空隔离库先导入固定 RuoYi 结构并显式 baseline 0，再依次执行 validate、migrate、validate 和重复 migrate；已验证 V0009 隔离库保留原迁移历史和数据，仅应用 V0010 并核对新增两表结构。共享开发库和生产库不属于该目标。
