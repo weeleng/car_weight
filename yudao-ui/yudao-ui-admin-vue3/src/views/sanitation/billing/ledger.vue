@@ -13,12 +13,37 @@
       <el-descriptions-item label="已确认应收（元）">{{ totals.confirmedReceivable }}</el-descriptions-item>
     </el-descriptions>
     <el-table v-loading="loading" :data="rows">
-      <el-table-column prop="id" label="账单编号" /><el-table-column prop="producer" label="责任主体" />
+      <el-table-column prop="id" label="账单编号" />
+      <el-table-column prop="producer" label="责任主体" />
       <el-table-column prop="month" label="服务月" />
       <el-table-column label="状态"><template #default="{row}">{{ statuses[row.status] }}</template></el-table-column>
       <el-table-column prop="originalAmount" label="原计费金额（元）" />
       <el-table-column prop="adjustmentAmount" label="签名调整（元）" />
-      <el-table-column label="操作"><template #default="{row}"><el-button link type="primary" @click="openBill(row.id)">明细</el-button></template></el-table-column>
+      <el-table-column label="收款状态" width="110">
+        <template #default="{row}">
+          <span v-if="!statusByBillId[row.id]">—</span>
+          <span v-else-if="!statusByBillId[row.id].applicable">不适用</span>
+          <el-tag v-else :type="statusByBillId[row.id].paidStatus === 1 ? 'success' : 'info'">
+            {{ statusByBillId[row.id].paidStatus === 1 ? '已收款' : '未收款' }}
+          </el-tag>
+        </template>
+      </el-table-column>
+      <el-table-column label="开票状态" width="110">
+        <template #default="{row}">
+          <span v-if="!statusByBillId[row.id]">—</span>
+          <span v-else-if="!statusByBillId[row.id].applicable">不适用</span>
+          <el-tag v-else :type="statusByBillId[row.id].invoiceStatus === 1 ? 'success' : 'info'">
+            {{ statusByBillId[row.id].invoiceStatus === 1 ? '已开票' : '未开票' }}
+          </el-tag>
+        </template>
+      </el-table-column>
+      <el-table-column label="操作" width="155">
+        <template #default="{row}">
+          <el-button link type="primary" @click="openBill(row.id)">明细</el-button>
+          <el-button v-if="statusByBillId[row.id]?.applicable"
+                     link type="primary" @click="openSettlement(row.id)">结算详情/处置</el-button>
+        </template>
+      </el-table-column>
     </el-table>
     <Pagination v-model:page="query.pageNo" v-model:limit="query.pageSize" :total="total" @pagination="load" />
   </ContentWrap>
@@ -43,10 +68,16 @@
       <Pagination v-model:page="basisPage" :limit="20" :total="basisTotal" @pagination="loadBasis" />
     </template>
   </Dialog>
+  <SettlementPanel v-model="settlementVisible" :project-id="loadedQuery?.projectId || ''"
+                   :bill-id="settlementBillId" :status="selectedStatus" @updated="reloadStatuses" />
 </template>
 <script setup lang="ts">
 import { BillingApi, statuses, type Basis, type BillRow, type Line, type Query } from '@/api/sanitation/billing'
+import { BillingSettlementApi, type SettlementStatus } from '@/api/sanitation/billing/settlement'
+import SettlementPanel from './SettlementPanel.vue'
+import { checkPermi } from '@/utils/permission'
 import download from '@/utils/download'
+
 const query = reactive<Query>({ projectId: '', month: '', producerId: '', pageNo: 1, pageSize: 20 })
 const rows = ref<BillRow[]>([])
 const totals = ref<Awaited<ReturnType<typeof BillingApi.bills>>>()
@@ -62,7 +93,14 @@ const selected = ref<Line>()
 const basisPage = ref(1)
 const basisTotal = ref(0)
 const basis = ref<Basis[]>([])
+const statusByBillId = ref<Record<string, SettlementStatus>>({})
+const settlementVisible = ref(false)
+const settlementBillId = ref('')
+const selectedStatus = computed(() => statusByBillId.value[settlementBillId.value])
 const message = useMessage()
+let listSequence = 0
+let statusSequence = 0
+
 function params() { return { ...query, producerId: query.producerId || undefined } }
 function valid() {
   if (query.projectId && query.month) return true
@@ -71,15 +109,49 @@ function valid() {
 }
 async function load() {
   if (!valid()) return
+  const sequence = ++listSequence
   loading.value = true
+  statusByBillId.value = {}
+  settlementVisible.value = false
   try {
     const filters = params()
     const result = await BillingApi.bills(filters)
+    if (sequence !== listSequence) return
     totals.value = result
     rows.value = result.list
     total.value = result.total
     loadedQuery.value = filters
-  } finally { loading.value = false }
+    await loadStatuses(filters.projectId, result.list.map((row) => row.id))
+  } catch {
+    if (sequence === listSequence) {
+      rows.value = []
+      totals.value = undefined
+      total.value = 0
+      loadedQuery.value = undefined
+      statusByBillId.value = {}
+      settlementVisible.value = false
+    }
+  } finally {
+    if (sequence === listSequence) loading.value = false
+  }
+}
+async function loadStatuses(projectId: string, billIds: string[]) {
+  const sequence = ++statusSequence
+  if (!billIds.length || !checkPermi(['sanitation:billing:query'])) {
+    statusByBillId.value = {}
+    return
+  }
+  try {
+    const list = await BillingSettlementApi.statusBatch({ projectId, billIds })
+    if (sequence !== statusSequence || projectId !== loadedQuery.value?.projectId) return
+    statusByBillId.value = Object.fromEntries(list.map((row) => [row.billId, row]))
+  } catch {
+    if (sequence === statusSequence) statusByBillId.value = {}
+  }
+}
+function reloadStatuses() {
+  if (!loadedQuery.value) return
+  return loadStatuses(loadedQuery.value.projectId, rows.value.map((row) => row.id))
 }
 function search() { query.pageNo = 1; return load() }
 async function exportSheet() { if (valid()) download.excel(await BillingApi.export(params()), '计费应收台账.xlsx') }
@@ -103,5 +175,6 @@ async function loadBasis() {
   basis.value = result.list
   basisTotal.value = result.total
 }
+function openSettlement(id: string) { settlementBillId.value = id; settlementVisible.value = true }
 function readable(json: string) { try { return JSON.stringify(JSON.parse(json), null, 2) } catch { return json } }
 </script>

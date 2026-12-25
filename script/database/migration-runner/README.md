@@ -72,3 +72,7 @@ history. Shared development databases are outside this target.
 ## ENG-002G-22 异常中心隔离目标
 
 `exceptionlab` 使用 `ENG002G22_*`、`eng002g22-isolated` 及现有固定 Flyway 历史表，版本上限为 V0010（10）。Runner 显式接受 V0010 迁移版本并兼容既有 V0001～V0009 历史格式，拒绝无法识别的版本形式；既有目标仍保持原版本上限。空隔离库先导入固定 RuoYi 结构并显式 baseline 0，再依次执行 validate、migrate、validate 和重复 migrate；已验证 V0009 隔离库保留原迁移历史和数据，仅应用 V0010 并核对新增两表结构。共享开发库和生产库不属于该目标。
+
+## ENG-002G-23 月度账单结算隔离目标
+
+`settlementlab` 使用 `ENG002G23_*`、`eng002g23-isolated` 及现有固定 Flyway 历史表，版本上限为 V0011（11）。Runner 显式接受 V0011 迁移版本，保持 V0001～V0010 定序及既有目标上限，并核对新增三表的列类型、可空性、generated 表达式、索引顺序、组合外键与全部 CHECK。空隔离库先导入固定 RuoYi 结构并显式 baseline 0，再依次执行 validate、migrate、validate 和重复 migrate；V0010 隔离库保留原 10 条历史与非空业务事实，仅应用 V0011。共享开发库和生产库不属于该目标。
