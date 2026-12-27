@@ -33,7 +33,7 @@
 ## G26-FIND-01 / G26-FIND-02 限定整改恢复入口
 
 - 整改起点为原 D2 `c97fce0f0b7db61f3c05a6767a5c5a63afa38ec0` / Tree `07714f2b7e104344a65ec39a0941e422d2723540`；原固定受测、原交付和原私有证据 `da0450bdab587e8e7d5606281a37606f89a670da` 不重写。
-- R1-S 固定本轮 8 条既有白名单源码/测试修改与六份任务文档；R1-D1/R1-D2 仅允许更新 `CHECKPOINT.md`、`EVIDENCE.md`、`DELIVERY.md`、`chatgpt-recovery-handoff.md`。实际最终 SHA/Tree 与追加私有证据锚点在 D1/D2 回填。
+- R1-S 为 `6c3c22b4a9858a5e1e60c4dd697eae4aca499bff` / Tree `55a6928f773249731ccdd2b4955720bc5c257e52`，固定本轮 8 条既有白名单源码/测试修改与六份任务文档；R1-D1 为本提交，R1-D2 仅允许更新 `CHECKPOINT.md`、`EVIDENCE.md`、`DELIVERY.md`、`chatgpt-recovery-handoff.md`。最终 R1-D2 SHA/Tree 与追加私有证据锚点在私有证据提交后回填。
 - RV-01～05 的实际后端、迁移、事务、空间与 Edge 浏览器结果均 PASS；RV-04 实际触发 MySQL 45000 后主档/历史版本 SHA-256 不变；默认/合成浏览器外域请求尝试均为 0。
 - 继续继承 44 条业务白名单、12,502 条 Base 保护路径、LIM-01～04、BLOCK-001～007 和未批准技术决定；不得合并 PR、关闭任务、生产迁移/部署或启用真实地图/客户数据。
 

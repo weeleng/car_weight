@@ -48,6 +48,7 @@ LIM-01～04、BLOCK-001～007、真实商业地图/真实客户设备/真实跨 
 ### 固定依据与范围
 
 - 负责人本次批准原文已记录于 `TASK.md`；模型可观测字段继续为 provider `deepseek`、alias `deepseek-flash`、effort `max`，精确上游 `1214` 后缀限制保留。
+- 固定整改受测 R1-S：`6c3c22b4a9858a5e1e60c4dd697eae4aca499bff` / Tree `55a6928f773249731ccdd2b4955720bc5c257e52`，父 `c97fce0f0b7db61f3c05a6767a5c5a63afa38ec0`；R1-D1 本提交仅更新四份交付文档。
 - 原 S/D1/D2 未重写。整改相对原 D2 仅修改 8 条原白名单内源码/测试路径：`GeofenceVerifyService.java`、`GeofenceVerifyServiceTest.java`、`SanitationGeofenceIntegrationTest.java`、`SanitationGeofenceSecurityTest.java`、`GeofenceVerify.vue`、`geofenceModel.ts`、`index.vue`、`SpatialMap.vue`。未新增业务路径、依赖、表或迁移字节。
 - 追加私有证据仅将写入 `evidence/ENG-002G-26/review-r1/acceptance.md`、`environment.json`、`validation-evidence.zip`、`SHA256SUMS`；原私有证据目录与提交不改。
 
@@ -79,4 +80,4 @@ LIM-01～04、BLOCK-001～007、真实商业地图/真实客户设备/真实跨 
 
 ### 追加证据锚点
 
-R1-S、R1-D1、R1-D2 与追加私有证据的固定 Commit/Tree、ZIP 字节数/成员数/SHA-256 及 `SHA256SUMS` 回读将在 R1-D1/R1-D2 最终回填；不得在证据提交前伪造未来 SHA。
+R1-S 已固定为 `6c3c22b4a9858a5e1e60c4dd697eae4aca499bff` / Tree `55a6928f773249731ccdd2b4955720bc5c257e52`；R1-D1 为本提交。R1-D2 与追加私有证据的固定 Commit/Tree、ZIP 字节数/成员数/SHA-256 及 `SHA256SUMS` 回读在私有证据提交后回填；不得在证据提交前伪造未来 SHA。
