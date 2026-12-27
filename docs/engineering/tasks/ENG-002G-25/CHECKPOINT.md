@@ -58,7 +58,7 @@ CP-00 未触发 STOP-01～13，直接进入 CP-01。
 - 原固定受测 `a439e15fb4a43837a46205c8aa7d43140611d4ef` / Tree `8c1002c3dee110aae214ef6b9311bd4daab0a3a1` 和原最终交付 D2 `3e284649bc1bd36c072a6a1e3338f00024e4d8f0` / Tree `f07349150f1f81c74c88b6074b4749ecfb8a7d46` 未被重写；作为 G25-FIND-01 起点的整改提交为 `720d572418c6727088be354d69f54fd035d8c367` / Tree `549454317fa6900ab8963512197c9b10ad8262cf`。
 - G25-FIND-01 生效授权：`car_weight_evidence@7834d0d1f7dfb2b6ea240b0ee671bbad4bcb5215` / Tree `14bc5aab0460a7135b29762f946c478212f69ef1`；RV-01、RV-02、RV-04、RV-05 实际 PASS；RV-03 初始实际 FAIL：默认构建捕获 53 次外域请求尝试（2 次外部 `hm.js` 与 51 次 Iconify 抓取），按 STOP-02 保留现场。
 - STOP-02 路径扩展授权：`car_weight_evidence@10ad6b1b2301f07ce9a0ad75b51f6626a3e60611` / Tree `6e808bf0fd2c68791881f49dd89ce899d990a160`；仅批准修改 `yudao-ui/yudao-ui-admin-vue3/src/plugins/tongji/index.ts` 和 `yudao-ui/yudao-ui-admin-vue3/src/plugins/svgIcon/index.ts`。
-- RV-03 续行结果：`tongji/index.ts` 默认完全停用百度统计注入和 pageview 上报，显式忽略既有 `VITE_APP_BAIDU_CODE`；`svgIcon/index.ts` 仅注册现有依赖中的 41 个必要本地图标（3 个别名父图标一并保留、10 个集合的 `info` 许可元数据保留），并在应用挂载前通过 `@iconify/vue@5.0.1` 的 `_api.setAPIModule`/`_api.setFetch` 禁用远程查询与 fetch。
+- RV-03 续行结果：`tongji/index.ts` 默认完全停用百度统计注入和 pageview 上报，显式忽略既有 `VITE_APP_BAIDU_CODE`；`svgIcon/index.ts` 仅注册 10 个集合中的 41 个必要图标定义与 3 个图标别名映射（对应父图标已包含，保留集合 `info` 的许可元数据），并在应用挂载前通过 `@iconify/vue@5.0.1` 的 `_api.setAPIModule`/`_api.setFetch` 禁用远程查询与 fetch。
 - 真实 Edge 定向验证：默认地图关闭构建和回环合成 WMTS 构建各 30/30 PASS；登录初始化、登录后首页、G25 专题、项目切换、退出全流程外域请求尝试 0、外部 JS 0、外域上下文中继请求 0、页面内 fetch/XHR 外域调用 0；10 个本地图标集合正常渲染，未知菜单图标保持空 SVG 且无远程回退；默认构建不自动启用地图，合成构建仅在用户切换 CGCS 后向 `localhost:48080` 请求合成 WMTS。
 - 构建产物体积：默认构建 9,509,649 → 9,536,959 字节（+27,310，+0.287%）；合成构建 9,510,050 → 9,537,360 字节（+27,310，+0.287%）；CSS/HTML 均无变化。
 - 累计业务白名单 42 条（29A/13M）；Base 保护路径 12,469 条不变；V0001～V0012 原字节与 V0013 附件 A 原字节保持；原 720d 与 D2 不改写。
@@ -69,6 +69,9 @@ CP-00 未触发 STOP-01～13，直接进入 CP-01。
 - 续行固定实际受测 Tree：`e5dcd339afd211e9db5f56f9d49ca9093c37fb1a`，父提交为上轮受测 `720d572418c6727088be354d69f54fd035d8c367`。
 - 受测后仅允许 `CHECKPOINT.md`、`DELIVERY.md`、`EVIDENCE.md`、`chatgpt-recovery-handoff.md` 四份交付文档变化；业务代码、测试、V0013、菜单种子、POM、前端和依赖保持受测 Blob。
 - 累计业务白名单 42 条（29A/13M）；相对固定 Base 的 12,469 条保护路径 mode/Blob 全部一致；V0001～V0012 与附件 A/E 原字节保持；720d→cc3da 仅两条获批 `M` 路径。
-- 归档时续行交付 D1：本提交；仅四份交付文档变更，相对固定受测业务 Tree 不变。续行最终交付 D2 与本轮私有续行证据锚点在 D1 推送、证据归档后仅以四份文档回填；不得伪造未来 SHA。
+- 续行交付 D1：`d1e2ee484e25c962aaa7874e8a1bcb8ee39f002a` / Tree `40cd8c6889ca30082f09e98dd752435e5d67f2af`；仅四份交付文档变化，业务 Tree 保持 `e5dcd339afd211e9db5f56f9d49ca9093c37fb1a`。
+- 续行最终交付 D2：本提交；仅四份交付文档回填实际续行证据与 Draft PR 锚点，业务 Tree 保持固定受测 `e5dcd339afd211e9db5f56f9d49ca9093c37fb1a`。
+- 续行私有证据 Commit `c36872679c2561fa4b2870b6a813beaf54b6a0c8` / Tree `90821879377fd3a09cfd6b688ed6d589b5638b39`，Parent `10ad6b1b2301f07ce9a0ad75b51f6626a3e60611`，仅新增 `evidence/ENG-002G-25/review-find-01/rv03-continuation/` 四路径；`SHA256SUMS` 自身 SHA-256 `4db810632dc6905732db1845caa7f6c73c2bc92184c212c6dff17285c6c08b94`；ZIP `1,082,165` 字节、`68` 成员、SHA-256 `c080dabb9f707e605ddd044208ffdae781892ac78b768a3acde2aa975f19e385`。
+- Draft PR #57：`https://github.com/weeleng/car_weight/pull/57`，目标 `master-jdk17`，归档时 D1 Head `d1e2ee484e25c962aaa7874e8a1bcb8ee39f002a`，状态 `OPEN`、Draft、未合并、变更路径 42 条；D2 仅回填四份交付文档。
 - 本轮续行临时服务已停止：fresh MySQL `eng25-fresh-1610b3b9`、Redis `eng25-redis-88be1db5`、RabbitMQ `eng25-rabbit-30416cdf`、后端 PID `708107` 与预览/WMTS PID `708242`；所有端口已关闭，数据卷、日志、失败现场与证据保留，既有 `eng25-upgrade` 及历史 FIND-01 容器未被本轮启动或改写。
 - 原 D2、原 FIND-01 证据 `c0570e978c4fa4e676aef682297aedc1b251ccfc` 与本轮续行证据均保留；最终状态保持 `REVIEW_PENDING`。

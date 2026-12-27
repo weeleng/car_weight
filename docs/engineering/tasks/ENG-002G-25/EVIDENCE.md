@@ -2,7 +2,7 @@
 
 本任务仅执行固定 G25 设计及生效授权范围；未重复审核或重跑 G12～G24 未受影响历史验收。G25-FIND-01 及 STOP-02 限定续行均保留首次失败、修复和复验记录；当前状态 `REVIEW_PENDING`。
 
-## 当前续行固定入口（D1）
+## 当前续行固定入口（D2）
 
 - 固定 Base：`1c48ac2b82edc9661dcec541a21ceaea6f94b59e` / Tree `9f52a07a0b96e811cb725ca65b936cfd32ddd4e0`。
 - 原固定设计：`car_weight_evidence@4d0e3ea653973e22bd5b9885cde0fe8097e06ea2` / Tree `ac596a153dafba4497d4df5c7d8ac2d1dc873932`；`SHA256SUMS` 自身 `08d7ea335e98371e845eff69ec6bf1291cead91bd4e7371388f82b243daba411`。
@@ -10,10 +10,11 @@
 - G25-FIND-01 生效授权：`car_weight_evidence@7834d0d1f7dfb2b6ea240b0ee671bbad4bcb5215` / Tree `14bc5aab0460a7135b29762f946c478212f69ef1`；授权文件 SHA-256 `80b15f98f6fa98204907fe51847b676df1bc8e9c2febc6a36e1632e39a77cd4e`。
 - STOP-02 路径扩展生效授权：`car_weight_evidence@10ad6b1b2301f07ce9a0ad75b51f6626a3e60611` / Tree `6e808bf0fd2c68791881f49dd89ce899d990a160`；授权文件 SHA-256 `7837b45fb35460cb41226a257c0d0880550d151b578f851687cc6b5001f6d585`。
 - 当前固定受测：`cc3da91894e497cf132b23a0c76b10da7aad42be` / Tree `e5dcd339afd211e9db5f56f9d49ca9093c37fb1a`，父提交 `720d572418c6727088be354d69f54fd035d8c367`。
-- 归档时续行交付 D1：本提交；相对当前固定受测仅四份交付文档变化。续行最终交付 D2 与当前私有续行证据锚点将在 D1 推送、证据归档后仅以四份文档回填；不伪造尚未存在的 SHA。
+- 续行交付 D1：`d1e2ee484e25c962aaa7874e8a1bcb8ee39f002a` / Tree `40cd8c6889ca30082f09e98dd752435e5d67f2af`；仅四份交付文档变化。
+- 续行最终交付 D2：本提交；仅四份交付文档回填续行私有证据与 Draft PR 锚点，业务 Tree 保持当前固定受测。
 - 当前累计业务白名单 42 条（29A/13M）；相对 Base 的 12,469 条保护路径不变。
-- 原实施私有证据：`car_weight_evidence@09df812ac96f6091a3836642caf2ac5f26afe531` / Tree `e10fb4dcf3027ef9c3850eab165fcfe3f8e0d19d`；原 FIND-01 私有证据：`car_weight_evidence@c0570e978c4fa4e676aef682297aedc1b251ccfc` / Tree `c5b18dc4de90ba75cb1388e708312440d38e1036`。续行证据位于 `evidence/ENG-002G-25/review-find-01/rv03-continuation/`，实际 Commit/Tree 与摘要由 D2 回填。
-- Draft PR：[#57](https://github.com/weeleng/car_weight/pull/57)，目标 `master-jdk17`；归档时 Head 为续行 D1，状态 `OPEN`、Draft、未合并；D2 回填实际 PR 锚点。
+- 原实施私有证据：`car_weight_evidence@09df812ac96f6091a3836642caf2ac5f26afe531` / Tree `e10fb4dcf3027ef9c3850eab165fcfe3f8e0d19d`；原 FIND-01 私有证据：`car_weight_evidence@c0570e978c4fa4e676aef682297aedc1b251ccfc` / Tree `c5b18dc4de90ba75cb1388e708312440d38e1036`。续行私有证据：`evidence/ENG-002G-25/review-find-01/rv03-continuation/`，Commit `c36872679c2561fa4b2870b6a813beaf54b6a0c8` / Tree `90821879377fd3a09cfd6b688ed6d589b5638b39`，Parent `10ad6b1b2301f07ce9a0ad75b51f6626a3e60611`；仅新增 `acceptance.md`、`environment.json`、`validation-evidence.zip`、`SHA256SUMS` 四路径；`SHA256SUMS` 自身 `4db810632dc6905732db1845caa7f6c73c2bc92184c212c6dff17285c6c08b94`；ZIP `1,082,165` 字节、`68` 成员（`67` 内容成员 + `members.json`）、SHA-256 `c080dabb9f707e605ddd044208ffdae781892ac78b768a3acde2aa975f19e385`。
+- Draft PR：[#57](https://github.com/weeleng/car_weight/pull/57)，目标 `master-jdk17`；归档时 D1 Head `d1e2ee484e25c962aaa7874e8a1bcb8ee39f002a`，状态 `OPEN`、Draft、未合并、变更路径 42 条；D2 仅回填四份交付文档。
 
 ## 历史原实施入口（仅作历史保留）
 
@@ -39,12 +40,13 @@
 
 - **RV-01/RV-02/RV-04/RV-05**：原 G25-FIND-01 已实际 PASS，完整记录保留在 `c0570e978c4fa4e676aef682297aedc1b251ccfc` 的 `acceptance.md` 与 ZIP；本轮未重复运行。
 - **RV-03 原始 FAIL**：原 FIND-01 默认构建真实 Edge 捕获 **53 次外域请求尝试**：`hm.baidu.com` 2 次（外部 JS）、`api.iconify.design` / `api.simplesvg.com` / `api.unisvg.com` 各 17 次；原失败记录保留，不删除或改写。
-- **RV-03 续行整改**：仅修改 `src/plugins/tongji/index.ts`（默认完全停用百度统计脚本/pageview，忽略既有 `VITE_APP_BAIDU_CODE`）与 `src/plugins/svgIcon/index.ts`（41 个必要本地图标、3 个别名父图标、保留 10 个集合的许可元数据；`_api.setAPIModule` 本地终止未知图标、`_api.setFetch` 本地拒绝，应用挂载前生效）。
+- **RV-03 续行整改**：仅修改 `src/plugins/tongji/index.ts`（默认完全停用百度统计脚本/pageview，忽略既有 `VITE_APP_BAIDU_CODE`）与 `src/plugins/svgIcon/index.ts`（10 个集合中的 41 个必要图标定义与 3 个图标别名映射、保留集合许可元数据；`_api.setAPIModule` 本地终止未知图标、`_api.setFetch` 本地拒绝，应用挂载前生效）。
 - **真实 Edge 续行结果**：默认地图关闭构建 30/30 PASS；回环合成 WMTS 构建 30/30 PASS。两构建均：外域请求尝试 0、外部 JS 0、外域上下文请求 0、页面内 fetch/XHR 外域调用 0、业务外域数据 0、0 page error / console error。
-- **本地图标与操作**：10 个必要本地图标集合（ant-design、devicon、emojione-monotone、icon-park-outline、ion、material-symbols、mdi、simple-icons、tabler、zmdi）均实际渲染非空 SVG；独立 Node 验证 41/41 请求图标解析成功、未知图标 `fetchCalls=0`、callback 仅 1 次；浏览器临时未知菜单图标为无前缀空 SVG，无远程回退，菜单点击、登录、首页、G25、项目切换和退出均正常。
+- **本地图标与操作**：10 个必要本地图标集合（ant-design、devicon、emojione-monotone、icon-park-outline、ion、material-symbols、mdi、simple-icons、tabler、zmdi）均实际渲染非空 SVG；独立 Node 验证 41/41 静态引用图标（含 3 个别名）解析成功、未知图标 `fetchCalls=0`、callback 仅 1 次；浏览器临时未知菜单图标为无前缀空 SVG，无远程回退，菜单点击、登录、首页、G25、项目切换和退出均正常。
 - **地图边界**：默认构建选择 CGCS 后仍无 WMTS 请求、无地图；合成构建切换前无 WMTS 请求，切换后仅向 `http://localhost:48080` 发起 capabilities/tile 请求，版权标注可见。
 - **体积变化**：默认构建 9,509,649 → 9,536,959 字节（+27,310，+0.287%）；合成构建 9,510,050 → 9,537,360 字节（+27,310，+0.287%）；CSS/HTML 不变。
 - **范围控制**：本轮未重跑全量 Maven/JUnit、迁移/负向约束、权限并发/事务回滚、控制点或历史原件矩阵；原 720d 与 D2 未被改写。
+- **续行计量**：实际可观测 provider `deepseek`、model alias `deepseek-flash`、effort `max`；续行计时 `2026-12-27T14:28:31.269Z` 至 `2026-12-27T14:46:59.673349Z`，墙钟 `1,108.404` 秒（`18.473` 分钟）；`125` 条 usage：input `96,591,170`、cached_input `96,478,592`、cache_write_input `0`、output `147,052`、reasoning_output `76,823`、total `96,738,222`；费用 `UNKNOWN`。
 
 ## 白名单与保护
 

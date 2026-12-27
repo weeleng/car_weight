@@ -18,12 +18,13 @@
 | 原最终交付 D2 / Tree（保留） | `3e284649bc1bd36c072a6a1e3338f00024e4d8f0` / `f07349150f1f81c74c88b6074b4749ecfb8a7d46` |
 | G25-FIND-01 起点 | `720d572418c6727088be354d69f54fd035d8c367` / Tree `549454317fa6900ab8963512197c9b10ad8262cf` |
 | 当前固定受测 / Tree | `cc3da91894e497cf132b23a0c76b10da7aad42be` / `e5dcd339afd211e9db5f56f9d49ca9093c37fb1a` |
-| 归档时续行交付 D1 | 本提交；相对当前固定受测仅四份交付文档变化 |
-| 续行最终交付 D2 | D1 推送、续行证据归档后，仅四份文档回填实际 D1、续行证据与 Draft PR 锚点；业务 Tree 保持当前固定受测 |
+| 续行交付 D1 | `d1e2ee484e25c962aaa7874e8a1bcb8ee39f002a` / Tree `40cd8c6889ca30082f09e98dd752435e5d67f2af`；仅四份交付文档变化 |
+| 续行最终交付 D2 | 本提交；仅四份交付文档回填续行私有证据与 Draft PR 锚点，业务 Tree 保持固定受测 `e5dcd339afd211e9db5f56f9d49ca9093c37fb1a` |
 | 原实施私有证据 | `09df812ac96f6091a3836642caf2ac5f26afe531` / Tree `e10fb4dcf3027ef9c3850eab165fcfe3f8e0d19d` |
 | 原 FIND-01 私有证据 | `c0570e978c4fa4e676aef682297aedc1b251ccfc` / Tree `c5b18dc4de90ba75cb1388e708312440d38e1036` |
-| 续行私有证据 | `evidence/ENG-002G-25/review-find-01/rv03-continuation/`；Commit/Tree、ZIP 与摘要由 D2 回填 |
-| Draft PR | [#57](https://github.com/weeleng/car_weight/pull/57)，目标 `master-jdk17`，`OPEN`、Draft、未合并；D2 回填实际 Head 与证据锚点 |
+| 续行私有证据 | `c36872679c2561fa4b2870b6a813beaf54b6a0c8` / Tree `90821879377fd3a09cfd6b688ed6d589b5638b39`（Parent `10ad6b1b2301f07ce9a0ad75b51f6626a3e60611`）；仅新增 `evidence/ENG-002G-25/review-find-01/rv03-continuation/` 四路径 |
+| 续行证据摘要 | `SHA256SUMS` 自身 `4db810632dc6905732db1845caa7f6c73c2bc92184c212c6dff17285c6c08b94`；ZIP `1,082,165` 字节、`68` 成员（`67` 内容成员 + `members.json`）、SHA-256 `c080dabb9f707e605ddd044208ffdae781892ac78b768a3acde2aa975f19e385` |
+| Draft PR | [#57](https://github.com/weeleng/car_weight/pull/57)，目标 `master-jdk17`，归档时 D1 Head `d1e2ee484e25c962aaa7874e8a1bcb8ee39f002a`，`OPEN`、Draft、未合并、变更路径 42 条；D2 仅回填四份交付文档 |
 
 ## 实现范围
 
@@ -63,7 +64,7 @@
 | AC-22 | PASS（隔离）/LIM-01～04 NOT_RUN | 默认地图关闭，真实商业底图、真实外部统计、真实客户/设备数据与真实跨 CRS 校核未访问/未授权，保持 `NOT_RUN/NOT_AUTHORIZED`。 |
 | AC-23 | PASS | HTTP/并发/SQL/集成及 FIND-01 非空原件验证覆盖 53 张旧环卫表、原件字节和内容摘要不变；G25 仅新增两张位置版本表，主档/权限/车辆类别/调拨夹具变化单独记录。 |
 | AC-24 | PASS | 菜单种子/角色授权、真实浏览器、分页/对象上限、SQL/EXPLAIN 授权继承；FIND-01 退出及迟到异步响应清屏、受限账号隔离、本轮续行登录/首页/G25/项目切换/退出与外域边界实机通过；临时服务停止、卷与证据保留。 |
-| AC-25 | PASS（续行 D1/D2） | 当前固定受测 cc3da、D1/D2 四文档限制、累计 42 白名单、12,469 保护路径、V0001～V0013、私有证据、ZIP/SHA 与 Draft PR 在 D1 固定，D2 只回填实际续行证据与 PR 锚点。 |
+| AC-25 | PASS | 当前固定受测 `cc3da918...`、续行 D1/D2 四文档限制、累计 42 白名单（29A/13M）、12,469 保护路径、V0001～V0013、私有续行证据 `c368726...`、ZIP/SHA 与 Draft PR 在 D2/远端回读固定。 |
 
 ## STOP-01～13
 
@@ -89,7 +90,8 @@
 - 浏览器：Microsoft Edge `125.0.2535.67`；原实施 29/29、FIND-01 RV-01/02 76/76 与 RV-05 15/15 继承；续行默认与合成构建各 30/30 PASS，外域请求尝试/外部 JS/外域上下文请求/页面内 fetch/XHR 外域调用均为 0；本地 10 个图标集合均渲染，41/41 本地图标解析、未知图标本地终止不重试，项目切换与退出正常。
 - 清理：本轮续行 fresh MySQL `eng25-fresh-1610b3b9`、Redis `eng25-redis-88be1db5`、RabbitMQ `eng25-rabbit-30416cdf`、后端 PID `708107`、预览/WMTS PID `708242` 均已停止，端口关闭；隔离卷、日志、失败现场与历史证据保留。
 - 模型：实际可观测 `provider=deepseek`、`model=deepseek-flash`、`reasoning effort=max`；精确上游 `DeepSeek-V4.1-Flash-1214` 后缀不可独立观测，限制保留。
-- 原实施证据快照（历史）：`2026-12-27T13:04:46.283290Z`，墙钟 `7,229.704` 秒，Token input `387,002,798` / cached `385,499,520` / cache_write `0` / output `618,879` / reasoning `292,225` / total `387,621,677`，费用 `UNKNOWN`。FIND-01 及续行的最终计量由续行证据 `environment.json` 与 D2 锚点固定。
+- 原实施证据快照（历史）：`2026-12-27T13:04:46.283290Z`，墙钟 `7,229.704` 秒，Token input `387,002,798` / cached `385,499,520` / cache_write `0` / output `618,879` / reasoning `292,225` / total `387,621,677`，费用 `UNKNOWN`。
+- 续行证据快照：`2026-12-27T14:28:31.269Z` 至 `2026-12-27T14:46:59.673349Z`，墙钟 `1,108.404` 秒（`18.473` 分钟）；`125` 条 usage：input `96,591,170` / cached_input `96,478,592` / cache_write_input `0` / output `147,052` / reasoning_output `76,823` / total `96,738,222`；费用 `UNKNOWN`，未估算。
 
 ## 限制与边界
 
@@ -104,4 +106,4 @@
 
 - 原实施证据：`weeleng/car_weight_evidence`，`evidence/ENG-002G-25/`，Commit `09df812ac96f6091a3836642caf2ac5f26afe531`，Tree `e10fb4dcf3027ef9c3850eab165fcfe3f8e0d19d`，Parent `b446eb499292407e4848bff9377cc2661330bbf9`。
 - G25-FIND-01 证据：`evidence/ENG-002G-25/review-find-01/`，Commit `c0570e978c4fa4e676aef682297aedc1b251ccfc`，Tree `c5b18dc4de90ba75cb1388e708312440d38e1036`，Parent `7834d0d1f7dfb2b6ea240b0ee671bbad4bcb5215`；原 53 次外域 FAIL 与 RV-01/02/04/05 证据保留。
-- 续行证据（D2 回填实际锚点）：`evidence/ENG-002G-25/review-find-01/rv03-continuation/`，仅新增 `acceptance.md`、`environment.json`、`validation-evidence.zip`、`SHA256SUMS` 四路径；原证据与两份生效授权不覆盖。
+- 续行证据：`evidence/ENG-002G-25/review-find-01/rv03-continuation/`，Commit `c36872679c2561fa4b2870b6a813beaf54b6a0c8`，Tree `90821879377fd3a09cfd6b688ed6d589b5638b39`，Parent `10ad6b1b2301f07ce9a0ad75b51f6626a3e60611`；仅新增 `acceptance.md`、`environment.json`、`validation-evidence.zip`、`SHA256SUMS` 四路径；`SHA256SUMS` 自身 `4db810632dc6905732db1845caa7f6c73c2bc92184c212c6dff17285c6c08b94`；ZIP `1,082,165` 字节、`68` 成员、SHA-256 `c080dabb9f707e605ddd044208ffdae781892ac78b768a3acde2aa975f19e385`；`members.json` SHA-256 `6fd46c9ce7b455345dfe7a7384324d988a95661dd85dc6e49b028fb551c226f2`。原实施/FIND-01 证据与两份生效授权均未覆盖。
