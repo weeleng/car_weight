@@ -53,11 +53,13 @@ CP-00 未触发 STOP-01～13，直接进入 CP-01。
 - 已保留并修正的页面问题：`servicePointId=null` 查询参数被序列化为空串，API 客户端已对生产者省略该字段；共享默认日期范围由 31 天改为 30 天以满足既有 G17 `<31` 天契约；项目切换保留名称搜索条件已修复；多权限判定由 `checkPermi` 的任一语义改为全部满足。
 - 浏览器外部请求清单中的既有应用（图标/Baidu 统计）请求不含项目、坐标、业务对象或 WMTS 参数；G25 地图/业务未向外部供应商上传业务数据。
 
-## CP-FINAL 固定受测与交付（D1）
+## CP-FINAL 固定受测与交付（D1/D2）
 
 - 固定实际受测 Commit：`a439e15fb4a43837a46205c8aa7d43140611d4ef`。
 - 固定实际受测 Tree：`8c1002c3dee110aae214ef6b9311bd4daab0a3a1`。
 - 受测后仅允许 `CHECKPOINT.md`、`DELIVERY.md`、`EVIDENCE.md`、`chatgpt-recovery-handoff.md` 四份交付文档变化；业务代码、测试、V0013、菜单种子、POM、前端和依赖保持受测 Blob。
 - 业务白名单 40 条（29A/11M）；相对固定 Base 的 12,471 条保护路径 mode/Blob 全部一致；V0001～V0012 与附件 A/E 原字节保持。
-- 私有实施证据六路径、ZIP 摘要与 Draft PR 将在受限 D2 四文档回填中固定；D1 不伪造尚不存在的证据 Commit 或 PR 编号。
+- 私有实施证据 Commit `09df812ac96f6091a3836642caf2ac5f26afe531` / Tree `e10fb4dcf3027ef9c3850eab165fcfe3f8e0d19d`，Parent `b446eb499292407e4848bff9377cc2661330bbf9`，仅新增 `evidence/ENG-002G-25/` 六条批准路径；SHA256SUMS 自身 SHA-256 `c9a6e65409820ee7751bdcb3f8bb21d7aefbfcecd0c81f65d1f8349e25a4568e`；ZIP `1,493,960` 字节、`159` 成员、SHA-256 `f987a0c94006a34df6344100e9a37578e40e1a023c7ce4ce124164fb2c174029`。
+- Draft PR #57：`https://github.com/weeleng/car_weight/pull/57`，目标 `master-jdk17`，归档时 D1 Head `6fca90b2569d79cc3f2a51011d317fe8fe2deff2`，状态 `OPEN`、Draft、未合并；D2 只回填四份交付文档并保持业务 Tree 不变。
+- 临时预览服务、后端、Redis、RabbitMQ、两份 MySQL 8.4 隔离容器全部已停止，隔离卷、日志、失败现场与证据保留；未触碰其他任务服务。
 - 未触发 STOP-01～13；LIM-01～04 与 BLOCK-001～007 继续有效；最终状态保持 `REVIEW_PENDING`。

@@ -2,7 +2,7 @@
 
 接收方：ChatGPT 工程主控会话。
 
-当前状态：`REVIEW_PENDING`。固定受测与 D1 已形成；私有证据和 Draft PR 归档后，仅以 D2 四份文档回填实际锚点。Codex 不自行合并、关闭任务、执行生产迁移/部署或解除 BLOCK。
+当前状态：`REVIEW_PENDING`。固定受测、D1、私有证据与 Draft PR 已形成；D2 仅以四份文档回填实际证据锚点。Codex 不自行合并、关闭任务、执行生产迁移/部署或解除 BLOCK。
 
 ## 固定锚点
 
@@ -14,8 +14,11 @@
 - 固定设计 / Tree：`4d0e3ea653973e22bd5b9885cde0fe8097e06ea2` / `ac596a153dafba4497d4df5c7d8ac2d1dc873932`
 - 固定受测 / Tree：`a439e15fb4a43837a46205c8aa7d43140611d4ef` / `8c1002c3dee110aae214ef6b9311bd4daab0a3a1`
 - 归档时交付 D1：本提交；相对固定受测仅四份交付文档变化。
-- 最终交付 D2：D1 推送、私有证据归档后，仅四份交付文档回填实际证据与 Draft PR 锚点；业务 Blob 不变。
-- 私有证据：`weeleng/car_weight_evidence` 的 `evidence/ENG-002G-25/` 六条新增路径；实际 Commit/Tree 与摘要见私有证据及 D2。
+- 最终交付 D2：本提交；仅四份交付文档回填实际证据与 PR 锚点，业务 Blob 保持固定受测。
+- 私有证据：`weeleng/car_weight_evidence@09df812ac96f6091a3836642caf2ac5f26afe531` / Tree `e10fb4dcf3027ef9c3850eab165fcfe3f8e0d19d`，Parent `b446eb499292407e4848bff9377cc2661330bbf9`；仅六条新增路径，`SHA256SUMS` 自身 `c9a6e65409820ee7751bdcb3f8bb21d7aefbfcecd0c81f65d1f8349e25a4568e`；ZIP `1,493,960` 字节、`159` 成员、SHA-256 `f987a0c94006a34df6344100e9a37578e40e1a023c7ce4ce124164fb2c174029`。
+- Draft PR：[#57](https://github.com/weeleng/car_weight/pull/57)，目标 `master-jdk17`，归档时 D1 Head `6fca90b2569d79cc3f2a51011d317fe8fe2deff2`，`OPEN`、Draft、未合并；D2 仅四份文档回填。
+- 隔离清理：本轮预览、后端、Redis、RabbitMQ 与两个 MySQL 8.4 容器已停止，隔离卷、日志、失败现场与证据保留；其他任务服务未触碰。
+- 实际模型字段：provider `deepseek`、model alias `deepseek-flash`、effort `max`；上游精确 1214 后缀不可独立观测。证据快照墙钟 `7,229.704` 秒，Token total `387,621,677`（input `387,002,798`、cached `385,499,520`、output `618,879`、reasoning `292,225`），费用 `UNKNOWN`。
 
 ## 限定复审重点
 
@@ -29,7 +32,7 @@
 ## 可直接恢复的提示词
 
 ```text
-请对 ENG-002G-25 厨余垃圾专题地图、服务对象空间档案及项目运营空间视图执行 ChatGPT 工程主控限定独立复审。固定 Base 1c48ac2b82edc9661dcec541a21ceaea6f94b59e，生效授权 b446eb499292407e4848bff9377cc2661330bbf9，固定设计 4d0e3ea653973e22bd5b9885cde0fe8097e06ea2，固定受测 a439e15fb4a43837a46205c8aa7d43140611d4ef，任务分支 engineering/eng-002g-25-spatial-map。仅核对本任务、四份交付文档差异、私有证据、Draft PR 及限定隔离证据，不重复审核 G12～G24 已关闭成果。继承全部历史限制、未批准决定、LIM-01～04 与 BLOCK-001～007，当前状态 REVIEW_PENDING。
+请对 ENG-002G-25 厨余垃圾专题地图、服务对象空间档案及项目运营空间视图执行 ChatGPT 工程主控限定独立复审。固定 Base 1c48ac2b82edc9661dcec541a21ceaea6f94b59e，生效授权 b446eb499292407e4848bff9377cc2661330bbf9，固定设计 4d0e3ea653973e22bd5b9885cde0fe8097e06ea2，固定受测 a439e15fb4a43837a46205c8aa7d43140611d4ef，私有证据 09df812ac96f6091a3836642caf2ac5f26afe531，任务分支 engineering/eng-002g-25-spatial-map，Draft PR #57。仅核对本任务、四份交付文档差异、私有证据、Draft PR 及限定隔离证据，不重复审核 G12～G24 已关闭成果。继承全部历史限制、未批准决定、LIM-01～04 与 BLOCK-001～007，当前状态 REVIEW_PENDING。
 ```
 
 ## 历史与边界继承

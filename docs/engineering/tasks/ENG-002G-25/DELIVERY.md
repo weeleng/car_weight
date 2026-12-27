@@ -14,7 +14,10 @@
 | 原固定设计 / Tree | `4d0e3ea653973e22bd5b9885cde0fe8097e06ea2` / `ac596a153dafba4497d4df5c7d8ac2d1dc873932` |
 | 固定受测 / Tree | `a439e15fb4a43837a46205c8aa7d43140611d4ef` / `8c1002c3dee110aae214ef6b9311bd4daab0a3a1` |
 | 归档时交付 D1 | 本提交；相对固定受测仅四份交付文档变化 |
-| 最终交付 D2 | D1 推送及私有证据归档后，仅四份文档回填实际 D1、证据与 Draft PR 锚点；业务 Tree 保持固定受测 |
+| 私有证据 Commit / Tree | `09df812ac96f6091a3836642caf2ac5f26afe531` / `e10fb4dcf3027ef9c3850eab165fcfe3f8e0d19d`（Parent `b446eb499292407e4848bff9377cc2661330bbf9`） |
+| 私有证据摘要 | `SHA256SUMS` 自身 `c9a6e65409820ee7751bdcb3f8bb21d7aefbfcecd0c81f65d1f8349e25a4568e`；ZIP `1,493,960` 字节、`159` 成员、SHA-256 `f987a0c94006a34df6344100e9a37578e40e1a023c7ce4ce124164fb2c174029` |
+| Draft PR | [#57](https://github.com/weeleng/car_weight/pull/57)，目标 `master-jdk17`，归档时 D1 Head `6fca90b2569d79cc3f2a51011d317fe8fe2deff2`，`OPEN`、Draft、未合并 |
+| 最终交付 D2 | 本提交；仅四份交付文档回填私有证据与 PR 锚点，业务 Tree 保持固定受测 `8c1002c3dee110aae214ef6b9311bd4daab0a3a1` |
 
 ## 实现范围
 
@@ -52,8 +55,8 @@
 | AC-21 | PASS | Prettier、`npm run ts:check`、默认与合成 Vite build 成功；锁文件仅新增 ol 10.6.1 及 17 个闭包包；Maven JDK17 定向测试/package 成功；无凭据、真实轨迹或地图 key。 |
 | AC-22 | PASS（隔离）/LIM-01～02 NOT_RUN | 默认地图关闭，真实商业底图与真实客户/设备服务未访问、未授权，真实跨 CRS 校核/叠合未执行并记 `NOT_RUN/NOT_AUTHORIZED`；合成 WMTS 隔离功能通过。 |
 | AC-23 | PASS | HTTP/并发/SQL/集成验证在 G25 写前后比较 53 张旧环卫表结构与内容 SHA-256 全部一致；只新增两张位置版本表；主档/权限/车辆类别/调拨夹具变化单独记录。 |
-| AC-24 | PASS | 附件 E 菜单仅 3 行、父 341000 存在且零自动角色授权；真实浏览器、分页/对象上限、SQL/EXPLAIN；临时服务均由本任务隔离启动，清理状态见 D2。 |
-| AC-25 | PASS（最终锚点回填） | 固定受测、四文档限制、40 白名单、12,471 保护路径、V0001～V0012、私有证据六路径、ZIP/SHA 与 Draft PR 在 D2 最终回读固定。 |
+| AC-24 | PASS | 附件 E 菜单仅 3 行、父 341000 存在且零自动角色授权；真实浏览器、分页/对象上限、SQL/EXPLAIN；本轮临时预览/后端/Redis/RabbitMQ/两个 MySQL 8.4 容器全部停止，隔离卷与证据保留。 |
+| AC-25 | PASS | 固定受测、D1/D2 四文档限制、40 白名单、12,471 保护路径、V0001～V0012、私有证据六路径、ZIP/SHA 与 Draft PR 在 D2/远端回读固定。 |
 
 ## STOP-01～13
 
@@ -75,7 +78,9 @@
 - 后端：JDK `17.0.21.1`，Maven `3.8.7`；定向 JUnit 13/13、Spring 领域 17/17、HTTP 69/69、并发/锁/故障 11/11、SQL 8 条、集成 14/14 全部通过。
 - 前端：Node `v24.24.0`，npm `11.21.3`；Prettier、TypeScript、默认构建和合成 WMTS 构建通过。
 - 浏览器：Microsoft Edge（Playwright channel）真实登录/真实后端/真实隔离数据库；最终 29/29 检查、0 page error，14 条 WMTS 请求全部回环。
+- 临时运行清理：Vue/WMTS 预览、Spring 后端、Redis、RabbitMQ 及 `eng25-fresh-1610b3b9`、`eng25-upgrade-5549da25` 两个 MySQL 8.4 容器均已停止；隔离卷、日志和失败现场保留。
 - 实际模型：`provider=deepseek`、`model=deepseek-flash`、`reasoning effort=max`；精确上游 `DeepSeek-V4.1-Flash-1214` 后缀不可本机独立观测，限制保留。
+- 证据快照：`2026-12-27T13:04:46.283290Z`；从 G25 首次指令观察 `2026-12-27T11:04:16.579000Z` 起墙钟 `7,229.704` 秒（`120.495` 分钟）；可观测 Token 增量 input `387,002,798`、cached_input `385,499,520`、cache_write_input `0`、output `618,879`、reasoning_output `292,225`、total `387,621,677`；费用 `UNKNOWN`，未估算。
 
 ## 限制与边界
 
@@ -85,3 +90,7 @@
 - 不包含生产迁移、生产部署、真实供应商启用、真实客户/设备数据、G23 扩展或任何合并/关闭动作。
 
 最终状态：`REVIEW_PENDING`。
+
+## 私有证据固定入口
+
+私有仓库 `weeleng/car_weight_evidence`：`evidence/ENG-002G-25/`，Commit `09df812ac96f6091a3836642caf2ac5f26afe531`，Tree `e10fb4dcf3027ef9c3850eab165fcfe3f8e0d19d`，Parent `b446eb499292407e4848bff9377cc2661330bbf9`。仅新增 `acceptance.md`、`environment.json`、`implementation-manifest.tsv`、`protected-files.tsv`、`validation-evidence.zip`、`SHA256SUMS` 六条路径；`SHA256SUMS` 覆盖其余五文件，ZIP `members.json` 逐项固定 158 个内容成员的路径、字节数和 SHA-256。
