@@ -29,3 +29,26 @@ CP-00 未触发 STOP-01～13，直接进入 CP-01。
 - 隔离菜单：在独立验证库按既有批准顺序注入 G14～G24 历史菜单以建立固定父 `341000`，再执行附件 E；三行精确匹配、父 `341000` 存在、无自动角色授权。
 - 首次失败与复验：首次 `spatiallab` migrate 在 catalog-after-migrate 被拒绝，原因是 MySQL 将 `NOT (longitude=0 AND latitude=0)` 规范化为等价 `longitude<>0 OR latitude<>0`；仅在两个 G25 position CHECK 增加精确等价规范化后，同一隔离库 validate 与幂等 migrate 通过。约束/菜单临时脚本的 Python 参数、bit 输出与语法问题均保留失败日志并依次复验，未修改业务验收口径或 V0013。
 - CP-01 未触发 STOP-02、STOP-03 或 STOP-11，直接进入 CP-02。
+
+## CP-02 空间档案、接口与事务（PASS）
+
+- 完成 `SpatialLocationService`、`SpatialLocationRules`、`SpatialLocationPermissions`、两个不可变位置版本 Mapper/DO、六个 `/sanitation/spatial/location` 路由及 `SpatialVehicleController` 的前置实现；写事务采用 `READ_COMMITTED` + `rollbackFor=Exception`，读事务采用 `REPEATABLE_READ`。
+- 验证结果：Maven 定向 JUnit `SpatialLocationRulesTest` 4、`SpatialLocationServiceTest` 5、`SpatialTrackQueryTest` 4，共 13/13 PASS；真实隔离 HTTP 69/69 PASS；同对象/同版本/异对象并发、项目锁等待期间成员/菜单/对象撤权、两表 AFTER INSERT 故障回滚及运行账号 SELECT/INSERT 权限边界共 11/11 PASS；直接 Spring CGLIB 代理调用 17/17 PASS。
+- 已保留并修正的首次失败：
+  - 新版本表 `latest` 查询误用 `FOR UPDATE` 导致只有 SELECT/INSERT 权限的运行账号返回 500；项目行锁已串行化写，移除版本表锁定读并复验通过。
+  - 项目锁等待期间撤成员后仍成功，根因是同一 `READ_COMMITTED` 事务内 MyBatis 一级缓存复用锁前 `SELECT UTC_TIMESTAMP(3)`；取得项目锁后清理本地查询缓存再进行锁后真实授权，复验拒绝且零写。
+- 53 张旧环卫表在成功业务写前后逐表行数/内容 SHA-256 一致；版本表仅追加，未出现 UPDATE/DELETE 应用路径。
+
+## CP-03 车辆与既有运营接口联动（PASS）
+
+- 新增 `TrackVehicleApi.currentKitchen`、专用 Mapper count/current SQL 和 `TrackQueryService.latestKitchen`，服务层独立检查 `sanitation:spatial:query` 与 `sanitation:track:query`；原 G20 `latest`/history/weighing-location 保持原契约。
+- 真实集成验证 14/14 PASS：KITCHEN 当前车辆、OTHER/停用车辆排除、类别变更和项目调拨后的查询、原 G20 全类别入口、G24 KITCHEN 线路与精确 resolve、G17 任务、G16 KITCHEN 统计、G21 月报、G18 设施不上图、G22 异常不推定坐标、G20 称重位置。
+- 真实 Mapper SQL 捕获 8 条，COUNT/page/resolve/vehicles 均含租户与项目过滤，最新版本使用 `MAX(version)` 子查询；小表 `ALL` 扫描事实按设计记录，不宣称生产容量或 SLA。
+
+## CP-04 Vue3 专题页及浏览器验证（PASS）
+
+- 新增空间 API 客户端、`mapConfig.ts`、`spatialModel.ts`、OpenLayers 地图、映射/示意降级、位置登记/编辑/撤销/历史及多业务图层页面；仅依赖新增 `ol@10.6.1` 及必要闭包。
+- 默认配置关闭底图；真实商业地图禁止访问；仅回环合成 WMTS 在隔离配置下启用。WGS84 与 CGCS2000 独立渲染，GCJ02/BD09/未知 CRS/无位置只保留列表；MAP_PICK 仅在能力校验与有效像素点击并确认后提交。
+- 验证结果：Prettier 检查、`npm run ts:check`、默认 `npm run build:local` 与合成 WMTS 构建均通过；真实 Edge/真实登录/真实后端/真实数据库浏览器 29/29 PASS，包含项目切换清屏、只读账号无写按钮、无空间权限账号零空间请求及坏 capabilities 回退。
+- 已保留并修正的页面问题：`servicePointId=null` 查询参数被序列化为空串，API 客户端已对生产者省略该字段；共享默认日期范围由 31 天改为 30 天以满足既有 G17 `<31` 天契约；项目切换保留名称搜索条件已修复；多权限判定由 `checkPermi` 的任一语义改为全部满足。
+- 浏览器外部请求清单中的既有应用（图标/Baidu 统计）请求不含项目、坐标、业务对象或 WMTS 参数；G25 地图/业务未向外部供应商上传业务数据。
