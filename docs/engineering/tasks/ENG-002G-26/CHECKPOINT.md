@@ -20,6 +20,8 @@ Vue3 区域管理/修订/历史/核验页面和可选同 CRS 地图图层。Pret
 
 ## CP-FINAL — 固定与交付
 
-本提交固定业务源码、测试、迁移、V0014、菜单和任务文档；受测后只允许更新 CHECKPOINT、EVIDENCE、DELIVERY、chatgpt-recovery-handoff 四份文档。实际 S/D1/D2、私有证据和 PR 锚点由 D1/D2 回填，不伪造未来提交。
+- 固定受测 S：`552342f563adf1d71a22e4a6d1f2a9327e65b07f` / Tree `6c0a118f19e235cad04885c01663b6c8a9d0f7e4`（父 `6e0a328b5b5ffeb2aaf8cd15e4bee3dad1ae8c9b`）；相对 Base 恰好 44 条白名单路径，业务与测试内容已冻结。
+- 交付 D1：本提交；仅修改 CHECKPOINT、EVIDENCE、DELIVERY、chatgpt-recovery-handoff 四份文档，未改业务、测试、迁移、POM 或前端源码。
+- 最终 D2 将在私有证据归档和 Draft PR 实际回读后仅更新四份文档；不得伪造未来 SHA。
 
 CP-00～CP-FINAL 未触发 STOP-01～13。当前将争议点、失败与复验作为问题修复记录保留；历史限制、LIM-01～04 与 BLOCK-001～007 保持有效。

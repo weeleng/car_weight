@@ -6,6 +6,7 @@
 - 固定设计：`b65cffb9efa45e9c98438fd485a18ba5c0152b0b` / Tree `cb3cff66a2e483491d88671f9f8bda3fca6993bb`；`SHA256SUMS` 自身 `4fb1dfad27204f13877c40ebe6aaff9b16397d4711cb2874402a0cf4b99f32b1`。
 - 生效授权：`8c3fbae3ae29c13a2915a376fa0f2e6040f1e067` / Tree `fcbb48b1840e6c08937754ef3ec36b8d3a093845`，文件 SHA-256 `34baf28a33e734c5b37c3c5edf172fc027536cffdad94c610d9942b0a46eef11`。
 - V0014 SHA-256 `15ba23cff79317cae0b56897f24352ce0a2cc9ba3dd079e86cc67b81e4ab2768`；菜单种子 SHA-256 `cbec023bab91b7afa00b8b2e405a0672b1a43fcdd2a6b56d1dada9e05dd39b72`；两者与附件原字节一致。
+- 固定受测 S：`552342f563adf1d71a22e4a6d1f2a9327e65b07f` / Tree `6c0a118f19e235cad04885c01663b6c8a9d0f7e4`；相对 Base 44 条白名单；受测后只有四份交付文档可由 D1/D2 更新。
 
 ## 实际验证
 
@@ -18,7 +19,7 @@
 
 ## AC-01～26 候选结论（CP-FINAL 文档定稿时复核）
 
-AC-01～AC-24 的实际隔离验证均为 PASS；AC-25（固定受测、白名单、证据包）和 AC-26（Draft PR/REVIEW_PENDING）由受测后 D1/D2 与私有证据归档完成，不在本文件伪造未来 SHA。最终 D2 交付摘要将给出 26 项逐项结论。
+AC-01～AC-24 的实际隔离验证均为 PASS；AC-25（固定受测、白名单、私有证据包）和 AC-26（Draft PR/REVIEW_PENDING）在 D1 后完成私有证据归档与 PR 回读，D2 最终交付摘要给出逐项结论，不伪造未来 SHA。
 
 ## 首次失败与复验
 
