@@ -7,8 +7,10 @@
 | 交付锚点 | Commit | Tree |
 | --- | --- | --- |
 | 固定受测 S | `552342f563adf1d71a22e4a6d1f2a9327e65b07f` | `6c0a118f19e235cad04885c01663b6c8a9d0f7e4` |
-| 交付 D1 | 本提交（仅四份交付文档） | 待最终回读 |
-| 最终 D2 / Draft PR / 私有证据 | 由 D2 与最终交付输出固定 | — |
+| 交付 D1 | `ff802026334eec30bf2be4e517403b12ca75fe5a` | `3828f5fda46e4cdb2f1c66426fb364324c2fefb3` |
+| 最终 D2 | 本提交（仅四份交付文档回填） | D2 推送后由最终交付输出实际回读 |
+| 私有实施证据 | `da0450bdab587e8e7d5606281a37606f89a670da` | `905978fa1b046748de4c8f922de020fefb4ac605` |
+| Draft PR | [#58](https://github.com/weeleng/car_weight/pull/58)，目标 `master-jdk17`，`OPEN`、Draft、未合并 | — |
 
 ## 实现范围
 
@@ -21,6 +23,6 @@
 
 25 项模块单元测试、6 项服务器集成/权限/并发测试全部 PASS；后台真实 HTTP/数据库、Spring 直调 15 项、迁移/升级/负向 Runner、事务故障、MySQL 1142 不可变边界通过；Prettier/TypeScript 与默认/合成构建通过；真实 Edge 两构建各 15/15 PASS，零未批准外域请求尝试。
 
-D1 后才归档私有证据并创建 Draft PR；最终 D2 只更新四份交付文档以回填实际证据、PR 和 D1 锚点，不使用自引用未来 SHA。当前状态等待工程主控独立审核，最终保持 `REVIEW_PENDING`。
+私有证据包已归档并独立回读：ZIP `1,644,959` 字节、85 条目（84 内容成员 + `members.json`），SHA-256 `eba4a5ad163b7cd1a56405e506dbf0b25f4a5fab3a20aafc36617eba05d0246d`；`SHA256SUMS` 自身 `4953e27fe475efff5e7f08bf0c21a219bb0ff3f351d8b9ad070be777670f6f1a`。当前状态为 `REVIEW_PENDING`，不自动合并或关闭任务。
 
 全部历史限制、LIM-01～04、BLOCK-001～007、真实商业地图/客户设备/跨 CRS 转换和生产边界继续有效。

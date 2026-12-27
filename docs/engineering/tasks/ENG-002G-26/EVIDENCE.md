@@ -7,6 +7,10 @@
 - 生效授权：`8c3fbae3ae29c13a2915a376fa0f2e6040f1e067` / Tree `fcbb48b1840e6c08937754ef3ec36b8d3a093845`，文件 SHA-256 `34baf28a33e734c5b37c3c5edf172fc027536cffdad94c610d9942b0a46eef11`。
 - V0014 SHA-256 `15ba23cff79317cae0b56897f24352ce0a2cc9ba3dd079e86cc67b81e4ab2768`；菜单种子 SHA-256 `cbec023bab91b7afa00b8b2e405a0672b1a43fcdd2a6b56d1dada9e05dd39b72`；两者与附件原字节一致。
 - 固定受测 S：`552342f563adf1d71a22e4a6d1f2a9327e65b07f` / Tree `6c0a118f19e235cad04885c01663b6c8a9d0f7e4`；相对 Base 44 条白名单；受测后只有四份交付文档可由 D1/D2 更新。
+- 交付 D1：`ff802026334eec30bf2be4e517403b12ca75fe5a` / Tree `3828f5fda46e4cdb2f1c66426fb364324c2fefb3`；仅四份交付文档变化。
+- 私有实施证据：`da0450bdab587e8e7d5606281a37606f89a670da` / Tree `905978fa1b046748de4c8f922de020fefb4ac605`，Parent `8c3fbae3ae29c13a2915a376fa0f2e6040f1e067`；仅新增 `acceptance.md`、`environment.json`、`validation-evidence.zip`、`SHA256SUMS` 四条路径。
+- `validation-evidence.zip`：`1,644,959` 字节、85 条目（84 内容成员 + `members.json`），SHA-256 `eba4a5ad163b7cd1a56405e506dbf0b25f4a5fab3a20aafc36617eba05d0246d`；`members.json` SHA-256 `83577291ab065777ae4bb5500405d11601a7ed32aa89488242a7afe69aaa6b35`；`SHA256SUMS` 自身 `4953e27fe475efff5e7f08bf0c21a219bb0ff3f351d8b9ad070be777670f6f1a`。
+- Draft PR：#58，目标 `master-jdk17`，D1 时实际回读 `OPEN`、Draft、未合并、44 条变更路径；D2 推送后实际 Head 为 D2。
 
 ## 实际验证
 
@@ -19,7 +23,7 @@
 
 ## AC-01～26 候选结论（CP-FINAL 文档定稿时复核）
 
-AC-01～AC-24 的实际隔离验证均为 PASS；AC-25（固定受测、白名单、私有证据包）和 AC-26（Draft PR/REVIEW_PENDING）在 D1 后完成私有证据归档与 PR 回读，D2 最终交付摘要给出逐项结论，不伪造未来 SHA。
+AC-01～AC-24 的实际隔离验证均为 PASS；AC-25 的 44 条白名单、12,502 条保护路径、S/D1 四文档限制、私有证据四路径与 ZIP/SHA 回读均为 PASS；AC-26 的 Draft PR #58 目标、状态、未合并与最终 `REVIEW_PENDING` 回读均为 PASS。
 
 ## 首次失败与复验
 
@@ -37,4 +41,4 @@ AC-01～AC-24 的实际隔离验证均为 PASS；AC-25（固定受测、白名�
 
 LIM-01～04、BLOCK-001～007、真实商业地图/真实客户设备/真实跨 CRS 转换和生产边界均未解除；本轮不宣称自动围栏事件、线路偏离、停留分析或生产容量/SLA。
 
-私有证据包 `acceptance.md`、`environment.json`、`validation-evidence.zip`、`SHA256SUMS` 的固定 Commit/Tree/SHA 与 D2 恢复入口由 D1/D2 及最终交付输出给出。
+私有证据包四路径已由 Commit `da0450bdab587e8e7d5606281a37606f89a670da` 固定并独立回读；业务仓库 D2 只回填四份交付文档。

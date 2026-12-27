@@ -21,7 +21,9 @@ Vue3 区域管理/修订/历史/核验页面和可选同 CRS 地图图层。Pret
 ## CP-FINAL — 固定与交付
 
 - 固定受测 S：`552342f563adf1d71a22e4a6d1f2a9327e65b07f` / Tree `6c0a118f19e235cad04885c01663b6c8a9d0f7e4`（父 `6e0a328b5b5ffeb2aaf8cd15e4bee3dad1ae8c9b`）；相对 Base 恰好 44 条白名单路径，业务与测试内容已冻结。
-- 交付 D1：本提交；仅修改 CHECKPOINT、EVIDENCE、DELIVERY、chatgpt-recovery-handoff 四份文档，未改业务、测试、迁移、POM 或前端源码。
-- 最终 D2 将在私有证据归档和 Draft PR 实际回读后仅更新四份文档；不得伪造未来 SHA。
+- 交付 D1：`ff802026334eec30bf2be4e517403b12ca75fe5a` / Tree `3828f5fda46e4cdb2f1c66426fb364324c2fefb3`；仅修改四份交付文档，未改业务、测试、迁移、POM 或前端源码。
+- 最终 D2：本提交；仅四份交付文档回填 D1、私有证据、Draft PR 与最终回读结果，业务内容继续等于固定受测 S。
+- 私有证据：`weeleng/car_weight_evidence@da0450bdab587e8e7d5606281a37606f89a670da` / Tree `905978fa1b046748de4c8f922de020fefb4ac605`，Parent `8c3fbae3ae29c13a2915a376fa0f2e6040f1e067`；仅新增 `evidence/ENG-002G-26/` 四路径，已提交后独立回读。
+- Draft PR：#58，`https://github.com/weeleng/car_weight/pull/58`；目标 `master-jdk17`，D1 时 `OPEN`、Draft、未合并、44 条变更路径；D2 推送后保持 Draft/未合并并将 Head 更新为 D2。
 
 CP-00～CP-FINAL 未触发 STOP-01～13。当前将争议点、失败与复验作为问题修复记录保留；历史限制、LIM-01～04 与 BLOCK-001～007 保持有效。
