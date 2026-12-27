@@ -30,6 +30,8 @@ public interface TrackVehicleMapper {
           AND h.valid_from<=#{at} AND (h.valid_to IS NULL OR h.valid_to>#{at})
         """;
 
+    String CURRENT_KITCHEN = CURRENT + " AND h.waste_type='KITCHEN'";
+
     @Select("SELECT h.vehicle_id,h.id AS history_id,h.plate_number AS plate,h.valid_from " + CURRENT
             + " ORDER BY h.vehicle_id, h.id LIMIT #{limit} OFFSET #{offset}")
     List<Vehicle> current(@Param("tenant") long tenant, @Param("project") long project, @Param("at") LocalDateTime at,
@@ -37,6 +39,14 @@ public interface TrackVehicleMapper {
 
     @Select("SELECT COUNT(*) " + CURRENT)
     long countCurrent(@Param("tenant") long tenant, @Param("project") long project, @Param("at") LocalDateTime at);
+
+    @Select("SELECT h.vehicle_id,h.id AS history_id,h.plate_number AS plate,h.valid_from " + CURRENT_KITCHEN
+            + " ORDER BY h.vehicle_id, h.id LIMIT #{limit} OFFSET #{offset}")
+    List<Vehicle> currentKitchen(@Param("tenant") long tenant, @Param("project") long project, @Param("at") LocalDateTime at,
+                                 @Param("limit") int limit, @Param("offset") long offset);
+
+    @Select("SELECT COUNT(*) " + CURRENT_KITCHEN)
+    long countCurrentKitchen(@Param("tenant") long tenant, @Param("project") long project, @Param("at") LocalDateTime at);
 
     @Select("""
         SELECT EXISTS(SELECT 1 FROM sanitation_vehicle_history h WHERE h.tenant_id=#{tenant} AND h.project_id=#{project}

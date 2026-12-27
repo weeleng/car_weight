@@ -41,6 +41,15 @@ public class TrackVehicleApiImpl implements TrackVehicleApi {
     }
 
     @Override
+    public Page currentKitchen(long tenant, long project, LocalDateTime now, int limit, long offset) {
+        requireTenant(tenant);
+        access.requireProject(project);
+        if (limit < 1 || limit > 100 || offset < 0) throw new IllegalArgumentException("Invalid vehicle page");
+        return new Page(mapper.countCurrentKitchen(tenant, project, now),
+                mapper.currentKitchen(tenant, project, now, limit, offset));
+    }
+
+    @Override
     public boolean hasHistory(long tenant,long project,long vehicle,LocalDateTime from,LocalDateTime to) {
         requireTenant(tenant);
         access.requireProject(project);

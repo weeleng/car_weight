@@ -80,3 +80,7 @@ history. Shared development databases are outside this target.
 ## ENG-002G-24 固定线路与周期班次隔离目标
 
 `routelab` 使用 `ENG002G24_*`、`eng002g24-isolated` 及固定 Flyway 历史表，版本上限为 V0012（12）。Runner 显式接受 V0012 迁移版本，保持 V0001～V0011 定序及 lab、weighing、base、review、collection、delivery、billing、tracklab、exceptionlab、settlementlab 原版本上限，并核对六张新表的列、索引、CHECK、组合外键及 `request_id`、`request_sha256`、`point_key` 的 ASCII 二进制排序规则。空隔离库先导入固定 RuoYi 结构并显式 baseline 0，再依次执行 validate、migrate、validate 和重复 migrate；已验证 V0011 隔离库保留原历史和事实，仅应用 V0012。共享开发库和生产库不属于该目标。
+
+## ENG-002G-25 空间档案隔离目标
+
+`spatiallab` 使用 `ENG002G25_*`、`eng002g25-isolated` 及固定 Flyway 历史表，版本上限为 V0013（13）。Runner 显式接受 V0013 迁移版本，保持 V0001～V0012 定序及既有目标版本上限，并核对两张位置版本表的列、索引、CHECK、组合外键及 `source_provider`、`request_id`、`request_sha256` 的 ASCII 二进制排序规则。空隔离库先导入固定 RuoYi 结构并显式 baseline 0，再依次执行 validate、migrate、validate 和重复 migrate；既有 V0012 隔离库保留原 53 张环卫表、0～12 历史和业务事实，仅应用 V0013。共享开发库和生产库不属于该目标。

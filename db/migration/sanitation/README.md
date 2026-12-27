@@ -45,3 +45,7 @@ V0011 仅新增 `sanitation_billing_customer_grant`、`sanitation_billing_bill_s
 ## ENG-002G-24 固定线路、周期班次及计划批量生成
 
 V0012 仅新增 `sanitation_collection_route`、`sanitation_collection_route_version`、`sanitation_collection_route_point`、`sanitation_collection_schedule`、`sanitation_collection_schedule_version` 与 `sanitation_collection_generation` 六表，不修改 V0001～V0011 或 G17 既有计划、任务、对象及日志表。`routelab` 隔离目标使用 `ENG002G24_*`、`eng002g24-isolated`，版本上限为 V0012。空隔离库先导入固定 RuoYi 结构并显式 baseline 0，再执行 validate、migrate、validate 和重复 migrate；既有 V0011 隔离库保留 11 条历史及保护事实，仅应用 V0012。V0001～V0011 原字节和全部既有目标版本上限保持不变。
+
+## ENG-002G-25 空间位置档案
+
+V0013 仅新增 `sanitation_producer_location_version` 与 `sanitation_service_point_location_version` 两张不可变位置版本表，不修改 V0001～V0012、主体/服务点主档或其他业务事实。`spatiallab` 隔离目标使用 `ENG002G25_*`、`eng002g25-isolated`，版本上限为 V0013。空隔离库先导入固定 RuoYi 结构并显式 baseline 0，再执行 validate、migrate、validate 和重复 migrate；既有 V0012 隔离库保留原 53 张环卫表、业务事实和 0～12 历史，仅应用 V0013。V0001～V0012 原字节及全部既有目标版本上限保持不变。

@@ -1,6 +1,7 @@
 package cn.iocoder.yudao.module.sanitation.gis.service;
 
 import cn.iocoder.yudao.module.sanitation.base.api.ProjectAccessApi;
+import cn.iocoder.yudao.framework.security.core.service.SecurityFrameworkService;
 import cn.iocoder.yudao.module.sanitation.device.api.TrackVehicleApi;
 import cn.iocoder.yudao.module.sanitation.gis.controller.admin.vo.TrackVO.*;
 import cn.iocoder.yudao.module.sanitation.gis.dal.dataobject.TrackPointDO;
@@ -26,7 +27,10 @@ import static cn.iocoder.yudao.framework.common.exception.util.ServiceExceptionU
 @RequiredArgsConstructor
 @Transactional(readOnly=true,isolation=Isolation.REPEATABLE_READ)
 public class TrackQueryService {
+    private static final String SPATIAL_QUERY = "sanitation:spatial:query";
+    private static final String TRACK_QUERY = "sanitation:track:query";
     private final ProjectAccessApi access;
+    private final SecurityFrameworkService security;
     private final TrackVehicleApi vehicles;
     private final TrackWeighingApi weighing;
     private final TrackPointMapper points;
@@ -37,6 +41,18 @@ public class TrackQueryService {
         if (page<1 || size<1 || size>100) throw exception(BAD_REQUEST);
         var now=now();
         var matching=vehicles.current(tenant,project,now,size,(long)(page-1)*size);
+        return buildLatest(tenant, project, now, matching);
+    }
+
+    public Latest latestKitchen(long project, int page, int size) {
+        long tenant = authorizeKitchen(project);
+        if (page < 1 || size < 1 || size > 100) throw exception(BAD_REQUEST);
+        var now = now();
+        var matching = vehicles.currentKitchen(tenant, project, now, size, (long) (page - 1) * size);
+        return buildLatest(tenant, project, now, matching);
+    }
+
+    private Latest buildLatest(long tenant, long project, LocalDateTime now, TrackVehicleApi.Page matching) {
         if (matching.vehicles().isEmpty()) return new Latest(utc(now),List.of(),matching.total());
         var ids=matching.vehicles().stream().map(TrackVehicleApi.Vehicle::historyId).toList();
         var positions=points.latest(tenant,project,ids).stream()
@@ -109,6 +125,15 @@ public class TrackQueryService {
     private long authorize(long project) {
         long tenant=access.requireTenant();
         access.requireProject(project);
+        return tenant;
+    }
+
+    private long authorizeKitchen(long project) {
+        long tenant = access.requireTenant();
+        access.requireProject(project);
+        if (!security.hasPermission(SPATIAL_QUERY) || !security.hasPermission(TRACK_QUERY)) {
+            throw exception(FORBIDDEN);
+        }
         return tenant;
     }
 
