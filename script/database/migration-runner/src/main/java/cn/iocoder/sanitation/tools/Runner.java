@@ -50,10 +50,12 @@ public final class Runner {
     private static final String SPATIAL_MIGRATION = "V0013__sanitation_spatial_location.sql";
     private static final Set<String> SPATIAL_TABLES = Set.of("sanitation_producer_location_version",
             "sanitation_service_point_location_version");
+    private static final String GEOFENCE_MIGRATION = "V0014__sanitation_geofence.sql";
+    private static final Set<String> GEOFENCE_TABLES = Set.of("sanitation_geofence", "sanitation_geofence_version");
     private static final List<String> SCRIPTS = List.of(
             "V0001__sanitation_device.sql", "V0002__sanitation_ingest.sql", WEIGHING_MIGRATION, BASE_MIGRATION, REVIEW_MIGRATION,
             COLLECTION_MIGRATION, DELIVERY_MIGRATION, BILLING_MIGRATION, TRACKLAB_MIGRATION, EXCEPTION_MIGRATION,
-            SETTLEMENT_MIGRATION, ROUTE_SCHEDULE_MIGRATION, SPATIAL_MIGRATION);
+            SETTLEMENT_MIGRATION, ROUTE_SCHEDULE_MIGRATION, SPATIAL_MIGRATION, GEOFENCE_MIGRATION);
     private static final Set<String> BASE_TABLES = Set.of("sanitation_project", "sanitation_project_user",
             "sanitation_producer", "sanitation_service_point", "sanitation_rfid_binding", "sanitation_vehicle",
             "sanitation_vehicle_history", "sanitation_device", "sanitation_device_installation");
@@ -96,8 +98,8 @@ public final class Runner {
 
     static int run(String[] arguments, Map<String, String> env) {
         if (arguments.length != 3 || !("validate".equals(arguments[0]) || "migrate".equals(arguments[0])
-                || ("baseline".equals(arguments[0]) && Set.of("lab", "weighing", "base", "review", "collection", "delivery", "billing", "tracklab", "exceptionlab", "settlementlab", "routelab", "spatiallab").contains(arguments[1])))) {
-            System.err.println("Usage: Runner validate|migrate ingest|business|track|lab|weighing|base|review|collection|delivery|billing|tracklab|exceptionlab|settlementlab|routelab|spatiallab <migration-root>; baseline lab|weighing|base|review|collection|delivery|billing|tracklab|exceptionlab|settlementlab|routelab|spatiallab <migration-root>");
+                || ("baseline".equals(arguments[0]) && Set.of("lab", "weighing", "base", "review", "collection", "delivery", "billing", "tracklab", "exceptionlab", "settlementlab", "routelab", "spatiallab", "geofencelab").contains(arguments[1])))) {
+            System.err.println("Usage: Runner validate|migrate ingest|business|track|lab|weighing|base|review|collection|delivery|billing|tracklab|exceptionlab|settlementlab|routelab|spatiallab|geofencelab <migration-root>; baseline lab|weighing|base|review|collection|delivery|billing|tracklab|exceptionlab|settlementlab|routelab|spatiallab|geofencelab <migration-root>");
             return 2;
         }
         String phase = "target";
@@ -220,7 +222,7 @@ public final class Runner {
                     String type = rows.getString("type");
                     String script = rows.getString("script");
                     if (!rows.getBoolean("success") || rows.getInt("installed_rank") != versions.size() + 1
-                            || version == null || !version.matches("0{0,3}[0-9]|0{0,2}1[0-3]")) {
+                            || version == null || !version.matches("0{0,3}[0-9]|0{0,2}1[0-4]")) {
                         throw new IllegalArgumentException("Invalid migration history row");
                     }
                     int number = Integer.parseInt(version);
@@ -273,6 +275,9 @@ public final class Runner {
             }
             if (applied.contains(13)) {
                 expected.addAll(SPATIAL_TABLES);
+            }
+            if (applied.contains(14)) {
+                expected.addAll(GEOFENCE_TABLES);
             }
             var actual = new HashSet<String>();
             tables.stream().filter(t -> t.startsWith("sanitation_")).forEach(actual::add);
@@ -388,6 +393,9 @@ public final class Runner {
         if (level >= 13) {
             expected.addAll(SPATIAL_TABLES);
         }
+        if (level >= 14) {
+            expected.addAll(GEOFENCE_TABLES);
+        }
         if (!tables.keySet().equals(expected) || tables.values().stream().anyMatch(t -> t.columns().isEmpty()
                 || !t.indexes().containsKey("PRIMARY"))) {
             throw new IllegalArgumentException("Unexpected migration table definitions");
@@ -494,7 +502,10 @@ public final class Runner {
                             || "sanitation_collection_route_point".equals(table) && "point_key".equals(column)
                             || "sanitation_collection_generation".equals(table) && "request_id".equals(column)
                             || SPATIAL_TABLES.contains(table)
-                            && Set.of("source_provider", "request_id", "request_sha256").contains(column);
+                            && Set.of("source_provider", "request_id", "request_sha256").contains(column)
+                            || "sanitation_geofence".equals(table) && "geofence_code".equals(column)
+                            || "sanitation_geofence_version".equals(table)
+                            && Set.of("polygon_json", "source_provider", "request_id", "request_sha256").contains(column);
                     if ("sanitation_billing_line".equals(table) && "adjustment_ref".equals(column)
                             && !("utf8mb4".equals(rows.getString(8)) && "utf8mb4_bin".equals(rows.getString(7)))) {
                         throw new IllegalArgumentException("Unexpected billing adjustment reference collation");

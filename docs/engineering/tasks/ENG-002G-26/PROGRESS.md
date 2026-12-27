@@ -11,4 +11,16 @@
 
 ## 后续
 
-CP-01：V0014、Runner/Target、菜单种子与 fresh/upgrade 隔离迁移。
+## CP-01 — 完成
+
+- V0014 与附件 A 逐字节一致（SHA-256 `15ba23cff79317cae0b56897f24352ce0a2cc9ba3dd079e86cc67b81e4ab2768`）；G26 菜单种子与附件 E 逐字节一致（SHA-256 `cbec023bab91b7afa00b8b2e405a0672b1a43fcdd2a6b56d1dada9e05dd39b72`）。
+- `Target` 仅新增 `geofencelab`（`ENG002G26_`、`eng002g26-isolated`、上限 14）；`Runner` 增加 V0014 定序、两表结构、外键与 ASCII 二进制列校验，旧目标上限未改。
+- Fresh 隔离 MySQL 8.4.13：固定 RuoYi 后显式 baseline 0，validate/migrate/validate/重复 migrate 全部退出 0；得到 57 张环卫表与 0～14 共 15 条历史。
+- 非空 V0013 隔离库：升级前 55 表、0～13 历史与合成业务行；升级后 57 表、0～14 历史，既有 55 表结构/行数/确定性内容摘要保持，仅新增两张空围栏表。
+- 旧 `spatiallab`、`routelab` 均拒绝 V0014 历史；错误隔离标记、错误历史表、非回环 URL、缺少 V0014 四类负向样本均退出 2 且未提交 DDL。
+- 首次升级夹具误用 V0013 不允许的 `source_provider=PROJECT_DOCUMENT`，真实触发 `ck_splv_position`（3819）；事务核实零残留，改为允许值 `OTHER` 后复验通过，首次失败保留。
+- 菜单前置检查确认历史父菜单存在、G26 四个候选 ID/path/component/permission 均不存在；精确种子执行后四行内容与附件 E 一致，未自动授予任何角色。
+
+## 后续
+
+CP-02：区域档案、不可变版本、精确几何、幂等、项目锁与事务回滚。

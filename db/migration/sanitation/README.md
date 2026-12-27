@@ -49,3 +49,7 @@ V0012 仅新增 `sanitation_collection_route`、`sanitation_collection_route_ver
 ## ENG-002G-25 空间位置档案
 
 V0013 仅新增 `sanitation_producer_location_version` 与 `sanitation_service_point_location_version` 两张不可变位置版本表，不修改 V0001～V0012、主体/服务点主档或其他业务事实。`spatiallab` 隔离目标使用 `ENG002G25_*`、`eng002g25-isolated`，版本上限为 V0013。空隔离库先导入固定 RuoYi 结构并显式 baseline 0，再执行 validate、migrate、validate 和重复 migrate；既有 V0012 隔离库保留原 53 张环卫表、业务事实和 0～12 历史，仅应用 V0013。V0001～V0012 原字节及全部既有目标版本上限保持不变。
+
+## ENG-002G-26 项目服务区域
+
+V0014 仅新增 `sanitation_geofence` 与 `sanitation_geofence_version` 两张区域主档及不可变完整版本表，不修改 V0001～V0013、既有业务事实或原位置版本。`geofencelab` 隔离目标使用 `ENG002G26_*`、`eng002g26-isolated`，版本上限为 V0014。空隔离库先导入固定 RuoYi 结构并显式 baseline 0，再执行 validate、migrate、validate 和重复 migrate；既有 V0013 隔离库保留原 55 张环卫表、业务事实和 0～13 历史，仅应用 V0014。V0001～V0013 原字节及全部既有目标版本上限保持不变。
