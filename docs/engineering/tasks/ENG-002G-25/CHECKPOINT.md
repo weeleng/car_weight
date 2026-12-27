@@ -52,3 +52,12 @@ CP-00 未触发 STOP-01～13，直接进入 CP-01。
 - 验证结果：Prettier 检查、`npm run ts:check`、默认 `npm run build:local` 与合成 WMTS 构建均通过；真实 Edge/真实登录/真实后端/真实数据库浏览器 29/29 PASS，包含项目切换清屏、只读账号无写按钮、无空间权限账号零空间请求及坏 capabilities 回退。
 - 已保留并修正的页面问题：`servicePointId=null` 查询参数被序列化为空串，API 客户端已对生产者省略该字段；共享默认日期范围由 31 天改为 30 天以满足既有 G17 `<31` 天契约；项目切换保留名称搜索条件已修复；多权限判定由 `checkPermi` 的任一语义改为全部满足。
 - 浏览器外部请求清单中的既有应用（图标/Baidu 统计）请求不含项目、坐标、业务对象或 WMTS 参数；G25 地图/业务未向外部供应商上传业务数据。
+
+## CP-FINAL 固定受测与交付（D1）
+
+- 固定实际受测 Commit：`a439e15fb4a43837a46205c8aa7d43140611d4ef`。
+- 固定实际受测 Tree：`8c1002c3dee110aae214ef6b9311bd4daab0a3a1`。
+- 受测后仅允许 `CHECKPOINT.md`、`DELIVERY.md`、`EVIDENCE.md`、`chatgpt-recovery-handoff.md` 四份交付文档变化；业务代码、测试、V0013、菜单种子、POM、前端和依赖保持受测 Blob。
+- 业务白名单 40 条（29A/11M）；相对固定 Base 的 12,471 条保护路径 mode/Blob 全部一致；V0001～V0012 与附件 A/E 原字节保持。
+- 私有实施证据六路径、ZIP 摘要与 Draft PR 将在受限 D2 四文档回填中固定；D1 不伪造尚不存在的证据 Commit 或 PR 编号。
+- 未触发 STOP-01～13；LIM-01～04 与 BLOCK-001～007 继续有效；最终状态保持 `REVIEW_PENDING`。
