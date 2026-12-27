@@ -10,6 +10,11 @@ import type {
   GeofenceVerificationResponse,
   GeofenceVersion
 } from '@/api/sanitation/geofence'
+import { checkPermi } from '@/utils/permission'
+
+export function hasAllPermissions(permissions: string[]): boolean {
+  return permissions.length > 0 && permissions.every((permission) => checkPermi([permission]))
+}
 
 export interface GeofenceMapArea {
   id: string

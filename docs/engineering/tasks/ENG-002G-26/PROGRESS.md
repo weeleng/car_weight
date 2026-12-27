@@ -39,3 +39,34 @@
 ## 最终边界
 
 固定受测 S、D1、D2、私有证据及 Draft PR 的实际锚点由四份受测后可更新文档记录。全部历史限制、LIM-01～04 和 BLOCK-001～007 继续有效；不宣称真实底图、跨 CRS 转换、真实客户/设备或自动围栏事件。
+
+## G26-FIND-01 / G26-FIND-02 限定整改 — 完成
+
+### RV-01 — 最新定位版本时间
+
+- `GeofenceVerifyService.latest()` 同时校验 `queriedAt` 与最新点的 `capturedAt` 位于选定版本 `[effectiveFrom,effectiveTo)`；缺失/非法/未来时间按附件 B 保持 `NO_VALID_POSITION` 或 `INVALID_SOURCE_POINT`，版本时间不匹配为 `UNKNOWN / AREA_VERSION_NOT_EFFECTIVE`。
+- 新增修订边界、精确起点/终点、未来点、缺失和非法时间、STALE、无定位及停用区域单元断言；真实 HTTP 证明修订前 FRESH 点对 V2 返回 `AREA_VERSION_NOT_EFFECTIVE`，刷新为当前定位后返回 `INSIDE`。
+
+### RV-02 / RV-03 — 权限、上下文与浏览器边界
+
+- G26 页面使用本地 `hasAllPermissions()` 逐项求交集，不修改公共 `checkPermi`/`hasPermi`：轨迹为 Q+V+T，对象位置为 Q+V+S+P，服务点为 Q+V+S+P+SP；车辆列表保持 S+T 独立门控。
+- 区域、版本、模式、对象、车辆、时间窗口、项目与权限变化均使用递增请求代号和清理函数；迟到响应、权限拒绝、列表失败、退出不会回填旧结果或旧地图层。
+- 默认构建真实 Edge 最终 39/39 PASS；合成 WMTS 构建最终 40/40 PASS。两者外域请求尝试、外部脚本、外域业务数据和 page/console error 均为 0；默认 WMTS 请求 0，合成仅 6 次同源回环 WMTS 请求。
+- 合成复验首次发现既有默认地图视域把 CGCS2000 区域与点落在可视范围外；按白名单授权在 `SpatialMap.vue` 增加仅对新 G26 area/verification 图层生效的 extent 适配，默认 G25 无新 props 行为不变，复验后同 CRS 多边形与点均可见。
+
+### RV-04 — 迁移与事务
+
+- 独立卷副本验证错误实例 UUID、错误环境、伪造 Flyway 历史、G26 表目录结构漂移均被 Runner 拒绝；正式 Runner 在隔离 MySQL 8.0.28 空库中于任何 DDL 前拒绝该非批准版本，前后 `sanitation_*` 表数量均为 0。
+- 在既有合法隔离区域上注入追加版本 `AFTER INSERT` 信号失败后，真实 API 返回系统异常；主档 1 行、版本 1 行、行内容 SHA-256 均不变，失败版本未提交，临时触发器已清除。
+
+### RV-05 — 空间核验
+
+- 真实隔离 HTTP/数据库验证 CGCS2000 同 CRS 正向 `INSIDE`、GCJ02 `UNSUPPORTED_CRS`、WGS84/CGCS2000 `CRS_MISMATCH`。
+- 验证同一车辆跨项目调拨前后历史归属：项目 26101 与 26102 各自只返回本项目采样，跨项目资产查询被拒，固定归属不被当前项目改写。
+- 验证版本有效起点、邻接毫秒边界、同采集时刻不同 eventId 的稳定分页与重复第二页、迟到点补充后的重新查询；对全部 `sanitation_*` 表执行计数/校验和前后快照，核验零业务事实变化。
+
+### 最终定向测试
+
+- 模块定向 JUnit：27 项，0 failure/error/skip。
+- 最终服务器定向方法：5 项真实隔离集成 + 1 项真实权限，均 PASS；首次编译/夹具/时钟/夹具状态错误及复验均保留。
+- Prettier、`npm run ts:check`、默认与合成正式构建均 PASS；最终整改受测与交付锚点由 CHECKPOINT、EVIDENCE、DELIVERY 和恢复入口在 R1-D1/R1-D2 回填。

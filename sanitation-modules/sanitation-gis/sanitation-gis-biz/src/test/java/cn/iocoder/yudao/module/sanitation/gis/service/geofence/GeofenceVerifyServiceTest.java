@@ -16,6 +16,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.LocalDateTime;
+import java.time.Clock;
 import java.time.ZoneOffset;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
@@ -30,6 +31,7 @@ import static org.mockito.Mockito.when;
 @ExtendWith(MockitoExtension.class)
 class GeofenceVerifyServiceTest {
     private static final long TENANT = 10L, PROJECT = 101L, GEOFENCE = 202L, VEHICLE = 501L;
+    private static final LocalDateTime NOW = LocalDateTime.of(2026, 12, 28, 0, 0, 0);
     private static final String POLYGON = GeofenceGeometry.polygon(List.of(
             GeofenceGeometry.coordinate("100", "20"),
             GeofenceGeometry.coordinate("100.01", "20"),
@@ -47,8 +49,9 @@ class GeofenceVerifyServiceTest {
 
     @BeforeEach
     void setUp() {
-        service = new GeofenceVerifyService(geofences, versions, permissions, tracks, locations);
-        base = LocalDateTime.now(ZoneOffset.UTC).truncatedTo(ChronoUnit.MILLIS).minusMinutes(10);
+        service = new GeofenceVerifyService(geofences, versions, permissions, tracks, locations,
+                Clock.fixed(NOW.toInstant(ZoneOffset.UTC), ZoneOffset.UTC));
+        base = NOW.minusMinutes(10);
         when(geofences.selectScoped(TENANT, PROJECT, GEOFENCE)).thenReturn(new GeofenceDO());
         when(versions.countInvalidSequences(TENANT, PROJECT, List.of(GEOFENCE))).thenReturn(0L);
     }
@@ -91,6 +94,83 @@ class GeofenceVerifyServiceTest {
         VerificationResponse stale = service.latest(new VerifyLatestCommand(new VersionKey(PROJECT, GEOFENCE, 3), VEHICLE));
         assertEquals("STALE_POSITION", stale.items().get(0).reasonCode());
         assertEquals("UNQUALIFIED", stale.items().get(0).quality());
+    }
+
+    @Test
+    void latestRequiresCapturedAtAndQueriedAtToMatchTheSelectedVersion() {
+        when(permissions.requireVerifyTrack(PROJECT)).thenReturn(TENANT);
+        VersionRow row = row(1, 1, 1, base, null);
+        when(versions.getVersion(TENANT, PROJECT, GEOFENCE, 3)).thenReturn(row);
+
+        when(tracks.latestVehicle(eq(PROJECT), eq(VEHICLE), any())).thenReturn(vehicle("FRESH",
+                pointAt("100.005", "20.005", base.minus(1, ChronoUnit.MILLIS))));
+        assertEquals("AREA_VERSION_NOT_EFFECTIVE", latestReason());
+
+        when(tracks.latestVehicle(eq(PROJECT), eq(VEHICLE), any())).thenReturn(vehicle("FRESH",
+                pointAt("100.005", "20.005", base)));
+        assertEquals("INSIDE", latestResult());
+
+        VersionRow ending = row(1, 1, 1, base, NOW.plusMinutes(1));
+        when(versions.getVersion(TENANT, PROJECT, GEOFENCE, 3)).thenReturn(ending);
+        when(tracks.latestVehicle(eq(PROJECT), eq(VEHICLE), any())).thenReturn(vehicle("FRESH",
+                pointAt("100.005", "20.005", NOW.plusMinutes(1))));
+        assertEquals("AREA_VERSION_NOT_EFFECTIVE", latestReason());
+
+        when(versions.getVersion(TENANT, PROJECT, GEOFENCE, 3)).thenReturn(row);
+        when(tracks.latestVehicle(eq(PROJECT), eq(VEHICLE), any())).thenReturn(vehicle("FRESH",
+                pointAt("100.005", "20.005", NOW.plusSeconds(1))));
+        assertEquals("INVALID_SOURCE_POINT", latestReason());
+
+        when(tracks.latestVehicle(eq(PROJECT), eq(VEHICLE), any())).thenReturn(vehicle("FRESH",
+                new TrackVO.Point("9001", "601", null, null, 0, "100.005", "20.005",
+                        "0.00", "0.00", "5.00")));
+        assertEquals("NO_VALID_POSITION", latestReason());
+
+        when(tracks.latestVehicle(eq(PROJECT), eq(VEHICLE), any())).thenReturn(vehicle("FRESH",
+                new TrackVO.Point("9001", "601", "not-a-time", "not-a-time", 0, "100.005", "20.005",
+                        "0.00", "0.00", "5.00")));
+        assertEquals("INVALID_SOURCE_POINT", latestReason());
+
+        when(tracks.latestVehicle(eq(PROJECT), eq(VEHICLE), any())).thenReturn(vehicle("STALE",
+                pointAt("100.005", "20.005", base.plusSeconds(1))));
+        assertEquals("STALE_POSITION", latestReason());
+
+        when(tracks.latestVehicle(eq(PROJECT), eq(VEHICLE), any())).thenReturn(vehicle("NO_VALID_POSITION", null));
+        assertEquals("NO_VALID_POSITION", latestReason());
+
+        VersionRow disabled = row(1, 1, 2, base, null);
+        when(versions.getVersion(TENANT, PROJECT, GEOFENCE, 3)).thenReturn(disabled);
+        when(tracks.latestVehicle(eq(PROJECT), eq(VEHICLE), any())).thenReturn(vehicle("FRESH",
+                pointAt("100.005", "20.005", base.plusSeconds(1))));
+        assertEquals("AREA_DISABLED", latestReason());
+    }
+
+    @Test
+    void latestUsesTheExactRevisionBoundaryForCapturedAt() {
+        when(permissions.requireVerifyTrack(PROJECT)).thenReturn(TENANT);
+        LocalDateTime revisionAt = NOW.minusMinutes(1);
+        VersionRow version1 = row(1, 1, 1, NOW.minusMinutes(10), revisionAt);
+        VersionRow version2 = row(2, 1, 1, revisionAt, null);
+
+        when(versions.getVersion(TENANT, PROJECT, GEOFENCE, 3)).thenReturn(version2);
+        when(tracks.latestVehicle(eq(PROJECT), eq(VEHICLE), any())).thenReturn(vehicle("FRESH",
+                pointAt("100.005", "20.005", revisionAt.minus(1, ChronoUnit.MILLIS))));
+        assertEquals("AREA_VERSION_NOT_EFFECTIVE", latestReason());
+        when(versions.getVersion(TENANT, PROJECT, GEOFENCE, 3)).thenReturn(version1);
+        assertEquals("AREA_VERSION_NOT_EFFECTIVE", latestReason());
+
+        when(tracks.latestVehicle(eq(PROJECT), eq(VEHICLE), any())).thenReturn(vehicle("FRESH",
+                pointAt("100.005", "20.005", revisionAt)));
+        when(versions.getVersion(TENANT, PROJECT, GEOFENCE, 3)).thenReturn(version1);
+        assertEquals("AREA_VERSION_NOT_EFFECTIVE", latestReason());
+        when(versions.getVersion(TENANT, PROJECT, GEOFENCE, 3)).thenReturn(version2);
+        assertEquals("INSIDE", latestResult());
+
+        VersionRow disabled = row(2, 1, 2, revisionAt, null);
+        when(versions.getVersion(TENANT, PROJECT, GEOFENCE, 3)).thenReturn(disabled);
+        when(tracks.latestVehicle(eq(PROJECT), eq(VEHICLE), any()))
+                .thenReturn(vehicle("NO_VALID_POSITION", null));
+        assertEquals("AREA_DISABLED", latestReason());
     }
 
     @Test
@@ -165,8 +245,9 @@ class GeofenceVerifyServiceTest {
         VersionRow row = row(1, 1, 1, base, null);
         when(versions.getVersion(TENANT, PROJECT, GEOFENCE, 3)).thenReturn(row);
         when(permissions.requireVerifyTrack(PROJECT)).thenReturn(TENANT);
-        TrackVO.Point invalid = new TrackVO.Point("9002", "601", "2026-12-27T00:00:00.000Z",
-                "2026-12-27T00:00:00.000Z", 0, "bad", "20.005", "0.00", "0.00", "5.00");
+        String captured = GeofenceRules.utc(base.plusSeconds(1));
+        TrackVO.Point invalid = new TrackVO.Point("9002", "601", captured, captured,
+                0, "bad", "20.005", "0.00", "0.00", "5.00");
         when(tracks.latestVehicle(eq(PROJECT), eq(VEHICLE), any())).thenReturn(
                 new TrackVO.Vehicle("501", "601", "沪A", "FRESH", invalid, null));
         VerificationResponse vehicle = service.latest(new VerifyLatestCommand(
@@ -190,8 +271,27 @@ class GeofenceVerifyServiceTest {
                 "FIELD_SURVEY", "项目资料", "G26", 77L, from, to);
     }
 
-    private static TrackVO.Point point(String longitude, String latitude) {
-        return new TrackVO.Point("9001", "601", "2026-12-27T00:00:00.000Z", "2026-12-27T00:00:00.000Z",
+    private TrackVO.Point point(String longitude, String latitude) {
+        return pointAt(longitude, latitude, base.plusSeconds(1));
+    }
+
+    private String latestReason() {
+        return service.latest(new VerifyLatestCommand(new VersionKey(PROJECT, GEOFENCE, 3), VEHICLE))
+                .items().get(0).reasonCode();
+    }
+
+    private String latestResult() {
+        return service.latest(new VerifyLatestCommand(new VersionKey(PROJECT, GEOFENCE, 3), VEHICLE))
+                .items().get(0).result();
+    }
+
+    private static TrackVO.Vehicle vehicle(String state, TrackVO.Point point) {
+        return new TrackVO.Vehicle("501", "601", "沪A", state, point, null);
+    }
+
+    private static TrackVO.Point pointAt(String longitude, String latitude, LocalDateTime capturedAt) {
+        String captured = GeofenceRules.utc(capturedAt);
+        return new TrackVO.Point("9001", "601", captured, captured,
                 0, longitude, latitude, "0.00", "0.00", "5.00");
     }
 }

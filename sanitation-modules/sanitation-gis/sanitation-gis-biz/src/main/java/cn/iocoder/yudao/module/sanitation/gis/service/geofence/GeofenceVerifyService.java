@@ -8,13 +8,14 @@ import cn.iocoder.yudao.module.sanitation.gis.dal.mysql.GeofenceVersionMapper;
 import cn.iocoder.yudao.module.sanitation.gis.dal.mysql.GeofenceVersionMapper.VersionRow;
 import cn.iocoder.yudao.module.sanitation.gis.service.TrackQueryService;
 import cn.iocoder.yudao.module.sanitation.gis.service.geofence.GeofenceRules.*;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.time.Clock;
 import java.time.LocalDateTime;
-import java.time.ZoneOffset;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
@@ -46,15 +47,24 @@ public class GeofenceVerifyService {
     private final GeofencePermissions permissions;
     private final TrackQueryService tracks;
     private final SpatialLocationReadApi locations;
+    private final Clock clock;
 
+    @Autowired
     public GeofenceVerifyService(GeofenceMapper geofences, GeofenceVersionMapper versions,
                                  GeofencePermissions permissions, TrackQueryService tracks,
                                  SpatialLocationReadApi locations) {
+        this(geofences, versions, permissions, tracks, locations, Clock.systemUTC());
+    }
+
+    GeofenceVerifyService(GeofenceMapper geofences, GeofenceVersionMapper versions,
+                          GeofencePermissions permissions, TrackQueryService tracks,
+                          SpatialLocationReadApi locations, Clock clock) {
         this.geofences = geofences;
         this.versions = versions;
         this.permissions = permissions;
         this.tracks = tracks;
         this.locations = locations;
+        this.clock = clock;
     }
 
     @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
@@ -64,18 +74,27 @@ public class GeofenceVerifyService {
         LocalDateTime queriedAt = now();
         LoadedVersion area = loadVersion(tenant, command.key());
         TrackVO.Vehicle vehicle = tracks.latestVehicle(command.key().projectId(), command.vehicleId(), queriedAt);
-        String areaReason = areaProblem(area.row(), queriedAt);
+        String areaTimeReason = areaTimeProblem(area.row(), queriedAt);
         PointData data = vehicle.position() == null ? null : sourcePoint(
                 vehicle.position().longitude(), vehicle.position().latitude(), vehicle.position().accuracyM());
         VehiclePoint source = vehiclePoint(Long.toString(command.vehicleId()), vehicle.historyId(), vehicle.position(),
                 vehicle.positionState(), data);
         Evaluation evaluation;
-        if (areaReason != null) {
-            evaluation = new Evaluation(UNKNOWN, areaReason, "UNQUALIFIED");
+        String pointProblem = vehicle.position() == null
+                || "NO_VALID_POSITION".equals(vehicle.positionState())
+                ? null : latestPointProblem(area.row(), vehicle.position(), queriedAt);
+        if (areaTimeReason != null) {
+            evaluation = unknown(areaTimeReason);
+        } else if (AREA_VERSION_NOT_EFFECTIVE.equals(pointProblem)) {
+            evaluation = unknown(AREA_VERSION_NOT_EFFECTIVE);
+        } else if (area.row().areaStatus() == AreaStatus.DISABLED.code()) {
+            evaluation = unknown(AREA_DISABLED);
         } else if (vehicle.position() == null || "NO_VALID_POSITION".equals(vehicle.positionState())) {
-            evaluation = new Evaluation(UNKNOWN, NO_VALID_POSITION, "UNQUALIFIED");
+            evaluation = unknown(NO_VALID_POSITION);
+        } else if (pointProblem != null) {
+            evaluation = unknown(pointProblem);
         } else if ("STALE".equals(vehicle.positionState())) {
-            evaluation = new Evaluation(UNKNOWN, STALE_POSITION, "UNQUALIFIED");
+            evaluation = unknown(STALE_POSITION);
         } else {
             evaluation = evaluateVehicle(area, data);
         }
@@ -205,19 +224,29 @@ public class GeofenceVerifyService {
     }
 
     private static String areaProblem(VersionRow row, LocalDateTime at) {
-        if (at.isBefore(row.effectiveFrom())
-                || row.effectiveTo() != null && !at.isBefore(row.effectiveTo())) {
-            return AREA_VERSION_NOT_EFFECTIVE;
-        }
+        String timeProblem = areaTimeProblem(row, at);
+        if (timeProblem != null) return timeProblem;
         return row.areaStatus() == AreaStatus.DISABLED.code() ? AREA_DISABLED : null;
+    }
+
+    private static String areaTimeProblem(VersionRow row, LocalDateTime at) {
+        return inAreaInterval(row, at) ? null : AREA_VERSION_NOT_EFFECTIVE;
+    }
+
+    private static String latestPointProblem(VersionRow row, TrackVO.Point point, LocalDateTime queriedAt) {
+        if (point.capturedAt() == null || point.capturedAt().isBlank()) return NO_VALID_POSITION;
+        LocalDateTime capturedAt = GeofenceRules.tryParseUtc(point.capturedAt());
+        if (capturedAt == null) return INVALID_SOURCE_POINT;
+        if (!inAreaInterval(row, capturedAt)) return AREA_VERSION_NOT_EFFECTIVE;
+        if (capturedAt.isAfter(queriedAt)) return INVALID_SOURCE_POINT;
+        return null;
     }
 
     private static String historyAreaProblem(VersionRow row, String capturedAt) {
         if (capturedAt == null || capturedAt.isBlank()) return INVALID_SOURCE_POINT;
         LocalDateTime time = GeofenceRules.tryParseUtc(capturedAt);
         if (time == null) return INVALID_SOURCE_POINT;
-        if (time.isBefore(row.effectiveFrom())
-                || row.effectiveTo() != null && !time.isBefore(row.effectiveTo())) {
+        if (!inAreaInterval(row, time)) {
             return AREA_VERSION_NOT_EFFECTIVE;
         }
         return row.areaStatus() == AreaStatus.DISABLED.code() ? AREA_DISABLED : null;
@@ -283,8 +312,13 @@ public class GeofenceVerifyService {
                 display ? data.latitudeText() : null, display ? data.accuracyDisplay() : null);
     }
 
-    private static LocalDateTime now() {
-        return LocalDateTime.now(ZoneOffset.UTC).truncatedTo(ChronoUnit.MILLIS);
+    private LocalDateTime now() {
+        return LocalDateTime.now(clock).truncatedTo(ChronoUnit.MILLIS);
+    }
+
+    private static boolean inAreaInterval(VersionRow row, LocalDateTime at) {
+        return at != null && !at.isBefore(row.effectiveFrom())
+                && (row.effectiveTo() == null || at.isBefore(row.effectiveTo()));
     }
 
     private record LoadedVersion(VersionRow row, VersionView view, GeofenceGeometry.Polygon polygon,

@@ -149,6 +149,7 @@ import WMTS from 'ol/source/WMTS'
 import WMTSTileGrid from 'ol/tilegrid/WMTS'
 import type Tile from 'ol/Tile'
 import { defaults as defaultControls, Attribution } from 'ol/control'
+import { createEmpty, extend, isEmpty } from 'ol/extent'
 import { Circle as CircleStyle, Fill, Stroke, Style, Text } from 'ol/style'
 import type { SpatialLocation } from '@/api/sanitation/spatial'
 import type { SpatialMapRuntimeConfig } from './mapConfig'
@@ -795,6 +796,19 @@ function refreshFeatures() {
   }
 }
 
+function fitReviewExtent() {
+  if (props.mode !== 'CGCS2000' || !map || !areaSource || !verificationSource) return
+  const extent = createEmpty()
+  if (!areaSource.isEmpty()) extend(extent, areaSource.getExtent())
+  if (!verificationSource.isEmpty()) extend(extent, verificationSource.getExtent())
+  if (isEmpty(extent)) return
+  map.getView().fit(extent, {
+    padding: [64, 64, 64, 64],
+    maxZoom: 10,
+    duration: 0
+  })
+}
+
 function rebuildMap() {
   if (showOlMap.value && map) return
   teardownMap(true)
@@ -901,7 +915,10 @@ function rebuildMap() {
   })
   map.on('moveend', () => syncTileState(generation))
   refreshFeatures()
-  nextTick(() => map?.updateSize())
+  nextTick(() => {
+    map?.updateSize()
+    fitReviewExtent()
+  })
 }
 
 function teardownMap(resetTile = true) {
@@ -941,15 +958,16 @@ watch(
   { immediate: true }
 )
 watch(
-  () => [
-    drawableLocations.value,
-    activeRoutes.value,
-    activeLines.value,
-    activeAreaPolygons.value,
-    activeVerificationPoints.value,
-    props.selectedKey
-  ],
+  () => [drawableLocations.value, activeRoutes.value, activeLines.value, props.selectedKey],
   refreshFeatures,
+  { deep: true }
+)
+watch(
+  () => [activeAreaPolygons.value, activeVerificationPoints.value],
+  () => {
+    refreshFeatures()
+    fitReviewExtent()
+  },
   { deep: true }
 )
 watch(

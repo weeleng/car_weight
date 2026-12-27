@@ -29,7 +29,7 @@
           </el-select>
         </el-form-item>
         <el-form-item label="核验方式" required>
-          <el-radio-group v-model="mode" @change="clearResponse">
+          <el-radio-group v-model="mode">
             <el-radio-button value="LATEST">最新定位</el-radio-button>
             <el-radio-button value="HISTORY">历史轨迹</el-radio-button>
             <el-radio-button value="LOCATION">对象位置</el-radio-button>
@@ -39,7 +39,7 @@
           <el-form-item label="车辆ID" required>
             <el-input v-model="vehicleId" class="w-230px" placeholder="G20 当前或历史车辆ID" />
             <el-button
-              v-if="canTrack"
+              v-if="canVehicleList"
               class="ml-8px"
               :loading="vehicleLoading"
               @click="loadVehicles"
@@ -186,8 +186,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
-import { checkPermi } from '@/utils/permission'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import {
   GeofenceApi,
   type GeofenceArea,
@@ -206,6 +205,7 @@ import {
   areaStatusLabels,
   areaTypeLabels,
   formatUtc,
+  hasAllPermissions,
   reasonCodeLabels,
   verificationMapPoints,
   verificationResultLabels,
@@ -219,6 +219,7 @@ const mapConfig = readSpatialMapConfig()
 const versions = ref<GeofenceVersion[]>([])
 const selectedVersion = ref(1)
 const versionLoading = ref(false)
+const versionReady = ref(false)
 const mode = ref<GeofenceMode>('LATEST')
 const vehicleId = ref('')
 const from = ref('')
@@ -236,22 +237,34 @@ const error = ref('')
 const mapMode = ref<'WGS84' | 'CGCS2000'>('WGS84')
 let versionGeneration = 0
 let verificationGeneration = 0
+let vehicleGeneration = 0
 
 const canTrack = computed(() =>
-  checkPermi(['sanitation:geofence:query', 'sanitation:geofence:verify', 'sanitation:track:query'])
+  hasAllPermissions([
+    'sanitation:geofence:query',
+    'sanitation:geofence:verify',
+    'sanitation:track:query'
+  ])
+)
+const canVehicleList = computed(() =>
+  hasAllPermissions(['sanitation:spatial:query', 'sanitation:track:query'])
 )
 const canLocation = computed(
   () =>
-    checkPermi([
+    hasAllPermissions([
       'sanitation:geofence:query',
       'sanitation:geofence:verify',
       'sanitation:spatial:query',
       'sanitation:producer:query'
     ]) &&
-    (objectType.value === 'PRODUCER' || checkPermi(['sanitation:service-point:query']))
+    (objectType.value === 'PRODUCER' || hasAllPermissions(['sanitation:service-point:query']))
 )
 const canRun = computed(
-  () => (mode.value === 'LOCATION' ? canLocation.value : canTrack.value) && Boolean(props.area)
+  () =>
+    (mode.value === 'LOCATION' ? canLocation.value : canTrack.value) &&
+    Boolean(props.area) &&
+    versionReady.value &&
+    !versionLoading.value
 )
 const selectedVersionView = computed(
   () => versions.value.find((item) => item.version === selectedVersion.value) || null
@@ -272,13 +285,14 @@ watch(
   () => props.area,
   async (area) => {
     const ticket = ++versionGeneration
-    verificationGeneration += 1
-    response.value = null
-    error.value = ''
+    vehicleGeneration += 1
+    clearResponse()
     vehicles.value = []
     versions.value = []
+    versionReady.value = false
+    versionLoading.value = false
+    vehicleLoading.value = false
     if (!area) return
-    versions.value = [area.latestVersion]
     selectedVersion.value = area.latestVersion.version
     mapMode.value = area.latestVersion.coordinateSystem
     versionLoading.value = true
@@ -291,8 +305,15 @@ watch(
       })
       if (ticket !== versionGeneration) return
       versions.value = result.list
+      if (!result.list.some((version) => version.version === selectedVersion.value)) {
+        throw new Error('区域版本历史未包含当前区域版本。')
+      }
+      versionReady.value = true
     } catch (cause) {
       if (ticket !== versionGeneration) return
+      versions.value = []
+      versionReady.value = false
+      clearResponse()
       error.value =
         (cause as { response?: { data?: { msg?: string } } }).response?.data?.msg ||
         '区域版本读取失败。'
@@ -309,15 +330,32 @@ watch(selectedVersion, () => {
   if (version) mapMode.value = version.coordinateSystem
 })
 
+watch([vehicleId, from, to, limit], () => clearResponse())
+watch([objectType, producerId, servicePointId], () => clearResponse())
+watch(mode, () => clearResponse())
+watch(canRun, (allowed) => {
+  if (!allowed) clearResponse()
+})
+watch(canVehicleList, (allowed) => {
+  if (allowed) return
+  vehicleGeneration += 1
+  vehicles.value = []
+  vehicleLoading.value = false
+  clearResponse()
+})
+
 function clearResponse() {
   verificationGeneration += 1
   response.value = null
   error.value = ''
   cursor.value = ''
+  loading.value = false
 }
 
 async function loadVehicles() {
-  if (!canTrack.value || !props.projectId) return
+  if (!canVehicleList.value || !props.projectId) return
+  const ticket = ++vehicleGeneration
+  vehicles.value = []
   vehicleLoading.value = true
   try {
     const result = await SpatialApi.vehicles({
@@ -325,14 +363,17 @@ async function loadVehicles() {
       pageNo: 1,
       pageSize: 20
     })
+    if (ticket !== vehicleGeneration) return
     vehicles.value = result.list
     if (!vehicleId.value && result.list[0]) vehicleId.value = result.list[0].vehicleId
   } catch (cause) {
+    if (ticket !== vehicleGeneration) return
+    clearResponse()
     error.value =
       (cause as { response?: { data?: { msg?: string } } }).response?.data?.msg ||
       '当前车辆读取失败或权限不足。'
   } finally {
-    vehicleLoading.value = false
+    if (ticket === vehicleGeneration) vehicleLoading.value = false
   }
 }
 
@@ -399,6 +440,16 @@ function sourceText(source: GeofenceVehiclePoint | GeofenceObjectPoint): string 
   }
   return `${source.type} ${source.producerId}${source.servicePointId ? ` / ${source.servicePointId}` : ''} / ${source.locationState} / 版本 ${source.locationVersion} / ${source.coordinateSystem || '无 CRS'} / ${source.longitude || '—'}, ${source.latitude || '—'} / 精度 ${source.accuracyM || '未知'}`
 }
+
+onBeforeUnmount(() => {
+  versionGeneration += 1
+  vehicleGeneration += 1
+  clearResponse()
+  vehicles.value = []
+  vehicleLoading.value = false
+  versionLoading.value = false
+  versionReady.value = false
+})
 </script>
 
 <style scoped>

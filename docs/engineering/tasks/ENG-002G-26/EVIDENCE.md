@@ -42,3 +42,41 @@ AC-01～AC-24 的实际隔离验证均为 PASS；AC-25 的 44 条白名单、12,
 LIM-01～04、BLOCK-001～007、真实商业地图/真实客户设备/真实跨 CRS 转换和生产边界均未解除；本轮不宣称自动围栏事件、线路偏离、停留分析或生产容量/SLA。
 
 私有证据包四路径已由 Commit `da0450bdab587e8e7d5606281a37606f89a670da` 固定并独立回读；业务仓库 D2 只回填四份交付文档。
+
+## G26-FIND-01 / G26-FIND-02 限定整改证据
+
+### 固定依据与范围
+
+- 负责人本次批准原文已记录于 `TASK.md`；模型可观测字段继续为 provider `deepseek`、alias `deepseek-flash`、effort `max`，精确上游 `1214` 后缀限制保留。
+- 原 S/D1/D2 未重写。整改相对原 D2 仅修改 8 条原白名单内源码/测试路径：`GeofenceVerifyService.java`、`GeofenceVerifyServiceTest.java`、`SanitationGeofenceIntegrationTest.java`、`SanitationGeofenceSecurityTest.java`、`GeofenceVerify.vue`、`geofenceModel.ts`、`index.vue`、`SpatialMap.vue`。未新增业务路径、依赖、表或迁移字节。
+- 追加私有证据仅将写入 `evidence/ENG-002G-26/review-r1/acceptance.md`、`environment.json`、`validation-evidence.zip`、`SHA256SUMS`；原私有证据目录与提交不改。
+
+### RV-01 / RV-05 后端及数据库
+
+- 最终模块定向 JUnit 27 项，0 failure/error/skip；其中 `GeofenceVerifyServiceTest` 8 项覆盖新建前/修订前 FRESH 点、版本精确起点与终点、未来点、缺失/非法时间、STALE、无定位、停用优先及历史/对象原语义。
+- 最终隔离服务器定向方法 5 项集成 + 1 项权限均 PASS；原始 XML 与最终退出状态归档。真实 HTTP 证明修订前 FRESH 点在 V2 返回 `UNKNOWN / AREA_VERSION_NOT_EFFECTIVE`，当前点返回 `INSIDE`。
+- RV-05 真实验证 CGCS2000 同 CRS `INSIDE`、GCJ02 `UNSUPPORTED_CRS`、WGS84/CGCS2000 `CRS_MISMATCH`；货车跨项目调拨夹具分别只返回 26101/26102 本项目采样且跨项目访问被拒；版本起点、邻接毫秒边界、同采集时刻不同 eventId 稳定分页、迟到点补充重查均 PASS。
+- 核验前后对全部 `sanitation_*` 表执行行数与 MySQL `CHECKSUM TABLE` 快照，结果完全一致；未改写轨迹、对象位置、版本或其他业务事实。
+
+### RV-02 / RV-03 真实浏览器
+
+- 默认地图关闭构建最终 Edge 39/39 PASS：外域请求尝试 0、外部 JS 0、外域业务数据 0、WMTS 请求 0、page/console error 0；覆盖最新/历史/对象核验、权限交集、迟到响应、版本/区域/时间/项目切换、服务端拒绝、列表失败、G25 无新 props 冒烟和退出清理。
+- 回环合成 WMTS 构建最终 Edge 40/40 PASS：外域请求尝试/外部 JS/外域业务数据均 0；6 次 WMTS 请求全部为 `localhost:48081` 同源回环地址，版权标注可见，page/console error 0。
+- 合成首次实跑暴露真实地图缺陷：固定默认中心/缩放导致 100E/20N 的 CGCS2000 区域和核验点不在视口。按原白名单授权修复 `SpatialMap.vue`，仅对新增 G26 area/verification 图层计算 extent 并 fit；默认 G25 无新增 props 的冒烟继续 PASS。区域紫色边界和绿色同 CRS 点通过地图复合截屏像素复核。
+
+### RV-04 迁移与事务
+
+- 独立卷副本五项 Runner 负向全部拒绝：错误实例 UUID（exit 2）、错误环境 marker（exit 2）、伪造 V14 历史校验和（exit 1，Flyway validate）、G26 表目录额外列漂移（exit 2）、MySQL 8.0.28 非批准版本（exit 2）；拒绝前后结构/数据库摘要不变，8.0.28 空库前后 `sanitation_*` 表均为 0。
+- 在已有合法隔离区域上安装仅针对 `version > 1` 的 `AFTER INSERT` 故障触发器。真实 revise API 返回 `code=500`，日志包含 `SQLSTATE 45000 / G26-RV04 injected append version failure`；原主档 1 行、原版本 1 行及内容 SHA-256 前后不变，临时触发器已删除，无错误新增版本或孤立记录。
+
+### 首次失败与复验摘要
+
+- RV-01 首轮测试误用不存在的 `LocalDateTime.minusMillis`，改为 `ChronoUnit.MILLIS`；随后夹具直写 `java.sql.Timestamp` 在 JVM 东八区产生 8 小时偏移，改为 UTC `LocalDateTime` 后真实 HTTP 通过。
+- 跨项目夹具继承的旧合成账号已有 26102 成员关系；不为迎合断言改产品，改用新建且仅属于 26101 的隔离合成账号，跨项目拒绝成立。
+- 浏览器首轮为菜单显隐、测试控制端点、历史 `to` 时钟余量、原因码文案、旧夹具 STALE 等验证脚本问题；逐项保留失败 JSON/截图并修正后复验。合成地图首次发现真实视域缺陷并限定修复；后续紫色像素检测仍因分析原 canvas 分层而误判，改为分析实际地图复合截屏后通过。
+- RV-04 事务脚本首次误摘要不存在的 `sanitation_geofence.status` 列，修正后通过；迁移负向脚本首次因 `mysqldump` 二进制列触发 UTF-8 解码错误，改为原始字节 SHA-256 后五项全部通过。
+- 修订边界单元/真实 HTTP 首次把已过期的 V1 误期待为 `INSIDE`；按附件 B 改为 `UNKNOWN / AREA_VERSION_NOT_EFFECTIVE`，V2 修订前/修订时刻/当前点断言保持有效并通过。
+
+### 追加证据锚点
+
+R1-S、R1-D1、R1-D2 与追加私有证据的固定 Commit/Tree、ZIP 字节数/成员数/SHA-256 及 `SHA256SUMS` 回读将在 R1-D1/R1-D2 最终回填；不得在证据提交前伪造未来 SHA。

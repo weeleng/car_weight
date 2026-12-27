@@ -206,7 +206,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import ContentWrap from '@/components/ContentWrap/src/ContentWrap.vue'
 import { ArchiveApi as ProjectApi, type ArchiveRow } from '@/api/sanitation/project'
@@ -216,7 +216,6 @@ import {
   type GeofenceAreaStatus,
   type GeofenceAreaType
 } from '@/api/sanitation/geofence'
-import { checkPermi } from '@/utils/permission'
 import SpatialMap from '@/views/sanitation/spatial/SpatialMap.vue'
 import { readSpatialMapConfig } from '@/views/sanitation/spatial/mapConfig'
 import GeofenceEditor from './GeofenceEditor.vue'
@@ -228,6 +227,7 @@ import {
   areaTypeLabels,
   crsLabels,
   formatUtc,
+  hasAllPermissions,
   newRequestId
 } from './geofenceModel'
 
@@ -237,10 +237,14 @@ const mapConfig = readSpatialMapConfig()
 const projectId = ref('')
 const projects = ref<Array<{ id: string; label: string }>>([])
 const projectNotice = ref('')
-const projectQuery = ref(checkPermi(['sanitation:project:query']))
-const canQuery = computed(() => checkPermi(['sanitation:geofence:query']))
-const canManage = computed(() => canQuery.value && checkPermi(['sanitation:geofence:manage']))
-const canVerify = computed(() => canQuery.value && checkPermi(['sanitation:geofence:verify']))
+const projectQuery = computed(() => hasAllPermissions(['sanitation:project:query']))
+const canQuery = computed(() => hasAllPermissions(['sanitation:geofence:query']))
+const canManage = computed(() =>
+  hasAllPermissions(['sanitation:geofence:query', 'sanitation:geofence:manage'])
+)
+const canVerify = computed(() =>
+  hasAllPermissions(['sanitation:geofence:query', 'sanitation:geofence:verify'])
+)
 const filters = reactive<{
   areaType: GeofenceAreaType | 'ALL'
   areaStatus: GeofenceAreaStatus | 'ALL'
@@ -295,9 +299,14 @@ function clearProjectState() {
   areas.value = []
   total.value = 0
   pageNo.value = 1
+  clearSelection()
+  error.value = ''
+}
+
+function clearSelection() {
   selectedArea.value = null
   verifyArea.value = null
-  error.value = ''
+  mapMode.value = 'WGS84'
 }
 
 function applyFilters() {
@@ -306,7 +315,10 @@ function applyFilters() {
 }
 
 async function loadAreas() {
-  if (!projectId.value || !canQuery.value) return
+  if (!projectId.value || !canQuery.value) {
+    clearSelection()
+    return
+  }
   const ticket = ++projectGeneration
   loading.value = true
   error.value = ''
@@ -323,14 +335,21 @@ async function loadAreas() {
     if (ticket !== projectGeneration) return
     areas.value = result.list
     total.value = result.total
-    if (selectedArea.value) {
-      selectedArea.value =
-        result.list.find((item) => item.geofenceId === selectedArea.value?.geofenceId) || null
-    }
+    const selectedId = selectedArea.value?.geofenceId
+    const verifyId = verifyArea.value?.geofenceId
+    selectedArea.value = selectedId
+      ? result.list.find((item) => item.geofenceId === selectedId) || null
+      : null
+    verifyArea.value =
+      selectedArea.value && verifyId
+        ? result.list.find((item) => item.geofenceId === verifyId) || null
+        : null
+    if (selectedArea.value) mapMode.value = selectedArea.value.latestVersion.coordinateSystem
   } catch (cause) {
     if (ticket === projectGeneration) {
       areas.value = []
       total.value = 0
+      clearSelection()
       error.value =
         (cause as { response?: { data?: { msg?: string } } }).response?.data?.msg ||
         '区域列表读取失败或权限不足。'
@@ -347,7 +366,12 @@ async function reload() {
 
 function onCurrentChange(row: GeofenceArea | null) {
   selectedArea.value = row
-  if (row) mapMode.value = row.latestVersion.coordinateSystem
+  if (!row) {
+    verifyArea.value = null
+    mapMode.value = 'WGS84'
+    return
+  }
+  mapMode.value = row.latestVersion.coordinateSystem
 }
 
 function openCreate() {
@@ -371,6 +395,8 @@ async function onSaved(result: { geofenceId: string; version: number }) {
   if (row) {
     selectedArea.value = row
     mapMode.value = row.latestVersion.coordinateSystem
+  } else {
+    clearSelection()
   }
 }
 
@@ -411,6 +437,21 @@ async function changeStatus(row: GeofenceArea, action: 'DISABLE' | 'ENABLE') {
 
 onMounted(() => {
   void loadProjects()
+})
+watch(projectQuery, (allowed) => {
+  if (allowed) return
+  projects.value = []
+  projectId.value = ''
+  projectGeneration += 1
+  clearProjectState()
+  projectNotice.value = '当前账号缺少项目查询权限，已清除项目、区域和核验展示。'
+})
+watch(canQuery, (allowed) => {
+  if (allowed) return
+  projectGeneration += 1
+  areas.value = []
+  total.value = 0
+  clearSelection()
 })
 onBeforeUnmount(() => {
   disposed = true

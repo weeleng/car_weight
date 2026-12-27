@@ -30,13 +30,21 @@ class SanitationGeofenceSecurityTest {
 
         String noVerify = login(26005, TENANT);
         denied(exchange(TENANT, noVerify, "/sanitation/geofence/verify/latest", verifyLatest(id, version, VEHICLE)));
+        denied(exchange(TENANT, noVerify, "/sanitation/geofence/verify/location",
+                verifyLocation(id, version, "PRODUCER", PRODUCER, null)));
         String noTrack = login(26006, TENANT);
         denied(exchange(TENANT, noTrack, "/sanitation/geofence/verify/latest", verifyLatest(id, version, VEHICLE)));
+        ok(exchange(TENANT, noTrack, "/sanitation/geofence/verify/location",
+                verifyLocation(id, version, "PRODUCER", PRODUCER, null)));
 
         String noSpatial = login(26007, TENANT);
+        ok(exchange(TENANT, noSpatial, "/sanitation/geofence/verify/latest",
+                verifyLatest(id, version, VEHICLE)));
         denied(exchange(TENANT, noSpatial, "/sanitation/geofence/verify/location",
                 verifyLocation(id, version, "PRODUCER", PRODUCER, null)));
         String noProducer = login(26008, TENANT);
+        ok(exchange(TENANT, noProducer, "/sanitation/geofence/verify/latest",
+                verifyLatest(id, version, VEHICLE)));
         denied(exchange(TENANT, noProducer, "/sanitation/geofence/verify/location",
                 verifyLocation(id, version, "PRODUCER", PRODUCER, null)));
         String noServicePoint = login(26009, TENANT);
@@ -48,6 +56,7 @@ class SanitationGeofenceSecurityTest {
         String nonAdmin = login(26002, TENANT);
         denied(exchange(TENANT, nonAdmin, "/sanitation/geofence/create",
                 createBody(uniqueCode(), UUID.randomUUID().toString())));
+        ok(exchange(TENANT, noManage, "/sanitation/geofence/get?projectId=26101&geofenceId=" + id, null));
 
         String crossTenant = login(26010, 2602);
         denied(exchange(2602, crossTenant, "/sanitation/geofence/get?projectId=26101&geofenceId=" + id, null));

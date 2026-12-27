@@ -17,3 +17,13 @@
 实际模型可观测字段：provider `deepseek`、model alias `deepseek-flash`、reasoning effort `max`；指定模型为 `DeepSeek-V4.1-Flash-1214 Max`，精确上游后缀不可独立观测的限制保留。
 
 最终状态保持 `REVIEW_PENDING`。不得合并 PR、关闭任务、生产迁移/部署、解除历史限制或实现真实商业地图、跨 CRS 转换、自动围栏事件。
+
+## G26-FIND-01 / G26-FIND-02 限定整改授权
+
+负责人实际批准原文：“负责人批准 G26-FIND-01、G26-FIND-02 限定集中整改及 RV-01～06 补验，由 Codex 继续采用 DeepSeek-V4.1-Flash-1214 Max 完成”。
+
+整改以原固定最终交付 D2 `c97fce0f0b7db61f3c05a6767a5c5a63afa38ec0` 为起点；原固定受测 `552342f563adf1d71a22e4a6d1f2a9327e65b07f`、原 D1/D2、原私有实施证据 `da0450bdab587e8e7d5606281a37606f89a670da` 均保留，不重写、不覆盖。
+
+本轮仅执行 RV-01～06：最新定位版本时间、G26 页面组合权限与异步上下文、默认/回环合成浏览器的权限/CRS/地图/外域边界、Runner 负向迁移与真实事务回滚、空间核验补验及限定整改交付。继续执行原 44 条业务白名单（35A/9M）和 12,502 条 Base 保护路径；不新增业务路径、依赖、模块、数据库表或 V0001～V0014 原字节变化。实际发现 CGCS2000 视域导致同 CRS 图层不可见时，按授权仅修复原白名单内 `SpatialMap.vue` 的限定视域适配。
+
+追加私有证据仅允许位于 `evidence/ENG-002G-26/review-r1/{acceptance.md,environment.json,validation-evidence.zip,SHA256SUMS}`；最终仍保持 `REVIEW_PENDING`，不合并 PR、不关闭任务、不执行生产操作。
