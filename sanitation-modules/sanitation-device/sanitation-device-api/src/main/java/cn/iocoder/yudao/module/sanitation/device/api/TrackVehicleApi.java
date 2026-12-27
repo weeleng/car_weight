@@ -19,4 +19,6 @@ public interface TrackVehicleApi {
     Page currentKitchen(long tenant, long project, LocalDateTime now, int limit, long offset);
 
     boolean hasHistory(long tenant, long project, long vehicle, LocalDateTime from, LocalDateTime to);
+
+    Optional<Vehicle> currentById(long tenant, long project, long vehicle, LocalDateTime at);
 }

@@ -2,18 +2,27 @@
 
 接收方：ChatGPT 工程主控会话。
 
-当前状态：`IN_PROGRESS`（CP-00 完成，等待 Codex 继续 CP-01～CP-FINAL）。
+当前状态：`REVIEW_PENDING`（固定受测及最终交付锚点在受测后的 D1/D2 文档回填）。
 
-固定 Base：`952171c492a6c79ec5e2ed4b84bb2e57adfa2fe8` / Tree `ca2368f2966837e893e63a1c68ae3b2439fc0e42`。
+## 固定锚点
 
-固定设计：`weeleng/car_weight_evidence@b65cffb9efa45e9c98438fd485a18ba5c0152b0b` / Tree `cb3cff66a2e483491d88671f9f8bda3fca6993bb`。
+- 业务仓库 `weeleng/car_weight`，目标 `master-jdk17`，任务分支 `engineering/eng-002g-26-geofence`。
+- Base `952171c492a6c79ec5e2ed4b84bb2e57adfa2fe8` / Tree `ca2368f2966837e893e63a1c68ae3b2439fc0e42`。
+- 固定设计 `weeleng/car_weight_evidence@b65cffb9efa45e9c98438fd485a18ba5c0152b0b` / Tree `cb3cff66a2e483491d88671f9f8bda3fca6993bb`。
+- 生效授权 `weeleng/car_weight_evidence@8c3fbae3ae29c13a2915a376fa0f2e6040f1e067` / Tree `fcbb48b1840e6c08937754ef3ec36b8d3a093845`。
+- 白名单 44 条（35A/9M），Base 保护路径 12,502 条。
 
-正式生效授权：`weeleng/car_weight_evidence@8c3fbae3ae29c13a2915a376fa0f2e6040f1e067` / Tree `fcbb48b1840e6c08937754ef3ec36b8d3a093845`。
+## 已验证结果
 
-任务分支：`engineering/eng-002g-26-geofence`。CP-00 白名单为 44 条（35A/9M），保护路径 12,502 条。
+- V0014/菜单原字节与迁移 fresh/V0013 升级验证 PASS。
+- 25 项模块单元测试、6 项服务器测试 PASS；真实 HTTP、Spring 直调 15 项、项目锁等待降权/恢复授权、事务回滚与 MySQL 1142 边界 PASS。
+- 默认/合成 WMTS Vue3 正式构建 PASS；真实 Edge 两构建各 15/15 PASS，外域请求尝试 0，合成 WMTS 仅向 `localhost:48081` 请求。
+- 修复并复验的行为：`GeofenceVerify.vue` 区域切换后未等历史加载即沿用 v1 的竞态；修复为立即绑定列表 latest version 并丢弃迟到异步响应。
 
-可直接恢复的提示词：
+## 恢复提示词
 
 ```text
-请继续 ENG-002G-26 项目服务区域、电子围栏及空间核验一期实施。固定 Base 952171c492a6c79ec5e2ed4b84bb2e57adfa2fe8 / Tree ca2368f2966837e893e63a1c68ae3b2439fc0e42，固定设计 b65cffb9efa45e9c98438fd485a18ba5c0152b0b / Tree cb3cff66a2e483491d88671f9f8bda3fca6993bb，生效授权 8c3fbae3ae29c13a2915a376fa0f2e6040f1e067 / Tree fcbb48b1840e6c08937754ef3ec36b8d3a093845，任务分支 engineering/eng-002g-26-geofence。先读取 CP-00 检查点与固定附件 A～E，继续 CP-01 至 CP-FINAL；严格遵守 44 条白名单、隔离 MySQL 8.4、AC-01～26 与 STOP-01～12，不重复历史任务，不扩大到白名单外路径，最终保持 REVIEW_PENDING。
+请对 ENG-002G-26 项目服务区域、电子围栏及空间核验一期执行 ChatGPT 工程主控限定独立审核。固定 Base 952171c492a6c79ec5e2ed4b84bb2e57adfa2fe8 / Tree ca2368f2966837e893e63a1c68ae3b2439fc0e42；固定设计 b65cffb9efa45e9c98438fd485a18ba5c0152b0b / Tree cb3cff66a2e483491d88671f9f8bda3fca6993bb；生效授权 8c3fbae3ae29c13a2915a376fa0f2e6040f1e067 / Tree fcbb48b1840e6c08937754ef3ec36b8d3a093845；任务分支 engineering/eng-002g-26-geofence。固定受测、最终交付、私有证据和 Draft PR 锚点以 D2 文档及最终交付摘要为准。优先核对 44 条白名单、保护路径、隔离迁移、权限/锁/事务、浏览器网络边界及首次失败复验；继承 G12～G25 已关闭成果，不重复历史审核，不自动合并或关闭任务，最终状态保持 REVIEW_PENDING。
 ```
+
+全部历史限制、LIM-01～04、BLOCK-001～007 和未批准技术决定继续有效；不实施真实商业地图、未经批准跨 CRS 转换、自动围栏事件或生产操作。

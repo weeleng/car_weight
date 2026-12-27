@@ -9,6 +9,7 @@ import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -54,6 +55,16 @@ public class TrackVehicleApiImpl implements TrackVehicleApi {
         requireTenant(tenant);
         access.requireProject(project);
         return mapper.hasHistory(tenant,project,vehicle,from,to);
+    }
+
+    @Override
+    public Optional<Vehicle> currentById(long tenant, long project, long vehicle, LocalDateTime at) {
+        requireTenant(tenant);
+        access.requireProject(project);
+        if (vehicle <= 0 || at == null) throw new IllegalArgumentException("Invalid current vehicle request");
+        List<Vehicle> rows = mapper.currentById(tenant, project, at, vehicle);
+        if (rows.size() > 1) throw new IllegalStateException("Ambiguous current vehicle history");
+        return rows.stream().findFirst();
     }
 
     private static void requireTenant(long tenant) {
