@@ -47,10 +47,13 @@ public final class Runner {
             "sanitation_collection_route_version", "sanitation_collection_route_point",
             "sanitation_collection_schedule", "sanitation_collection_schedule_version",
             "sanitation_collection_generation");
+    private static final String SPATIAL_MIGRATION = "V0013__sanitation_spatial_location.sql";
+    private static final Set<String> SPATIAL_TABLES = Set.of("sanitation_producer_location_version",
+            "sanitation_service_point_location_version");
     private static final List<String> SCRIPTS = List.of(
             "V0001__sanitation_device.sql", "V0002__sanitation_ingest.sql", WEIGHING_MIGRATION, BASE_MIGRATION, REVIEW_MIGRATION,
             COLLECTION_MIGRATION, DELIVERY_MIGRATION, BILLING_MIGRATION, TRACKLAB_MIGRATION, EXCEPTION_MIGRATION,
-            SETTLEMENT_MIGRATION, ROUTE_SCHEDULE_MIGRATION);
+            SETTLEMENT_MIGRATION, ROUTE_SCHEDULE_MIGRATION, SPATIAL_MIGRATION);
     private static final Set<String> BASE_TABLES = Set.of("sanitation_project", "sanitation_project_user",
             "sanitation_producer", "sanitation_service_point", "sanitation_rfid_binding", "sanitation_vehicle",
             "sanitation_vehicle_history", "sanitation_device", "sanitation_device_installation");
@@ -76,6 +79,8 @@ public final class Runner {
             "ck_review_decision", "decision",
             "ck_review_attr_origin", "attribution_origin",
             "ck_review_attr_state", "attribution_state");
+    private static final Set<String> SPATIAL_POSITION_CHECKS = Set.of(
+            "ck_plv_position", "ck_splv_position");
     private static final Pattern ENUM_IN = Pattern.compile(
             "(?:`([a-z_]+)`|([a-z_]+))\\s+(?i:IN)\\s*\\((.*)\\)");
     private static final Pattern ENUM_VALUE = Pattern.compile(
@@ -91,8 +96,8 @@ public final class Runner {
 
     static int run(String[] arguments, Map<String, String> env) {
         if (arguments.length != 3 || !("validate".equals(arguments[0]) || "migrate".equals(arguments[0])
-                || ("baseline".equals(arguments[0]) && Set.of("lab", "weighing", "base", "review", "collection", "delivery", "billing", "tracklab", "exceptionlab", "settlementlab", "routelab").contains(arguments[1])))) {
-            System.err.println("Usage: Runner validate|migrate ingest|business|track|lab|weighing|base|review|collection|delivery|billing|tracklab|exceptionlab|settlementlab|routelab <migration-root>; baseline lab|weighing|base|review|collection|delivery|billing|tracklab|exceptionlab|settlementlab|routelab <migration-root>");
+                || ("baseline".equals(arguments[0]) && Set.of("lab", "weighing", "base", "review", "collection", "delivery", "billing", "tracklab", "exceptionlab", "settlementlab", "routelab", "spatiallab").contains(arguments[1])))) {
+            System.err.println("Usage: Runner validate|migrate ingest|business|track|lab|weighing|base|review|collection|delivery|billing|tracklab|exceptionlab|settlementlab|routelab|spatiallab <migration-root>; baseline lab|weighing|base|review|collection|delivery|billing|tracklab|exceptionlab|settlementlab|routelab|spatiallab <migration-root>");
             return 2;
         }
         String phase = "target";
@@ -215,7 +220,7 @@ public final class Runner {
                     String type = rows.getString("type");
                     String script = rows.getString("script");
                     if (!rows.getBoolean("success") || rows.getInt("installed_rank") != versions.size() + 1
-                            || version == null || !version.matches("0{0,3}[0-9]|0{0,2}1[0-2]")) {
+                            || version == null || !version.matches("0{0,3}[0-9]|0{0,2}1[0-3]")) {
                         throw new IllegalArgumentException("Invalid migration history row");
                     }
                     int number = Integer.parseInt(version);
@@ -265,6 +270,9 @@ public final class Runner {
             }
             if (applied.contains(12)) {
                 expected.addAll(ROUTE_SCHEDULE_TABLES);
+            }
+            if (applied.contains(13)) {
+                expected.addAll(SPATIAL_TABLES);
             }
             var actual = new HashSet<String>();
             tables.stream().filter(t -> t.startsWith("sanitation_")).forEach(actual::add);
@@ -377,6 +385,9 @@ public final class Runner {
         if (level >= 12) {
             expected.addAll(ROUTE_SCHEDULE_TABLES);
         }
+        if (level >= 13) {
+            expected.addAll(SPATIAL_TABLES);
+        }
         if (!tables.keySet().equals(expected) || tables.values().stream().anyMatch(t -> t.columns().isEmpty()
                 || !t.indexes().containsKey("PRIMARY"))) {
             throw new IllegalArgumentException("Unexpected migration table definitions");
@@ -395,7 +406,15 @@ public final class Runner {
 
     private static String canonicalConstraint(String name, String clause) {
         String column = REVIEW_ENUM_COLUMNS.get(name);
-        if (column == null) return canonicalCheck(clause);
+        if (column == null) {
+            String canonical = canonicalCheck(clause);
+            if (SPATIAL_POSITION_CHECKS.contains(name)) {
+                canonical = canonical.replace(
+                        "andnotlongitude=0andlatitude=0and",
+                        "andlongitude<>0orlatitude<>0and");
+            }
+            return canonical;
+        }
         String expression = clause.strip();
         // MySQL reports a surrounding pair of parentheses and explicit character-set introducers.
         if (expression.startsWith("(") && expression.endsWith(")")) {
@@ -473,7 +492,9 @@ public final class Runner {
                             || Set.of("sanitation_collection_route_version", "sanitation_collection_schedule_version")
                             .contains(table) && Set.of("request_id", "request_sha256").contains(column)
                             || "sanitation_collection_route_point".equals(table) && "point_key".equals(column)
-                            || "sanitation_collection_generation".equals(table) && "request_id".equals(column);
+                            || "sanitation_collection_generation".equals(table) && "request_id".equals(column)
+                            || SPATIAL_TABLES.contains(table)
+                            && Set.of("source_provider", "request_id", "request_sha256").contains(column);
                     if ("sanitation_billing_line".equals(table) && "adjustment_ref".equals(column)
                             && !("utf8mb4".equals(rows.getString(8)) && "utf8mb4_bin".equals(rows.getString(7)))) {
                         throw new IllegalArgumentException("Unexpected billing adjustment reference collation");
