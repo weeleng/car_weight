@@ -14,7 +14,12 @@
       title="同一视图只显示同坐标系的当前有效档案；GCJ02、BD09、未知或无位置对象仅在列表保留原值，不叠加、不转换。"
     />
     <el-alert
-      v-if="mode === 'CGCS2000' && mapConfig.synthetic && baseState === 'ready'"
+      v-if="
+        mode === 'CGCS2000' &&
+        mapConfig.configured &&
+        baseState === 'ready' &&
+        tileState === 'ready'
+      "
       class="mt-8px"
       type="success"
       :closable="false"
@@ -29,6 +34,9 @@
       show-icon
       title="底图不可用，已回退为经纬度示意；MAP_PICK 已禁用。"
     />
+    <div v-if="mapConfig.configured" class="spatial-attribution" role="note">
+      底图版权/来源：{{ mapConfig.attribution }}
+    </div>
     <div v-if="showOlMap" ref="mapElement" class="spatial-ol-map" :class="{ picking }"></div>
     <div
       v-else-if="schematicPoints.length || schematicLines.length || schematicTrackLines.length"
@@ -83,11 +91,18 @@
       description="当前图层没有可上图的同坐标系有效位置；请查看列表，未知 CRS 不会进入地图。"
       :image-size="72"
     />
-    <div v-if="picking && mode === 'CGCS2000' && baseState === 'ready'" class="pick-hint">
+    <div v-if="picking && mode === 'CGCS2000' && pickAllowed" class="pick-hint">
       <el-icon><Location /></el-icon>
       点击当前合成 CGCS2000 底图有效像素，预览并确认后才会登记
       MAP_PICK；点击空白示意图不会产生坐标。
     </div>
+    <div v-else-if="picking && mode === 'CGCS2000' && !pickAllowed" class="pick-hint">
+      <el-icon><Location /></el-icon>
+      {{ tileStatusMessage || '底图或目标瓦片尚未就绪，MAP_PICK 已取消；仍可人工登记已知坐标。' }}
+    </div>
+    <div v-if="pickRejectedMessage" class="pick-rejected" role="alert">{{
+      pickRejectedMessage
+    }}</div>
   </div>
 </template>
 
@@ -107,6 +122,7 @@ import VectorLayer from 'ol/layer/Vector'
 import VectorSource from 'ol/source/Vector'
 import WMTS from 'ol/source/WMTS'
 import WMTSTileGrid from 'ol/tilegrid/WMTS'
+import type Tile from 'ol/Tile'
 import { defaults as defaultControls, Attribution } from 'ol/control'
 import { Circle as CircleStyle, Fill, Stroke, Style, Text } from 'ol/style'
 import type { SpatialLocation } from '@/api/sanitation/spatial'
@@ -135,7 +151,16 @@ interface ParsedBaseMap {
   matrixIds: string[]
   resolutions: number[]
   origin: [number, number]
+  tileGrid: WMTSTileGrid
 }
+
+type BaseState = 'disabled' | 'loading' | 'ready' | 'unavailable'
+type TileState = 'idle' | 'loading' | 'ready' | 'failed' | 'timeout'
+
+const CAPABILITIES_TIMEOUT_MS = 5000
+const TILE_TIMEOUT_MS = 7000
+const GEOGRAPHIC_METERS_PER_DEGREE = 111319.49079327357
+const STANDARD_PIXEL_SIZE_M = 0.00028
 
 const props = withDefaults(
   defineProps<{
@@ -163,6 +188,7 @@ const emit = defineEmits<{
   select: [key: string]
   'map-pick': [value: { longitude: string; latitude: string; coordinateSystem: 'CGCS2000' }]
   'base-status': [ready: boolean]
+  'pick-status': [ready: boolean]
 }>()
 
 const cgcsProjection = new Projection({
@@ -174,7 +200,11 @@ const cgcsProjection = new Projection({
 addProjection(cgcsProjection)
 
 const mapElement = ref<HTMLDivElement>()
-const baseState = ref<'disabled' | 'loading' | 'ready' | 'unavailable'>('disabled')
+const baseState = ref<BaseState>('disabled')
+const tileState = ref<TileState>('idle')
+const pickRejectedMessage = ref('')
+const tileStatusMessage = ref('')
+const validTileKeys = new Set<string>()
 let baseMap: ParsedBaseMap | undefined
 let map: Map | undefined
 let locationSource: VectorSource | undefined
@@ -183,6 +213,8 @@ let trackSource: VectorSource | undefined
 let tileLayer: TileLayer<WMTS> | undefined
 let baseController: AbortController | undefined
 let prepareTicket = 0
+let tileTimer: number | undefined
+let mapGeneration = 0
 
 const activeCaption = computed(() =>
   props.mode === 'WGS84'
@@ -192,15 +224,44 @@ const activeCaption = computed(() =>
 
 const baseTagText = computed(() => {
   if (props.mode === 'WGS84') return 'WGS84 示意'
-  if (baseState.value === 'ready') return '合成 WMTS'
-  if (baseState.value === 'loading') return '底图校验中'
-  if (baseState.value === 'unavailable') return '底图不可用'
+  if (!props.mapConfig.configured) return '配置不可用'
+  if (baseState.value === 'loading') return '能力校验中'
+  if (baseState.value === 'unavailable') {
+    if (tileState.value === 'timeout') return '瓦片超时'
+    if (tileState.value === 'failed') return '瓦片失败'
+    return '能力校验失败'
+  }
+  if (baseState.value === 'ready' && tileState.value === 'ready') return '瓦片有效 · 可点选'
+  if (baseState.value === 'ready' && tileState.value === 'loading') return '瓦片加载中'
   return '底图关闭'
 })
 const baseTagType = computed(() =>
-  baseState.value === 'ready' ? 'success' : baseState.value === 'unavailable' ? 'warning' : 'info'
+  baseState.value === 'ready' && tileState.value === 'ready'
+    ? 'success'
+    : baseState.value === 'unavailable' ||
+        tileState.value === 'failed' ||
+        tileState.value === 'timeout'
+      ? 'warning'
+      : 'info'
 )
 const showOlMap = computed(() => props.mode === 'CGCS2000' && baseState.value === 'ready')
+const pickAllowed = computed(
+  () =>
+    props.mode === 'CGCS2000' &&
+    props.mapConfig.configured &&
+    baseState.value === 'ready' &&
+    tileState.value === 'ready' &&
+    Boolean(baseMap)
+)
+
+watch(
+  pickAllowed,
+  (ready) => {
+    emit('pick-status', ready)
+    if (!ready) pickRejectedMessage.value = ''
+  },
+  { immediate: true }
+)
 
 const drawableLocations = computed(() =>
   props.locations.filter((item) => canDrawOnMap(item, props.mode))
@@ -327,6 +388,7 @@ function parseCapabilities(xml: string, capabilitiesUrl: string): ParsedBaseMap 
     const tileHeight = Number(childText(node, 'TileHeight'))
     const matrixWidth = Number(childText(node, 'MatrixWidth'))
     const matrixHeight = Number(childText(node, 'MatrixHeight'))
+    const scaleDenominator = Number(childText(node, 'ScaleDenominator'))
     const corner = childText(node, 'TopLeftCorner').split(/\s+/).map(Number)
     if (
       !identifier ||
@@ -337,7 +399,10 @@ function parseCapabilities(xml: string, capabilitiesUrl: string): ParsedBaseMap 
       !Number.isFinite(matrixWidth) ||
       matrixWidth <= 0 ||
       !Number.isFinite(matrixHeight) ||
-      matrixHeight <= 0
+      matrixHeight <= 0 ||
+      !/^(0|[1-9][0-9]*)$/.test(identifier) ||
+      !Number.isFinite(scaleDenominator) ||
+      scaleDenominator <= 0
     ) {
       throw new Error('TileMatrix 参数无效')
     }
@@ -363,6 +428,11 @@ function parseCapabilities(xml: string, capabilitiesUrl: string): ParsedBaseMap 
     if (Math.abs(180 / (matrixHeight * tileHeight) - resolution) > 1e-9) {
       throw new Error('TileMatrix 横纵分辨率不一致')
     }
+    const scaleResolution =
+      (scaleDenominator * STANDARD_PIXEL_SIZE_M) / GEOGRAPHIC_METERS_PER_DEGREE
+    if (Math.abs(scaleResolution - resolution) > Math.max(1e-12, resolution * 1e-9)) {
+      throw new Error('TileMatrix ScaleDenominator 与矩阵分辨率不一致')
+    }
     matrices.push({ identifier, resolution })
   }
   matrices.sort((a, b) => b.resolution - a.resolution)
@@ -371,6 +441,9 @@ function parseCapabilities(xml: string, capabilitiesUrl: string): ParsedBaseMap 
     matrices.some((item, index) => index > 0 && !(item.resolution < matrices[index - 1].resolution))
   ) {
     throw new Error('矩阵分辨率不递减')
+  }
+  if (matrices.some((item, index) => item.identifier !== String(index))) {
+    throw new Error('矩阵层级标识必须从 0 连续递增')
   }
   const layer = Array.from(doc.getElementsByTagNameNS('*', 'Layer')).find(
     (el) => childText(el, 'Identifier') === props.mapConfig.layer
@@ -390,10 +463,13 @@ function parseCapabilities(xml: string, capabilitiesUrl: string): ParsedBaseMap 
       if (target.origin !== baseOrigin) throw new Error('capabilities 声明的资源目的地越界')
     }
   }
+  const matrixIds = matrices.map((item) => item.identifier)
+  const resolutions = matrices.map((item) => item.resolution)
   return {
-    matrixIds: matrices.map((item) => item.identifier),
-    resolutions: matrices.map((item) => item.resolution),
-    origin
+    matrixIds,
+    resolutions,
+    origin,
+    tileGrid: new WMTSTileGrid({ origin, resolutions, matrixIds })
   }
 }
 
@@ -407,27 +483,35 @@ function setBaseState(next: typeof baseState.value) {
   if (props.mode === 'CGCS2000' && next === 'ready' && baseMap) {
     nextTick(rebuildMap)
   } else {
-    teardownMap()
+    teardownMap(true)
   }
 }
 
 async function prepareBaseMap() {
   const ticket = ++prepareTicket
   baseController?.abort()
+  teardownMap(true)
+  clearTileTimer()
   baseMap = undefined
-  if (props.mode !== 'CGCS2000' || !props.mapConfig.usable) {
+  tileState.value = 'idle'
+  validTileKeys.clear()
+  pickRejectedMessage.value = ''
+  tileStatusMessage.value = ''
+  if (props.mode !== 'CGCS2000' || !props.mapConfig.configured) {
     setBaseState('disabled')
     return
   }
   baseState.value = 'loading'
-  baseController = new AbortController()
-  const timer = window.setTimeout(() => baseController?.abort(), 5000)
+  emit('base-status', false)
+  const controller = new AbortController()
+  baseController = controller
+  const timer = window.setTimeout(() => controller.abort(), CAPABILITIES_TIMEOUT_MS)
   try {
     const response = await fetch(props.mapConfig.capabilitiesUrl, {
       method: 'GET',
       credentials: 'omit',
       referrerPolicy: 'no-referrer',
-      signal: baseController.signal
+      signal: controller.signal
     })
     if (!response.ok) throw new Error(`capabilities HTTP ${response.status}`)
     const parsed = parseCapabilities(await response.text(), props.mapConfig.capabilitiesUrl)
@@ -437,10 +521,96 @@ async function prepareBaseMap() {
   } catch {
     if (ticket !== prepareTicket) return
     baseMap = undefined
+    tileStatusMessage.value = '底图能力校验超时或失败，已取消 MAP_PICK 并回退列表/同 CRS 示意。'
     setBaseState('unavailable')
   } finally {
     window.clearTimeout(timer)
+    if (baseController === controller) baseController = undefined
   }
+}
+
+function clearTileTimer() {
+  if (tileTimer !== undefined) {
+    window.clearTimeout(tileTimer)
+    tileTimer = undefined
+  }
+}
+
+function tileKey(tile: Tile) {
+  const coordinate = tile.getTileCoord()
+  return coordinate ? coordinate.join('/') : null
+}
+
+function meaningfulTile(tile: Tile) {
+  try {
+    const image = (tile as unknown as { getImage?: () => CanvasImageSource }).getImage?.()
+    if (!image) return false
+    const canvas = document.createElement('canvas')
+    canvas.width = 16
+    canvas.height = 16
+    const context = canvas.getContext('2d', { willReadFrequently: true })
+    if (!context) return false
+    context.drawImage(image, 0, 0, 16, 16)
+    const pixels = context.getImageData(0, 0, 16, 16).data
+    if (!pixels.some((value, index) => index % 4 === 3 && value > 0)) return false
+    const first = [pixels[0], pixels[1], pixels[2], pixels[3]]
+    for (let index = 4; index < pixels.length; index += 4) {
+      if (
+        pixels[index] !== first[0] ||
+        pixels[index + 1] !== first[1] ||
+        pixels[index + 2] !== first[2] ||
+        pixels[index + 3] !== first[3]
+      )
+        return true
+    }
+    return false
+  } catch {
+    return false
+  }
+}
+
+function coordinateKey(coordinate: number[]) {
+  return coordinate.join('/')
+}
+
+function hasLoadedTileForCurrentZoom(generation: number) {
+  if (generation !== mapGeneration || !map || !baseMap) return false
+  const resolution = map.getView().getResolution()
+  if (!resolution) return false
+  const z = baseMap.tileGrid.getZForResolution(resolution)
+  return [...validTileKeys].some((key) => key.startsWith(`${z}/`))
+}
+
+function syncTileState(generation: number) {
+  if (generation !== mapGeneration) return
+  if (tileState.value === 'failed' || tileState.value === 'timeout') return
+  if (hasLoadedTileForCurrentZoom(generation)) {
+    tileState.value = 'ready'
+    tileStatusMessage.value = '合成 WMTS 瓦片已有效加载，可点击当前已加载像素进行 MAP_PICK。'
+    clearTileTimer()
+  } else {
+    tileState.value = 'loading'
+    tileStatusMessage.value = '正在等待当前视图的有效瓦片，MAP_PICK 暂不可用。'
+    if (tileTimer === undefined) {
+      const ticket = generation
+      tileTimer = window.setTimeout(() => {
+        if (ticket === mapGeneration && !hasLoadedTileForCurrentZoom(ticket)) failTile('timeout')
+      }, TILE_TIMEOUT_MS)
+    }
+  }
+}
+
+function failTile(reason: 'failed' | 'timeout') {
+  if (baseState.value === 'unavailable') return
+  clearTileTimer()
+  tileState.value = reason
+  baseState.value = 'unavailable'
+  tileStatusMessage.value =
+    reason === 'timeout'
+      ? '目标瓦片超时，已取消 MAP_PICK 并回退列表/同 CRS 示意。'
+      : '瓦片加载失败，已取消 MAP_PICK 并回退列表/同 CRS 示意。'
+  emit('base-status', false)
+  teardownMap(false)
 }
 
 function locationStyle(location: SpatialLocation) {
@@ -492,8 +662,10 @@ function refreshFeatures() {
 }
 
 function rebuildMap() {
-  teardownMap()
+  if (showOlMap.value && map) return
+  teardownMap(true)
   if (!showOlMap.value || !mapElement.value || !baseMap) return
+  const generation = ++mapGeneration
   locationSource = new VectorSource()
   routeSource = new VectorSource()
   trackSource = new VectorSource()
@@ -510,14 +682,26 @@ function rebuildMap() {
       wrapX: false,
       crossOrigin: 'anonymous',
       attributions: props.mapConfig.attribution ? [props.mapConfig.attribution] : [],
-      tileGrid: new WMTSTileGrid({
-        origin: baseMap.origin,
-        resolutions: baseMap.resolutions,
-        matrixIds: baseMap.matrixIds
-      })
+      tileGrid: baseMap.tileGrid
     })
     tileLayer = new TileLayer({ source })
-    source.on('tileloaderror', () => setBaseState('unavailable'))
+    source.on('tileloadstart', (event) => {
+      if (generation !== mapGeneration) return
+      const tile = (event as { tile?: Tile }).tile
+      const key = tile ? tileKey(tile) : null
+      if (key) validTileKeys.delete(key)
+      syncTileState(generation)
+    })
+    source.on('tileloadend', (event) => {
+      if (generation !== mapGeneration) return
+      const tile = (event as { tile?: Tile }).tile
+      const key = tile ? tileKey(tile) : null
+      if (key && tile && meaningfulTile(tile)) validTileKeys.add(key)
+      syncTileState(generation)
+    })
+    source.on('tileloaderror', () => {
+      if (generation === mapGeneration) failTile('failed')
+    })
     layers.push(tileLayer)
   }
   layers.push(new VectorLayer({ source: routeSource, zIndex: 10 }))
@@ -539,6 +723,10 @@ function rebuildMap() {
       maxZoom: 12
     })
   })
+  tileState.value = props.mode === 'CGCS2000' ? 'loading' : 'idle'
+  pickRejectedMessage.value = ''
+  tileStatusMessage.value = '正在等待当前视图的有效瓦片，MAP_PICK 暂不可用。'
+  syncTileState(generation)
   map.on('singleclick', (event) => {
     const feature = map?.forEachFeatureAtPixel(event.pixel, (item) => item)
     const key = feature?.get('locationKey')
@@ -546,7 +734,18 @@ function rebuildMap() {
       emit('select', key)
       return
     }
-    if (!props.picking || props.mode !== 'CGCS2000' || baseState.value !== 'ready') return
+    if (!props.picking || !pickAllowed.value || props.mode !== 'CGCS2000' || !baseMap || !map)
+      return
+    const resolution = map.getView().getResolution()
+    if (!resolution) return
+    const tileCoordinate = baseMap.tileGrid.getTileCoordForCoordAndResolution(
+      event.coordinate,
+      resolution
+    )
+    if (!tileCoordinate || !validTileKeys.has(coordinateKey(tileCoordinate))) {
+      pickRejectedMessage.value = '目标像素所在瓦片尚未有效加载，未产生 MAP_PICK。'
+      return
+    }
     const longitude = Number(event.coordinate[0]).toFixed(7)
     const latitude = Number(event.coordinate[1]).toFixed(7)
     const lon = longitude === '-0.0000000' ? '0.0000000' : longitude
@@ -559,13 +758,17 @@ function rebuildMap() {
       (Number(lon) === 0 && Number(lat) === 0)
     )
       return
+    pickRejectedMessage.value = ''
     emit('map-pick', { longitude: lon, latitude: lat, coordinateSystem: 'CGCS2000' })
   })
+  map.on('moveend', () => syncTileState(generation))
   refreshFeatures()
   nextTick(() => map?.updateSize())
 }
 
-function teardownMap() {
+function teardownMap(resetTile = true) {
+  mapGeneration += 1
+  clearTileTimer()
   if (map) {
     map.setTarget(undefined)
     map.dispose()
@@ -575,11 +778,28 @@ function teardownMap() {
   locationSource = undefined
   routeSource = undefined
   trackSource = undefined
+  if (resetTile) {
+    tileState.value = 'idle'
+    validTileKeys.clear()
+    pickRejectedMessage.value = ''
+  }
 }
 
-watch(() => [props.mode, props.mapConfig.usable, props.mapConfig.capabilitiesUrl], prepareBaseMap, {
-  immediate: true
-})
+watch(
+  () => [
+    props.mode,
+    props.mapConfig.configured,
+    props.mapConfig.wmtsUrl,
+    props.mapConfig.capabilitiesUrl,
+    props.mapConfig.layer,
+    props.mapConfig.matrixSet,
+    props.mapConfig.style,
+    props.mapConfig.format,
+    props.mapConfig.attribution
+  ],
+  prepareBaseMap,
+  { immediate: true }
+)
 watch(
   () => [drawableLocations.value, activeRoutes.value, activeLines.value, props.selectedKey],
   refreshFeatures,
@@ -591,12 +811,14 @@ watch(
 )
 onMounted(() =>
   nextTick(() => {
-    if (showOlMap.value) rebuildMap()
+    if (showOlMap.value && !map) rebuildMap()
   })
 )
 onBeforeUnmount(() => {
+  prepareTicket += 1
   baseController?.abort()
-  teardownMap()
+  teardownMap(true)
+  emit('pick-status', false)
 })
 </script>
 

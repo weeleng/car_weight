@@ -1,5 +1,6 @@
 export interface SpatialMapRuntimeConfig {
   enabled: boolean
+  configured: boolean
   usable: boolean
   reason: string
   synthetic: boolean
@@ -46,18 +47,22 @@ export function readSpatialMapConfig(): SpatialMapRuntimeConfig {
   else if (!url || !capabilities) reason = '底图配置不完整，已禁用 MAP_PICK。'
   else if (!synthetic) reason = '本轮仅允许回环合成 WMTS；真实商业底图未获启用授权。'
   else if (!layer || !matrixSet) reason = '未配置 WMTS 图层或矩阵集。'
+  else if (!attribution) reason = '缺少版权/审图号标注，底图配置不可用。'
   else if (url.origin !== capabilities.origin)
     reason = 'WMTS 与 capabilities 必须同源，已禁用底图。'
   else if (matrixSet !== 'EPSG:4490') reason = '只接受 CGCS2000 地理矩阵 EPSG:4490。'
 
+  const configured =
+    enabled &&
+    Boolean(url && capabilities) &&
+    synthetic &&
+    Boolean(layer && matrixSet && attribution) &&
+    !reason
+
   return {
     enabled,
-    usable:
-      enabled &&
-      Boolean(url && capabilities) &&
-      synthetic &&
-      Boolean(layer && matrixSet) &&
-      !reason,
+    configured,
+    usable: configured,
     reason: reason || '回环合成 WMTS 已配置；不得用于真实供应商或生产声明。',
     synthetic,
     wmtsUrl: url?.toString() ?? '',

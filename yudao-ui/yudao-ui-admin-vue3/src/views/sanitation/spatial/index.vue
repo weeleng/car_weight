@@ -85,7 +85,7 @@
       :map-config="mapConfig"
       :picking="mapPickMode"
       :selected-key="selectedKey"
-      @base-status="onBaseStatus"
+      @pick-status="onPickStatus"
       @map-pick="onMapPick"
       @select="selectByKey"
     />
@@ -796,6 +796,7 @@ const mode = ref<Mode>('WGS84')
 const mapPickMode = ref(false)
 const mapPickReady = ref(false)
 const pickedCoordinate = ref<MapPick | null>(null)
+const locationDialogFromMapPick = ref(false)
 const filters = ref<SpatialFilterState>({ from: '', to: '', month: '' })
 const selectedKey = ref('')
 const selectedLocation = ref<SpatialLocation | null>(null)
@@ -820,6 +821,8 @@ const layerErrors = reactive<Record<SpatialLayerKey, string>>({
   exceptions: ''
 })
 let projectGeneration = 0
+let disposed = false
+let trackTicket = 0
 const layerTicket: Record<SpatialLayerKey, number> = {
   locations: 0,
   vehicles: 0,
@@ -1014,8 +1017,10 @@ const mapNotice = computed(() =>
   mode.value === 'WGS84'
     ? 'WGS84 视图不加载商业底图；仅显示同坐标系档案和原 G20 轨迹。'
     : mapPickReady.value
-      ? '合成 CGCS2000 WMTS 已校验，可选点。'
-      : mapConfig.reason
+      ? '合成 CGCS2000 WMTS 能力与当前视图有效瓦片均已校验，可选点。'
+      : mapConfig.configured
+        ? '底图已配置，但能力或当前有效瓦片尚未就绪，MAP_PICK 已禁用。'
+        : mapConfig.reason
 )
 
 function dateParts(date: Date) {
@@ -1093,6 +1098,11 @@ function clearMapInteraction() {
   exceptionDetailTicket += 1
   mapPickMode.value = false
   pickedCoordinate.value = null
+  if (locationDialogFromMapPick.value) {
+    locationDialogVisible.value = false
+    locationDialogTarget.value = null
+    locationDialogFromMapPick.value = false
+  }
   selectedKey.value = ''
   selectedLocation.value = null
   routeResolved.value = []
@@ -1125,9 +1135,10 @@ function onProjectSelected() {
 }
 
 async function loadProjects() {
-  if (!projectQueryPermitted.value) return
+  if (disposed || !projectQueryPermitted.value) return
   try {
     const result = await ProjectApi.page({ pageNo: 1, pageSize: 100 })
+    if (disposed) return
     if (Number(result.total) > result.list.length) {
       projectNotice.value =
         '可访问项目超过 100 条，无法完整列出；请按组织项目入口使用，页面不会猜测默认项目。'
@@ -1137,6 +1148,7 @@ async function loadProjects() {
       return id ? [{ id, label: `${String(row.projectName ?? id)}（${id}）` }] : []
     })
   } catch (error) {
+    if (disposed) return
     projectNotice.value = '项目列表读取失败或无权访问，请核实项目授权后再操作。'
     if (!(error as { isAxiosError?: boolean })?.isAxiosError) message.error('项目列表读取失败')
   }
@@ -1245,7 +1257,8 @@ function openTrack(row: import('@/api/sanitation/spatial').SpatialVehicle) {
   trackDialogVisible.value = true
 }
 async function loadTrack(reset = true) {
-  if (!trackVehicle.value || !validProject.value) return
+  if (disposed || !trackVehicle.value || !validProject.value) return
+  const ticket = ++trackTicket
   if (reset) {
     trackRows.value = []
     trackCursor.value = null
@@ -1261,16 +1274,19 @@ async function loadTrack(reset = true) {
       cursor: reset ? undefined : (trackCursor.value ?? undefined),
       limit: trackLimit.value
     })
+    if (ticket !== trackTicket || disposed) return
     trackRows.value = reset ? result.list : [...trackRows.value, ...result.list]
     trackCursor.value = result.nextCursor ?? null
   } catch (error) {
+    if (ticket !== trackTicket || disposed) return
     trackError.value = '轨迹查询失败；请检查 UTC 时间窗口、分页上限及原 G20 权限。'
     if (!(error as { isAxiosError?: boolean })?.isAxiosError) message.error('轨迹查询失败')
   } finally {
-    trackLoading.value = false
+    if (ticket === trackTicket) trackLoading.value = false
   }
 }
 function clearTrack() {
+  trackTicket += 1
   trackRows.value = []
   trackCursor.value = null
   trackVehicle.value = null
@@ -1650,7 +1666,7 @@ async function openException(row: EventRow) {
 }
 
 async function loadLayer(key: SpatialLayerKey) {
-  if (!validProject.value || layerLoading[key]) return
+  if (disposed || !validProject.value || layerLoading[key]) return
   if (key === 'locations') return loadLocations()
   if (key === 'vehicles') return loadVehicles()
   if (key === 'routes') return loadRoutes()
@@ -1661,7 +1677,10 @@ async function loadLayer(key: SpatialLayerKey) {
   if (key === 'exceptions') return loadExceptions()
 }
 async function loadProjectLayers() {
-  for (const key of layers.value) await loadLayer(key)
+  for (const key of layers.value) {
+    if (disposed) return
+    await loadLayer(key)
+  }
 }
 function refreshAll() {
   if (!validProject.value) return
@@ -1696,9 +1715,17 @@ watch([() => filters.value.from, () => filters.value.to, () => filters.value.mon
 })
 watch(mode, () => clearMapInteraction())
 
-function onBaseStatus(ready: boolean) {
+function onPickStatus(ready: boolean) {
   mapPickReady.value = ready
-  if (!ready) mapPickMode.value = false
+  if (!ready) {
+    mapPickMode.value = false
+    pickedCoordinate.value = null
+    if (locationDialogFromMapPick.value) {
+      locationDialogVisible.value = false
+      locationDialogTarget.value = null
+      locationDialogFromMapPick.value = false
+    }
+  }
 }
 function selectLocation(row: SpatialLocation) {
   selectedLocation.value = row
@@ -1720,28 +1747,39 @@ function openHistory(row: SpatialLocation) {
 function openLocationDialog(row: SpatialLocation) {
   locationDialogTarget.value = row
   pickedCoordinate.value = null
+  locationDialogFromMapPick.value = false
   locationDialogVisible.value = true
 }
 function startMapPick(row: SpatialLocation) {
   selectLocation(row)
   if (mode.value !== 'CGCS2000') mode.value = 'CGCS2000'
   if (!mapPickReady.value) {
-    message.warning('请先等待合成 CGCS2000 底图校验完成；未就绪时不能 MAP_PICK。')
+    message.warning('底图或目标瓦片尚未有效加载；MAP_PICK 已禁用，仍可人工登记已知坐标。')
     return
   }
   mapPickMode.value = true
   pickedCoordinate.value = null
 }
 function onMapPick(value: MapPick) {
-  if (!selectedLocation.value || !mapPickReady.value || mode.value !== 'CGCS2000') return
+  if (
+    disposed ||
+    !selectedLocation.value ||
+    !mapPickReady.value ||
+    !mapPickMode.value ||
+    mode.value !== 'CGCS2000'
+  )
+    return
   pickedCoordinate.value = value
   mapPickMode.value = false
   locationDialogTarget.value = selectedLocation.value
+  locationDialogFromMapPick.value = true
   locationDialogVisible.value = true
 }
 async function onLocationSaved(_result: SpatialVersionResult) {
+  if (disposed) return
   pickedCoordinate.value = null
   mapPickMode.value = false
+  locationDialogFromMapPick.value = false
   routeResolved.value = []
   taskResolved.value = []
   if (historyDialogVisible.value) historyDialogVisible.value = false
@@ -1754,7 +1792,7 @@ function openWithdraw(row: SpatialLocation) {
   withdrawDialogVisible.value = true
 }
 async function confirmWithdraw() {
-  if (!withdrawTarget.value || !withdrawReason.value.trim()) {
+  if (disposed || !withdrawTarget.value || !withdrawReason.value.trim()) {
     message.warning('请填写撤销原因')
     return
   }
@@ -1770,6 +1808,7 @@ async function confirmWithdraw() {
       requestId: withdrawRequestId.value,
       reason: withdrawReason.value.trim()
     })
+    if (disposed) return
     message.success('位置撤销版本已保存')
     withdrawDialogVisible.value = false
     if (selectedLocation.value && keyOf(selectedLocation.value) === keyOf(target))
@@ -1789,9 +1828,44 @@ onMounted(async () => {
   await loadProjects()
 })
 onBeforeUnmount(() => {
+  disposed = true
   projectGeneration += 1
+  for (const key of Object.keys(layerTicket) as SpatialLayerKey[]) layerTicket[key] += 1
+  routeTicket += 1
+  taskDetailTicket += 1
+  exceptionDetailTicket += 1
+  trackTicket += 1
   mapPickMode.value = false
+  mapPickReady.value = false
+  pickedCoordinate.value = null
+  selectedKey.value = ''
+  selectedLocation.value = null
   trackRows.value = []
+  trackCursor.value = null
+  producerRows.value = []
+  pointRows.value = []
+  vehicleRows.value = []
+  routeRows.value = []
+  routeDetail.value = null
+  routeResolved.value = []
+  taskRows.value = []
+  taskDetail.value = null
+  taskResolved.value = []
+  statisticsOverview.value = null
+  statisticsProducer.value = null
+  monthlyAnalysis.value = null
+  facilityRows.value = []
+  exceptionRows.value = []
+  exceptionDetail.value = null
+  locationDialogVisible.value = false
+  locationDialogFromMapPick.value = false
+  historyDialogVisible.value = false
+  withdrawDialogVisible.value = false
+  trackDialogVisible.value = false
+  taskDetailVisible.value = false
+  exceptionDetailVisible.value = false
+  projectId.value = ''
+  layers.value = []
 })
 </script>
 
