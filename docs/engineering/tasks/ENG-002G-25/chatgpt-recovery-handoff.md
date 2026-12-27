@@ -2,7 +2,7 @@
 
 接收方：ChatGPT 工程主控会话。
 
-当前状态：`REVIEW_PENDING`。固定受测、D1、私有证据与 Draft PR 已形成；D2 仅以四份文档回填实际证据锚点。Codex 不自行合并、关闭任务、执行生产迁移/部署或解除 BLOCK。
+当前状态：`REVIEW_PENDING`。G25-FIND-01 的 RV-01、RV-02、RV-04、RV-05 及 RV-03 限定续行均已实际完成，当前固定受测与续行交付 D1 已形成；续行私有证据归档后仅以 D2 四份文档回填实际证据与 Draft PR 锚点。Codex 不自行合并、关闭任务、执行生产迁移/部署或解除 BLOCK。
 
 ## 固定锚点
 
@@ -10,31 +10,37 @@
 - 目标分支：`master-jdk17`
 - 任务分支：`engineering/eng-002g-25-spatial-map`
 - 固定 Base / Tree：`1c48ac2b82edc9661dcec541a21ceaea6f94b59e` / `9f52a07a0b96e811cb725ca65b936cfd32ddd4e0`
-- 生效授权 / Tree：`b446eb499292407e4848bff9377cc2661330bbf9` / `a894e922c759e09bf4e540f7f2b92541aa759a30`
+- 原实施生效授权 / Tree：`b446eb499292407e4848bff9377cc2661330bbf9` / `a894e922c759e09bf4e540f7f2b92541aa759a30`
+- G25-FIND-01 生效授权 / Tree：`7834d0d1f7dfb2b6ea240b0ee671bbad4bcb5215` / `14bc5aab0460a7135b29762f946c478212f69ef1`
+- STOP-02 路径扩展授权 / Tree：`10ad6b1b2301f07ce9a0ad75b51f6626a3e60611` / `6e808bf0fd2c68791881f49dd89ce899d990a160`
 - 固定设计 / Tree：`4d0e3ea653973e22bd5b9885cde0fe8097e06ea2` / `ac596a153dafba4497d4df5c7d8ac2d1dc873932`
-- 固定受测 / Tree：`a439e15fb4a43837a46205c8aa7d43140611d4ef` / `8c1002c3dee110aae214ef6b9311bd4daab0a3a1`
-- 归档时交付 D1：本提交；相对固定受测仅四份交付文档变化。
-- 最终交付 D2：本提交；仅四份交付文档回填实际证据与 PR 锚点，业务 Blob 保持固定受测。
-- 私有证据：`weeleng/car_weight_evidence@09df812ac96f6091a3836642caf2ac5f26afe531` / Tree `e10fb4dcf3027ef9c3850eab165fcfe3f8e0d19d`，Parent `b446eb499292407e4848bff9377cc2661330bbf9`；仅六条新增路径，`SHA256SUMS` 自身 `c9a6e65409820ee7751bdcb3f8bb21d7aefbfcecd0c81f65d1f8349e25a4568e`；ZIP `1,493,960` 字节、`159` 成员、SHA-256 `f987a0c94006a34df6344100e9a37578e40e1a023c7ce4ce124164fb2c174029`。
-- Draft PR：[#57](https://github.com/weeleng/car_weight/pull/57)，目标 `master-jdk17`，归档时 D1 Head `6fca90b2569d79cc3f2a51011d317fe8fe2deff2`，`OPEN`、Draft、未合并；D2 仅四份文档回填。
-- 隔离清理：本轮预览、后端、Redis、RabbitMQ 与两个 MySQL 8.4 容器已停止，隔离卷、日志、失败现场与证据保留；其他任务服务未触碰。
-- 实际模型字段：provider `deepseek`、model alias `deepseek-flash`、effort `max`；上游精确 1214 后缀不可独立观测。证据快照墙钟 `7,229.704` 秒，Token total `387,621,677`（input `387,002,798`、cached `385,499,520`、output `618,879`、reasoning `292,225`），费用 `UNKNOWN`。
+- 原固定受测 / 原 D2（保留）：`a439e15fb4a43837a46205c8aa7d43140611d4ef` / `8c1002c3dee110aae214ef6b9311bd4daab0a3a1`；`3e284649bc1bd36c072a6a1e3338f00024e4d8f0` / `f07349150f1f81c74c88b6074b4749ecfb8a7d46`
+- G25-FIND-01 起点：`720d572418c6727088be354d69f54fd035d8c367` / Tree `549454317fa6900ab8963512197c9b10ad8262cf`
+- 当前固定受测 / Tree：`cc3da91894e497cf132b23a0c76b10da7aad42be` / `e5dcd339afd211e9db5f56f9d49ca9093c37fb1a`
+- 归档时续行交付 D1：本提交；相对当前固定受测仅四份交付文档变化。
+- 续行最终交付 D2：D1 推送、续行证据归档后，仅四份交付文档回填实际 D1、续行证据、摘要与 Draft PR 锚点；业务 Tree 保持当前固定受测。
+- 原实施私有证据：`car_weight_evidence@09df812ac96f6091a3836642caf2ac5f26afe531` / Tree `e10fb4dcf3027ef9c3850eab165fcfe3f8e0d19d`。
+- 原 FIND-01 私有证据：`car_weight_evidence@c0570e978c4fa4e676aef682297aedc1b251ccfc` / Tree `c5b18dc4de90ba75cb1388e708312440d38e1036`；保留 RV-03 原始 53 次外域 FAIL 与 RV-01/02/04/05 PASS。
+- 续行私有证据：`evidence/ENG-002G-25/review-find-01/rv03-continuation/`，Commit/Tree、ZIP 与摘要由 D2 回填。
+- Draft PR：[#57](https://github.com/weeleng/car_weight/pull/57)，目标 `master-jdk17`，`OPEN`、Draft、未合并；D2 回填实际 Head。
+- 当前累计白名单：42 条（29A/13M）；Base 保护路径 12,469 条。
+- 隔离清理：本轮续行 fresh MySQL `eng25-fresh-1610b3b9`、Redis `eng25-redis-88be1db5`、RabbitMQ `eng25-rabbit-30416cdf`、后端 PID `708107`、预览/WMTS PID `708242` 均已停止；端口关闭，隔离卷、日志、失败现场与历史证据保留。
 
-## 限定复审重点
+## 本次复审重点
 
-1. 核对固定 Base/Tree、生效授权与原固定设计七文件，业务白名单 40 条（29A/11M）、12,471 条保护路径及 V0001～V0012 原字节。
-2. 核对 V0013/菜单原字节、`spatiallab`、空库/V0012 升级/重复迁移、旧目标拒绝、59 项负向约束与历史事实保护。
-3. 核对空间档案不可变版本、严格 JSON、大整数 ID、幂等/CAS、项目锁后重授权、父子对象、事务回滚及真实 Spring 直接入口。
-4. 核对 G20 KITCHEN 车辆、原 G20 语义、G24/G17/G16/G21/G18/G22 复用、真实 Mapper SQL/EXPLAIN 与 53 旧表保护。
-5. 核对官方 Vue3 页面、合成 WMTS、坐标隔离、坏 capabilities 降级、真实 Edge 29/29、只读/无空间权限及项目切换清屏。
-6. 核对私有证据六路径、Commit/Tree、ZIP 成员摘要、Draft PR 目标/Head/状态及最终 `REVIEW_PENDING`；LIM-01～04 与 BLOCK-001～007 保持有效。
+1. 核对当前固定受测 `cc3da91894e497cf132b23a0c76b10da7aad42be` 相对 `720d5724...` 仅两条获批路径变化，且 Base 累计白名单 42 条（29A/13M）、保护路径 12,469 条、V0001～V0013 原字节保持。
+2. 核对 RV-03 原真实 FAIL（默认构建 53 次外域请求尝试）仍保留在原 FIND-01 证据中；续行默认与合成两种构建真实 Edge 各 30/30 PASS，外域请求尝试/外部 JS/外域业务数据/上下文请求/页面内 fetch/XHR 调用均为 0。
+3. 核对两个整改文件：`tongji/index.ts` 默认关闭百度统计且不因 `VITE_APP_BAIDU_CODE` 启用；`svgIcon/index.ts` 注册 41 个必要本地图标和许可元数据，并在应用挂载前禁用 Iconify 远程 API/fetch；未知图标无远程回退。
+4. 核对本地图标、登录/首页/G25/项目切换/退出操作，默认构建不自动启用地图，合成 WMTS 仅回环，构建体积变化为 `+27,310` 字节。
+5. 核对 RV-01/02/04/05、AC-03/08/09/18/19/23/24 的原 FIND-01 PASS 证据直接继承，未重复全量 Maven/JUnit、迁移、并发或控制点矩阵。
+6. 核对续行私有证据四路径、Commit/Tree、ZIP 成员摘要、Draft PR 状态与最终 `REVIEW_PENDING`；LIM-01～04、BLOCK-001～007 及全部历史限制继续有效。
 
 ## 可直接恢复的提示词
 
 ```text
-请对 ENG-002G-25 厨余垃圾专题地图、服务对象空间档案及项目运营空间视图执行 ChatGPT 工程主控限定独立复审。固定 Base 1c48ac2b82edc9661dcec541a21ceaea6f94b59e，生效授权 b446eb499292407e4848bff9377cc2661330bbf9，固定设计 4d0e3ea653973e22bd5b9885cde0fe8097e06ea2，固定受测 a439e15fb4a43837a46205c8aa7d43140611d4ef，私有证据 09df812ac96f6091a3836642caf2ac5f26afe531，任务分支 engineering/eng-002g-25-spatial-map，Draft PR #57。仅核对本任务、四份交付文档差异、私有证据、Draft PR 及限定隔离证据，不重复审核 G12～G24 已关闭成果。继承全部历史限制、未批准决定、LIM-01～04 与 BLOCK-001～007，当前状态 REVIEW_PENDING。
+请对 ENG-002G-25 厨余垃圾专题地图、服务对象空间档案及项目运营空间视图执行 ChatGPT 工程主控限定独立复审。固定 Base 1c48ac2b82edc9661dcec541a21ceaea6f94b59e，G25-FIND-01 授权 7834d0d1f7dfb2b6ea240b0ee671bbad4bcb5215，STOP-02 路径扩展授权 10ad6b1b2301f07ce9a0ad75b51f6626a3e60611，固定设计 4d0e3ea653973e22bd5b9885cde0fe8097e06ea2，当前固定受测 cc3da91894e497cf132b23a0c76b10da7aad42be，原 FIND-01 证据 c0570e978c4fa4e676aef682297aedc1b251ccfc，任务分支 engineering/eng-002g-25-spatial-map，Draft PR #57。请优先核对 RV-03 续行证据与两项公共前端修改，继承已通过的 RV-01/02/04/05 及全部历史限制，不重复审核 G12～G24，当前状态 REVIEW_PENDING。
 ```
 
 ## 历史与边界继承
 
-继承 G12～G24 已关闭成果、历史失败与限制、未批准技术决定、BLOCK-001～007、原称重/审核/任务/交付/计量/计费/异常事实及生产约束。本任务不包含合并、关闭、生产迁移/部署、真实商业底图、真实跨 CRS 校核、真实客户/设备数据或 G23 后续范围。
+继承 G12～G24 已关闭成果、全部历史失败与限制、未批准技术决定、BLOCK-001～007、原称重/审核/任务/交付/计量/计费/异常事实及生产约束。本任务不包含合并、关闭、生产迁移/部署、真实商业底图、真实跨站统计服务、真实跨 CRS 校核、真实客户/设备数据或 G23 后续范围。

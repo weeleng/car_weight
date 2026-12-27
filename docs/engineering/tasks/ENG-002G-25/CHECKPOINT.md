@@ -9,9 +9,9 @@
 | 当前实际模型 | 当前会话 `session_meta.model_provider=deepseek`，最新 `turn_context.model=deepseek-flash`、`effort=max`；上游精确 `V4.1-Flash-1214` 后缀不可本机独立观测，未触发 STOP-01。 |
 | 业务基线 | 远端 `master-jdk17` = `1c48ac2b82edc9661dcec541a21ceaea6f94b59e`，Tree `9f52a07a0b96e811cb725ca65b936cfd32ddd4e0`；工作区在此前干净。 |
 | 任务分支 | 由固定 Base 创建 `engineering/eng-002g-25-spatial-map`；远端分支和旧 PR 均不存在。 |
-| 生效授权 | `car_weight_evidence@b446eb499292407e4848bff9377cc2661330bbf9` / Tree `a894e922c759e09bf4e540f7f2b92541aa759a30`；授权文件 SHA-256 `8b70dd0558f0431204d8a1899c3722403439a9974f7cecd09c2eaacf0575b9fb`。 |
+| 原实施生效授权 | `car_weight_evidence@b446eb499292407e4848bff9377cc2661330bbf9` / Tree `a894e922c759e09bf4e540f7f2b92541aa759a30`；授权文件 SHA-256 `8b70dd0558f0431204d8a1899c3722403439a9974f7cecd09c2eaacf0575b9fb`。 |
 | 固定设计 | `car_weight_evidence@4d0e3ea653973e22bd5b9885cde0fe8097e06ea2` / Tree `ac596a153dafba4497d4df5c7d8ac2d1dc873932`；六内容文件摘要全部匹配 `SHA256SUMS`，其自身 SHA-256 为 `08d7ea335e98371e845eff69ec6bf1291cead91bd4e7371388f82b243daba411`。 |
-| 精确白名单 | 附件 C 业务 40 条（29A / 11M）、私有证据 6A；29 条 A 在 Base 均不存在，11 条 M 的 path/mode/Base Blob 全部匹配。 |
+| 原实施白名单 | 附件 C 业务 40 条（29A / 11M）、私有证据 6A；29 条 A 在 Base 均不存在，11 条 M 的 path/mode/Base Blob 全部匹配。 |
 | 迁移/菜单 | 附件 A V0013 SHA-256 `5f204003e914122b506a2d64bd66badd2f7c54f0b12848f4caec3efc8d191432`；附件 E 菜单 `a63136e03ef97ca7c105eb160743012ccf6ce0acff335875041795684c96b19b`。 |
 | 工具链 | OpenJDK `17.0.21.1`、Maven `3.8.7`、Node `v24.24.0`、pnpm `10.33.2`；本地有 `mysql:8.4`、`redis:7.4-alpine`、RabbitMQ 镜像。 |
 | 前端依赖 | npm registry 实查 `ol@10.6.1`，许可证 BSD-2-Clause，integrity `sha512-xp174YOwPeLj7c7/8TCIEHQ4d41tgTDDhdv6SqNdySsql5/MaFJEJkjlsYcvOPt7xA6vrum/QG4UdJ0iCGT1cg==`；直接依赖 `pbf@4.0.1`、`rbush`、`earcut`、`geotiff`、`@types/rbush`。尚未写入锁文件。 |
@@ -50,16 +50,25 @@ CP-00 未触发 STOP-01～13，直接进入 CP-01。
 - 新增空间 API 客户端、`mapConfig.ts`、`spatialModel.ts`、OpenLayers 地图、映射/示意降级、位置登记/编辑/撤销/历史及多业务图层页面；仅依赖新增 `ol@10.6.1` 及必要闭包。
 - 默认配置关闭底图；真实商业地图禁止访问；仅回环合成 WMTS 在隔离配置下启用。WGS84 与 CGCS2000 独立渲染，GCJ02/BD09/未知 CRS/无位置只保留列表；MAP_PICK 仅在能力校验与有效像素点击并确认后提交。
 - 验证结果：Prettier 检查、`npm run ts:check`、默认 `npm run build:local` 与合成 WMTS 构建均通过；真实 Edge/真实登录/真实后端/真实数据库浏览器 29/29 PASS，包含项目切换清屏、只读账号无写按钮、无空间权限账号零空间请求及坏 capabilities 回退。
-- 已保留并修正的页面问题：`servicePointId=null` 查询参数被序列化为空串，API 客户端已对生产者省略该字段；共享默认日期范围由 31 天改为 30 天以满足既有 G17 `<31` 天契约；项目切换保留名称搜索条件已修复；多权限判定由 `checkPermi` 的任一语义改为全部满足。
-- 浏览器外部请求清单中的既有应用（图标/Baidu 统计）请求不含项目、坐标、业务对象或 WMTS 参数；G25 地图/业务未向外部供应商上传业务数据。
+- 原 CP-04 首次失败与修复：`servicePointId=null` 查询参数被序列化为空串，API 客户端已对生产者省略该字段；共享默认日期范围由 31 天改为 30 天以满足既有 G17 `<31` 天契约；项目切换保留名称搜索条件已修复；多权限判定由 `checkPermi` 的任一语义改为全部满足。
+- 原 CP-04 历史记录中发现的外域请求清单（既有应用 Iconify/Baidu 统计）在原任务被记录为“不含业务数据”，但该结论已被 G25-FIND-01 复核为 AC-20 默认零外域边界缺陷，完整首次 FAIL 记录保留在私有证据。
 
-## CP-FINAL 固定受测与交付（D1/D2）
+## G25-FIND-01 限定整改与补验（PASS，含已解决的 STOP-02）
 
-- 固定实际受测 Commit：`a439e15fb4a43837a46205c8aa7d43140611d4ef`。
-- 固定实际受测 Tree：`8c1002c3dee110aae214ef6b9311bd4daab0a3a1`。
+- 原固定受测 `a439e15fb4a43837a46205c8aa7d43140611d4ef` / Tree `8c1002c3dee110aae214ef6b9311bd4daab0a3a1` 和原最终交付 D2 `3e284649bc1bd36c072a6a1e3338f00024e4d8f0` / Tree `f07349150f1f81c74c88b6074b4749ecfb8a7d46` 未被重写；作为 G25-FIND-01 起点的整改提交为 `720d572418c6727088be354d69f54fd035d8c367` / Tree `549454317fa6900ab8963512197c9b10ad8262cf`。
+- G25-FIND-01 生效授权：`car_weight_evidence@7834d0d1f7dfb2b6ea240b0ee671bbad4bcb5215` / Tree `14bc5aab0460a7135b29762f946c478212f69ef1`；RV-01、RV-02、RV-04、RV-05 实际 PASS；RV-03 初始实际 FAIL：默认构建捕获 53 次外域请求尝试（2 次外部 `hm.js` 与 51 次 Iconify 抓取），按 STOP-02 保留现场。
+- STOP-02 路径扩展授权：`car_weight_evidence@10ad6b1b2301f07ce9a0ad75b51f6626a3e60611` / Tree `6e808bf0fd2c68791881f49dd89ce899d990a160`；仅批准修改 `yudao-ui/yudao-ui-admin-vue3/src/plugins/tongji/index.ts` 和 `yudao-ui/yudao-ui-admin-vue3/src/plugins/svgIcon/index.ts`。
+- RV-03 续行结果：`tongji/index.ts` 默认完全停用百度统计注入和 pageview 上报，显式忽略既有 `VITE_APP_BAIDU_CODE`；`svgIcon/index.ts` 仅注册现有依赖中的 41 个必要本地图标（3 个别名父图标一并保留、10 个集合的 `info` 许可元数据保留），并在应用挂载前通过 `@iconify/vue@5.0.1` 的 `_api.setAPIModule`/`_api.setFetch` 禁用远程查询与 fetch。
+- 真实 Edge 定向验证：默认地图关闭构建和回环合成 WMTS 构建各 30/30 PASS；登录初始化、登录后首页、G25 专题、项目切换、退出全流程外域请求尝试 0、外部 JS 0、外域上下文中继请求 0、页面内 fetch/XHR 外域调用 0；10 个本地图标集合正常渲染，未知菜单图标保持空 SVG 且无远程回退；默认构建不自动启用地图，合成构建仅在用户切换 CGCS 后向 `localhost:48080` 请求合成 WMTS。
+- 构建产物体积：默认构建 9,509,649 → 9,536,959 字节（+27,310，+0.287%）；合成构建 9,510,050 → 9,537,360 字节（+27,310，+0.287%）；CSS/HTML 均无变化。
+- 累计业务白名单 42 条（29A/13M）；Base 保护路径 12,469 条不变；V0001～V0012 原字节与 V0013 附件 A 原字节保持；原 720d 与 D2 不改写。
+
+## 续行 CP-FINAL 固定受测与交付（D1/D2）
+
+- 续行固定实际受测 Commit：`cc3da91894e497cf132b23a0c76b10da7aad42be`。
+- 续行固定实际受测 Tree：`e5dcd339afd211e9db5f56f9d49ca9093c37fb1a`，父提交为上轮受测 `720d572418c6727088be354d69f54fd035d8c367`。
 - 受测后仅允许 `CHECKPOINT.md`、`DELIVERY.md`、`EVIDENCE.md`、`chatgpt-recovery-handoff.md` 四份交付文档变化；业务代码、测试、V0013、菜单种子、POM、前端和依赖保持受测 Blob。
-- 业务白名单 40 条（29A/11M）；相对固定 Base 的 12,471 条保护路径 mode/Blob 全部一致；V0001～V0012 与附件 A/E 原字节保持。
-- 私有实施证据 Commit `09df812ac96f6091a3836642caf2ac5f26afe531` / Tree `e10fb4dcf3027ef9c3850eab165fcfe3f8e0d19d`，Parent `b446eb499292407e4848bff9377cc2661330bbf9`，仅新增 `evidence/ENG-002G-25/` 六条批准路径；SHA256SUMS 自身 SHA-256 `c9a6e65409820ee7751bdcb3f8bb21d7aefbfcecd0c81f65d1f8349e25a4568e`；ZIP `1,493,960` 字节、`159` 成员、SHA-256 `f987a0c94006a34df6344100e9a37578e40e1a023c7ce4ce124164fb2c174029`。
-- Draft PR #57：`https://github.com/weeleng/car_weight/pull/57`，目标 `master-jdk17`，归档时 D1 Head `6fca90b2569d79cc3f2a51011d317fe8fe2deff2`，状态 `OPEN`、Draft、未合并；D2 只回填四份交付文档并保持业务 Tree 不变。
-- 临时预览服务、后端、Redis、RabbitMQ、两份 MySQL 8.4 隔离容器全部已停止，隔离卷、日志、失败现场与证据保留；未触碰其他任务服务。
-- 未触发 STOP-01～13；LIM-01～04 与 BLOCK-001～007 继续有效；最终状态保持 `REVIEW_PENDING`。
+- 累计业务白名单 42 条（29A/13M）；相对固定 Base 的 12,469 条保护路径 mode/Blob 全部一致；V0001～V0012 与附件 A/E 原字节保持；720d→cc3da 仅两条获批 `M` 路径。
+- 归档时续行交付 D1：本提交；仅四份交付文档变更，相对固定受测业务 Tree 不变。续行最终交付 D2 与本轮私有续行证据锚点在 D1 推送、证据归档后仅以四份文档回填；不得伪造未来 SHA。
+- 本轮续行临时服务已停止：fresh MySQL `eng25-fresh-1610b3b9`、Redis `eng25-redis-88be1db5`、RabbitMQ `eng25-rabbit-30416cdf`、后端 PID `708107` 与预览/WMTS PID `708242`；所有端口已关闭，数据卷、日志、失败现场与证据保留，既有 `eng25-upgrade` 及历史 FIND-01 容器未被本轮启动或改写。
+- 原 D2、原 FIND-01 证据 `c0570e978c4fa4e676aef682297aedc1b251ccfc` 与本轮续行证据均保留；最终状态保持 `REVIEW_PENDING`。
