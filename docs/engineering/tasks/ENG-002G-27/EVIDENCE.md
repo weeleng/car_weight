@@ -7,7 +7,10 @@
 - 生效授权：`cd435dbbf608aa6b2f55a10185a622a035ddbe81` / Tree `69706c99fdedb36e7ed965e8cd67a52cce6ac134`，父 `5a7ad9be848b7450ae3a8af996d760df7d1bf60b`；授权文件 SHA-256 `46c9ea75ede4f16f22b221a3aa095261789293be6c329aeba2b0837757faef9b`。
 - 长期规则：`f0ef06380dcbffc7fa97958f10c734c1350ed495`。
 - 固定受测 S：`c578ddc6d5c41a86a19ef1a9204de12d419eba5f` / Tree `f8b7de60049c8882961f770d94f830ffeeda2358`；相对 Base 恰好 28 条批准路径。
-- 交付 D1 为本提交；S 后只修改本任务四份交付文档。Draft PR [#59](https://github.com/weeleng/car_weight/pull/59) 目标 `master-jdk17`，D1 时 `OPEN`、Draft、未合并。
+- 交付 D1：`0b396abbf8cca7be84fd0b2a88a213f38906571d` / Tree `2d6766d149979562ac5b2ba4f582144ea8365d24`；最终 D2 为本提交。S 后只修改本任务四份交付文档。
+- 私有实施证据：`weeleng/car_weight_evidence@8f4a3dcfe3b87f08bcd928fa1974030a96743ae5` / Tree `a63af171a3d4f39097f9555c06fd20d7f19e8135`，Parent `cd435dbbf608aa6b2f55a10185a622a035ddbe81`；只新增四路径，未覆盖设计、授权或历史证据。
+- `validation-evidence.zip`：`3,945,401` 字节、96 条目（95 内容成员 + `members.json`），SHA-256 `1c3ca58e7ef41ec29a7996c970fa0bba78dcbe1e11ce6bc618b25417430c9336`；`members.json` SHA-256 `b45b01668b2b5c1fd975f48a6738bd711e227d04ebc512e3efca116255fdb7cd`；`SHA256SUMS` 自身 `d3cce1f0241e5ca3bd280f170a327975f46c0afe2dd8e3ac66718fc752224414`。
+- Draft PR [#59](https://github.com/weeleng/car_weight/pull/59) 目标 `master-jdk17`，D2 推送后保持 `OPEN`、Draft、未合并，并由远端回读 Head、目标与变更路径。
 
 ## 隔离环境与白名单
 
@@ -60,10 +63,10 @@
 | 20 | PASS | 版本/CRS/UNKNOWN/断点、真实 403、迟到响应、对象/项目/权限/退出清理 |
 | 21 | PASS | 默认/合成 Edge 全项、外域 0、合成仅回环 WMTS、控制台/页面错误 0 |
 | 22 | PASS | JDK17 package、实际 JUnit/Spring、TypeScript、两种正式构建及受影响回归 |
-| 23 | PASS | S 后四文档限制、28 路径/12,539 保护、私有四路径与 ZIP 摘要将在 D2 前回读 |
-| 24 | PASS（D1） | PR #59 目标/OPEN/Draft/未合并已实读；私有证据与最终 Head 在 D2 回读 |
+| 23 | PASS | S 后四文档限制、28 路径/12,539 保护、私有四路径、Commit/Tree/父链及 ZIP/SHA 已在远端独立回读 |
+| 24 | PASS | PR #59 目标/OPEN/Draft/未合并及 D1 Head 已实读；D2 推送后再次回读最终 Head 与路径 |
 
-全部 AC 当前未发现未解决 FAIL 或未解除 STOP。AC-23/24 的最终私有证据/PR Head 锚点将在 D2 只更新四份交付文档后回读。
+AC-01～24 当前未发现未解决 FAIL 或未解除 STOP。D2 推送后只回读远端 Head/状态，不再修改已固定受测 S 或最终四文档。
 
 ## 首次失败、修正与复验
 
@@ -79,4 +82,4 @@
 
 ## 限制与继承
 
-LIM-01～04、BLOCK-001～007 及未批准 ADR/DEC 均未解除；不宣称真实地图、真实客户/设备、跨 CRS 转换、生产容量/SLA、自动事件、自动任务推进、停留或违规结论。私有实施证据将在 D1 后仅新增四路径，最终 D2 只回填四文档。
+LIM-01～04、BLOCK-001～007 及未批准 ADR/DEC 均未解除；不宣称真实地图、真实客户/设备、跨 CRS 转换、生产容量/SLA、自动事件、自动任务推进、停留或违规结论。私有实施证据已仅新增四路径并独立回读，最终 D2 只回填四文档。

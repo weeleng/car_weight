@@ -28,8 +28,10 @@
 ## CP-FINAL — 固定与交付
 
 - 固定受测 S：`c578ddc6d5c41a86a19ef1a9204de12d419eba5f` / Tree `f8b7de60049c8882961f770d94f830ffeeda2358`；相对 Base 恰好 28 条批准路径。S 之后仅允许四份交付文档变化。
-- 交付 D1 为本提交；相对 S 仅更新 `CHECKPOINT.md`、`EVIDENCE.md`、`DELIVERY.md`、`chatgpt-recovery-handoff.md`，不修改源码、测试、迁移、POM 或前端构建输入。
-- Draft PR [#59](https://github.com/weeleng/car_weight/pull/59) 指向 `master-jdk17`；D1 时实际为 `OPEN`、Draft、未合并，Head 为 S。
-- 私有实施证据四路径与最终 D2 锚点在 D1 后集中归档并回填；不得制造自引用 SHA。
+- 交付 D1：`0b396abbf8cca7be84fd0b2a88a213f38906571d` / Tree `2d6766d149979562ac5b2ba4f582144ea8365d24`；相对 S 仅更新四份交付文档。
+- 最终交付 D2 为本提交；相对 D1 只回填私有证据、ZIP/SHA 与最终恢复入口四份文档，不修改源码、测试、迁移、POM 或前端构建输入。
+- 私有实施证据：`weeleng/car_weight_evidence@8f4a3dcfe3b87f08bcd928fa1974030a96743ae5` / Tree `a63af171a3d4f39097f9555c06fd20d7f19e8135`，Parent `cd435dbbf608aa6b2f55a10185a622a035ddbe81`；只新增 `acceptance.md`、`environment.json`、`validation-evidence.zip`、`SHA256SUMS` 四路径。
+- ZIP `3,945,401` 字节、96 条目（95 内容成员 + `members.json`），SHA-256 `1c3ca58e7ef41ec29a7996c970fa0bba78dcbe1e11ce6bc618b25417430c9336`；`SHA256SUMS` 自身 `d3cce1f0241e5ca3bd280f170a327975f46c0afe2dd8e3ac66718fc752224414`。
+- Draft PR [#59](https://github.com/weeleng/car_weight/pull/59) 指向 `master-jdk17`；D1 时实际为 `OPEN`、Draft、未合并，D2 推送后保持相同状态并由远端回读 Head。
 
 CP-00～CP-FINAL 未触发 STOP-01～12。全部历史限制、LIM-01～04、BLOCK-001～007 和未批准技术决定继续有效。
