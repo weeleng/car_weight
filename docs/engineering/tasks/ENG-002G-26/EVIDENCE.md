@@ -48,9 +48,9 @@ LIM-01～04、BLOCK-001～007、真实商业地图/真实客户设备/真实跨 
 ### 固定依据与范围
 
 - 负责人本次批准原文已记录于 `TASK.md`；模型可观测字段继续为 provider `deepseek`、alias `deepseek-flash`、effort `max`，精确上游 `1214` 后缀限制保留。
-- 固定整改受测 R1-S：`6c3c22b4a9858a5e1e60c4dd697eae4aca499bff` / Tree `55a6928f773249731ccdd2b4955720bc5c257e52`，父 `c97fce0f0b7db61f3c05a6767a5c5a63afa38ec0`；R1-D1 本提交仅更新四份交付文档。
+- 固定整改受测 R1-S：`6c3c22b4a9858a5e1e60c4dd697eae4aca499bff` / Tree `55a6928f773249731ccdd2b4955720bc5c257e52`，父 `c97fce0f0b7db61f3c05a6767a5c5a63afa38ec0`；R1-D1 `17d5c2283b53ea15d6a66f4b3b175c4dabd2e192` / Tree `d465bb9161ef4b97685888bd488790c69d60fd72`，仅更新四份交付文档。
 - 原 S/D1/D2 未重写。整改相对原 D2 仅修改 8 条原白名单内源码/测试路径：`GeofenceVerifyService.java`、`GeofenceVerifyServiceTest.java`、`SanitationGeofenceIntegrationTest.java`、`SanitationGeofenceSecurityTest.java`、`GeofenceVerify.vue`、`geofenceModel.ts`、`index.vue`、`SpatialMap.vue`。未新增业务路径、依赖、表或迁移字节。
-- 追加私有证据仅将写入 `evidence/ENG-002G-26/review-r1/acceptance.md`、`environment.json`、`validation-evidence.zip`、`SHA256SUMS`；原私有证据目录与提交不改。
+- 追加私有证据为 `weeleng/car_weight_evidence@98add862c4313f7908db4d1b73b41e979248ce5e` / Tree `165b051760fcb0f7ce073a38b413e1a9d93afec1`，父为原实施证据 `da0450bdab587e8e7d5606281a37606f89a670da`；仅新增 `evidence/ENG-002G-26/review-r1/` 四路径，原私有证据目录与提交不改。
 
 ### RV-01 / RV-05 后端及数据库
 
@@ -80,4 +80,9 @@ LIM-01～04、BLOCK-001～007、真实商业地图/真实客户设备/真实跨 
 
 ### 追加证据锚点
 
-R1-S 已固定为 `6c3c22b4a9858a5e1e60c4dd697eae4aca499bff` / Tree `55a6928f773249731ccdd2b4955720bc5c257e52`；R1-D1 为本提交。R1-D2 与追加私有证据的固定 Commit/Tree、ZIP 字节数/成员数/SHA-256 及 `SHA256SUMS` 回读在私有证据提交后回填；不得在证据提交前伪造未来 SHA。
+R1-S 已固定为 `6c3c22b4a9858a5e1e60c4dd697eae4aca499bff` / Tree `55a6928f773249731ccdd2b4955720bc5c257e52`；R1-D1 为 `17d5c2283b53ea15d6a66f4b3b175c4dabd2e192` / Tree `d465bb9161ef4b97685888bd488790c69d60fd72`；R1-D2 为本提交，仅回填最终锚点。
+
+- 追加私有证据 Commit `98add862c4313f7908db4d1b73b41e979248ce5e` / Tree `165b051760fcb0f7ce073a38b413e1a9d93afec1`，Parent `da0450bdab587e8e7d5606281a37606f89a670da`。
+- 四路径：`acceptance.md`、`environment.json`、`validation-evidence.zip`、`SHA256SUMS`。
+- `validation-evidence.zip`：`6,511,918` 字节、94 条目（93 内容成员 + `members.json`），SHA-256 `cc3ed4caeffeea0db761b7c6b54829fc3a4f795921e00953947da72f466959cc`；`members.json` SHA-256 `c711fe85a216de9ea4fcc9d9789453fb17475c6d5d0e7f25cf30ef9d4bcc216e`。
+- 外层 SHA-256：`acceptance.md` `2f220cb7d44fe0bed91dfdb8958aac3a508c8e64bd6e2083e737f533a3774875`；`environment.json` `b4a15b935389843e426ed07baf201d706b8b90d81c0b5fd40c4ebe8c03ca74cc`；`validation-evidence.zip` `cc3ed4caeffeea0db761b7c6b54829fc3a4f795921e00953947da72f466959cc`；`SHA256SUMS` 自身 `6f3152131780572dc350ca5bd4658ed1b509d61942ed1fcd4c70286af956a5d6`。

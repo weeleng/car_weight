@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | 固定受测 S | `552342f563adf1d71a22e4a6d1f2a9327e65b07f` | `6c0a118f19e235cad04885c01663b6c8a9d0f7e4` |
 | 交付 D1 | `ff802026334eec30bf2be4e517403b12ca75fe5a` | `3828f5fda46e4cdb2f1c66426fb364324c2fefb3` |
-| 最终 D2 | 本提交（仅四份交付文档回填） | D2 推送后由最终交付输出实际回读 |
+| 原最终交付 D2 | `c97fce0f0b7db61f3c05a6767a5c5a63afa38ec0` | `07714f2b7e104344a65ec39a0941e422d2723540` |
 | 私有实施证据 | `da0450bdab587e8e7d5606281a37606f89a670da` | `905978fa1b046748de4c8f922de020fefb4ac605` |
 | Draft PR | [#58](https://github.com/weeleng/car_weight/pull/58)，目标 `master-jdk17`，`OPEN`、Draft、未合并 | — |
 
@@ -34,11 +34,13 @@
 | 整改锚点 | Commit | Tree |
 | --- | --- | --- |
 | 固定整改受测 R1-S | `6c3c22b4a9858a5e1e60c4dd697eae4aca499bff` | `55a6928f773249731ccdd2b4955720bc5c257e52` |
-| 整改交付 R1-D1 | 本提交；相对 R1-S 仅四份交付文档变化 | 提交后独立回读 |
-| 最终整改交付 R1-D2 | 待私有追加证据提交后仅回填四份交付文档 | 待回读 |
-| 追加私有证据 | 待归档至 `evidence/ENG-002G-26/review-r1/` | 待回读 |
+| 整改交付 R1-D1 | `17d5c2283b53ea15d6a66f4b3b175c4dabd2e192` | `d465bb9161ef4b97685888bd488790c69d60fd72` |
+| 最终整改交付 R1-D2 | 本提交；相对 R1-D1 仅回填四份交付文档 | 提交后由最终交付输出回读 |
+| 追加私有证据 | `98add862c4313f7908db4d1b73b41e979248ce5e` | `165b051760fcb0f7ce073a38b413e1a9d93afec1` |
 | Draft PR | [#58](https://github.com/weeleng/car_weight/pull/58)，目标 `master-jdk17`，保持 `OPEN`、Draft、未合并 | — |
 
 整改范围保持原 44 条业务白名单（35A/9M）与 12,502 条 Base 保护路径；相对原 D2 只修改 8 条既有源码/测试路径，未改 V0001～V0014、菜单、POM、依赖锁或环境配置。实际修复最新定位双时间校验、G26 组合权限/异步上下文、CGCS2000 地图视域，并补充迁移拒绝、事务回滚和空间历史核验证据。
 
 最终定向验证：模块 JUnit 27 项 PASS；服务器定向 5 项集成 + 1 项权限 PASS；默认 Edge 39/39、合成 Edge 40/40 PASS，外域请求尝试/外部 JS/外域业务数据均 0；RV-04 五类负向拒绝与真实触发器回滚 PASS。最终状态保持 `REVIEW_PENDING`。
+
+追加私有证据 Parent `da0450bdab587e8e7d5606281a37606f89a670da`，仅新增 `evidence/ENG-002G-26/review-r1/` 四路径。ZIP `6,511,918` 字节、94 条目（93 内容成员 + `members.json`），SHA-256 `cc3ed4caeffeea0db761b7c6b54829fc3a4f795921e00953947da72f466959cc`；`SHA256SUMS` 自身 `6f3152131780572dc350ca5bd4658ed1b509d61942ed1fcd4c70286af956a5d6`。
