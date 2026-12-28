@@ -48,6 +48,11 @@ public interface TrackVehicleMapper {
     @Select("SELECT COUNT(*) " + CURRENT_KITCHEN)
     long countCurrentKitchen(@Param("tenant") long tenant, @Param("project") long project, @Param("at") LocalDateTime at);
 
+    @Select("SELECT h.vehicle_id,h.id AS history_id,h.plate_number AS plate,h.valid_from " + CURRENT
+            + " AND h.vehicle_id=#{vehicle} ORDER BY h.id LIMIT 2")
+    List<Vehicle> currentById(@Param("tenant") long tenant, @Param("project") long project,
+                              @Param("at") LocalDateTime at, @Param("vehicle") long vehicle);
+
     @Select("""
         SELECT EXISTS(SELECT 1 FROM sanitation_vehicle_history h WHERE h.tenant_id=#{tenant} AND h.project_id=#{project}
          AND h.vehicle_id=#{vehicle} AND h.deleted=0 AND h.valid_from<#{end}

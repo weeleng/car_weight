@@ -84,3 +84,7 @@ history. Shared development databases are outside this target.
 ## ENG-002G-25 空间档案隔离目标
 
 `spatiallab` 使用 `ENG002G25_*`、`eng002g25-isolated` 及固定 Flyway 历史表，版本上限为 V0013（13）。Runner 显式接受 V0013 迁移版本，保持 V0001～V0012 定序及既有目标版本上限，并核对两张位置版本表的列、索引、CHECK、组合外键及 `source_provider`、`request_id`、`request_sha256` 的 ASCII 二进制排序规则。空隔离库先导入固定 RuoYi 结构并显式 baseline 0，再依次执行 validate、migrate、validate 和重复 migrate；既有 V0012 隔离库保留原 53 张环卫表、0～12 历史和业务事实，仅应用 V0013。共享开发库和生产库不属于该目标。
+
+## ENG-002G-26 电子围栏隔离目标
+
+`geofencelab` 使用 `ENG002G26_*`、`eng002g26-isolated` 及固定 Flyway 历史表，版本上限为 V0014（14）。Runner 显式接受 V0014 迁移版本，保持 V0001～V0013 定序及既有目标版本上限，并核对两张电子围栏表的列、索引、CHECK、组合外键及 `geofence_code`、`polygon_json`、`source_provider`、`request_id`、`request_sha256` 的 ASCII 二进制排序规则。空隔离库先导入固定 RuoYi 结构并显式 baseline 0，再依次执行 validate、migrate、validate 和重复 migrate；既有 V0013 隔离库保留原 55 张环卫表、0～13 历史和业务事实，仅应用 V0014。共享开发库和生产库不属于该目标。

@@ -39,7 +39,13 @@
     </div>
     <div v-if="showOlMap" ref="mapElement" class="spatial-ol-map" :class="{ picking }"></div>
     <div
-      v-else-if="schematicPoints.length || schematicLines.length || schematicTrackLines.length"
+      v-else-if="
+        schematicPoints.length ||
+        schematicLines.length ||
+        schematicTrackLines.length ||
+        schematicAreas.length ||
+        schematicVerificationPoints.length
+      "
       class="spatial-schematic-wrap"
     >
       <svg
@@ -49,6 +55,13 @@
         aria-label="经纬度示意，非测距导航"
       >
         <rect x="20" y="20" width="680" height="340" rx="8" class="schematic-frame" />
+        <g v-for="area in schematicAreas" :key="area.id">
+          <polygon
+            :points="area.points"
+            class="schematic-area"
+            :class="{ historical: area.historical, disabled: area.disabled }"
+          />
+        </g>
         <g v-for="line in schematicLines" :key="line.id">
           <polyline
             :points="line.points"
@@ -73,6 +86,17 @@
             :cy="point.y"
             :r="point.selected ? 7 : 5"
             :fill="point.color"
+            stroke="#fff"
+            stroke-width="2"
+          />
+          <text :x="point.x + 9" :y="point.y - 8" class="schematic-label">{{ point.label }}</text>
+        </g>
+        <g v-for="point in schematicVerificationPoints" :key="point.id">
+          <circle
+            :cx="point.x"
+            :cy="point.y"
+            r="6"
+            :fill="verificationColor(point.result)"
             stroke="#fff"
             stroke-width="2"
           />
@@ -115,6 +139,7 @@ import View from 'ol/View'
 import Feature from 'ol/Feature'
 import Point from 'ol/geom/Point'
 import LineString from 'ol/geom/LineString'
+import Polygon from 'ol/geom/Polygon'
 import Projection from 'ol/proj/Projection'
 import { addProjection } from 'ol/proj'
 import TileLayer from 'ol/layer/Tile'
@@ -124,6 +149,7 @@ import WMTS from 'ol/source/WMTS'
 import WMTSTileGrid from 'ol/tilegrid/WMTS'
 import type Tile from 'ol/Tile'
 import { defaults as defaultControls, Attribution } from 'ol/control'
+import { createEmpty, extend, isEmpty } from 'ol/extent'
 import { Circle as CircleStyle, Fill, Stroke, Style, Text } from 'ol/style'
 import type { SpatialLocation } from '@/api/sanitation/spatial'
 import type { SpatialMapRuntimeConfig } from './mapConfig'
@@ -140,6 +166,23 @@ interface MapTrackPoint {
   coordinateSystem: 'WGS84'
   longitude: string
   latitude: string
+}
+
+interface MapAreaPolygon {
+  id: string
+  crs: 'WGS84' | 'CGCS2000'
+  coordinates: Array<[number, number]>
+  historical?: boolean
+  disabled?: boolean
+}
+
+interface MapVerificationPoint {
+  id: string
+  crs: 'WGS84' | 'CGCS2000'
+  longitude: string
+  latitude: string
+  label: string
+  result: 'INSIDE' | 'OUTSIDE' | 'BOUNDARY' | 'UNKNOWN'
 }
 
 interface CapabilityMatrix {
@@ -170,6 +213,8 @@ const props = withDefaults(
     routeLines?: MapLine[]
     trackLines?: MapLine[]
     trackPoints?: MapTrackPoint[]
+    areaPolygons?: MapAreaPolygon[]
+    verificationPoints?: MapVerificationPoint[]
     mapConfig: SpatialMapRuntimeConfig
     picking?: boolean
     selectedKey?: string
@@ -179,6 +224,8 @@ const props = withDefaults(
     routeLines: () => [],
     trackLines: () => [],
     trackPoints: () => [],
+    areaPolygons: () => [],
+    verificationPoints: () => [],
     picking: false,
     selectedKey: ''
   }
@@ -210,6 +257,8 @@ let map: Map | undefined
 let locationSource: VectorSource | undefined
 let routeSource: VectorSource | undefined
 let trackSource: VectorSource | undefined
+let areaSource: VectorSource | undefined
+let verificationSource: VectorSource | undefined
 let tileLayer: TileLayer<WMTS> | undefined
 let baseController: AbortController | undefined
 let prepareTicket = 0
@@ -273,6 +322,21 @@ const activeRoutes = computed(() =>
   (props.routeLines ?? []).filter((line) => line.crs === props.mode)
 )
 const activeTrackPoints = computed(() => (props.mode === 'WGS84' ? (props.trackPoints ?? []) : []))
+const activeAreaPolygons = computed(() =>
+  (props.areaPolygons ?? []).filter(
+    (area) => area.crs === props.mode && area.coordinates.length >= 4
+  )
+)
+const activeVerificationPoints = computed(() =>
+  (props.verificationPoints ?? []).filter(
+    (point) =>
+      point.crs === props.mode &&
+      point.result !== 'UNKNOWN' &&
+      Number.isFinite(Number(point.longitude)) &&
+      Number.isFinite(Number(point.latitude)) &&
+      !(Number(point.longitude) === 0 && Number(point.latitude) === 0)
+  )
+)
 
 function pointColor(location: SpatialLocation) {
   if (location.latest?.position?.coordinateSystem === 'WGS84') return '#137c8b'
@@ -294,6 +358,9 @@ const schematicProjection = computed(() => {
   for (const line of activeRoutes.value) raw.push(...line.coordinates)
   for (const line of activeLines.value) raw.push(...line.coordinates)
   for (const point of activeTrackPoints.value)
+    raw.push([Number(point.longitude), Number(point.latitude)])
+  for (const area of activeAreaPolygons.value) raw.push(...area.coordinates)
+  for (const point of activeVerificationPoints.value)
     raw.push([Number(point.longitude), Number(point.latitude)])
   if (!raw.length) {
     return { project: (_lon: number, _lat: number) => [360, 190] as [number, number] }
@@ -359,6 +426,34 @@ const schematicTrackLines = computed(() =>
       .join(' ')
   }))
 )
+
+const schematicAreas = computed(() =>
+  activeAreaPolygons.value.map((area) => ({
+    id: area.id,
+    points: area.coordinates
+      .map(([lon, lat]) => schematicProjection.value.project(lon, lat).join(','))
+      .join(' '),
+    historical: Boolean(area.historical),
+    disabled: Boolean(area.disabled)
+  }))
+)
+
+const schematicVerificationPoints = computed(() =>
+  activeVerificationPoints.value.map((point) => {
+    const [x, y] = schematicProjection.value.project(
+      Number(point.longitude),
+      Number(point.latitude)
+    )
+    return { ...point, x, y }
+  })
+)
+
+function verificationColor(result: MapVerificationPoint['result']) {
+  if (result === 'INSIDE') return '#16794b'
+  if (result === 'OUTSIDE') return '#b42318'
+  if (result === 'BOUNDARY') return '#b05a20'
+  return '#64748b'
+}
 
 function childElements(parent: Element, localName: string) {
   return Array.from(parent.getElementsByTagNameNS('*', localName))
@@ -630,8 +725,36 @@ function locationStyle(location: SpatialLocation) {
   })
 }
 
+function areaStyle(area: MapAreaPolygon) {
+  return new Style({
+    stroke: new Stroke({
+      color: area.disabled ? '#94a3b8' : area.historical ? '#b05a20' : '#7c3aed',
+      width: 2,
+      lineDash: area.historical || area.disabled ? [7, 4] : undefined
+    }),
+    fill: new Fill({ color: area.disabled ? 'rgba(148,163,184,0.10)' : 'rgba(124,58,237,0.08)' })
+  })
+}
+
+function verificationStyle(point: MapVerificationPoint) {
+  return new Style({
+    image: new CircleStyle({
+      radius: 7,
+      fill: new Fill({ color: verificationColor(point.result) }),
+      stroke: new Stroke({ color: '#ffffff', width: 2 })
+    }),
+    text: new Text({
+      text: point.label,
+      offsetY: -16,
+      font: '12px sans-serif',
+      fill: new Fill({ color: '#334155' }),
+      stroke: new Stroke({ color: '#ffffff', width: 3 })
+    })
+  })
+}
+
 function refreshFeatures() {
-  if (!locationSource || !routeSource || !trackSource) return
+  if (!locationSource || !routeSource || !trackSource || !areaSource || !verificationSource) return
   locationSource.clear()
   for (const location of drawableLocations.value) {
     const position = location.latest?.position
@@ -659,6 +782,31 @@ function refreshFeatures() {
     )
     trackSource.addFeature(feature)
   }
+  areaSource.clear()
+  for (const area of activeAreaPolygons.value) {
+    const feature = new Feature(new Polygon([area.coordinates]))
+    feature.setStyle(areaStyle(area))
+    areaSource.addFeature(feature)
+  }
+  verificationSource.clear()
+  for (const point of activeVerificationPoints.value) {
+    const feature = new Feature(new Point([Number(point.longitude), Number(point.latitude)]))
+    feature.setStyle(verificationStyle(point))
+    verificationSource.addFeature(feature)
+  }
+}
+
+function fitReviewExtent() {
+  if (props.mode !== 'CGCS2000' || !map || !areaSource || !verificationSource) return
+  const extent = createEmpty()
+  if (!areaSource.isEmpty()) extend(extent, areaSource.getExtent())
+  if (!verificationSource.isEmpty()) extend(extent, verificationSource.getExtent())
+  if (isEmpty(extent)) return
+  map.getView().fit(extent, {
+    padding: [64, 64, 64, 64],
+    maxZoom: 10,
+    duration: 0
+  })
 }
 
 function rebuildMap() {
@@ -669,6 +817,8 @@ function rebuildMap() {
   locationSource = new VectorSource()
   routeSource = new VectorSource()
   trackSource = new VectorSource()
+  areaSource = new VectorSource()
+  verificationSource = new VectorSource()
   const layers: Array<TileLayer<WMTS> | VectorLayer<VectorSource>> = []
   if (props.mode === 'CGCS2000') {
     const source = new WMTS({
@@ -706,7 +856,9 @@ function rebuildMap() {
   }
   layers.push(new VectorLayer({ source: routeSource, zIndex: 10 }))
   layers.push(new VectorLayer({ source: trackSource, zIndex: 11 }))
+  layers.push(new VectorLayer({ source: areaSource, zIndex: 15 }))
   layers.push(new VectorLayer({ source: locationSource, zIndex: 20 }))
+  layers.push(new VectorLayer({ source: verificationSource, zIndex: 30 }))
   map = new Map({
     target: mapElement.value,
     layers,
@@ -763,7 +915,10 @@ function rebuildMap() {
   })
   map.on('moveend', () => syncTileState(generation))
   refreshFeatures()
-  nextTick(() => map?.updateSize())
+  nextTick(() => {
+    map?.updateSize()
+    fitReviewExtent()
+  })
 }
 
 function teardownMap(resetTile = true) {
@@ -778,6 +933,8 @@ function teardownMap(resetTile = true) {
   locationSource = undefined
   routeSource = undefined
   trackSource = undefined
+  areaSource = undefined
+  verificationSource = undefined
   if (resetTile) {
     tileState.value = 'idle'
     validTileKeys.clear()
@@ -803,6 +960,14 @@ watch(
 watch(
   () => [drawableLocations.value, activeRoutes.value, activeLines.value, props.selectedKey],
   refreshFeatures,
+  { deep: true }
+)
+watch(
+  () => [activeAreaPolygons.value, activeVerificationPoints.value],
+  () => {
+    refreshFeatures()
+    fitReviewExtent()
+  },
   { deep: true }
 )
 watch(
@@ -866,6 +1031,21 @@ onBeforeUnmount(() => {
   fill: #f8fbfc;
   stroke: #c9d8df;
   stroke-width: 1;
+}
+.schematic-area {
+  fill: rgba(124, 58, 237, 0.08);
+  stroke: #7c3aed;
+  stroke-width: 2;
+}
+.schematic-area.historical {
+  fill: rgba(176, 90, 32, 0.07);
+  stroke: #b05a20;
+  stroke-dasharray: 7 4;
+}
+.schematic-area.disabled {
+  fill: rgba(148, 163, 184, 0.1);
+  stroke: #94a3b8;
+  stroke-dasharray: 7 4;
 }
 .schematic-label {
   font-size: 11px;

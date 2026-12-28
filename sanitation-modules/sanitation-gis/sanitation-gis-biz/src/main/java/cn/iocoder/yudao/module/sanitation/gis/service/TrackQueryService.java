@@ -52,6 +52,16 @@ public class TrackQueryService {
         return buildLatest(tenant, project, now, matching);
     }
 
+    public Vehicle latestVehicle(long project, long vehicle, LocalDateTime at) {
+        long tenant = authorizeTrack(project);
+        if (vehicle <= 0 || at == null) throw exception(BAD_REQUEST);
+        var current = vehicles.currentById(tenant, project, vehicle, at)
+                .orElseThrow(() -> exception(FORBIDDEN));
+        var result = buildLatest(tenant, project, at, new TrackVehicleApi.Page(1, List.of(current)));
+        if (result.list().size() != 1) throw new IllegalStateException("Missing exact current vehicle");
+        return result.list().get(0);
+    }
+
     private Latest buildLatest(long tenant, long project, LocalDateTime now, TrackVehicleApi.Page matching) {
         if (matching.vehicles().isEmpty()) return new Latest(utc(now),List.of(),matching.total());
         var ids=matching.vehicles().stream().map(TrackVehicleApi.Vehicle::historyId).toList();
@@ -134,6 +144,13 @@ public class TrackQueryService {
         if (!security.hasPermission(SPATIAL_QUERY) || !security.hasPermission(TRACK_QUERY)) {
             throw exception(FORBIDDEN);
         }
+        return tenant;
+    }
+
+    private long authorizeTrack(long project) {
+        long tenant = access.requireTenant();
+        access.requireProject(project);
+        if (!security.hasPermission(TRACK_QUERY)) throw exception(FORBIDDEN);
         return tenant;
     }
 

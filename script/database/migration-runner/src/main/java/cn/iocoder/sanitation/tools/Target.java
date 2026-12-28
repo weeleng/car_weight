@@ -13,7 +13,7 @@ record Target(String domain, String url, String uuid, String account, String pas
     static final String MARKER = "eng002c02-isolated";
 
     static Target from(Map<String, String> env, String domain, String role) {
-        if (Set.of("lab", "weighing", "base", "review", "collection", "delivery", "billing", "tracklab", "exceptionlab", "settlementlab", "routelab", "spatiallab").contains(domain)) {
+        if (Set.of("lab", "weighing", "base", "review", "collection", "delivery", "billing", "tracklab", "exceptionlab", "settlementlab", "routelab", "spatiallab", "geofencelab").contains(domain)) {
             return singleSchema(env, role, domain);
         }
         if (!DOMAINS.contains(domain) || !"isolated".equals(env.get("ENG002C_ENV"))) {
@@ -74,6 +74,7 @@ record Target(String domain, String url, String uuid, String account, String pas
             case "settlementlab" -> "ENG002G23_";
             case "routelab" -> "ENG002G24_";
             case "spatiallab" -> "ENG002G25_";
+            case "geofencelab" -> "ENG002G26_";
             default -> throw new IllegalArgumentException("Not an isolated single-schema target");
         };
     }
@@ -92,6 +93,7 @@ record Target(String domain, String url, String uuid, String account, String pas
             case "settlementlab" -> "eng002g23-isolated";
             case "routelab" -> "eng002g24-isolated";
             case "spatiallab" -> "eng002g25-isolated";
+            case "geofencelab" -> "eng002g26-isolated";
             default -> throw new IllegalArgumentException("Not an isolated single-schema target");
         };
     }
@@ -114,6 +116,7 @@ record Target(String domain, String url, String uuid, String account, String pas
             case "settlementlab" -> 11;
             case "routelab" -> 12;
             case "spatiallab" -> 13;
+            case "geofencelab" -> 14;
             default -> 0;
         };
     }
