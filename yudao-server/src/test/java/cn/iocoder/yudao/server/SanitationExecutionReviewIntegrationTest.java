@@ -16,13 +16,17 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Statement;
 import java.time.Duration;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -234,6 +238,450 @@ class SanitationExecutionReviewIntegrationTest {
     }
 
     @Test
+    void realHistoryWindowsAndTransferredVehicleRemainProjectScoped() throws Exception {
+        long areaB = uniqueId();
+        long areaVersionB = uniqueId();
+        long vehicleId = uniqueId();
+        long history1 = uniqueId();
+        long history2 = uniqueId();
+        long futureHistory = uniqueId();
+        long historyB = uniqueId();
+        try (Connection connection = fixtureDatabase()) {
+            insertDynamicArea(connection, areaB, 27102, "G27B" + areaB, List.of(
+                    new VersionFixture(areaVersionB, 1, 1, T0.minusHours(1), null)));
+            insertVehicleHistory(connection, vehicleId, history1, PROJECT, T0.minusMinutes(10), T0.plusMinutes(2), 1);
+            insertVehicleHistory(connection, vehicleId, history2, PROJECT, T0.plusMinutes(2), T0.plusMinutes(5), 2);
+            insertVehicleHistory(connection, vehicleId, futureHistory, PROJECT,
+                    T0.plusHours(2), T0.plusHours(3), 3);
+            insertVehicleHistory(connection, vehicleId, historyB, 27102, T0.plusMinutes(7), null, 4);
+            insertPoint(connection, uniqueId(), uniqueId(), PROJECT, vehicleId, history1, T0,
+                    "100.0050000", "20.0050000", "5");
+            insertPoint(connection, uniqueId(), uniqueId(), PROJECT, vehicleId, history2, T0.plusMinutes(2),
+                    "100.0050000", "20.0050000", "5");
+            insertPoint(connection, uniqueId(), uniqueId(), PROJECT, vehicleId, futureHistory, T0.plusMinutes(3),
+                    "100.0050000", "20.0050000", "5");
+            insertPoint(connection, uniqueId(), uniqueId(), 27102, vehicleId, historyB, T0.plusMinutes(7),
+                    "100.0050000", "20.0050000", "5");
+        }
+        try {
+            String admin = login(27001, TENANT);
+            JsonNode projectA = ok(exchange(TENANT, admin, "/sanitation/geofence/verify/execution",
+                    vehicleBody(vehicleId, AREA, T0, T0.plusMinutes(10))));
+            assertEquals(List.of(Long.toString(history1), Long.toString(history2)),
+                    projectA.path("histories").findValuesAsText("historyId"));
+            assertFalse(projectA.toString().contains(Long.toString(historyB)));
+            JsonNode unresolved = observationAt(projectA, T0.plusMinutes(3));
+            assertNotNull(unresolved);
+            assertEquals("UNKNOWN", unresolved.path("relation").asText());
+            assertEquals("HISTORY_UNRESOLVED", unresolved.path("reasonCode").asText());
+            assertTrue(unresolved.path("historyId").isNull());
+            assertEquals(0, unresolved.path("sources").size());
+            assertTrue(hasBreak(projectA, T0.plusMinutes(5), T0.plusMinutes(10), "NO_AUTHORIZED_HISTORY"));
+
+            JsonNode exactBoundary = ok(exchange(TENANT, admin, "/sanitation/geofence/verify/execution",
+                    vehicleBody(vehicleId, AREA, T0.plusMinutes(2), T0.plusMinutes(2).plusNanos(1_000_000))));
+            assertEquals(List.of(Long.toString(history2)),
+                    exactBoundary.path("histories").findValuesAsText("historyId"));
+            JsonNode exactObservation = observationAt(exactBoundary, T0.plusMinutes(2));
+            assertNotNull(exactObservation);
+            assertEquals(Long.toString(history2), exactObservation.path("historyId").asText());
+
+            JsonNode adjacent = ok(exchange(TENANT, admin, "/sanitation/geofence/verify/execution",
+                    vehicleBody(vehicleId, AREA, T0.plusMinutes(2).minusNanos(1_000_000),
+                            T0.plusMinutes(2).plusNanos(1_000_000))));
+            assertEquals(List.of(Long.toString(history1), Long.toString(history2)),
+                    adjacent.path("histories").findValuesAsText("historyId"));
+            assertEquals(Long.toString(history2),
+                    observationAt(adjacent, T0.plusMinutes(2)).path("historyId").asText());
+
+            Map<String, Object> projectBRequest = vehicleBody(vehicleId, areaB,
+                    T0.plusMinutes(7), T0.plusMinutes(10));
+            projectBRequest.put("projectId", "27102");
+            JsonNode projectB = ok(exchange(TENANT, login(27010, TENANT),
+                    "/sanitation/geofence/verify/execution", projectBRequest));
+            assertEquals(List.of(Long.toString(historyB)),
+                    projectB.path("histories").findValuesAsText("historyId"));
+            assertFalse(projectB.toString().contains(Long.toString(history1)));
+            denied403(exchange(TENANT, login(27002, TENANT),
+                    "/sanitation/geofence/verify/execution", projectBRequest));
+        } finally {
+            cleanupVehicle(vehicleId);
+            cleanupArea(areaB);
+        }
+    }
+
+    @Test
+    void realVersionLifecycleSelectsHistoricalStateAndNeverBridgesVersionBreaks() throws Exception {
+        long areaId = uniqueId();
+        long vehicleId = uniqueId();
+        long historyId = uniqueId();
+        long version1 = uniqueId();
+        long version2 = uniqueId();
+        long version3 = uniqueId();
+        long version4 = uniqueId();
+        try (Connection connection = fixtureDatabase()) {
+            insertLifecycleArea(connection, areaId, PROJECT, List.of(
+                    new LifecycleVersion(version1, 1, 1, 1, T0.minusMinutes(1)),
+                    new LifecycleVersion(version2, 2, 1, 2, T0.plusMinutes(1)),
+                    new LifecycleVersion(version3, 3, 2, 3, T0.plusMinutes(2)),
+                    new LifecycleVersion(version4, 4, 1, 4, T0.plusMinutes(3))));
+            insertVehicleHistory(connection, vehicleId, historyId, PROJECT, T0.minusHours(1), null, 1);
+            for (LocalDateTime at : List.of(T0.minusMinutes(2), T0.plusMinutes(1).minusNanos(1_000_000),
+                    T0.plusMinutes(1), T0.plusMinutes(2), T0.plusMinutes(3))) {
+                insertPoint(connection, uniqueId(), uniqueId(), PROJECT, vehicleId, historyId, at,
+                        "100.0050000", "20.0050000", "5");
+            }
+        }
+        try {
+            JsonNode result = ok(exchange(TENANT, login(27001, TENANT),
+                    "/sanitation/geofence/verify/execution",
+                    vehicleBody(vehicleId, areaId, T0.minusMinutes(2), T0.plusMinutes(4))));
+            assertEquals(4, result.path("versions").size());
+            assertEquals("DISABLED", areaVersion(result, Long.toString(version3)).path("areaStatus").asText());
+            assertEquals("ENABLED", areaVersion(result, Long.toString(version4)).path("areaStatus").asText());
+            assertEquals("AREA_VERSION_NOT_EFFECTIVE",
+                    observationAt(result, T0.minusMinutes(2)).path("reasonCode").asText());
+            assertEquals("INSIDE", observationAt(result, T0.plusMinutes(1).minusNanos(1_000_000))
+                    .path("relation").asText());
+            assertEquals("INSIDE", observationAt(result, T0.plusMinutes(1)).path("relation").asText());
+            assertEquals("AREA_DISABLED", observationAt(result, T0.plusMinutes(2)).path("reasonCode").asText());
+            assertEquals("INSIDE", observationAt(result, T0.plusMinutes(3)).path("relation").asText());
+            assertEquals(0, result.path("candidates").size());
+            assertTrue(result.path("breaks").toString().contains("AREA_VERSION_CHANGED"));
+            assertTrue(result.path("breaks").toString().contains("AREA_DISABLED"));
+        } finally {
+            cleanupVehicle(vehicleId);
+            cleanupArea(areaId);
+        }
+    }
+
+    @Test
+    void realExitShortRunAndSourceSwitchCannotCreateCrossBreakCandidates() throws Exception {
+        long exitVehicle = uniqueId();
+        long shortVehicle = uniqueId();
+        long sourceVehicle = uniqueId();
+        long exitHistory = uniqueId();
+        long shortHistory = uniqueId();
+        long sourceHistory = uniqueId();
+        SourceIdentity exitSource = newSourceIdentity();
+        SourceIdentity shortSource = newSourceIdentity();
+        SourceIdentity sourceA = newSourceIdentity();
+        SourceIdentity sourceB = newSourceIdentity();
+        try (Connection connection = fixtureDatabase()) {
+            insertVehicleHistory(connection, exitVehicle, exitHistory, PROJECT, T0.minusMinutes(10), null, 1);
+            insertVehicleHistory(connection, shortVehicle, shortHistory, PROJECT, T0.minusMinutes(10), null, 1);
+            insertVehicleHistory(connection, sourceVehicle, sourceHistory, PROJECT, T0.minusMinutes(10), null, 1);
+            insertPoint(connection, uniqueId(), uniqueId(), PROJECT, exitVehicle, exitHistory, T0,
+                    "100.0050000", "20.0050000", "5", exitSource);
+            insertPoint(connection, uniqueId(), uniqueId(), PROJECT, exitVehicle, exitHistory, T0.plusMinutes(1),
+                    "100.0050000", "20.0050000", "5", exitSource);
+            insertPoint(connection, uniqueId(), uniqueId(), PROJECT, exitVehicle, exitHistory, T0.plusMinutes(2),
+                    "100.0200000", "20.0050000", "5", exitSource);
+            insertPoint(connection, uniqueId(), uniqueId(), PROJECT, exitVehicle, exitHistory, T0.plusMinutes(3),
+                    "100.0200000", "20.0050000", "5", exitSource);
+
+            insertPoint(connection, uniqueId(), uniqueId(), PROJECT, shortVehicle, shortHistory, T0,
+                    "100.0200000", "20.0050000", "5", shortSource);
+            insertPoint(connection, uniqueId(), uniqueId(), PROJECT, shortVehicle, shortHistory, T0.plusMinutes(1),
+                    "100.0050000", "20.0050000", "5", shortSource);
+            insertPoint(connection, uniqueId(), uniqueId(), PROJECT, shortVehicle, shortHistory, T0.plusMinutes(2),
+                    "100.0200000", "20.0050000", "5", shortSource);
+
+            insertPoint(connection, uniqueId(), uniqueId(), PROJECT, sourceVehicle, sourceHistory, T0,
+                    "100.0200000", "20.0050000", "5", sourceA);
+            insertPoint(connection, uniqueId(), uniqueId(), PROJECT, sourceVehicle, sourceHistory, T0.plusMinutes(1),
+                    "100.0200000", "20.0050000", "5", sourceA);
+            insertPoint(connection, uniqueId(), uniqueId(), PROJECT, sourceVehicle, sourceHistory, T0.plusMinutes(2),
+                    "100.0050000", "20.0050000", "5", sourceB);
+            insertPoint(connection, uniqueId(), uniqueId(), PROJECT, sourceVehicle, sourceHistory, T0.plusMinutes(3),
+                    "100.0050000", "20.0050000", "5", sourceB);
+        }
+        try {
+            String token = login(27001, TENANT);
+            JsonNode exit = ok(exchange(TENANT, token, "/sanitation/geofence/verify/execution",
+                    vehicleBody(exitVehicle, AREA, T0, T0.plusMinutes(10))));
+            assertEquals(1, exit.path("candidates").size());
+            assertEquals("EXIT_CANDIDATE", exit.path("candidates").get(0).path("type").asText());
+            assertEquals(List.of("O1", "O2"),
+                    JSON.convertValue(exit.path("candidates").get(0).path("beforeSupport"), List.class));
+            assertEquals(List.of("O3", "O4"),
+                    JSON.convertValue(exit.path("candidates").get(0).path("afterSupport"), List.class));
+
+            JsonNode shortRun = ok(exchange(TENANT, token, "/sanitation/geofence/verify/execution",
+                    vehicleBody(shortVehicle, AREA, T0, T0.plusMinutes(10))));
+            assertEquals(0, shortRun.path("candidates").size());
+            assertTrue(shortRun.path("runs").findValuesAsText("relation").contains("INSIDE"));
+            boolean singleInsideRun = false;
+            for (JsonNode run : shortRun.path("runs")) {
+                if ("INSIDE".equals(run.path("relation").asText())
+                        && run.path("sampleTimes").asInt() == 1) singleInsideRun = true;
+            }
+            assertTrue(singleInsideRun);
+
+            JsonNode switched = ok(exchange(TENANT, token, "/sanitation/geofence/verify/execution",
+                    vehicleBody(sourceVehicle, AREA, T0, T0.plusMinutes(10))));
+            assertEquals(0, switched.path("candidates").size());
+            assertTrue(switched.path("breaks").toString().contains("SOURCE_CHANGED"));
+        } finally {
+            cleanupVehicle(exitVehicle);
+            cleanupVehicle(shortVehicle);
+            cleanupVehicle(sourceVehicle);
+        }
+    }
+
+    @Test
+    void lateTrustedRejectionsBlockCandidatesWithoutLeakingSourceIdentity() throws Exception {
+        long vehicleId = uniqueId();
+        long historyId = uniqueId();
+        SourceIdentity source = newSourceIdentity();
+        long rejectionBase = 930_000_000_000L + (uniqueId() % 1_000_000L);
+        long tenantTwoEvent = rejectionBase + 7;
+        try (Connection connection = fixtureDatabase()) {
+            insertVehicleHistory(connection, vehicleId, historyId, PROJECT, T0, T0.plusMinutes(5), 1);
+            insertPoint(connection, uniqueId(), uniqueId(), PROJECT, vehicleId, historyId, T0,
+                    "100.0200000", "20.0050000", "5", source);
+            insertPoint(connection, uniqueId(), uniqueId(), PROJECT, vehicleId, historyId, T0.plusMinutes(1),
+                    "100.0200000", "20.0050000", "5", source);
+            insertPoint(connection, uniqueId(), uniqueId(), PROJECT, vehicleId, historyId, T0.plusMinutes(2),
+                    "100.0050000", "20.0050000", "5", source);
+            insertPoint(connection, uniqueId(), uniqueId(), PROJECT, vehicleId, historyId, T0.plusMinutes(3),
+                    "100.0050000", "20.0050000", "5", source);
+            LocalDateTime lateReceived = T0.plusMinutes(15);
+            insertInboxForTenant(connection, rejectionBase, TENANT, PROJECT, vehicleId,
+                    T0.plusSeconds(90), lateReceived, "INVALID_FIX");
+            insertInboxForTenant(connection, rejectionBase + 1, TENANT, PROJECT, vehicleId,
+                    T0.plusMinutes(1), lateReceived, "INVALID_FIX");
+            insertInboxForTenant(connection, rejectionBase + 2, TENANT, PROJECT, vehicleId,
+                    null, lateReceived, "INVALID_TIME");
+            insertInboxForTenant(connection, rejectionBase + 3, TENANT, PROJECT, vehicleId,
+                    T0.plusSeconds(45), lateReceived, "INVALID_PAYLOAD");
+            insertInboxForTenant(connection, rejectionBase + 4, TENANT, PROJECT, vehicleId,
+                    T0.plusSeconds(150), lateReceived, "SCOPE_MISMATCH");
+            insertInboxForTenant(connection, rejectionBase + 5, TENANT, PROJECT, vehicleId,
+                    T0.plusSeconds(180), lateReceived, "UNRESOLVED_HISTORY");
+            insertInboxForTenant(connection, rejectionBase + 6, TENANT, PROJECT, vehicleId,
+                    T0.plusMinutes(7), lateReceived, "INVALID_FIX");
+            insertInboxForTenant(connection, rejectionBase + 8, TENANT, 27102, vehicleId,
+                    T0.plusSeconds(30), lateReceived, "INVALID_FIX");
+            insertInboxForTenant(connection, tenantTwoEvent, 2702, 27211, vehicleId,
+                    T0.plusSeconds(30), lateReceived, "INVALID_FIX");
+        }
+        try {
+            JsonNode result = ok(exchange(TENANT, login(27001, TENANT),
+                    "/sanitation/geofence/verify/execution",
+                    vehicleBody(vehicleId, AREA, T0, T0.plusMinutes(10))));
+            assertEquals(0, result.path("candidates").size());
+            assertEquals(4, result.path("diagnostics").size());
+            assertEquals(4, result.path("summary").path("diagnosticCount").asInt());
+            assertEquals(List.of(utc(T0.plusMinutes(1)), utc(T0.plusSeconds(90)),
+                            utc(T0.plusSeconds(150)), utc(T0.plusSeconds(180))),
+                    result.path("diagnostics").findValuesAsText("capturedAt"));
+            for (JsonNode diagnostic : result.path("diagnostics")) {
+                assertEquals(3, diagnostic.size());
+                assertEquals("REJECTED_DIAGNOSTIC", diagnostic.path("reasonCode").asText());
+            }
+            JsonNode blocked = observationAt(result, T0.plusMinutes(1));
+            assertEquals("UNKNOWN", blocked.path("relation").asText());
+            assertEquals("REJECTED_DIAGNOSTIC", blocked.path("reasonCode").asText());
+            assertEquals(1, blocked.path("sources").size());
+            assertTrue(hasBreak(result, T0.plusMinutes(1), T0.plusMinutes(1), "REJECTED_DIAGNOSTIC"));
+            for (long id = rejectionBase; id <= rejectionBase + 8; id++) {
+                assertFalse(result.toString().contains(Long.toString(id)), "rejection identity leaked: " + id);
+            }
+            assertFalse(result.path("diagnostics").toString().contains("eventId"));
+            assertFalse(result.path("diagnostics").toString().contains("longitude"));
+        } finally {
+            cleanupVehicle(vehicleId);
+            cleanupInboxEvent(tenantTwoEvent);
+        }
+    }
+
+    @Test
+    void taskVersionScopeAndIncompleteActualWindowsFailClosed() throws Exception {
+        String token = login(27001, TENANT);
+        denied400(exchange(TENANT, token, "/sanitation/geofence/verify/execution",
+                taskBody(28002L, 1, 27502L, AREA, T0, T0.plusMinutes(10), "ACTUAL")));
+        denied400(exchange(TENANT, token, "/sanitation/geofence/verify/execution",
+                taskBody(28001L, 2, VEHICLE, AREA, T0, T0.plusHours(2), "PLANNED")));
+        denied400(exchange(TENANT, token, "/sanitation/geofence/verify/execution",
+                taskBody(28001L, 3, 27502L, AREA, T0, T0.plusHours(2), "PLANNED")));
+        denied400(exchange(TENANT, token, "/sanitation/geofence/verify/execution",
+                taskBody(28001L, 3, VEHICLE, AREA, T0, T0.plusMinutes(10), "PLANNED")));
+        denied400(exchange(TENANT, token, "/sanitation/geofence/verify/execution",
+                taskBody(28001L, 3, VEHICLE, AREA, T0, T0.plusHours(1), "ACTUAL")));
+        Map<String, Object> wrongProject = taskBody(28001L, 3, VEHICLE, AREA,
+                T0, T0.plusHours(2), "PLANNED");
+        wrongProject.put("projectId", "27102");
+        denied403(exchange(TENANT, login(27010, TENANT),
+                "/sanitation/geofence/verify/execution", wrongProject));
+    }
+
+    @Test
+    void taskOriginStaysFixedWhileTemplatesAndCurrentTaskPointsAdvance() throws Exception {
+        String token = login(27001, TENANT);
+        LocalDate workDate = LocalDate.now(ZoneId.of("Asia/Shanghai"));
+        LocalDateTime taskStart = workDate.atStartOfDay();
+        long routeId = 0;
+        long scheduleId = 0;
+        long planId = 0;
+        long taskId = 0;
+        boolean writesGranted = false;
+        try {
+            setCollectionRuntimeWrites(true);
+            writesGranted = true;
+            Map<String, Object> routeCommand = collectionRouteCommand(
+                    "G27 RV05 route " + UUID.randomUUID(),
+                    List.of(routePoint("27301", "27401", 1), routePoint("27302", "27402", 2)),
+                    null, 0);
+            JsonNode route1 = ok(exchange(TENANT, token,
+                    "/sanitation/collection/route/create", routeCommand));
+            routeId = route1.path("id").asLong();
+            Map<String, Object> scheduleCommand = collectionScheduleCommand(
+                    "G27 RV05 schedule " + UUID.randomUUID(), routeId, route1.path("versionId").asText(),
+                    workDate.minusDays(1).toString(), workDate.plusDays(1).toString(), "00:00", "02:00",
+                    null, 0);
+            JsonNode schedule1 = ok(exchange(TENANT, token,
+                    "/sanitation/collection/schedule/create", scheduleCommand));
+            scheduleId = schedule1.path("id").asLong();
+            JsonNode generated = ok(exchange(TENANT, token,
+                    "/sanitation/collection/generation/generate", collectionGenerationCommand(
+                            workDate.toString(), "G27 RV05 generated " + UUID.randomUUID(),
+                            scheduleId, schedule1.path("versionId").asText(),
+                            route1.path("versionId").asText())));
+            planId = generated.path("id").asLong();
+            JsonNode generationPage = ok(exchange(TENANT, token,
+                    "/sanitation/collection/generation/page?projectId=27101&pageNo=1&pageSize=20&planId="
+                            + planId, null));
+            assertEquals(1, generationPage.path("total").asInt());
+            taskId = generationPage.path("list").get(0).path("taskId").asLong();
+            JsonNode taskDetail = ok(exchange(TENANT, token,
+                    "/sanitation/collection/task/get?id=" + taskId + "&pageNo=1&pageSize=20", null));
+            int originalVersion = taskDetail.path("task").path("version").asInt();
+            assertEquals(1, originalVersion);
+            String originalRouteName = taskDetail.path("task").path("plate").asText();
+            assertFalse(originalRouteName.isBlank());
+
+            JsonNode route2 = ok(exchange(TENANT, token,
+                    "/sanitation/collection/route/update", collectionRouteCommand(
+                            "G27 RV05 route v2",
+                            List.of(routePoint("27302", "27402", 1), routePoint("27301", "27401", 2)),
+                            routeId, 1)));
+            assertEquals(2, route2.path("version").asInt());
+            Map<String, Object> scheduleUpdate = collectionScheduleCommand(
+                    "G27 RV05 schedule v2", routeId, route2.path("versionId").asText(),
+                    workDate.minusDays(1).toString(), workDate.plusDays(1).toString(), "01:00", "03:00",
+                    scheduleId, 1);
+            JsonNode schedule2 = ok(exchange(TENANT, token,
+                    "/sanitation/collection/schedule/update", scheduleUpdate));
+            assertEquals(2, schedule2.path("version").asInt());
+
+            Map<String, Object> taskUpdate = new LinkedHashMap<>();
+            taskUpdate.put("projectId", "27101");
+            taskUpdate.put("requestId", UUID.randomUUID().toString());
+            taskUpdate.put("id", Long.toString(taskId));
+            taskUpdate.put("expectedVersion", originalVersion);
+            taskUpdate.put("planId", taskDetail.path("task").path("planId").asText());
+            taskUpdate.put("vehicleId", Long.toString(VEHICLE));
+            taskUpdate.put("name", "G27 RV05 adjusted current task");
+            taskUpdate.put("workDate", workDate.toString());
+            taskUpdate.put("type", "REGULAR");
+            taskUpdate.put("plannedStart", workDate + "T08:00:00+08:00");
+            taskUpdate.put("plannedEnd", workDate + "T10:00:00+08:00");
+            taskUpdate.put("reason", "only current task points change");
+            taskUpdate.put("points", List.of(routePoint("27302", "27402", 1)));
+            JsonNode updated = ok(exchange(TENANT, token,
+                    "/sanitation/collection/task/update", taskUpdate));
+            int adjustedVersion = updated.path("version").asInt();
+            assertEquals(2, adjustedVersion);
+
+            setCollectionRuntimeWrites(false);
+            writesGranted = false;
+            JsonNode review = ok(exchange(TENANT, token,
+                    "/sanitation/geofence/verify/execution",
+                    taskBody(taskId, adjustedVersion, VEHICLE, AREA,
+                            taskStart, taskStart.plusMinutes(10), "EXPLICIT")));
+            assertEquals("AVAILABLE", review.path("task").path("origin").path("state").asText());
+            assertEquals("1", review.path("task").path("origin").path("route").path("version").asText());
+            assertEquals(route1.path("versionId").asText(),
+                    review.path("task").path("origin").path("route").path("routeVersionId").asText());
+            assertEquals(routeCommand.get("name"),
+                    review.path("task").path("origin").path("route").path("name").asText());
+            assertEquals(2, review.path("task").path("origin").path("route").path("points").size());
+            assertEquals("1", review.path("task").path("origin").path("schedule").path("version").asText());
+            assertEquals(schedule1.path("versionId").asText(),
+                    review.path("task").path("origin").path("schedule").path("scheduleVersionId").asText());
+            assertEquals(scheduleCommand.get("name"),
+                    review.path("task").path("origin").path("schedule").path("name").asText());
+            assertEquals(1, review.path("task").path("currentPoints").size());
+            assertEquals("27302", review.path("task").path("currentPoints").get(0)
+                    .path("producerId").asText());
+
+            denied400(exchange(TENANT, token, "/sanitation/geofence/verify/execution",
+                    taskBody(taskId, adjustedVersion, VEHICLE, AREA,
+                            taskStart, taskStart.plusMinutes(10), "ACTUAL")));
+            setCollectionRuntimeWrites(true);
+            writesGranted = true;
+            Map<String, Object> cancel = new LinkedHashMap<>();
+            cancel.put("projectId", "27101");
+            cancel.put("requestId", UUID.randomUUID().toString());
+            cancel.put("id", Long.toString(taskId));
+            cancel.put("expectedVersion", adjustedVersion);
+            cancel.put("reason", "incomplete actual fixture stays invalid");
+            JsonNode cancelled = ok(exchange(TENANT, token,
+                    "/sanitation/collection/task/cancel", cancel));
+            int cancelledVersion = cancelled.path("version").asInt();
+            setCollectionRuntimeWrites(false);
+            writesGranted = false;
+            denied400(exchange(TENANT, token, "/sanitation/geofence/verify/execution",
+                    taskBody(taskId, cancelledVersion, VEHICLE, AREA,
+                            taskStart, taskStart.plusMinutes(10), "ACTUAL")));
+        } finally {
+            if (writesGranted) setCollectionRuntimeWrites(false);
+            cleanupGeneratedSource(planId, taskId, routeId, scheduleId);
+        }
+    }
+
+    @Test
+    void readOnlyExecutionReviewRequestsNeverMutateSanitationFactsOrSchema() throws Exception {
+        long vehicleId = uniqueId();
+        long historyId = uniqueId();
+        try (Connection connection = fixtureDatabase()) {
+            insertVehicleHistory(connection, vehicleId, historyId, PROJECT, T0.minusMinutes(1), null, 1);
+            long idBase = uniqueId();
+            long eventBase = uniqueId();
+            connection.setAutoCommit(false);
+            try (PreparedStatement statement = connection.prepareStatement(pointInsertSql())) {
+                for (int i = 0; i < 5001; i++) {
+                    bindPoint(statement, idBase + i, eventBase + i, PROJECT, vehicleId, historyId,
+                            T0.plusNanos(i * 1_000_000L), "100.0200000", "20.0050000", "5");
+                    statement.addBatch();
+                    if ((i + 1) % 500 == 0) statement.executeBatch();
+                }
+                statement.executeBatch();
+            }
+            connection.commit();
+        }
+        try {
+            String token = login(27001, TENANT);
+            Map<String, String> before = sanitationFactSnapshot();
+            assertEquals(57, before.size());
+            ok(exchange(TENANT, token, "/sanitation/geofence/verify/execution",
+                    vehicleBody(VEHICLE, AREA, T0, T0.plusMinutes(10))));
+            denied403(exchange(TENANT, token, "/sanitation/geofence/verify/execution",
+                    vehicleBody(99999999L, AREA, T0, T0.plusMinutes(10))));
+            Map<String, Object> invalid = vehicleBody(VEHICLE, AREA, T0, T0.plusMinutes(10));
+            invalid.put("tenantId", "2701");
+            denied400(exchange(TENANT, token, "/sanitation/geofence/verify/execution", invalid));
+            denied400(exchange(TENANT, token, "/sanitation/geofence/verify/execution",
+                    vehicleBody(vehicleId, AREA, T0, T0.plusHours(5))));
+            Map<String, String> after = sanitationFactSnapshot();
+            assertEquals(before, after, "read-only requests must not change sanitation facts or schema");
+        } finally {
+            cleanupVehicle(vehicleId);
+        }
+    }
+
+    @Test
     void realVersionAndHistoryBoundariesUseTheSelectedTime() throws Exception {
         long areaId = uniqueId();
         long areaVersion1 = uniqueId();
@@ -269,6 +717,244 @@ class SanitationExecutionReviewIntegrationTest {
             cleanupVehicle(vehicleId);
             cleanupArea(areaId);
         }
+    }
+
+    private static void denied403(JsonNode reply) {
+        assertEquals(403, reply.path("code").asInt(-1), reply.toString());
+        assertTrue(reply.path("data").isNull(), reply.toString());
+    }
+
+    private static JsonNode observationAt(JsonNode response, LocalDateTime capturedAt) {
+        String wanted = utc(capturedAt);
+        for (JsonNode observation : response.path("observations")) {
+            if (wanted.equals(observation.path("capturedAt").asText())) return observation;
+        }
+        return null;
+    }
+
+    private static JsonNode areaVersion(JsonNode response, String versionId) {
+        for (JsonNode version : response.path("versions")) {
+            if (versionId.equals(version.path("versionId").asText())) return version;
+        }
+        return null;
+    }
+
+    private static boolean hasBreak(JsonNode response, LocalDateTime from,
+                                    LocalDateTime to, String reason) {
+        for (JsonNode item : response.path("breaks")) {
+            if (utc(from).equals(item.path("from").asText())
+                    && utc(to).equals(item.path("to").asText())
+                    && item.path("reasonCodes").toString().contains(reason)) return true;
+        }
+        return false;
+    }
+
+    private static void insertLifecycleArea(Connection connection, long area, long project,
+                                            List<LifecycleVersion> versions) throws Exception {
+        try (PreparedStatement statement = connection.prepareStatement(
+                "INSERT INTO sanitation_geofence (id,project_id,geofence_code,area_type,tenant_id) VALUES (?,?,?,1,2701)")) {
+            statement.setLong(1, area);
+            statement.setLong(2, project);
+            statement.setString(3, "G27L" + area);
+            statement.executeUpdate();
+        }
+        for (LifecycleVersion version : versions) {
+            try (PreparedStatement statement = connection.prepareStatement(
+                    "INSERT INTO sanitation_geofence_version (id,project_id,geofence_id,version,area_name,area_status,"
+                            + "action_type,coordinate_system,vertex_count,polygon_json,source_provider,source_reference,"
+                            + "reason,effective_from,actor_user_id,request_id,request_sha256,tenant_id) "
+                            + "VALUES (?,?,?,?,?,?,?,1,4,?,'FIELD_SURVEY','G27 lifecycle','G27 lifecycle',?,27001,?,?,2701)")) {
+                statement.setLong(1, version.id());
+                statement.setLong(2, project);
+                statement.setLong(3, area);
+                statement.setInt(4, version.version());
+                statement.setString(5, "G27 lifecycle " + version.version());
+                statement.setInt(6, version.areaStatus());
+                statement.setInt(7, version.actionType());
+                statement.setString(8, polygon());
+                statement.setObject(9, version.from());
+                statement.setString(10, UUID.randomUUID().toString());
+                statement.setString(11, "c".repeat(64));
+                statement.executeUpdate();
+            }
+        }
+    }
+
+    private static void insertInboxForTenant(Connection connection, long eventId, long tenant,
+                                             long project, long vehicle, LocalDateTime captured,
+                                             LocalDateTime received, String reason) throws Exception {
+        try (PreparedStatement statement = connection.prepareStatement(
+                "INSERT INTO sanitation_track_inbox (source_event_id,project_id,vehicle_id,source_kind,"
+                        + "source_sha256,received_at,captured_at,outcome,reason_code,tenant_id) "
+                        + "VALUES (?,?,?,0,UNHEX(SHA2(?,256)),?,?,2,?,?)")) {
+            statement.setLong(1, eventId);
+            statement.setLong(2, project);
+            statement.setLong(3, vehicle);
+            statement.setString(4, "g27-inbox-" + eventId);
+            statement.setObject(5, received);
+            if (captured == null) statement.setNull(6, java.sql.Types.TIMESTAMP);
+            else statement.setObject(6, captured);
+            statement.setString(7, reason);
+            statement.setLong(8, tenant);
+            statement.executeUpdate();
+        }
+    }
+
+    private static void cleanupInboxEvent(long eventId) {
+        try (Connection connection = fixtureDatabase();
+             PreparedStatement statement = connection.prepareStatement(
+                     "DELETE FROM sanitation_track_inbox WHERE tenant_id=2702 AND source_event_id=?")) {
+            statement.setLong(1, eventId);
+            statement.executeUpdate();
+        } catch (Exception ignored) {}
+    }
+
+    private static final List<String> COLLECTION_WRITE_TABLES = List.of(
+            "sanitation_collection_route",
+            "sanitation_collection_route_version",
+            "sanitation_collection_route_point",
+            "sanitation_collection_schedule",
+            "sanitation_collection_schedule_version",
+            "sanitation_collection_plan",
+            "sanitation_collection_task",
+            "sanitation_collection_task_point",
+            "sanitation_collection_task_log",
+            "sanitation_collection_generation",
+            "sanitation_collection_task_weighing");
+
+    private static void setCollectionRuntimeWrites(boolean enabled) throws Exception {
+        try (Connection connection = rootDatabase(); Statement statement = connection.createStatement()) {
+            String action = enabled ? "GRANT" : "REVOKE";
+            String suffix = enabled ? " TO 'lab_web_run'@'%'" : " FROM 'lab_web_run'@'%'";
+            for (String table : COLLECTION_WRITE_TABLES) {
+                statement.executeUpdate(action + " INSERT, UPDATE, DELETE ON sanitation_lab."
+                        + table + suffix);
+            }
+            statement.executeUpdate(action + " UPDATE ON sanitation_lab.sanitation_project" + suffix);
+            statement.executeUpdate(action + " UPDATE ON sanitation_lab.sanitation_vehicle" + suffix);
+            statement.execute("FLUSH PRIVILEGES");
+        }
+    }
+
+    private static Map<String, Object> routePoint(String producerId, String servicePointId, int sequenceNo) {
+        Map<String, Object> point = new LinkedHashMap<>();
+        point.put("producerId", producerId);
+        if (servicePointId != null) point.put("servicePointId", servicePointId);
+        point.put("sequenceNo", sequenceNo);
+        return point;
+    }
+
+    private static Map<String, Object> collectionRouteCommand(String name,
+                                                               List<Map<String, Object>> points,
+                                                               Long id, int expectedVersion) {
+        Map<String, Object> command = new LinkedHashMap<>();
+        command.put("projectId", "27101");
+        command.put("requestId", UUID.randomUUID().toString());
+        if (id != null) {
+            command.put("id", Long.toString(id));
+            command.put("expectedVersion", expectedVersion);
+        }
+        command.put("name", name);
+        command.put("wasteType", "KITCHEN");
+        command.put("reason", "G27 RV05 fixture");
+        command.put("points", points);
+        return command;
+    }
+
+    private static Map<String, Object> collectionScheduleCommand(String name, long routeId,
+                                                                  String routeVersionId,
+                                                                  String validFrom, String validTo,
+                                                                  String startTime, String endTime,
+                                                                  Long scheduleId, int expectedVersion) {
+        Map<String, Object> command = new LinkedHashMap<>();
+        command.put("projectId", "27101");
+        command.put("requestId", UUID.randomUUID().toString());
+        if (scheduleId != null) {
+            command.put("id", Long.toString(scheduleId));
+            command.put("expectedVersion", expectedVersion);
+        }
+        command.put("name", name);
+        command.put("routeId", Long.toString(routeId));
+        command.put("routeVersionId", routeVersionId);
+        command.put("vehicleId", Long.toString(VEHICLE));
+        command.put("weekMask", 127);
+        command.put("validFrom", validFrom);
+        command.put("validTo", validTo);
+        command.put("startTime", startTime);
+        command.put("endTime", endTime);
+        command.put("endDayOffset", 0);
+        command.put("reason", "G27 RV05 fixture");
+        return command;
+    }
+
+    private static Map<String, Object> collectionGenerationCommand(String workDate, String planName,
+                                                                   long scheduleId,
+                                                                   String scheduleVersionId,
+                                                                   String routeVersionId) {
+        Map<String, Object> command = new LinkedHashMap<>();
+        command.put("projectId", "27101");
+        command.put("requestId", UUID.randomUUID().toString());
+        command.put("workDate", workDate);
+        command.put("planName", planName);
+        command.put("reason", "G27 RV05 fixture");
+        command.put("selections", List.of(Map.of(
+                "scheduleId", Long.toString(scheduleId),
+                "scheduleVersionId", scheduleVersionId,
+                "routeVersionId", routeVersionId)));
+        return command;
+    }
+
+    private static void cleanupGeneratedSource(long planId, long taskId, long routeId, long scheduleId) {
+        try (Connection connection = fixtureDatabase(); Statement statement = connection.createStatement()) {
+            for (String sql : List.of(
+                    "DELETE FROM sanitation_collection_generation WHERE tenant_id=2701 AND project_id=27101"
+                            + " AND (plan_id=" + planId + " OR task_id=" + taskId
+                            + " OR route_id=" + routeId + " OR schedule_id=" + scheduleId + ")",
+                    "DELETE FROM sanitation_collection_task_weighing WHERE tenant_id=2701 AND task_id=" + taskId,
+                    "DELETE FROM sanitation_collection_task_log WHERE tenant_id=2701 AND project_id=27101"
+                            + " AND target_id IN (" + planId + "," + taskId + ")",
+                    "DELETE FROM sanitation_collection_task_point WHERE tenant_id=2701 AND task_id=" + taskId,
+                    "DELETE FROM sanitation_collection_task WHERE tenant_id=2701 AND id=" + taskId,
+                    "DELETE FROM sanitation_collection_plan WHERE tenant_id=2701 AND id=" + planId,
+                    "DELETE FROM sanitation_collection_schedule_version WHERE tenant_id=2701 AND schedule_id=" + scheduleId,
+                    "DELETE FROM sanitation_collection_schedule WHERE tenant_id=2701 AND id=" + scheduleId,
+                    "DELETE FROM sanitation_collection_route_point WHERE tenant_id=2701 AND route_id=" + routeId,
+                    "DELETE FROM sanitation_collection_route_version WHERE tenant_id=2701 AND route_id=" + routeId,
+                    "DELETE FROM sanitation_collection_route WHERE tenant_id=2701 AND id=" + routeId)) {
+                statement.executeUpdate(sql);
+            }
+        } catch (Exception ignored) {}
+    }
+
+    private static Map<String, String> sanitationFactSnapshot() throws Exception {
+        Map<String, String> result = new TreeMap<>();
+        try (Connection connection = fixtureDatabase(); Statement statement = connection.createStatement()) {
+            List<String> tables = new ArrayList<>();
+            try (ResultSet rows = statement.executeQuery(
+                    "SELECT table_name FROM information_schema.tables WHERE table_schema=DATABASE() "
+                            + "AND table_type='BASE TABLE' AND table_name LIKE 'sanitation_%' ORDER BY table_name")) {
+                while (rows.next()) tables.add(rows.getString(1));
+            }
+            for (String table : tables) {
+                long count;
+                try (ResultSet row = statement.executeQuery("SELECT COUNT(*) FROM `" + table + "`")) {
+                    row.next();
+                    count = row.getLong(1);
+                }
+                String checksum;
+                try (ResultSet row = statement.executeQuery("CHECKSUM TABLE `" + table + "`")) {
+                    row.next();
+                    checksum = row.getString(2);
+                }
+                String create;
+                try (ResultSet row = statement.executeQuery("SHOW CREATE TABLE `" + table + "`")) {
+                    row.next();
+                    create = row.getString(2);
+                }
+                result.put(table, count + "|" + checksum + "|" + create);
+            }
+        }
+        return result;
     }
 
     static Map<String, Object> vehicleBody(long vehicle, long area, LocalDateTime from, LocalDateTime to) {
@@ -471,6 +1157,8 @@ class SanitationExecutionReviewIntegrationTest {
     }
 
     record VersionFixture(long id, int version, int status, LocalDateTime from, LocalDateTime to) {}
+    record LifecycleVersion(long id, int version, int areaStatus, int actionType,
+                            LocalDateTime from) {}
     record SourceIdentity(long device, long installation, long terminal, long grant) {}
 
     static void cleanupArea(long area) {

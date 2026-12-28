@@ -8,7 +8,7 @@ import java.util.Map;
 
 import static cn.iocoder.yudao.server.SanitationExecutionReviewIntegrationTest.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @EnabledIfEnvironmentVariable(named = "ENG002G27_HTTP_TEST", matches = "enabled")
@@ -19,6 +19,8 @@ class SanitationExecutionReviewSecurityTest {
         JsonNode positive = ok(exchange(TENANT, admin, "/sanitation/geofence/verify/execution",
                 vehicleBody(VEHICLE, AREA, T0, T0.plusMinutes(10))));
         assertEquals("VEHICLE", positive.path("mode").asText());
+        ok(exchange(TENANT, login(27002, TENANT), "/sanitation/geofence/verify/execution",
+                vehicleBody(VEHICLE, AREA, T0, T0.plusMinutes(10))));
 
         denied(exchange(TENANT, login(27003, TENANT), "/sanitation/geofence/verify/execution",
                 vehicleBody(VEHICLE, AREA, T0, T0.plusMinutes(10))));
@@ -34,6 +36,10 @@ class SanitationExecutionReviewSecurityTest {
                 vehicleBody(VEHICLE, AREA, T0, T0.plusMinutes(10))));
         denied(exchange(TENANT, admin, "/sanitation/geofence/verify/execution",
                 vehicleBody(VEHICLE, 99999999L, T0, T0.plusMinutes(10))));
+        denied(exchange(TENANT, admin, "/sanitation/geofence/verify/execution",
+                vehicleBody(99999999L, AREA, T0, T0.plusMinutes(10))));
+        denied(exchange(TENANT, admin, "/sanitation/geofence/verify/execution",
+                vehicleBody(99999998L, AREA, T0, T0.plusMinutes(10))));
 
         for (long user : new long[] {27007L, 27008L, 27009L}) {
             JsonNode task = ok(exchange(TENANT, login(user, TENANT), "/sanitation/geofence/verify/execution",
@@ -47,7 +53,9 @@ class SanitationExecutionReviewSecurityTest {
     }
 
     private static void denied(JsonNode reply) {
-        assertNotEquals(0, reply.path("code").asInt(-1), reply.toString());
-        assertTrue(reply.path("data").isNull() || reply.path("data").isMissingNode(), reply.toString());
+        assertEquals(403, reply.path("code").asInt(-1), reply.toString());
+        assertTrue(reply.path("data").isNull(), reply.toString());
+        assertFalse(reply.toString().contains("G27 主服务区"), reply.toString());
+        assertFalse(reply.toString().contains("27601"), reply.toString());
     }
 }

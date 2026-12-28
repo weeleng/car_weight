@@ -570,6 +570,18 @@ interface TimelineItem {
   detail: string
 }
 
+interface ReviewScope {
+  mode: ExecutionReviewMode
+  projectId: string
+  vehicleId: string
+  geofenceId: string
+  from: string
+  to: string
+  timeBasis: ExecutionReviewTimeBasis
+  taskId: string | null
+  taskVersion: number | null
+}
+
 const props = defineProps<{ projectId: string; area: GeofenceArea | null }>()
 const mapConfig = readSpatialMapConfig()
 const mode = ref<ExecutionReviewMode>('VEHICLE')
@@ -614,6 +626,16 @@ const canTrack = computed(() =>
 const canTask = computed(() => canTrack.value && hasAllPermissions(['sanitation:collection:query']))
 const canVehicleList = computed(() =>
   hasAllPermissions(['sanitation:spatial:query', 'sanitation:track:query'])
+)
+const canRouteSource = computed(() => hasAllPermissions(['sanitation:collection:route-query']))
+const canScheduleSource = computed(() =>
+  hasAllPermissions(['sanitation:collection:schedule-query'])
+)
+const canGenerationSource = computed(() =>
+  hasAllPermissions(['sanitation:collection:generation-query'])
+)
+const sourcePermissionKey = computed(
+  () => `${canRouteSource.value}:${canScheduleSource.value}:${canGenerationSource.value}`
 )
 
 const relationLabels: Record<string, string> = {
@@ -769,6 +791,10 @@ const timelineItems = computed<TimelineItem[]>(() => {
 })
 
 watch(mode, () => {
+  taskGeneration += 1
+  vehicleGeneration += 1
+  taskLoading.value = false
+  vehicleLoading.value = false
   selectedTask.value = null
   taskSelectKey.value = ''
   tasks.value = []
@@ -804,22 +830,31 @@ watch(
   () => resetContext()
 )
 watch(canTask, (allowed) => {
-  if (!allowed && mode.value === 'TASK') mode.value = 'VEHICLE'
-})
-watch(canVehicleList, (allowed) => {
-  if (allowed) return
-  vehicleGeneration += 1
-  vehicles.value = []
-  vehicleTotal.value = 0
-  vehicleLoading.value = false
-  vehicleError.value = '当前账号已失去当前车辆列表权限。'
-})
-watch(canTrack, (allowed) => {
-  if (!allowed) {
+  const wasTaskMode = mode.value === 'TASK'
+  taskGeneration += 1
+  tasks.value = []
+  taskTotal.value = 0
+  taskPageNo.value = 1
+  taskLoading.value = false
+  taskError.value = allowed ? '' : '当前账号已失去收运查询权限。'
+  taskSelectKey.value = ''
+  selectedTask.value = null
+  if (!allowed && wasTaskMode) {
     mode.value = 'VEHICLE'
     clearResult()
   }
 })
+watch(canVehicleList, (allowed) => {
+  vehicleGeneration += 1
+  vehicles.value = []
+  vehicleTotal.value = 0
+  vehicleLoading.value = false
+  vehicleError.value = allowed ? '' : '当前账号已失去当前车辆列表权限。'
+})
+watch(canTrack, (allowed) => {
+  if (!allowed) resetContext()
+})
+watch(sourcePermissionKey, () => clearResult())
 
 function resetContext() {
   reviewGeneration += 1
@@ -921,6 +956,7 @@ async function loadTasks(pageNo: number) {
     return
   taskGeneration += 1
   const ticket = taskGeneration
+  const requestScope = currentTaskListScope(pageNo)
   taskPageNo.value = pageNo
   tasks.value = []
   taskTotal.value = 0
@@ -937,22 +973,23 @@ async function loadTasks(pageNo: number) {
       pageNo,
       pageSize: taskPageSize
     })
-    if (disposed || ticket !== taskGeneration) return
+    if (!taskRequestCurrent(ticket, requestScope)) return
     tasks.value = result.list
     taskTotal.value = result.total
   } catch (cause) {
-    if (ticket !== taskGeneration) return
+    if (!taskRequestCurrent(ticket, requestScope)) return
     tasks.value = []
     taskTotal.value = 0
     taskError.value = errorMessage(cause, '任务读取失败或无权访问。')
   } finally {
-    if (ticket === taskGeneration) taskLoading.value = false
+    if (!disposed && taskRequestCurrent(ticket, requestScope)) taskLoading.value = false
   }
 }
 
 async function loadVehicles() {
   if (!canVehicleList.value || !props.projectId) return
   const ticket = ++vehicleGeneration
+  const requestScope = currentVehicleListScope()
   vehicles.value = []
   vehicleTotal.value = 0
   vehicleError.value = ''
@@ -964,14 +1001,14 @@ async function loadVehicles() {
       pageNo: 1,
       pageSize: 100
     })
-    if (disposed || ticket !== vehicleGeneration) return
+    if (!vehicleRequestCurrent(ticket, requestScope)) return
     vehicles.value = result.list
     vehicleTotal.value = result.total
   } catch (cause) {
-    if (ticket !== vehicleGeneration) return
+    if (!vehicleRequestCurrent(ticket, requestScope)) return
     vehicleError.value = errorMessage(cause, '当前车辆读取失败或无权访问。')
   } finally {
-    if (ticket === vehicleGeneration) vehicleLoading.value = false
+    if (!disposed && vehicleRequestCurrent(ticket, requestScope)) vehicleLoading.value = false
   }
 }
 
@@ -1003,7 +1040,7 @@ async function submitReview() {
   }
   const command = buildCommand()
   if (!command) return
-  const scope = scopeKey()
+  const requestScope = reviewScopeFromCommand(command)
   const ticket = ++reviewGeneration
   response.value = null
   selectedVersionIds.value = []
@@ -1013,16 +1050,22 @@ async function submitReview() {
   loading.value = true
   try {
     const result = await ExecutionReviewApi.review(command)
-    if (disposed || ticket !== reviewGeneration || scope !== scopeKey()) return
+    if (!reviewRequestCurrent(ticket, requestScope)) return
+    if (!responseMatchesReviewScope(result, requestScope)) {
+      response.value = null
+      selectedVersionIds.value = []
+      error.value = '复核响应与当前请求范围不匹配，已丢弃结果。'
+      return
+    }
     response.value = result
     selectedVersionIds.value = defaultVersions(result)
   } catch (cause) {
-    if (disposed || ticket !== reviewGeneration || scope !== scopeKey()) return
+    if (!reviewRequestCurrent(ticket, requestScope)) return
     response.value = null
     selectedVersionIds.value = []
     error.value = errorMessage(cause, '执行复核失败，未返回部分结果。')
   } finally {
-    if (!disposed && ticket === reviewGeneration) loading.value = false
+    if (reviewRequestCurrent(ticket, requestScope)) loading.value = false
   }
 }
 
@@ -1033,18 +1076,110 @@ function clearResponseOnly() {
   breakPage.value = 1
 }
 
-function scopeKey() {
-  return JSON.stringify({
-    projectId: props.projectId,
-    geofenceId: props.area?.geofenceId || '',
+function currentReviewScope(): ReviewScope {
+  return {
     mode: mode.value,
+    projectId: props.projectId,
     vehicleId: vehicleId.value,
+    geofenceId: props.area?.geofenceId || '',
     from: from.value,
     to: to.value,
     timeBasis: mode.value === 'VEHICLE' ? 'EXPLICIT' : timeBasis.value,
-    taskId: selectedTask.value?.id || '',
-    taskVersion: selectedTask.value?.version || null
+    taskId: mode.value === 'TASK' ? selectedTask.value?.id || null : null,
+    taskVersion: mode.value === 'TASK' ? selectedTask.value?.version || null : null
+  }
+}
+
+function reviewScopeFromCommand(command: ExecutionReviewCommand): ReviewScope {
+  return {
+    mode: command.mode,
+    projectId: command.projectId,
+    vehicleId: command.vehicleId,
+    geofenceId: command.geofenceId,
+    from: command.from,
+    to: command.to,
+    timeBasis: command.timeBasis,
+    taskId: command.mode === 'TASK' ? command.taskId : null,
+    taskVersion: command.mode === 'TASK' ? command.taskVersion : null
+  }
+}
+
+function sameReviewScope(left: ReviewScope, right: ReviewScope) {
+  return (
+    left.mode === right.mode &&
+    left.projectId === right.projectId &&
+    left.vehicleId === right.vehicleId &&
+    left.geofenceId === right.geofenceId &&
+    left.from === right.from &&
+    left.to === right.to &&
+    left.timeBasis === right.timeBasis &&
+    left.taskId === right.taskId &&
+    left.taskVersion === right.taskVersion
+  )
+}
+
+function reviewRequestCurrent(ticket: number, requestScope: ReviewScope) {
+  return (
+    !disposed && ticket === reviewGeneration && sameReviewScope(requestScope, currentReviewScope())
+  )
+}
+
+function responseMatchesReviewScope(result: ExecutionReviewResponse, scope: ReviewScope) {
+  if (
+    result.mode !== scope.mode ||
+    result.projectId !== scope.projectId ||
+    result.vehicleId !== scope.vehicleId ||
+    result.geofenceId !== scope.geofenceId ||
+    result.from !== scope.from ||
+    result.to !== scope.to ||
+    result.timeBasis !== scope.timeBasis
+  )
+    return false
+  if (scope.mode === 'VEHICLE') return result.task === null
+  if (!result.task) return false
+  return (
+    result.task.taskId === scope.taskId &&
+    result.task.taskVersion === scope.taskVersion &&
+    result.task.projectId === scope.projectId &&
+    result.task.vehicleId === scope.vehicleId
+  )
+}
+
+function currentTaskListScope(pageNo: number) {
+  return JSON.stringify({
+    mode: mode.value,
+    projectId: props.projectId,
+    geofenceId: props.area?.geofenceId || '',
+    workDateFrom: taskDateRange.value?.[0] || '',
+    workDateTo: taskDateRange.value?.[1] || '',
+    pageNo
   })
+}
+
+function taskRequestCurrent(ticket: number, requestScope: string, pageNo = taskPageNo.value) {
+  return (
+    !disposed &&
+    canTask.value &&
+    ticket === taskGeneration &&
+    requestScope === currentTaskListScope(pageNo)
+  )
+}
+
+function currentVehicleListScope() {
+  return JSON.stringify({
+    mode: mode.value,
+    projectId: props.projectId,
+    geofenceId: props.area?.geofenceId || ''
+  })
+}
+
+function vehicleRequestCurrent(ticket: number, requestScope: string) {
+  return (
+    !disposed &&
+    canVehicleList.value &&
+    ticket === vehicleGeneration &&
+    requestScope === currentVehicleListScope()
+  )
 }
 
 function defaultVersions(result: ExecutionReviewResponse) {
