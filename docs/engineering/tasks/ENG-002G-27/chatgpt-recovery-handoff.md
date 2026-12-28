@@ -34,17 +34,18 @@
 
 ## G27-FIND-01 限定整改恢复入口
 
-当前状态：`REVIEW_PENDING`。原 D2 保持不变；R1-S 与 R1-D1 已形成，追加私有证据和 R1-D2 正在按授权收口。
+当前状态：`REVIEW_PENDING`。原 D2 保持不变；R1-S、R1-D1、追加私有证据与最终 R1-D2 均已固定，等待 ChatGPT 限定独立复审。
 
 - 整改授权：`weeleng/car_weight_evidence@d4020c3056f36fb0d332c70e20463d17057b8007` / Tree `46bdba7fc7fd34f3fbd57a8cb2a0147516dacf95`，父 `8f4a3dcfe3b87f08bcd928fa1974030a96743ae5`；授权文件 SHA-256 `aa5498f720104ae41cb319d42bab6a41c0bad02df992bbce6a5ebd3fe92285c2`。
 - 整改起点：原 D2 `7ea5f5690bfacde164037f5c959fe70da911d77f` / Tree `0b2eb7385fcb993d5d1e949c768fd824998feb41`。
 - 固定整改受测 R1-S：`349b551c9be5a6f2fd5f16620356b55e76d8590e` / Tree `8bf3adbf19c227eeb86941ca1e6e6a32414bb57b`；相对 D2 仅 3 条允许源码/测试修改。
-- R1-D1 为本轮四份交付文档提交；追加私有证据与 R1-D2 在归档回读后固定。
+- R1-D1 `ca69c6ea2386ba5a2561a77b341b9603ec3f2710` / Tree `855bedd2a5fe18d018523065f62bdb1d705d4ea4`。
+- 追加私有证据 `weeleng/car_weight_evidence@7d8219227c8d4a0d2f1f6f438bb68a9707e6d72c` / Tree `e3d5fdcc07e754a42bc52c7182bee003886db578`，Parent `d4020c3056f36fb0d332c70e20463d17057b8007`；ZIP `3,430,156` 字节、69 条目、SHA-256 `d9e3c964968eec59d15a196660e02b49cfa38980ac70d238f2a3c9219e4e7b15`。R1-D2 为本提交，推送后更新原 PR #59 Head。
 - RV-01：FIND-01A 组件整改与两构建各 57/57 Edge PASS；RV-02～06 真实隔离测试 15 项 PASS；RV-07 构建、静态检查、网络边界与 57 表保护通过。
 - 原 S/D1/D2、原私有证据、原 ZIP、历史失败与全部限制继续保留；累计业务范围仍为 28 路径、21A/7M，D2 其他保护路径与 Base 12,539 条保护路径不变。
 
 ### R1 限定复审恢复提示词
 
 ```text
-请对 ENG-002G-27 G27-FIND-01 集中限定整改执行 ChatGPT 工程主控独立复审。整改授权 weeleng/car_weight_evidence@d4020c3056f36fb0d332c70e20463d17057b8007 / Tree 46bdba7fc7fd34f3fbd57a8cb2a0147516dacf95；原 D2 7ea5f5690bfacde164037f5c959fe70da911d77f / Tree 0b2eb7385fcb993d5d1e949c768fd824998feb41；R1-S 349b551c9be5a6f2fd5f16620356b55e76d8590e / Tree 8bf3adbf19c227eeb86941ca1e6e6a32414bb57b；任务分支 engineering/eng-002g-27-execution-spatial-review；Draft PR #59。请按最终 R1-D2 回读新增私有四路径、ZIP/SHA、3M 增量与累计 28 路径、RV-01～07 真实服务器/数据库/Edge 证据、15 项服务器测试、两构建 57/57、外域请求 0、真实可观测权限/迟到响应/完整 scope 与只读 57 表保护；保留原 S/D1/D2、原证据与历史失败，不重复 G12～G26，不自动合并或关闭，最终保持 REVIEW_PENDING。
+请对 ENG-002G-27 G27-FIND-01 集中限定整改执行 ChatGPT 工程主控独立复审。整改授权 weeleng/car_weight_evidence@d4020c3056f36fb0d332c70e20463d17057b8007 / Tree 46bdba7fc7fd34f3fbd57a8cb2a0147516dacf95；原 D2 7ea5f5690bfacde164037f5c959fe70da911d77f / Tree 0b2eb7385fcb993d5d1e949c768fd824998feb41；R1-S 349b551c9be5a6f2fd5f16620356b55e76d8590e / Tree 8bf3adbf19c227eeb86941ca1e6e6a32414bb57b；R1-D1 ca69c6ea2386ba5a2561a77b341b9603ec3f2710 / Tree 855bedd2a5fe18d018523065f62bdb1d705d4ea4；追加私有证据 7d8219227c8d4a0d2f1f6f438bb68a9707e6d72c / Tree e3d5fdcc07e754a42bc52c7182bee003886db578；任务分支 engineering/eng-002g-27-execution-spatial-review；Draft PR #59。请回读 R1-D2、新增私有四路径、ZIP/SHA、3M 增量与累计 28 路径、RV-01～07 真实服务器/数据库/Edge 证据、15 项服务器测试、两构建 57/57、外域请求 0、真实可观测权限/迟到响应/完整 scope 与只读 57 表保护；保留原 S/D1/D2、原证据与历史失败，不重复 G12～G26，不自动合并或关闭，最终保持 REVIEW_PENDING。
 ```

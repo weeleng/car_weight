@@ -39,9 +39,9 @@ Draft PR：[#59](https://github.com/weeleng/car_weight/pull/59)，目标 `master
 | --- | --- | --- |
 | 整改起点 D2 | `7ea5f5690bfacde164037f5c959fe70da911d77f` | `0b2eb7385fcb993d5d1e949c768fd824998feb41` |
 | 固定整改受测 R1-S | `349b551c9be5a6f2fd5f16620356b55e76d8590e` | `8bf3adbf19c227eeb86941ca1e6e6a32414bb57b` |
-| 整改交付 R1-D1 | 本提交 | 提交后由 Git 回读 |
-| 最终整改交付 R1-D2 | R1-D1 后仅回填四交付文档 | 回读后记录 |
-| 追加私有证据 | R1-D1 后按授权仅新增四路径 | 回读后记录 |
+| 整改交付 R1-D1 | `ca69c6ea2386ba5a2561a77b341b9603ec3f2710` | `855bedd2a5fe18d018523065f62bdb1d705d4ea4` |
+| 最终整改交付 R1-D2 | 本提交 | 推送后由 Git 回读 |
+| 追加私有证据 | `7d8219227c8d4a0d2f1f6f438bb68a9707e6d72c` | `e3d5fdcc07e754a42bc52c7182bee003886db578` |
 
 相对原 D2，R1-S 仅修改三条批准源码/测试路径：`GeofenceExecutionReview.vue`、`SanitationExecutionReviewIntegrationTest.java`、`SanitationExecutionReviewSecurityTest.java`（3M/0A/0D）。累计相对固定 Base 仍为 28 路径、21A/7M；原 D2 其余全部保护路径与 Base 12,539 条保护路径不变。R1-D1 仅更新四份交付文档。
 
@@ -49,6 +49,6 @@ R1 修复并验证：R/S/G 可观测权限变化、模式/权限/项目/区域/�
 
 最终定向结果：服务器 15 项全部 PASS（本轮修改类 13 项 + 同命令原一致性 2 项）；默认与合成 Edge 各 57/57 PASS；外域请求尝试、外部 JS、外域业务数据、页面/控制台错误均 0；合成 92 次 WMTS 请求全部到回环；RV-06 57 表数据与结构前后完全一致。STOP-01～12 未触发，AC 继承与补验结论见 `EVIDENCE.md`。
 
-Draft PR [#59](https://github.com/weeleng/car_weight/pull/59) 继续目标 `master-jdk17`，保持 `OPEN`、Draft、未合并；R1-D2 推送后实际 Head 为最终交付提交。追加私有证据将由 R1-D2 回填实际 Commit/Tree、ZIP/SHA 与独立回读结果。
+Draft PR [#59](https://github.com/weeleng/car_weight/pull/59) 继续目标 `master-jdk17`，保持 `OPEN`、Draft、未合并；R1-D2 推送后实际 Head 为最终交付提交。追加私有证据 Parent `d4020c3056f36fb0d332c70e20463d17057b8007`，仅新增四路径；ZIP `3,430,156` 字节、69 条目，SHA-256 `d9e3c964968eec59d15a196660e02b49cfa38980ac70d238f2a3c9219e4e7b15`；`SHA256SUMS` 自身 `3a0d1b24be6b80bf0b8079457c62cbd99a4f29fd6427616825d50507a3da5532`。
 
 当前状态：`REVIEW_PENDING`，等待 ChatGPT 仅针对 G27-FIND-01 限定独立复审；不自动合并、关闭、生产迁移或部署。

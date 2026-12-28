@@ -118,5 +118,7 @@ LIM-01～04、BLOCK-001～007 及未批准 ADR/DEC 均未解除；不宣称真�
 
 - 本轮强化 AC-04、06、07、09、10、12、15、16、18、19、20；对应 RV 均为 PASS。AC-21、22 由默认/合成 57/57 浏览器及构建 PASS 补强。
 - 原 AC-01、02、03、05、08、11、13、14、17 的固定证据继续继承；本轮后端生产源码、迁移、依赖、算法和事务代码未变，无继承冲突。
-- AC-23/24 的最终 R1-S、R1-D1、追加私有证据四路径、ZIP/SHA、Draft PR Head 与 `REVIEW_PENDING` 在 R1-D2 提交及推送后独立回读定稿。
+- AC-23：追加私有证据 Commit `7d8219227c8d4a0d2f1f6f438bb68a9707e6d72c` / Tree `e3d5fdcc07e754a42bc52c7182bee003886db578` / Parent `d4020c3056f36fb0d332c70e20463d17057b8007`，远端重新克隆独立回读为 4A/0M/0D，仅新增 `evidence/ENG-002G-27/find-01/` 四路径。ZIP `3,430,156` 字节、69 条目（68 内容成员 + `members.json`），SHA-256 `d9e3c964968eec59d15a196660e02b49cfa38980ac70d238f2a3c9219e4e7b15`；`members.json` SHA-256 `a0b7296dcf9562ee53d4f620e280dabdb7effe8ba0335a875c76ff380ad2df40`。
+- AC-23 外层摘要：`acceptance.md` `3462951ef3b5a4902825d610eec17c7f03c63dd682a0552bfef990724f9017ed`；`environment.json` `22ec6ff606fb22fd375587cc6cb606b610af379a8db76cf15a0820989159437d`；`validation-evidence.zip` `d9e3c964968eec59d15a196660e02b49cfa38980ac70d238f2a3c9219e4e7b15`；`SHA256SUMS` 自身 `3a0d1b24be6b80bf0b8079457c62cbd99a4f29fd6427616825d50507a3da5532`。
+- AC-24：R1-D2 推送后 PR #59 保持目标 `master-jdk17`、`OPEN`、Draft、未合并，实际 Head 更新为 R1-D2；累计相对 Base 仍为 28 路径、21A/7M，R1 增量 7M，原 D2 其他 12,560 路径不变。
 - STOP-01～12：本轮未触发。全部历史限制、LIM-01～04、BLOCK-001～007 与未批准 ADR/DEC 保持有效。

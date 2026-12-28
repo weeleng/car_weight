@@ -41,8 +41,11 @@ CP-00～CP-FINAL 未触发 STOP-01～12。全部历史限制、LIM-01～04、BLO
 - 正式整改授权：`weeleng/car_weight_evidence@d4020c3056f36fb0d332c70e20463d17057b8007` / Tree `46bdba7fc7fd34f3fbd57a8cb2a0147516dacf95`，父为原私有实施证据 `8f4a3dcfe3b87f08bcd928fa1974030a96743ae5`。授权文件 SHA-256 `aa5498f720104ae41cb319d42bab6a41c0bad02df992bbce6a5ebd3fe92285c2`、Blob `1c6f5330f8efda67bfb016a9555fe5d6934b4ae0` 已实际核对。
 - 整改起点为原 D2 `7ea5f5690bfacde164037f5c959fe70da911d77f` / Tree `0b2eb7385fcb993d5d1e949c768fd824998feb41`；原 Base、设计、授权、S、D1、D2 与原私有证据均未重写。
 - 固定整改受测 R1-S：`349b551c9be5a6f2fd5f16620356b55e76d8590e` / Tree `8bf3adbf19c227eeb86941ca1e6e6a32414bb57b`，父为原 D2；相对原 D2 仅修改三条批准源码/测试路径，无新增或删除。R1-S 后只允许修改四份任务交付文档。
-- R1-D1 为本提交；相对 R1-S 只更新 `CHECKPOINT.md`、`EVIDENCE.md`、`DELIVERY.md`、`chatgpt-recovery-handoff.md`。追加私有证据与 R1-D2 锚点在归档后回填。
+- R1-D1：`ca69c6ea2386ba5a2561a77b341b9603ec3f2710` / Tree `855bedd2a5fe18d018523065f62bdb1d705d4ea4`；相对 R1-S 只更新四份交付文档。
+- 最终整改交付 R1-D2 为本提交；相对 R1-D1 只回填追加私有证据、ZIP/SHA 与最终恢复入口，不修改源码、测试、迁移、POM、依赖或前端输入。
+- 追加私有证据：`weeleng/car_weight_evidence@7d8219227c8d4a0d2f1f6f438bb68a9707e6d72c` / Tree `e3d5fdcc07e754a42bc52c7182bee003886db578`，Parent `d4020c3056f36fb0d332c70e20463d17057b8007`；仅新增 `evidence/ENG-002G-27/find-01/` 下四路径，未覆盖整改授权或历史证据。
+- ZIP `3,430,156` 字节、69 条目（68 内容成员 + `members.json`），SHA-256 `d9e3c964968eec59d15a196660e02b49cfa38980ac70d238f2a3c9219e4e7b15`；`members.json` SHA-256 `a0b7296dcf9562ee53d4f620e280dabdb7effe8ba0335a875c76ff380ad2df40`；`SHA256SUMS` 自身 `3a0d1b24be6b80bf0b8079457c62cbd99a4f29fd6427616825d50507a3da5532`。
 - RV-01：组件已增加可观测 R/S/G 变化清理、模式/权限/项目/区域/任务/查询条件变化的辅助请求代次与 scope 校验，以及复核响应的完整 scope 匹配。默认/合成正式构建各 57/57 Edge 检查通过。
 - RV-02～06：真实隔离服务器测试 15 项全部 PASS（其中本轮修改类 13 项，另有同命令中的原一致性 2 项）；57 张环卫表合法/403/400/5001 超限前后数据与结构摘要完全一致。
 - RV-07：Java 17 目标测试、TypeScript、ESLint、Prettier、Stylelint 及默认/回环合成构建 PASS；两构建外域请求尝试 0，合成 WMTS 92 次请求全部到回环地址，页面/控制台错误 0。
-- 本轮未触发 STOP-01～12；原失败日志、浏览器失败 JSON 与复验均保留。当前状态 `REVIEW_PENDING`，等待追加证据归档、R1-D2 和限定独立复审。
+- 本轮未触发 STOP-01～12；原失败日志、浏览器失败 JSON 与复验均保留。追加证据已独立回读，D2 推送后 PR #59 保持 `OPEN`、Draft、未合并并将 Head 更新为 R1-D2；当前状态 `REVIEW_PENDING`，等待限定独立复审。
