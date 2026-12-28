@@ -35,3 +35,14 @@
 - Draft PR [#59](https://github.com/weeleng/car_weight/pull/59) 指向 `master-jdk17`；D1 时实际为 `OPEN`、Draft、未合并，D2 推送后保持相同状态并由远端回读 Head。
 
 CP-00～CP-FINAL 未触发 STOP-01～12。全部历史限制、LIM-01～04、BLOCK-001～007 和未批准技术决定继续有效。
+
+## G27-FIND-01 限定整改 — R1
+
+- 正式整改授权：`weeleng/car_weight_evidence@d4020c3056f36fb0d332c70e20463d17057b8007` / Tree `46bdba7fc7fd34f3fbd57a8cb2a0147516dacf95`，父为原私有实施证据 `8f4a3dcfe3b87f08bcd928fa1974030a96743ae5`。授权文件 SHA-256 `aa5498f720104ae41cb319d42bab6a41c0bad02df992bbce6a5ebd3fe92285c2`、Blob `1c6f5330f8efda67bfb016a9555fe5d6934b4ae0` 已实际核对。
+- 整改起点为原 D2 `7ea5f5690bfacde164037f5c959fe70da911d77f` / Tree `0b2eb7385fcb993d5d1e949c768fd824998feb41`；原 Base、设计、授权、S、D1、D2 与原私有证据均未重写。
+- 固定整改受测 R1-S：`349b551c9be5a6f2fd5f16620356b55e76d8590e` / Tree `8bf3adbf19c227eeb86941ca1e6e6a32414bb57b`，父为原 D2；相对原 D2 仅修改三条批准源码/测试路径，无新增或删除。R1-S 后只允许修改四份任务交付文档。
+- R1-D1 为本提交；相对 R1-S 只更新 `CHECKPOINT.md`、`EVIDENCE.md`、`DELIVERY.md`、`chatgpt-recovery-handoff.md`。追加私有证据与 R1-D2 锚点在归档后回填。
+- RV-01：组件已增加可观测 R/S/G 变化清理、模式/权限/项目/区域/任务/查询条件变化的辅助请求代次与 scope 校验，以及复核响应的完整 scope 匹配。默认/合成正式构建各 57/57 Edge 检查通过。
+- RV-02～06：真实隔离服务器测试 15 项全部 PASS（其中本轮修改类 13 项，另有同命令中的原一致性 2 项）；57 张环卫表合法/403/400/5001 超限前后数据与结构摘要完全一致。
+- RV-07：Java 17 目标测试、TypeScript、ESLint、Prettier、Stylelint 及默认/回环合成构建 PASS；两构建外域请求尝试 0，合成 WMTS 92 次请求全部到回环地址，页面/控制台错误 0。
+- 本轮未触发 STOP-01～12；原失败日志、浏览器失败 JSON 与复验均保留。当前状态 `REVIEW_PENDING`，等待追加证据归档、R1-D2 和限定独立复审。

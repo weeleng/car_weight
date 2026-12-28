@@ -30,3 +30,25 @@ Draft PR：[#59](https://github.com/weeleng/car_weight/pull/59)，目标 `master
 固定受测 S 后未修改业务源码、测试、迁移、POM、依赖锁、地图配置或前端构建输入；D1 与 D2 都只更新四份本任务交付文档。私有实施证据 Parent 为 `cd435dbbf608aa6b2f55a10185a622a035ddbe81`，仅新增四路径并经独立克隆回读。`validation-evidence.zip` 为 `3,945,401` 字节、96 条目（95 内容成员 + `members.json`），SHA-256 `1c3ca58e7ef41ec29a7996c970fa0bba78dcbe1e11ce6bc618b25417430c9336`；`SHA256SUMS` 自身 `d3cce1f0241e5ca3bd280f170a327975f46c0afe2dd8e3ac66718fc752224414`。
 
 当前状态：`REVIEW_PENDING`。不自动合并 PR、不关闭任务、不解除 BLOCK-001～007 或 LIM-01～04。
+
+## G27-FIND-01 限定整改交付 — R1
+
+固定整改授权：`weeleng/car_weight_evidence@d4020c3056f36fb0d332c70e20463d17057b8007` / Tree `46bdba7fc7fd34f3fbd57a8cb2a0147516dacf95`，父为原私有证据 `8f4a3dcfe3b87f08bcd928fa1974030a96743ae5`。原 Base、固定设计、重实施授权、S、D1、D2、原私有证据及历史失败记录全部保留。
+
+| 整改锚点 | Commit | Tree |
+| --- | --- | --- |
+| 整改起点 D2 | `7ea5f5690bfacde164037f5c959fe70da911d77f` | `0b2eb7385fcb993d5d1e949c768fd824998feb41` |
+| 固定整改受测 R1-S | `349b551c9be5a6f2fd5f16620356b55e76d8590e` | `8bf3adbf19c227eeb86941ca1e6e6a32414bb57b` |
+| 整改交付 R1-D1 | 本提交 | 提交后由 Git 回读 |
+| 最终整改交付 R1-D2 | R1-D1 后仅回填四交付文档 | 回读后记录 |
+| 追加私有证据 | R1-D1 后按授权仅新增四路径 | 回读后记录 |
+
+相对原 D2，R1-S 仅修改三条批准源码/测试路径：`GeofenceExecutionReview.vue`、`SanitationExecutionReviewIntegrationTest.java`、`SanitationExecutionReviewSecurityTest.java`（3M/0A/0D）。累计相对固定 Base 仍为 28 路径、21A/7M；原 D2 其余全部保护路径与 Base 12,539 条保护路径不变。R1-D1 仅更新四份交付文档。
+
+R1 修复并验证：R/S/G 可观测权限变化、模式/权限/项目/区域/任务/查询条件变化后的旧请求与旧结果失效；完整 response scope 的 VEHICLE/TASK 精确校验；真实 403/NOT_AUTHORIZED 与空态；跨项目调拨历史、版本停用/重启、EXIT/短 run/来源断点、迟到可信拒绝、任务错误与固定 G24 来源调整、57 表只读保护。
+
+最终定向结果：服务器 15 项全部 PASS（本轮修改类 13 项 + 同命令原一致性 2 项）；默认与合成 Edge 各 57/57 PASS；外域请求尝试、外部 JS、外域业务数据、页面/控制台错误均 0；合成 92 次 WMTS 请求全部到回环；RV-06 57 表数据与结构前后完全一致。STOP-01～12 未触发，AC 继承与补验结论见 `EVIDENCE.md`。
+
+Draft PR [#59](https://github.com/weeleng/car_weight/pull/59) 继续目标 `master-jdk17`，保持 `OPEN`、Draft、未合并；R1-D2 推送后实际 Head 为最终交付提交。追加私有证据将由 R1-D2 回填实际 Commit/Tree、ZIP/SHA 与独立回读结果。
+
+当前状态：`REVIEW_PENDING`，等待 ChatGPT 仅针对 G27-FIND-01 限定独立复审；不自动合并、关闭、生产迁移或部署。

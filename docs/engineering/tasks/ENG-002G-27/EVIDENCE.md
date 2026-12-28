@@ -83,3 +83,40 @@ AC-01～24 当前未发现未解决 FAIL 或未解除 STOP。D2 推送后只回�
 ## 限制与继承
 
 LIM-01～04、BLOCK-001～007 及未批准 ADR/DEC 均未解除；不宣称真实地图、真实客户/设备、跨 CRS 转换、生产容量/SLA、自动事件、自动任务推进、停留或违规结论。私有实施证据已仅新增四路径并独立回读，最终 D2 只回填四文档。
+
+## G27-FIND-01 限定整改证据 — R1
+
+### 授权、范围与继承
+
+- 固定整改授权 `weeleng/car_weight_evidence@d4020c3056f36fb0d332c70e20463d17057b8007` / Tree `46bdba7fc7fd34f3fbd57a8cb2a0147516dacf95` / Parent `8f4a3dcfe3b87f08bcd928fa1974030a96743ae5`；授权文件 SHA-256 `aa5498f720104ae41cb319d42bab6a41c0bad02df992bbce6a5ebd3fe92285c2`。
+- 原 D2、原 S/D1/D2、原私有证据 Commit `8f4a3dcfe3b87f08bcd928fa1974030a96743ae5` 与原 ZIP SHA-256 `1c3ca58e7ef41ec29a7996c970fa0bba78dcbe1e11ce6bc618b25417430c9336` 未修改。原 33 项 JUnit、19 项 Spring 直调、原默认/合成浏览器与迁移证据按固定旧成员继承，原因：R1 不改后端生产代码、迁移、依赖或旧页面。
+- R1-S `349b551c9be5a6f2fd5f16620356b55e76d8590e` / Tree `8bf3adbf19c227eeb86941ca1e6e6a32414bb57b` 相对原 D2 只改 3 条批准路径：`GeofenceExecutionReview.vue`、`SanitationExecutionReviewIntegrationTest.java`、`SanitationExecutionReviewSecurityTest.java`。原 D2 其余全部路径、mode 与 Blob 不变；累计相对 Base 仍为原 28 路径、21A/7M，Base 保护路径仍 12,539 条。
+
+### RV-01：FIND-01A 前端整改及真实浏览器
+
+- `GeofenceExecutionReview.vue` 增加可观测 R/S/G 权限键监控；任一变化立即清空 response、候选、时间轴、地图、任务来源与错误并废止复核代次。模式、权限、项目、区域、任务、日期范围等变化分别废止 task/vehicle 请求代次并校验辅助请求 scope；不恢复旧列表。
+- 复核请求保存不可变请求 scope，接收前精确核对当前活动代次与当前 UI scope；响应逐项核对 `mode/projectId/vehicleId/geofenceId/from/to/timeBasis`，TASK 另核对 `task.taskId/taskVersion/projectId/vehicleId`，VEHICLE 强制 `task=null`。不匹配时只保留失败空态，不回填旧坐标、候选、来源或错误。
+- 真实 Edge 默认与回环合成构建均 **57/57 PASS**。覆盖 13 个完整 response scope 不匹配反例（8 VEHICLE、5 TASK）、迟到成功/失败、R/S/G 可观测变化与恢复、真实撤权后的 `NOT_AUTHORIZED`、Q/V/T/C 真实 403/data=null、任务与车辆辅助列表在模式/权限/项目/区域/查询条件变化后的迟到丢弃、任务选择切换、真实 403 空态、跨项目与退出清理。
+- 两构建外域请求尝试、外部 JS、外域业务数据均为 0；默认 WMTS 0，合成 92 次请求全部到 `127.0.0.1:48080`；页面与控制台错误均为 0。实际角色菜单变化经隔离控制端点写入、Redis 缓存清理并回读；浏览器使用真实 `/system/auth/get-permission-info` 更新可观测权限。
+
+### RV-02～06：真实隔离数据库与 HTTP
+
+- RV-02：安全测试把所有拒绝强化为精确 403 且 `data=null`，加入普通项目成员正例、不存在围栏/车辆及无历史车辆。真实历史夹具覆盖同项目 H1/H2、有效边界前 1ms/恰边界、归属间隙、后续项目 B 归属、本域错误 historyId 的 `HISTORY_UNRESOLVED` 与空 source；项目 A 查询只返回 A 历史，项目 B 只能由 B 授权身份读取，仅 A 身份访问 B 为 403。浏览器手工输入已调拨历史车辆 27599 后仍可复核 A 历史并得到候选。
+- RV-03：真实版本夹具覆盖 V1→V2 修订→停用→重新启用、启用前与版本边界、同几何切换及停用 UNKNOWN；真实 EXIT 两侧各两个时刻、单侧短 run 无候选、合法来源键切换产生 `SOURCE_CHANGED` 断点且候选为 0。页面显示停用/未知及历史版本，地图只画服务端选中版本、同 CRS、非 UNKNOWN 数据；独立 run 连线不跨断点。
+- RV-04：真实拒绝夹具覆盖 capturedAt 位于窗口内、receivedAt 晚于 `to` 的可信拒绝，包含候选两侧之间及与正式采集同刻；两者均阻断候选。INVALID_TIME/INVALID_PAYLOAD 不进入时间轴；SCOPE_MISMATCH/UNRESOLVED_HISTORY 只聚合为通用 `REJECTED_DIAGNOSTIC`；跨项目、跨租户及无授权历史时刻的拒绝均不出现，响应不含拒绝 eventId、坐标、设备或 grant。
+- RV-05：真实任务测试补足 ACTUAL 实际时间不完整、运行/取消任务 ACTUAL 拒绝、计划/实际窗口不等、任务版本/车辆不符的 400/data=null，以及错域任务 403/data=null。使用原 G24 路由创建、班次创建、生成契约建立任务，再经合法 route/schedule 更新和 `/task/update` 调整当前点；G27 仍返回原生成 routeVersionId/name/point 顺序与 scheduleVersionId/name，当前任务 v2、当前点单独变化且不改变固定来源。
+- RV-06：在 57 张环卫表上对合法、真实 403、真实 400、真实 5001 超限请求执行前后行数、CHECKSUM 及列/索引/约束摘要比较，结果完全一致；5001 点夹具准备位于 before 快照之前并独立记录，查询造成的副作用为零。权限角色 `lab_web_run` 在 G24 合成准备期间仅临时获得指定锁表 UPDATE，测试结束已撤销并回读无 project/vehicle UPDATE 权限。
+
+### RV-07：工具链、构建与失败复验
+
+- 最终服务器定向运行：`SanitationExecutionReviewIntegrationTest` 12 项、`SanitationExecutionReviewSecurityTest` 1 项与原 `SanitationExecutionReviewConsistencyTest` 2 项全部 PASS，共 15 项，0 failure/error/skip。原始 Surefire XML 与日志进入追加 ZIP。
+- Prettier、TypeScript、ESLint、New Component Stylelint 均 exit 0；默认构建 432 文件 `9,624,030` 字节，合成构建 432 文件 `9,624,371` 字节；构建后再次完成两构建真实 Edge 57/57 复验。
+- 首次服务器失败保留三份日志：短 run 断言误计三个单点 run 且 G24 临时写夹具缺项目锁权限；第二次缺车辆锁权限；第三次把合成任务工作日期放未来，触发 G27 未来窗口拒绝而非目标 ACTUAL 断言。逐次仅修正测试夹具/断言或隔离临时权限，未改后端生产代码，最终通过。
+- 首次浏览器失败保留：来源断点文本未等待渲染、真实 403 的全局 toast/组件空态文案断言、重复原因定位器及合成权限延迟响应实际返回 403 的错误期待；修正验证脚本后两构建 57/57。隔离状态脚本首次误接 `system_menu.tenant_id`，修正后确认角色基线、只读权限、夹具计数与 57 表均恢复。
+
+### AC 继承与补验结论
+
+- 本轮强化 AC-04、06、07、09、10、12、15、16、18、19、20；对应 RV 均为 PASS。AC-21、22 由默认/合成 57/57 浏览器及构建 PASS 补强。
+- 原 AC-01、02、03、05、08、11、13、14、17 的固定证据继续继承；本轮后端生产源码、迁移、依赖、算法和事务代码未变，无继承冲突。
+- AC-23/24 的最终 R1-S、R1-D1、追加私有证据四路径、ZIP/SHA、Draft PR Head 与 `REVIEW_PENDING` 在 R1-D2 提交及推送后独立回读定稿。
+- STOP-01～12：本轮未触发。全部历史限制、LIM-01～04、BLOCK-001～007 与未批准 ADR/DEC 保持有效。
