@@ -145,3 +145,13 @@ LIM-01～04、BLOCK-001～007 及未批准 ADR/DEC 均未解除；不宣称真�
 - 可观测字段：provider `deepseek`、alias `deepseek-flash`、reasoning effort `max`；指定模型 `DeepSeek-V4.1-Flash-1214 Max`，精确上游 `1214` 后缀不可独立观测的限制保留。
 - 模型词元计数与费用均无当前工具可观测计数器，记录为 `UNKNOWN`，不估算。
 - RV05-D1 仅追加四份批准交付文档；追加私有证据尚未在本提交中制造，将在 D1 固定后归档并以最终 RV05-D2 回填实际 Commit/Tree/摘要。当前保持 `REVIEW_PENDING`。
+
+### RV-05 追加证据归档与独立回读 — RV05-D2
+
+- 追加私有证据 `weeleng/car_weight_evidence@295254fc41059555dd6b2a783f3f6ad401d01178` / Tree `318a6a6c5988c14be79a2c86569cbaaa69cbb710` / Parent `55fa250d13f92e734222dbf6062d3c123c0146e4`。从远端全新克隆回读，唯一父为固定授权，距离父仅 4 条新增路径（4A/0M/0D），未覆盖 `authorization.md`、R1 证据或任何历史文件。
+- 固定路径：`evidence/ENG-002G-27/find-01/rv05-supplement/{acceptance.md,environment.json,validation-evidence.zip,SHA256SUMS}`。外层证据摘要：`acceptance.md` 8,355 字节 / `31c1745c4b99fdbfcc8947d91beff1cd05fcbb0b0cc1b0a7e6cdce9483807b5e`；`environment.json` 12,881 字节 / `2a839cdfe8fbee40ce13720cb27b8fb4ecc6cc825da9feff0875ebf16e6aab61`；`validation-evidence.zip` 906,378 字节 / `b51b869a1d2b0d9e7776a6119152e94b8c88690786cdc73101b22a395f5fe6c1`；`SHA256SUMS` 253 字节 / `bdf4bfc83e92e0529ddb4a625aafbeda53c18101ae20739e375786274fc92169`。
+- ZIP 共 22 条目（21 内容成员 + `members.json`），CRC 校验通过；`members.json` 3,394 字节 / `5e63728163279612d6a32030e334e445bd515a0b090673a367b9f450488b21ae`，逐项路径、字节数、SHA-256 全部匹配，无重复、越界或凭据。
+- 归档后独立回读确认：唯一方法 1 PASS / 0 failure / 0 error / 0 skip；前后 `task.origin` 完整相等；原线路 V1 两点、当前模板 V2 反转、当前任务 V2 唯一保留点及固定生成来源均与 `results/rv05-evidence.json` 一致；夹具十表归零、临时写权限撤销的外部只读回读为 PASS。
+- RV05-D1 固定 `2cf009be426b7c71dbc075da5f2865d7b0375c68` / Tree `9b939d1d585c899c02f1f4699086e0d617870e16`。RV05-D2 为本提交，只追加四份文档中的证据锚点与摘要；相对 R1-D2 累计 `5M/0A/0D`，累计 Base 仍 28 路径、21A/7M，12,560 条 D2 保护路径与 12,539 条 Base 保护路径不变。
+- AC-15/16 的相关补充证据现已归档；原 R1 `PARTIAL` 原因及所有历史失败保留，其他 RV/AC 继续按固定证据继承。STOP-01～12 未触发；Draft PR #59 保持 `OPEN`、Draft、未合并，CI 为 `NO_CHECKS_REPORTED`，最终状态 `REVIEW_PENDING`。
+- 验证结束后仅停止本次临时后端 PID `988064`、Redis `eng27-redis-cda8f7da`、RabbitMQ `eng27-rabbit-1962cf31`，对应端口无监听；隔离 MySQL `eng27-fresh-607f16ec` 容器、数据卷、验证日志和历史失败证据均保留，未触碰共享开发库或生产库。

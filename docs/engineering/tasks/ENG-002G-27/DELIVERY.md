@@ -68,3 +68,22 @@ Draft PR [#59](https://github.com/weeleng/car_weight/pull/59) 继续目标 `mast
 RV05-S 上真实隔离定向运行结果为 `1 PASS / 0 failure / 0 error / 0 skip`。原线路 V1 两点 `27301/27401/1`、`27302/27402/2` 在模板 V2 反转、班次 V2 与当前任务 V2 单独调整后，仍在两次 G27 `task.origin` 中完整相等；固定生成来源仍指向 V1，当前任务点 V2 为唯一 `27302/27402/1`。夹具十表计数全部为 0，临时集合写权限已撤销。
 
 RV05-D1 只追加四份批准交付文档；随后按授权仅新增私有 `evidence/ENG-002G-27/find-01/rv05-supplement/` 四路径，最终 RV05-D2 回填实际证据 Commit/Tree、ZIP/SHA 与 PR Head。当前状态保持 `REVIEW_PENDING`，Draft PR [#59](https://github.com/weeleng/car_weight/pull/59) 不合并、不关闭。
+
+### RV-05 剩余证据最终交付 — RV05-D2
+
+| 补验锚点 | Commit | Tree |
+| --- | --- | --- |
+| 固定补验授权 | `55fa250d13f92e734222dbf6062d3c123c0146e4` | `e80a2eb5c9cbe9c65586a603e5a47c40de8e95d7` |
+| R1-D2 起点 | `7dccb90bbbd282c77b8ec4bc4326e131ebfca758` | `a252b8e731a38af1e91823296a6751ff2d13ec9e` |
+| 固定受测 RV05-S | `882a3f7cef8e3203b86935aa76afa53e74c75f78` | `9d5fee9ae8e0a7413fceb068de84d07952aa22a3` |
+| RV05-D1 | `2cf009be426b7c71dbc075da5f2865d7b0375c68` | `9b939d1d585c899c02f1f4699086e0d617870e16` |
+| 追加私有证据 | `295254fc41059555dd6b2a783f3f6ad401d01178` | `318a6a6c5988c14be79a2c86569cbaaa69cbb710` |
+| 最终交付 RV05-D2 | 本提交 | 推送后由 Git 回读 |
+
+追加私有证据唯一父为 `55fa250d13f92e734222dbf6062d3c123c0146e4`，仅新增 `evidence/ENG-002G-27/find-01/rv05-supplement/` 下四路径（4A/0M/0D），已由全新克隆独立回读。ZIP `validation-evidence.zip` 为 `906,378` 字节、22 条目（21 内容成员 + `members.json`）、SHA-256 `b51b869a1d2b0d9e7776a6119152e94b8c88690786cdc73101b22a395f5fe6c1`；`members.json` SHA-256 `5e63728163279612d6a32030e334e445bd515a0b090673a367b9f450488b21ae`；`SHA256SUMS` 自身 SHA-256 `bdf4bfc83e92e0529ddb4a625aafbeda53c18101ae20739e375786274fc92169`。
+
+唯一目标测试在 RV05-S 上为 `1 PASS / 0 failure / 0 error / 0 skip`；真实前后对照证明原线路 V1 两点顺序在模板 V2 反转、班次 V2 与任务当前点 V2 调整后保持完整相等，原生成来源仍固定指向 V1。相对 R1-D2 累计仅 5 条文档/测试修改（5M/0A/0D）；累计 Base 仍 28 路径、21A/7M；12,560 条原 D2 保护路径与 12,539 条 Base 保护路径均不变。
+
+Draft PR [#59](https://github.com/weeleng/car_weight/pull/59) 保持 `OPEN`、Draft、未合并，RV05-D2 推送后实际 Head 为本最终交付；CI 实际为 `NO_CHECKS_REPORTED`。固定 ChatGPT 恢复入口为同目录 [chatgpt-recovery-handoff.md](chatgpt-recovery-handoff.md) 的 RV-05 最终归档入口，最终分支 Head 将由远端回读确认。当前状态：`REVIEW_PENDING`，等待 ChatGPT 仅针对 RV-05 剩余证据的限定独立复审；不合并、不关闭、不生产迁移或部署。
+
+验证完成后已停止本次临时后端 PID `988064`、Redis `eng27-redis-cda8f7da`、RabbitMQ `eng27-rabbit-1962cf31`，对应端口无监听；隔离 MySQL `eng27-fresh-607f16ec` 容器及数据卷继续保留，未操作共享开发库或生产库。

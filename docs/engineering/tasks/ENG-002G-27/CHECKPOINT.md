@@ -58,3 +58,11 @@ CP-00～CP-FINAL 未触发 STOP-01～12。全部历史限制、LIM-01～04、BLO
 - 唯一补强方法 `taskOriginStaysFixedWhileTemplatesAndCurrentTaskPointsAdvance()` 在 RV05-S 上实际运行：Java 17、既有隔离 MySQL 8.4.13 与真实 G24/G27 HTTP；`1 PASS / 0 failure / 0 error / 0 skip`。
 - 真实对照已覆盖：原线路 V1 两点 `27301/27401/1`、`27302/27402/2`；模板升版后当前线路 V2 反转为 `27302/27402/1`、`27301/27401/2`，班次升版为 V2，任务当前版本 2 仅保留 `27302/27402/1`；调整前后 G27 `task.origin` 完整相等，原生成关系仍指向 V1 线路 `29109` 与 V1 班次 `28908`。
 - 夹具清理后相关十表计数全部为 0，`collectionRuntimeWritesRevoked=true`；无新增失败或 STOP。RV05-D1 仅对四份批准交付文档作本轮必要追加，追加私有证据将在 D1 后完成。
+
+### RV-05 追加私有证据归档与最终交付
+
+- 追加私有证据：`weeleng/car_weight_evidence@295254fc41059555dd6b2a783f3f6ad401d01178` / Tree `318a6a6c5988c14be79a2c86569cbaaa69cbb710`，唯一父 `55fa250d13f92e734222dbf6062d3c123c0146e4`；距父仅 `4A/0M/0D`，新增 `evidence/ENG-002G-27/find-01/rv05-supplement/` 下 `acceptance.md`、`environment.json`、`validation-evidence.zip`、`SHA256SUMS`，授权文件未变。
+- 独立克隆回读：`SHA256SUMS` 三条均通过；ZIP `906,378` 字节、SHA-256 `b51b869a1d2b0d9e7776a6119152e94b8c88690786cdc73101b22a395f5fe6c1`，共 22 条目（21 内容成员 + `members.json`）；`members.json` 3,394 字节、SHA-256 `5e63728163279612d6a32030e334e445bd515a0b090673a367b9f450488b21ae`；外层 `SHA256SUMS` 自身 SHA-256 `bdf4bfc83e92e0529ddb4a625aafbeda53c18101ae20739e375786274fc92169`。
+- RV05-D1 固定为 `2cf009be426b7c71dbc075da5f2865d7b0375c68` / Tree `9b939d1d585c899c02f1f4699086e0d617870e16`。RV05-D2 为本提交，仅向四份批准交付文档追加证据锚点与摘要；相对 RV05-S 仍只修改四文档，相对 R1-D2 累计 `5M/0A/0D`，累计 Base 仍 28 路径、21A/7M。
+- Draft PR [#59](https://github.com/weeleng/car_weight/pull/59) 保持 `OPEN`、Draft、未合并；RV05-D2 推送后实际 Head 为最终交付提交，CI 实际为 `NO_CHECKS_REPORTED`。当前状态 `REVIEW_PENDING`，等待 ChatGPT 仅针对 RV-05 剩余证据的限定复审。
+- 验证完成后已停止本次临时后端 PID `988064`、Redis `eng27-redis-cda8f7da`、RabbitMQ `eng27-rabbit-1962cf31`，端口 `58700/32891/32892` 无监听；隔离 MySQL 8.4 容器 `eng27-fresh-607f16ec`、数据卷与日志证据保留。

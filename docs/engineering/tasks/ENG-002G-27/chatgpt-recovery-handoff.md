@@ -65,3 +65,23 @@
 ```text
 请对 ENG-002G-27 G27-FIND-01 的 RV-05 剩余证据限定补验执行 ChatGPT 工程主控独立复审。固定补验授权 weeleng/car_weight_evidence@55fa250d13f92e734222dbf6062d3c123c0146e4 / Tree e80a2eb5c9cbe9c65586a603e5a47c40de8e95d7；R1-D2 7dccb90bbbd282c77b8ec4bc4326e131ebfca758 / Tree a252b8e731a38af1e91823296a6751ff2d13ec9e；RV05-S 882a3f7cef8e3203b86935aa76afa53e74c75f78 / Tree 9d5fee9ae8e0a7413fceb068de84d07952aa22a3；任务分支 engineering/eng-002g-27-execution-spatial-review；Draft PR #59。仅核查唯一测试方法 taskOriginStaysFixedWhileTemplatesAndCurrentTaskPointsAdvance 的真实 G24/G27 前后对照、站点具体身份/数组顺序、原生成来源不变、当前任务调整分离、夹具恢复、RV05-D1/D2、追加私有四路径与 ZIP/SHA；继承 RV-01～04、06～07 及 G12～G26 已通过成果，不重跑历史验收，不自动合并或关闭，最终保持 REVIEW_PENDING。
 ```
+
+## RV-05 剩余证据最终归档入口 — RV05-D2
+
+当前状态：`REVIEW_PENDING`。固定补验授权、RV05-S、RV05-D1、追加私有证据与 RV05-D2 均已形成；仅等待 ChatGPT 对本次新增测试与证据的限定独立复审。
+
+- 固定补验授权：`weeleng/car_weight_evidence@55fa250d13f92e734222dbf6062d3c123c0146e4` / Tree `e80a2eb5c9cbe9c65586a603e5a47c40de8e95d7`，Parent `7d8219227c8d4a0d2f1f6f438bb68a9707e6d72c`；授权文件 SHA-256 `d7c89a3ec21372a24cb19dc4ad3ba62da68a233cb795ba86aba777ba5a6c1d75`。
+- R1-D2 起点：`7dccb90bbbd282c77b8ec4bc4326e131ebfca758` / Tree `a252b8e731a38af1e91823296a6751ff2d13ec9e`。
+- 固定受测 RV05-S：`882a3f7cef8e3203b86935aa76afa53e74c75f78` / Tree `9d5fee9ae8e0a7413fceb068de84d07952aa22a3`。
+- RV05-D1：`2cf009be426b7c71dbc075da5f2865d7b0375c68` / Tree `9b939d1d585c899c02f1f4699086e0d617870e16`。
+- 追加私有证据：`weeleng/car_weight_evidence@295254fc41059555dd6b2a783f3f6ad401d01178` / Tree `318a6a6c5988c14be79a2c86569cbaaa69cbb710`，Parent `55fa250d13f92e734222dbf6062d3c123c0146e4`；仅新增 `acceptance.md`、`environment.json`、`validation-evidence.zip`、`SHA256SUMS` 四路径。
+- ZIP `906,378` 字节、22 条目（21 内容成员 + `members.json`），SHA-256 `b51b869a1d2b0d9e7776a6119152e94b8c88690786cdc73101b22a395f5fe6c1`；`members.json` SHA-256 `5e63728163279612d6a32030e334e445bd515a0b090673a367b9f450488b21ae`；`SHA256SUMS` 自身 SHA-256 `bdf4bfc83e92e0529ddb4a625aafbeda53c18101ae20739e375786274fc92169`。
+- 唯一目标测试 `1 PASS / 0 failure / 0 error / 0 skip`；原线路 V1、模板 V2、当前任务 V2 三个序列及前后 `task.origin` 完整相等均有机器可读实际证据；夹具十表清零、临时权限撤销。RV05-D2 为本提交，只追加四份批准文档；相对 R1-D2 为 5M/0A/0D，累计仍 28 路径、21A/7M。
+- Draft PR [#59](https://github.com/weeleng/car_weight/pull/59) 保持 `OPEN`、Draft、未合并、最终 Head 为 RV05-D2；CI 为 `NO_CHECKS_REPORTED`。全部历史限制、LIM-01～04、BLOCK-001～007 与未批准 ADR/DEC 继续有效。
+- 临时后端 PID `988064`、Redis `eng27-redis-cda8f7da`、RabbitMQ `eng27-rabbit-1962cf31` 已停止且端口无监听；隔离 MySQL `eng27-fresh-607f16ec`、数据卷和验证证据保留。
+
+### RV-05 剩余证据最终取证提示词
+
+```text
+请对 ENG-002G-27 G27-FIND-01 RV-05 剩余证据限定补验执行 ChatGPT 工程主控独立复审。固定补验授权 weeleng/car_weight_evidence@55fa250d13f92e734222dbf6062d3c123c0146e4 / Tree e80a2eb5c9cbe9c65586a603e5a47c40de8e95d7；R1-D2 7dccb90bbbd282c77b8ec4bc4326e131ebfca758 / Tree a252b8e731a38af1e91823296a6751ff2d13ec9e；RV05-S 882a3f7cef8e3203b86935aa76afa53e74c75f78 / Tree 9d5fee9ae8e0a7413fceb068de84d07952aa22a3；RV05-D1 2cf009be426b7c71dbc075da5f2865d7b0375c68 / Tree 9b939d1d585c899c02f1f4699086e0d617870e16；追加私有证据 295254fc41059555dd6b2a783f3f6ad401d01178 / Tree 318a6a6c5988c14be79a2c86569cbaaa69cbb710；任务分支 engineering/eng-002g-27-execution-spatial-review；Draft PR #59。请仅核查 RV05-S 单测试方法 taskOriginStaysFixedWhileTemplatesAndCurrentTaskPointsAdvance 的真实 G24/G27 对照、V1/V2/任务当前点三个具体序列、前后 origin 深度相等、夹具与权限恢复、4A 私有证据和 ZIP 21 内容成员/摘要、5M 增量与 28 路径/保护路径；保留历史 PARTIAL/失败，不重跑 RV-01～04、06～07 或 G12～G26，不自动合并或关闭，保持 REVIEW_PENDING。
+```
