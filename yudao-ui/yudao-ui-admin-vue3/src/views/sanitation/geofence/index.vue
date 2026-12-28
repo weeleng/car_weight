@@ -198,6 +198,10 @@
     <ContentWrap v-if="verifyArea" title="只读空间核验">
       <GeofenceVerify :project-id="projectId" :area="verifyArea" />
     </ContentWrap>
+
+    <ContentWrap v-if="verifyArea && canExecutionReview" title="车辆作业空间执行复核">
+      <GeofenceExecutionReview :project-id="projectId" :area="verifyArea" />
+    </ContentWrap>
   </template>
   <el-empty v-else description="请先选择有权限的项目，页面不会默认选择项目。" />
 
@@ -221,6 +225,7 @@ import { readSpatialMapConfig } from '@/views/sanitation/spatial/mapConfig'
 import GeofenceEditor from './GeofenceEditor.vue'
 import GeofenceHistory from './GeofenceHistory.vue'
 import GeofenceVerify from './GeofenceVerify.vue'
+import GeofenceExecutionReview from './GeofenceExecutionReview.vue'
 import {
   areaMapLayer,
   areaStatusLabels,
@@ -244,6 +249,13 @@ const canManage = computed(() =>
 )
 const canVerify = computed(() =>
   hasAllPermissions(['sanitation:geofence:query', 'sanitation:geofence:verify'])
+)
+const canExecutionReview = computed(() =>
+  hasAllPermissions([
+    'sanitation:geofence:query',
+    'sanitation:geofence:verify',
+    'sanitation:track:query'
+  ])
 )
 const filters = reactive<{
   areaType: GeofenceAreaType | 'ALL'

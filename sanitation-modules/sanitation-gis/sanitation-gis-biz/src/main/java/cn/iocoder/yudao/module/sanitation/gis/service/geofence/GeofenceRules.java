@@ -123,6 +123,28 @@ public final class GeofenceRules {
         }
     }
 
+    public enum ExecutionMode {
+        VEHICLE, TASK;
+        public static ExecutionMode parse(String value) {
+            try {
+                return valueOf(value);
+            } catch (IllegalArgumentException | NullPointerException invalid) {
+                throw bad();
+            }
+        }
+    }
+
+    public enum ExecutionTimeBasis {
+        EXPLICIT, ACTUAL, PLANNED;
+        public static ExecutionTimeBasis parse(String value) {
+            try {
+                return valueOf(value);
+            } catch (IllegalArgumentException | NullPointerException invalid) {
+                throw bad();
+            }
+        }
+    }
+
     public record PageQuery(long projectId, AreaType areaType, AreaStatus areaStatus, String name,
                             int pageNo, int pageSize) {}
 
@@ -150,6 +172,10 @@ public final class GeofenceRules {
                                        String cursor, int limit) {}
 
     public record VerifyLocationCommand(VersionKey key, ObjectType type, long producerId, Long servicePointId) {}
+
+    public record ExecutionReviewCommand(ExecutionMode mode, long projectId, long vehicleId, long geofenceId,
+                                         LocalDateTime from, LocalDateTime to, ExecutionTimeBasis timeBasis,
+                                         Long taskId, Integer taskVersion) {}
 
     private static final Pattern ID = Pattern.compile("[1-9][0-9]{0,18}");
     private static final Pattern CODE = Pattern.compile("[A-Z0-9][A-Z0-9_-]{0,63}");
@@ -188,6 +214,11 @@ public final class GeofenceRules {
     private static final Set<String> HISTORY_QUERY_KEYS = Set.of(
             "projectId", "geofenceId", "pageNo", "pageSize");
     private static final Set<String> VERSION_QUERY_KEYS = Set.of("projectId", "geofenceId", "version");
+    private static final Set<String> EXECUTION_REQUIRED = Set.of(
+            "mode", "projectId", "vehicleId", "geofenceId", "from", "to", "timeBasis");
+    private static final Set<String> EXECUTION_ALLOWED = Set.of(
+            "mode", "projectId", "vehicleId", "geofenceId", "from", "to", "timeBasis",
+            "taskId", "taskVersion");
 
     private static final ObjectMapper STRICT_JSON = new ObjectMapper(
             JsonFactory.builder().enable(StreamReadFeature.STRICT_DUPLICATE_DETECTION).build())
@@ -306,6 +337,26 @@ public final class GeofenceRules {
         return new VerifyLocationCommand(key, input.type(), input.producerId(), input.servicePointId());
     }
 
+    public static ExecutionReviewCommand normalizeExecutionReview(ExecutionReviewCommand input) {
+        if (input == null || input.mode() == null || input.timeBasis() == null) throw bad();
+        positive(input.projectId());
+        positive(input.vehicleId());
+        positive(input.geofenceId());
+        if (input.from() == null || input.to() == null || !validUtcMillis(input.from())
+                || !validUtcMillis(input.to()) || !input.from().isBefore(input.to())
+                || Duration.between(input.from(), input.to()).compareTo(Duration.ofHours(24)) > 0) {
+            throw bad();
+        }
+        if (input.mode() == ExecutionMode.VEHICLE) {
+            if (input.timeBasis() != ExecutionTimeBasis.EXPLICIT
+                    || input.taskId() != null || input.taskVersion() != null) throw bad();
+            return input;
+        }
+        if (input.taskId() == null || input.taskId() <= 0
+                || input.taskVersion() == null || input.taskVersion() < 1) throw bad();
+        return input;
+    }
+
     public static CreateCommand parseCreate(String raw) {
         JsonNode root = jsonObject(raw, CREATE_KEYS, CREATE_KEYS);
         return normalizeCreate(new CreateCommand(
@@ -386,6 +437,23 @@ public final class GeofenceRules {
                 new VersionKey(idNode(root, "projectId"), idNode(root, "geofenceId"),
                         versionNode(root, "version", 1)),
                 type, idNode(root, "producerId"), servicePointId));
+    }
+
+    public static ExecutionReviewCommand parseExecutionReview(String raw) {
+        JsonNode root = jsonObject(raw, EXECUTION_ALLOWED, EXECUTION_REQUIRED);
+        ExecutionMode mode = ExecutionMode.parse(requiredText(root, "mode"));
+        Long taskId = null;
+        Integer taskVersion = null;
+        if (mode == ExecutionMode.VEHICLE) {
+            if (root.has("taskId") || root.has("taskVersion")) throw bad();
+        } else {
+            taskId = idNode(root, "taskId");
+            taskVersion = versionNode(root, "taskVersion", 1);
+        }
+        return normalizeExecutionReview(new ExecutionReviewCommand(
+                mode, idNode(root, "projectId"), idNode(root, "vehicleId"), idNode(root, "geofenceId"),
+                parseUtc(requiredText(root, "from")), parseUtc(requiredText(root, "to")),
+                ExecutionTimeBasis.parse(requiredText(root, "timeBasis")), taskId, taskVersion));
     }
 
     public static PageQuery parsePageQuery(Map<String, String> params) {
@@ -494,6 +562,10 @@ public final class GeofenceRules {
     public static String utc(LocalDateTime value) {
         if (value == null) return null;
         return value.toInstant(ZoneOffset.UTC).toString();
+    }
+
+    public static String utcMillis(LocalDateTime value) {
+        return canonicalCursorTime(value);
     }
 
     public static String encodeCursor(VersionKey key, long vehicleId, LocalDateTime from,
@@ -719,6 +791,11 @@ public final class GeofenceRules {
 
     private static void positive(long value) {
         if (value <= 0) throw bad();
+    }
+
+    private static boolean validUtcMillis(LocalDateTime value) {
+        return value.getYear() >= 1000 && value.getYear() <= 9999
+                && value.getNano() % 1_000_000 == 0;
     }
 
     private static long idString(String value) {

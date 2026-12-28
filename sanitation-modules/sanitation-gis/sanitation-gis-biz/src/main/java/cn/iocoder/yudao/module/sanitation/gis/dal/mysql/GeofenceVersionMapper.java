@@ -167,6 +167,28 @@ public interface GeofenceVersionMapper extends BaseMapperX<GeofenceVersionDO> {
                    v.vertex_count AS vertexCount, v.polygon_json AS polygonJson,
                    v.source_provider AS sourceProvider, v.source_reference AS sourceReference,
                    v.reason, v.actor_user_id AS actorUserId, v.effective_from AS effectiveFrom,
+                   n.effective_from AS effectiveTo
+              FROM sanitation_geofence_version v
+              LEFT JOIN sanitation_geofence_version n
+                ON n.tenant_id = v.tenant_id AND n.project_id = v.project_id
+               AND n.geofence_id = v.geofence_id AND n.version = v.version + 1 AND n.deleted = 0
+             WHERE v.tenant_id = #{tenant} AND v.project_id = #{project}
+               AND v.geofence_id = #{geofenceId} AND v.deleted = 0
+               AND v.effective_from < #{to}
+               AND (n.effective_from IS NULL OR n.effective_from > #{from})
+             ORDER BY v.effective_from, v.version LIMIT #{limit}
+            """)
+    List<VersionRow> windowVersions(@Param("tenant") long tenant, @Param("project") long project,
+                                    @Param("geofenceId") long geofenceId,
+                                    @Param("from") LocalDateTime from, @Param("to") LocalDateTime to,
+                                    @Param("limit") int limit);
+
+    @Select("""
+            SELECT v.id AS versionId, v.version, v.area_name AS areaName, v.area_status AS areaStatus,
+                   v.action_type AS actionType, v.coordinate_system AS coordinateSystem,
+                   v.vertex_count AS vertexCount, v.polygon_json AS polygonJson,
+                   v.source_provider AS sourceProvider, v.source_reference AS sourceReference,
+                   v.reason, v.actor_user_id AS actorUserId, v.effective_from AS effectiveFrom,
                    (SELECT n.effective_from FROM sanitation_geofence_version n
                      WHERE n.tenant_id = v.tenant_id AND n.project_id = v.project_id
                        AND n.geofence_id = v.geofence_id AND n.version = v.version + 1
