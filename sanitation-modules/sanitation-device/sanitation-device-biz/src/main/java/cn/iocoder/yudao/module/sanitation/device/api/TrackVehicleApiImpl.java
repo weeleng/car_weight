@@ -1,12 +1,16 @@
 package cn.iocoder.yudao.module.sanitation.device.api;
 
 import cn.iocoder.yudao.framework.tenant.core.context.TenantContextHolder;
+import cn.iocoder.yudao.framework.security.core.service.SecurityFrameworkService;
 import cn.iocoder.yudao.module.sanitation.base.api.ProjectAccessApi;
 import cn.iocoder.yudao.module.sanitation.device.dal.mysql.track.TrackVehicleMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
+import org.springframework.transaction.TransactionDefinition;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -20,8 +24,14 @@ import static cn.iocoder.yudao.framework.common.exception.util.ServiceExceptionU
 @RequiredArgsConstructor
 @Transactional(propagation = Propagation.MANDATORY)
 public class TrackVehicleApiImpl implements TrackVehicleApi {
+    private static final String GEOFENCE_QUERY = "sanitation:geofence:query";
+    private static final String GEOFENCE_VERIFY = "sanitation:geofence:verify";
+    private static final String TRACK_QUERY = "sanitation:track:query";
+    private static final int HISTORY_WINDOW_LIMIT = 129;
+
     private final TrackVehicleMapper mapper;
     private final ProjectAccessApi access;
+    private final SecurityFrameworkService security;
 
     @Override
     public Optional<Installation> resolve(long tenant, long project, long vehicle, String issuer, String deviceUid,
@@ -58,6 +68,27 @@ public class TrackVehicleApiImpl implements TrackVehicleApi {
     }
 
     @Override
+    @Transactional(propagation = Propagation.MANDATORY, readOnly = true,
+            isolation = Isolation.REPEATABLE_READ)
+    public List<HistoryWindow> historyWindows(long tenant, long project, long vehicle,
+                                              LocalDateTime from, LocalDateTime to) {
+        requireReadOnlyRepeatableRead();
+        requireTenant(tenant);
+        access.requireProject(project);
+        if (!security.hasPermission(GEOFENCE_QUERY) || !security.hasPermission(GEOFENCE_VERIFY)
+                || !security.hasPermission(TRACK_QUERY)) {
+            throw exception(FORBIDDEN);
+        }
+        if (project <= 0 || vehicle <= 0 || from == null || to == null || !from.isBefore(to)) {
+            throw new IllegalArgumentException("Invalid history window request");
+        }
+        List<HistoryWindow> rows = mapper.historyWindows(
+                tenant, project, vehicle, from, to, HISTORY_WINDOW_LIMIT);
+        if (rows.isEmpty()) throw exception(FORBIDDEN);
+        return List.copyOf(rows);
+    }
+
+    @Override
     public Optional<Vehicle> currentById(long tenant, long project, long vehicle, LocalDateTime at) {
         requireTenant(tenant);
         access.requireProject(project);
@@ -70,6 +101,15 @@ public class TrackVehicleApiImpl implements TrackVehicleApi {
     private static void requireTenant(long tenant) {
         if (TenantContextHolder.isIgnore() || !Objects.equals(TenantContextHolder.getTenantId(),tenant)) {
             throw exception(FORBIDDEN);
+        }
+    }
+
+    private static void requireReadOnlyRepeatableRead() {
+        Integer isolation = TransactionSynchronizationManager.getCurrentTransactionIsolationLevel();
+        if (!TransactionSynchronizationManager.isActualTransactionActive()
+                || !TransactionSynchronizationManager.isCurrentTransactionReadOnly()
+                || !Integer.valueOf(TransactionDefinition.ISOLATION_REPEATABLE_READ).equals(isolation)) {
+            throw new IllegalStateException("G27 requires a read-only REPEATABLE_READ transaction");
         }
     }
 }

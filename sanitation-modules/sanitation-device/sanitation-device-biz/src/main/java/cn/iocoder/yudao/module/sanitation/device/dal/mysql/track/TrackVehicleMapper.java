@@ -2,6 +2,7 @@ package cn.iocoder.yudao.module.sanitation.device.dal.mysql.track;
 
 import cn.iocoder.yudao.module.sanitation.device.api.TrackVehicleApi.Installation;
 import cn.iocoder.yudao.module.sanitation.device.api.TrackVehicleApi.Vehicle;
+import cn.iocoder.yudao.module.sanitation.device.api.TrackVehicleApi.HistoryWindow;
 import org.apache.ibatis.annotations.*;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -60,4 +61,17 @@ public interface TrackVehicleMapper {
         """)
     boolean hasHistory(@Param("tenant") long tenant,@Param("project") long project,@Param("vehicle") long vehicle,
             @Param("start") LocalDateTime start,@Param("end") LocalDateTime end);
+
+    @Select("""
+        SELECT h.id AS historyId, h.valid_from AS validFrom, h.valid_to AS validTo
+          FROM sanitation_vehicle_history h
+         WHERE h.tenant_id = #{tenant} AND h.project_id = #{project}
+           AND h.vehicle_id = #{vehicle} AND h.deleted = 0
+           AND h.valid_from < #{to} AND (h.valid_to IS NULL OR h.valid_to > #{from})
+         ORDER BY h.valid_from, h.id LIMIT #{limit}
+        """)
+    List<HistoryWindow> historyWindows(@Param("tenant") long tenant, @Param("project") long project,
+                                       @Param("vehicle") long vehicle,
+                                       @Param("from") LocalDateTime from, @Param("to") LocalDateTime to,
+                                       @Param("limit") int limit);
 }
