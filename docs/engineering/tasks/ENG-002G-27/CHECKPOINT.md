@@ -4,9 +4,32 @@
 
 - 固定 Base：`79a9e79cd6da6e8c0c0ed283b99e99e764855b5d` / Tree `a33ba2a4aa2c55d2d96e152cc43c286247fe72da`。
 - 固定设计：`5a7ad9be848b7450ae3a8af996d760df7d1bf60b` / Tree `ecdc14ea9a82048b2f3dea7302cd4271a8167142`；生效授权：`cd435dbbf608aa6b2f55a10185a622a035ddbe81` / Tree `69706c99fdedb36e7ed965e8cd67a52cce6ac134`。
-- 唯一任务分支 `engineering/eng-002g-27-execution-spatial-review` 已从固定 Base 创建；本提交为实施前初始检查点。
-- 附件 C 28 路径（21A/7M），保护 Base 路径 12,539 条；当前无越界路径。
-- 实际模型字段：provider `deepseek`、alias `deepseek-flash`、effort `max`；1214 精确后缀不可独立观测。
-- CP-00 未触发 STOP-01～12；历史限制、LIM-01～04 与 BLOCK-001～007 保持。
+- 任务分支 `engineering/eng-002g-27-execution-spatial-review` 从固定 Base 创建；初始检查点 `422760656a` 仅新增六份任务文档。
+- 附件 C 为 28 路径（21A/7M）；Base 树 12,546 条，保护 Base 路径 12,539 条。所有 A 在 Base 不存在，7 条 M 的 mode/blob 匹配。
+- 实际模型可观测字段：provider `deepseek`、alias `deepseek-flash`、effort `max`；精确上游 `1214` 后缀不可独立观测的限制保留。
 
-## CP-01～CP-FINAL — 待实施
+## CP-01 / CP-02 — 完成
+
+- 新增受限历史归属、版本、轨迹与拒绝诊断查询；新增 operation 任务/固定生成来源只读契约与 GIS `POST /sanitation/geofence/verify/execution`。
+- 服务与公开 API 强制真实登录、项目、功能权限、租户非忽略和同一只读 `REPEATABLE_READ` 事务；服务为事务所有者，跨模块 API 使用 `MANDATORY`。
+- 确定性算法覆盖 24 小时窗口、5000 正式点、5000 拒绝诊断、128 历史/版本、180000ms 间隔、同毫秒分组、来源连续性键、版本/历史边界、UNKNOWN 断点和双侧至少两个不同时刻的候选。
+- 真实隔离 MySQL 8.4.13 的 fresh 库为 57 张环卫表、Flyway 0～14；未执行候选 DDL、菜单或权限变更。
+- 25 项模块单元测试与 8 项真实服务器集成/权限/RR 并发测试最终全部 PASS，共 33 项，0 failure/error/skip；真实 Spring 代理直调 19 项 PASS。
+- 128/129 历史与版本、5000/5001 轨迹与拒绝均经真实隔离 HTTP 验证；四查询 EXPLAIN、RR 表元数据锁、15.097 秒事务超时、MySQL 3024 和 3000ms 拒绝查询 hint 均取得实际结果。
+
+## CP-03 — 完成
+
+- 新增 `executionReview.ts` 与 `GeofenceExecutionReview.vue`，在现有围栏页按 Q/V/T 条件挂载；旧 `GeofenceVerify`、`SpatialMap.vue`、`mapConfig.ts` 和公共权限组件未改。
+- 页面支持历史车辆/任务、EXPLICIT/ACTUAL/PLANNED、版本多选、服务端汇总/时间轴/证据表、双 CRS 独立地图及同 run 连线；所有业务关系与候选均由服务端返回。
+- Prettier、TypeScript、ESLint、新组件 Stylelint 和默认/回环合成正式构建 PASS；默认 dist 432 文件 9,621,953 字节，合成 dist 432 文件 9,622,294 字节。
+- 真实 Edge 最终默认构建 39/39、合成构建 38/38 PASS。外域请求尝试、外部 JS、外部业务数据、page error、console error 均为 0；合成 56 次 WMTS capabilities/瓦片请求全部到 `127.0.0.1:48080`。
+- 旧 G26 latest/history/location 与 G25 原地图最小冒烟在两种构建均 PASS。
+
+## CP-FINAL — 固定与交付
+
+- 固定受测 S：`c578ddc6d5c41a86a19ef1a9204de12d419eba5f` / Tree `f8b7de60049c8882961f770d94f830ffeeda2358`；相对 Base 恰好 28 条批准路径。S 之后仅允许四份交付文档变化。
+- 交付 D1 为本提交；相对 S 仅更新 `CHECKPOINT.md`、`EVIDENCE.md`、`DELIVERY.md`、`chatgpt-recovery-handoff.md`，不修改源码、测试、迁移、POM 或前端构建输入。
+- Draft PR [#59](https://github.com/weeleng/car_weight/pull/59) 指向 `master-jdk17`；D1 时实际为 `OPEN`、Draft、未合并，Head 为 S。
+- 私有实施证据四路径与最终 D2 锚点在 D1 后集中归档并回填；不得制造自引用 SHA。
+
+CP-00～CP-FINAL 未触发 STOP-01～12。全部历史限制、LIM-01～04、BLOCK-001～007 和未批准技术决定继续有效。
