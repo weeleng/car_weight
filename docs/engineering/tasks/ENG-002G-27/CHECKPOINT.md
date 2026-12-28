@@ -49,3 +49,12 @@ CP-00～CP-FINAL 未触发 STOP-01～12。全部历史限制、LIM-01～04、BLO
 - RV-02～06：真实隔离服务器测试 15 项全部 PASS（其中本轮修改类 13 项，另有同命令中的原一致性 2 项）；57 张环卫表合法/403/400/5001 超限前后数据与结构摘要完全一致。
 - RV-07：Java 17 目标测试、TypeScript、ESLint、Prettier、Stylelint 及默认/回环合成构建 PASS；两构建外域请求尝试 0，合成 WMTS 92 次请求全部到回环地址，页面/控制台错误 0。
 - 本轮未触发 STOP-01～12；原失败日志、浏览器失败 JSON 与复验均保留。追加证据已独立回读，D2 推送后 PR #59 保持 `OPEN`、Draft、未合并并将 Head 更新为 R1-D2；当前状态 `REVIEW_PENDING`，等待限定独立复审。
+
+## G27-FIND-01 RV-05 剩余证据限定补验 — RV05-S / RV05-D1
+
+- 固定补验授权：`weeleng/car_weight_evidence@55fa250d13f92e734222dbf6062d3c123c0146e4` / Tree `e80a2eb5c9cbe9c65586a603e5a47c40de8e95d7`，唯一父 `7d8219227c8d4a0d2f1f6f438bb68a9707e6d72c`；`evidence/ENG-002G-27/find-01/rv05-supplement/authorization.md` SHA-256 `d7c89a3ec21372a24cb19dc4ad3ba62da68a233cb795ba86aba777ba5a6c1d75`、Blob `a1ad479da6c174b3190ab38c959cf5865b56bbcd` 已实际核对。
+- 整改起点 R1-D2：`7dccb90bbbd282c77b8ec4bc4326e131ebfca758` / Tree `a252b8e731a38af1e91823296a6751ff2d13ec9e`。
+- 固定补验受测 RV05-S：`882a3f7cef8e3203b86935aa76afa53e74c75f78` / Tree `9d5fee9ae8e0a7413fceb068de84d07952aa22a3`，父为 R1-D2；相对 R1-D2 仅修改批准测试文件 `SanitationExecutionReviewIntegrationTest.java`（1M/0A/0D）。
+- 唯一补强方法 `taskOriginStaysFixedWhileTemplatesAndCurrentTaskPointsAdvance()` 在 RV05-S 上实际运行：Java 17、既有隔离 MySQL 8.4.13 与真实 G24/G27 HTTP；`1 PASS / 0 failure / 0 error / 0 skip`。
+- 真实对照已覆盖：原线路 V1 两点 `27301/27401/1`、`27302/27402/2`；模板升版后当前线路 V2 反转为 `27302/27402/1`、`27301/27401/2`，班次升版为 V2，任务当前版本 2 仅保留 `27302/27402/1`；调整前后 G27 `task.origin` 完整相等，原生成关系仍指向 V1 线路 `29109` 与 V1 班次 `28908`。
+- 夹具清理后相关十表计数全部为 0，`collectionRuntimeWritesRevoked=true`；无新增失败或 STOP。RV05-D1 仅对四份批准交付文档作本轮必要追加，追加私有证据将在 D1 后完成。

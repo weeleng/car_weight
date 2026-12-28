@@ -49,3 +49,19 @@
 ```text
 请对 ENG-002G-27 G27-FIND-01 集中限定整改执行 ChatGPT 工程主控独立复审。整改授权 weeleng/car_weight_evidence@d4020c3056f36fb0d332c70e20463d17057b8007 / Tree 46bdba7fc7fd34f3fbd57a8cb2a0147516dacf95；原 D2 7ea5f5690bfacde164037f5c959fe70da911d77f / Tree 0b2eb7385fcb993d5d1e949c768fd824998feb41；R1-S 349b551c9be5a6f2fd5f16620356b55e76d8590e / Tree 8bf3adbf19c227eeb86941ca1e6e6a32414bb57b；R1-D1 ca69c6ea2386ba5a2561a77b341b9603ec3f2710 / Tree 855bedd2a5fe18d018523065f62bdb1d705d4ea4；追加私有证据 7d8219227c8d4a0d2f1f6f438bb68a9707e6d72c / Tree e3d5fdcc07e754a42bc52c7182bee003886db578；任务分支 engineering/eng-002g-27-execution-spatial-review；Draft PR #59。请回读 R1-D2、新增私有四路径、ZIP/SHA、3M 增量与累计 28 路径、RV-01～07 真实服务器/数据库/Edge 证据、15 项服务器测试、两构建 57/57、外域请求 0、真实可观测权限/迟到响应/完整 scope 与只读 57 表保护；保留原 S/D1/D2、原证据与历史失败，不重复 G12～G26，不自动合并或关闭，最终保持 REVIEW_PENDING。
 ```
+
+## G27-FIND-01 RV-05 剩余证据限定补验入口
+
+当前状态：`REVIEW_PENDING`。原 R1-D2、原 S/D1/D2、原私有证据与历史失败保持不变。本次仅补齐 RV-05 原生成线路站点具体身份、顺序及同一真实升版场景的前后对照。
+
+- 固定补验授权：`weeleng/car_weight_evidence@55fa250d13f92e734222dbf6062d3c123c0146e4` / Tree `e80a2eb5c9cbe9c65586a603e5a47c40de8e95d7`，Parent `7d8219227c8d4a0d2f1f6f438bb68a9707e6d72c`；`evidence/ENG-002G-27/find-01/rv05-supplement/authorization.md` SHA-256 `d7c89a3ec21372a24cb19dc4ad3ba62da68a233cb795ba86aba777ba5a6c1d75`。
+- 起点 R1-D2：`7dccb90bbbd282c77b8ec4bc4326e131ebfca758` / Tree `a252b8e731a38af1e91823296a6751ff2d13ec9e`。
+- 固定受测 RV05-S：`882a3f7cef8e3203b86935aa76afa53e74c75f78` / Tree `9d5fee9ae8e0a7413fceb068de84d07952aa22a3`，父为 R1-D2；仅修改 `SanitationExecutionReviewIntegrationTest.java`。
+- RV05-D1 为本轮四份文档必要追加；追加私有证据与最终 RV05-D2 待归档后回填。
+- 唯一方法真实运行：`1 PASS / 0 failure / 0 error / 0 skip`；前后 G27 `origin` 完整相等，原线路 V1 两点顺序保持，当前模板 V2 与任务当前点 V2 独立变化，夹具清零且临时写权限撤销。
+
+### RV-05 剩余证据限定复审恢复提示词
+
+```text
+请对 ENG-002G-27 G27-FIND-01 的 RV-05 剩余证据限定补验执行 ChatGPT 工程主控独立复审。固定补验授权 weeleng/car_weight_evidence@55fa250d13f92e734222dbf6062d3c123c0146e4 / Tree e80a2eb5c9cbe9c65586a603e5a47c40de8e95d7；R1-D2 7dccb90bbbd282c77b8ec4bc4326e131ebfca758 / Tree a252b8e731a38af1e91823296a6751ff2d13ec9e；RV05-S 882a3f7cef8e3203b86935aa76afa53e74c75f78 / Tree 9d5fee9ae8e0a7413fceb068de84d07952aa22a3；任务分支 engineering/eng-002g-27-execution-spatial-review；Draft PR #59。仅核查唯一测试方法 taskOriginStaysFixedWhileTemplatesAndCurrentTaskPointsAdvance 的真实 G24/G27 前后对照、站点具体身份/数组顺序、原生成来源不变、当前任务调整分离、夹具恢复、RV05-D1/D2、追加私有四路径与 ZIP/SHA；继承 RV-01～04、06～07 及 G12～G26 已通过成果，不重跑历史验收，不自动合并或关闭，最终保持 REVIEW_PENDING。
+```

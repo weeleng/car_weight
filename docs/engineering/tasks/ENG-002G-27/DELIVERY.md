@@ -52,3 +52,19 @@ R1 修复并验证：R/S/G 可观测权限变化、模式/权限/项目/区域/�
 Draft PR [#59](https://github.com/weeleng/car_weight/pull/59) 继续目标 `master-jdk17`，保持 `OPEN`、Draft、未合并；R1-D2 推送后实际 Head 为最终交付提交。追加私有证据 Parent `d4020c3056f36fb0d332c70e20463d17057b8007`，仅新增四路径；ZIP `3,430,156` 字节、69 条目，SHA-256 `d9e3c964968eec59d15a196660e02b49cfa38980ac70d238f2a3c9219e4e7b15`；`SHA256SUMS` 自身 `3a0d1b24be6b80bf0b8079457c62cbd99a4f29fd6427616825d50507a3da5532`。
 
 当前状态：`REVIEW_PENDING`，等待 ChatGPT 仅针对 G27-FIND-01 限定独立复审；不自动合并、关闭、生产迁移或部署。
+
+## G27-FIND-01 RV-05 剩余证据限定补验交付 — RV05-S / RV05-D1
+
+| 补验锚点 | Commit | Tree |
+| --- | --- | --- |
+| 补验授权 | `55fa250d13f92e734222dbf6062d3c123c0146e4` | `e80a2eb5c9cbe9c65586a603e5a47c40de8e95d7` |
+| R1-D2 起点 | `7dccb90bbbd282c77b8ec4bc4326e131ebfca758` | `a252b8e731a38af1e91823296a6751ff2d13ec9e` |
+| 固定受测 RV05-S | `882a3f7cef8e3203b86935aa76afa53e74c75f78` | `9d5fee9ae8e0a7413fceb068de84d07952aa22a3` |
+| RV05-D1 | 本提交 | 提交后由 Git 回读 |
+| 最终交付 RV05-D2 | 待在追加证据归档后形成 | 归档后由 Git 回读 |
+
+本轮相对 R1-D2 仅修改 `SanitationExecutionReviewIntegrationTest.java`（1M/0A/0D），只补强唯一方法 `taskOriginStaysFixedWhileTemplatesAndCurrentTaskPointsAdvance()`。累计业务范围仍为 28 路径、21A/7M；原 Base 保护 12,539 路径与 R1-D2 保护 12,560 路径保持不变。
+
+RV05-S 上真实隔离定向运行结果为 `1 PASS / 0 failure / 0 error / 0 skip`。原线路 V1 两点 `27301/27401/1`、`27302/27402/2` 在模板 V2 反转、班次 V2 与当前任务 V2 单独调整后，仍在两次 G27 `task.origin` 中完整相等；固定生成来源仍指向 V1，当前任务点 V2 为唯一 `27302/27402/1`。夹具十表计数全部为 0，临时集合写权限已撤销。
+
+RV05-D1 只追加四份批准交付文档；随后按授权仅新增私有 `evidence/ENG-002G-27/find-01/rv05-supplement/` 四路径，最终 RV05-D2 回填实际证据 Commit/Tree、ZIP/SHA 与 PR Head。当前状态保持 `REVIEW_PENDING`，Draft PR [#59](https://github.com/weeleng/car_weight/pull/59) 不合并、不关闭。

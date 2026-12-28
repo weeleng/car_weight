@@ -122,3 +122,26 @@ LIM-01～04、BLOCK-001～007 及未批准 ADR/DEC 均未解除；不宣称真�
 - AC-23 外层摘要：`acceptance.md` `3462951ef3b5a4902825d610eec17c7f03c63dd682a0552bfef990724f9017ed`；`environment.json` `22ec6ff606fb22fd375587cc6cb606b610af379a8db76cf15a0820989159437d`；`validation-evidence.zip` `d9e3c964968eec59d15a196660e02b49cfa38980ac70d238f2a3c9219e4e7b15`；`SHA256SUMS` 自身 `3a0d1b24be6b80bf0b8079457c62cbd99a4f29fd6427616825d50507a3da5532`。
 - AC-24：R1-D2 推送后 PR #59 保持目标 `master-jdk17`、`OPEN`、Draft、未合并，实际 Head 更新为 R1-D2；累计相对 Base 仍为 28 路径、21A/7M，R1 增量 7M，原 D2 其他 12,560 路径不变。
 - STOP-01～12：本轮未触发。全部历史限制、LIM-01～04、BLOCK-001～007 与未批准 ADR/DEC 保持有效。
+
+## G27-FIND-01 RV-05 剩余证据限定补验 — RV05-D1
+
+### 授权、受测锚点与范围
+
+- 固定补验授权 `weeleng/car_weight_evidence@55fa250d13f92e734222dbf6062d3c123c0146e4` / Tree `e80a2eb5c9cbe9c65586a603e5a47c40de8e95d7` / Parent `7d8219227c8d4a0d2f1f6f438bb68a9707e6d72c`；授权文件 SHA-256 `d7c89a3ec21372a24cb19dc4ad3ba62da68a233cb795ba86aba777ba5a6c1d75`。
+- 本轮唯一业务起点为 R1-D2 `7dccb90bbbd282c77b8ec4bc4326e131ebfca758` / Tree `a252b8e731a38af1e91823296a6751ff2d13ec9e`；固定受测 RV05-S `882a3f7cef8e3203b86935aa76afa53e74c75f78` / Tree `9d5fee9ae8e0a7413fceb068de84d07952aa22a3`，父为 R1-D2，仅修改 `SanitationExecutionReviewIntegrationTest.java`（1M）。
+- 仅补强 `taskOriginStaysFixedWhileTemplatesAndCurrentTaskPointsAdvance()`；原方法中的 ACTUAL 时间不完整、取消任务等既有断言均保留，未修改生产源码、其他测试、迁移、POM、依赖、配置或菜单。原 Base 保护 12,539 路径与 R1-D2 保护 12,560 路径不变；累计相对 Base 仍为 28 路径、21A/7M。
+
+### 唯一目标测试的真实结果
+
+- 实际命令：`JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 mvn -o -q -pl yudao-server -am -Dtest=SanitationExecutionReviewIntegrationTest#taskOriginStaysFixedWhileTemplatesAndCurrentTaskPointsAdvance -Dsurefire.failIfNoSpecifiedTests=false -DfailIfNoTests=false -Dstyle.color=never test`。
+- 实际退出码：`0`；Surefire XML：`tests="1" failures="0" errors="0" skipped="0"`，case 为 `taskOriginStaysFixedWhileTemplatesAndCurrentTaskPointsAdvance`，case time `2.354s`、suite time `2.553s`。
+- 真实 G24 原始线路 V1 为版本 1、版本 ID `29109`，原线路状态点数组严格为 `[27301/27401/1, 27302/27402/2]`；原班次 V1 版本 ID `28908`；原生成任务 `28006` 的 v1 当前点与线路两点一致。
+- 合法升版后只读持久化事实确认：当前线路 V2 版本 ID `29110`，状态点已反转为 `[27302/27402/1, 27301/27401/2]`；当前班次 V2 版本 ID `28909`；当前任务版本为 2 且仅保留 `[27302/27402/1]`。`sanitation_collection_generation` 仅一条，仍固定 `generationId=29305`、`taskId=28006`、`routeVersionId=29109`、`scheduleVersionId=28908`。
+- 升版前后两次真实 `POST /sanitation/geofence/verify/execution`（TASK、EXPLICIT、同项目/车辆/围栏/窗口）均成功；`origin.state=AVAILABLE`，两次 `origin` JSON 深度相等，原线路身份/名称/版本/具体点序与原班次身份/名称/版本逐字段一致；调整后的 `taskVersion=2` 且当前点与固定来源分离。
+- 脱敏机器可读前后对照、命令/退出码、JUnit XML 与 Git 保护证据由本轮私有追加证据包固定；测试方法首次补齐即通过，无新增失败或复验掩盖。夹具清理回读十表计数全部为 0，`collectionRuntimeWritesRevoked=true`。
+
+### 模型与当前交付状态
+
+- 可观测字段：provider `deepseek`、alias `deepseek-flash`、reasoning effort `max`；指定模型 `DeepSeek-V4.1-Flash-1214 Max`，精确上游 `1214` 后缀不可独立观测的限制保留。
+- 模型词元计数与费用均无当前工具可观测计数器，记录为 `UNKNOWN`，不估算。
+- RV05-D1 仅追加四份批准交付文档；追加私有证据尚未在本提交中制造，将在 D1 固定后归档并以最终 RV05-D2 回填实际 Commit/Tree/摘要。当前保持 `REVIEW_PENDING`。
