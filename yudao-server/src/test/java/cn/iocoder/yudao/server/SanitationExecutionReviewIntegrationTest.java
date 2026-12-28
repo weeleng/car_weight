@@ -10,6 +10,8 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
@@ -521,11 +523,13 @@ class SanitationExecutionReviewIntegrationTest {
         String token = login(27001, TENANT);
         LocalDate workDate = LocalDate.now(ZoneId.of("Asia/Shanghai"));
         LocalDateTime taskStart = workDate.atStartOfDay();
+        Map<String, Object> evidence = new LinkedHashMap<>();
         long routeId = 0;
         long scheduleId = 0;
         long planId = 0;
         long taskId = 0;
         boolean writesGranted = false;
+        Throwable failure = null;
         try {
             setCollectionRuntimeWrites(true);
             writesGranted = true;
@@ -536,6 +540,7 @@ class SanitationExecutionReviewIntegrationTest {
             JsonNode route1 = ok(exchange(TENANT, token,
                     "/sanitation/collection/route/create", routeCommand));
             routeId = route1.path("id").asLong();
+            evidence.put("routeCreate", rv05CommandEvidence(routeCommand, route1));
             Map<String, Object> scheduleCommand = collectionScheduleCommand(
                     "G27 RV05 schedule " + UUID.randomUUID(), routeId, route1.path("versionId").asText(),
                     workDate.minusDays(1).toString(), workDate.plusDays(1).toString(), "00:00", "02:00",
@@ -543,12 +548,14 @@ class SanitationExecutionReviewIntegrationTest {
             JsonNode schedule1 = ok(exchange(TENANT, token,
                     "/sanitation/collection/schedule/create", scheduleCommand));
             scheduleId = schedule1.path("id").asLong();
+            evidence.put("scheduleCreate", rv05CommandEvidence(scheduleCommand, schedule1));
+            Map<String, Object> generationRequest = collectionGenerationCommand(
+                    workDate.toString(), "G27 RV05 generated " + UUID.randomUUID(),
+                    scheduleId, schedule1.path("versionId").asText(), route1.path("versionId").asText());
             JsonNode generated = ok(exchange(TENANT, token,
-                    "/sanitation/collection/generation/generate", collectionGenerationCommand(
-                            workDate.toString(), "G27 RV05 generated " + UUID.randomUUID(),
-                            scheduleId, schedule1.path("versionId").asText(),
-                            route1.path("versionId").asText())));
+                    "/sanitation/collection/generation/generate", generationRequest));
             planId = generated.path("id").asLong();
+            evidence.put("generation", rv05CommandEvidence(generationRequest, generated));
             JsonNode generationPage = ok(exchange(TENANT, token,
                     "/sanitation/collection/generation/page?projectId=27101&pageNo=1&pageSize=20&planId="
                             + planId, null));
@@ -558,15 +565,53 @@ class SanitationExecutionReviewIntegrationTest {
                     "/sanitation/collection/task/get?id=" + taskId + "&pageNo=1&pageSize=20", null));
             int originalVersion = taskDetail.path("task").path("version").asInt();
             assertEquals(1, originalVersion);
-            String originalRouteName = taskDetail.path("task").path("plate").asText();
-            assertFalse(originalRouteName.isBlank());
+            assertEquals(Long.toString(VEHICLE), taskDetail.path("task").path("vehicleId").asText());
 
+            setCollectionRuntimeWrites(false);
+            writesGranted = false;
+            JsonNode factsV1 = JSON.valueToTree(rv05PersistedFacts(planId, taskId, routeId, scheduleId));
+            assertRv05PointSequence(factsV1.path("route").path("points"),
+                    "27301", "27401", 1, "27302", "27402", 2);
+            assertRv05PointSequence(factsV1.path("task").path("points"),
+                    "27301", "27401", 1, "27302", "27402", 2);
+            assertEquals(1, factsV1.path("route").path("currentVersion").asInt());
+            assertEquals(route1.path("versionId").asText(),
+                    factsV1.path("route").path("versionId").asText());
+            assertEquals(routeCommand.get("name"), factsV1.path("route").path("name").asText());
+            assertEquals(1, factsV1.path("schedule").path("currentVersion").asInt());
+            assertEquals(schedule1.path("versionId").asText(),
+                    factsV1.path("schedule").path("versionId").asText());
+            assertEquals(1, factsV1.path("task").path("version").asInt());
+            assertEquals(route1.path("versionId").asText(),
+                    factsV1.path("generation").path("routeVersionId").asText());
+            assertEquals(schedule1.path("versionId").asText(),
+                    factsV1.path("generation").path("scheduleVersionId").asText());
+
+            Map<String, Object> beforeReviewRequest = taskBody(taskId, originalVersion, VEHICLE, AREA,
+                    taskStart, taskStart.plusMinutes(10), "EXPLICIT");
+            JsonNode beforeReviewReply = exchange(TENANT, token,
+                    "/sanitation/geofence/verify/execution", beforeReviewRequest);
+            JsonNode beforeReview = ok(beforeReviewReply);
+            JsonNode beforeOrigin = beforeReview.path("task").path("origin");
+            assertRv05Origin(beforeOrigin, routeId, route1.path("versionId").asText(),
+                    routeCommand.get("name").toString(), scheduleId, schedule1.path("versionId").asText(),
+                    scheduleCommand.get("name").toString(), planId, taskId);
+            assertEquals(1, beforeReview.path("task").path("taskVersion").asInt());
+            assertRv05PointSequence(beforeReview.path("task").path("currentPoints"),
+                    "27301", "27401", 1, "27302", "27402", 2);
+            evidence.put("beforeReview", rv05ReviewEvidence(beforeReviewRequest,
+                    beforeReviewReply, factsV1));
+
+            setCollectionRuntimeWrites(true);
+            writesGranted = true;
+            Map<String, Object> routeUpdateCommand = collectionRouteCommand(
+                    "G27 RV05 route v2",
+                    List.of(routePoint("27302", "27402", 1), routePoint("27301", "27401", 2)),
+                    routeId, 1);
             JsonNode route2 = ok(exchange(TENANT, token,
-                    "/sanitation/collection/route/update", collectionRouteCommand(
-                            "G27 RV05 route v2",
-                            List.of(routePoint("27302", "27402", 1), routePoint("27301", "27401", 2)),
-                            routeId, 1)));
+                    "/sanitation/collection/route/update", routeUpdateCommand));
             assertEquals(2, route2.path("version").asInt());
+            evidence.put("routeUpdate", rv05CommandEvidence(routeUpdateCommand, route2));
             Map<String, Object> scheduleUpdate = collectionScheduleCommand(
                     "G27 RV05 schedule v2", routeId, route2.path("versionId").asText(),
                     workDate.minusDays(1).toString(), workDate.plusDays(1).toString(), "01:00", "03:00",
@@ -574,6 +619,7 @@ class SanitationExecutionReviewIntegrationTest {
             JsonNode schedule2 = ok(exchange(TENANT, token,
                     "/sanitation/collection/schedule/update", scheduleUpdate));
             assertEquals(2, schedule2.path("version").asInt());
+            evidence.put("scheduleUpdate", rv05CommandEvidence(scheduleUpdate, schedule2));
 
             Map<String, Object> taskUpdate = new LinkedHashMap<>();
             taskUpdate.put("projectId", "27101");
@@ -593,28 +639,62 @@ class SanitationExecutionReviewIntegrationTest {
                     "/sanitation/collection/task/update", taskUpdate));
             int adjustedVersion = updated.path("version").asInt();
             assertEquals(2, adjustedVersion);
+            evidence.put("taskUpdate", rv05CommandEvidence(taskUpdate, updated));
 
             setCollectionRuntimeWrites(false);
             writesGranted = false;
-            JsonNode review = ok(exchange(TENANT, token,
-                    "/sanitation/geofence/verify/execution",
-                    taskBody(taskId, adjustedVersion, VEHICLE, AREA,
-                            taskStart, taskStart.plusMinutes(10), "EXPLICIT")));
-            assertEquals("AVAILABLE", review.path("task").path("origin").path("state").asText());
-            assertEquals("1", review.path("task").path("origin").path("route").path("version").asText());
+            JsonNode factsV2 = JSON.valueToTree(rv05PersistedFacts(planId, taskId, routeId, scheduleId));
+            JsonNode currentRoute = factsV2.path("route");
+            assertEquals(2, currentRoute.path("currentVersion").asInt());
+            assertEquals(route2.path("versionId").asText(), currentRoute.path("versionId").asText());
+            assertEquals("G27 RV05 route v2", currentRoute.path("name").asText());
+            assertRv05PointSequence(currentRoute.path("points"),
+                    "27302", "27402", 1, "27301", "27401", 2);
+            JsonNode currentSchedule = factsV2.path("schedule");
+            assertEquals(2, currentSchedule.path("currentVersion").asInt());
+            assertEquals(schedule2.path("versionId").asText(),
+                    currentSchedule.path("versionId").asText());
+            assertEquals(route2.path("versionId").asText(),
+                    currentSchedule.path("routeVersionId").asText());
+            assertEquals("G27 RV05 schedule v2", currentSchedule.path("name").asText());
+            JsonNode currentTask = factsV2.path("task");
+            assertEquals(2, currentTask.path("version").asInt());
+            assertEquals("G27 RV05 adjusted current task", currentTask.path("name").asText());
+            assertRv05PointSequence(currentTask.path("points"),
+                    "27302", "27402", 1);
+            JsonNode fixedGeneration = factsV2.path("generation");
+            assertEquals(Long.toString(planId), fixedGeneration.path("planId").asText());
+            assertEquals(Long.toString(taskId), fixedGeneration.path("taskId").asText());
+            assertEquals(Long.toString(routeId), fixedGeneration.path("routeId").asText());
             assertEquals(route1.path("versionId").asText(),
-                    review.path("task").path("origin").path("route").path("routeVersionId").asText());
-            assertEquals(routeCommand.get("name"),
-                    review.path("task").path("origin").path("route").path("name").asText());
-            assertEquals(2, review.path("task").path("origin").path("route").path("points").size());
-            assertEquals("1", review.path("task").path("origin").path("schedule").path("version").asText());
+                    fixedGeneration.path("routeVersionId").asText());
+            assertEquals(Long.toString(scheduleId), fixedGeneration.path("scheduleId").asText());
             assertEquals(schedule1.path("versionId").asText(),
-                    review.path("task").path("origin").path("schedule").path("scheduleVersionId").asText());
-            assertEquals(scheduleCommand.get("name"),
-                    review.path("task").path("origin").path("schedule").path("name").asText());
-            assertEquals(1, review.path("task").path("currentPoints").size());
-            assertEquals("27302", review.path("task").path("currentPoints").get(0)
-                    .path("producerId").asText());
+                    fixedGeneration.path("scheduleVersionId").asText());
+
+            Map<String, Object> adjustedReviewRequest = taskBody(taskId, adjustedVersion, VEHICLE, AREA,
+                    taskStart, taskStart.plusMinutes(10), "EXPLICIT");
+            JsonNode adjustedReviewReply = exchange(TENANT, token,
+                    "/sanitation/geofence/verify/execution",
+                    adjustedReviewRequest);
+            JsonNode adjustedReview = ok(adjustedReviewReply);
+            JsonNode adjustedOrigin = adjustedReview.path("task").path("origin");
+            assertEquals(beforeOrigin, adjustedOrigin,
+                    "original generation, route V1 points, and schedule V1 must remain identical");
+            assertRv05Origin(adjustedOrigin, routeId, route1.path("versionId").asText(),
+                    routeCommand.get("name").toString(), scheduleId, schedule1.path("versionId").asText(),
+                    scheduleCommand.get("name").toString(), planId, taskId);
+            assertEquals(2, adjustedReview.path("task").path("taskVersion").asInt());
+            assertRv05PointSequence(adjustedReview.path("task").path("currentPoints"),
+                    "27302", "27402", 1);
+            assertEquals(Long.toString(planId), adjustedReview.path("task").path("planId").asText());
+            evidence.put("afterReview", rv05ReviewEvidence(adjustedReviewRequest,
+                    adjustedReviewReply, factsV2));
+            evidence.put("assertions", Map.of(
+                    "beforeFixedSourceExact", true,
+                    "afterFixedSourceEqualsBefore", true,
+                    "templateV2Persisted", true,
+                    "taskV2CurrentPointsSeparated", true));
 
             denied400(exchange(TENANT, token, "/sanitation/geofence/verify/execution",
                     taskBody(taskId, adjustedVersion, VEHICLE, AREA,
@@ -635,10 +715,24 @@ class SanitationExecutionReviewIntegrationTest {
             denied400(exchange(TENANT, token, "/sanitation/geofence/verify/execution",
                     taskBody(taskId, cancelledVersion, VEHICLE, AREA,
                             taskStart, taskStart.plusMinutes(10), "ACTUAL")));
+        } catch (Throwable caught) {
+            failure = caught;
+            evidence.put("firstFailure", Map.of(
+                    "class", caught.getClass().getName(),
+                    "message", caught.getMessage() == null ? "" : caught.getMessage()));
         } finally {
             if (writesGranted) setCollectionRuntimeWrites(false);
             cleanupGeneratedSource(planId, taskId, routeId, scheduleId);
         }
+        JsonNode cleanup = JSON.valueToTree(rv05FixtureCounts(planId, taskId, routeId, scheduleId));
+        boolean writesRevoked = collectionRuntimeWritesRevoked();
+        evidence.put("fixtureCleanup", cleanup);
+        evidence.put("collectionRuntimeWritesRevoked", writesRevoked);
+        writeRv05Evidence(evidence);
+        assertTrue(cleanup.path("allZero").asBoolean(), cleanup.toString());
+        assertTrue(writesRevoked, "temporary collection write grants must be revoked");
+        if (failure instanceof Error error) throw error;
+        if (failure != null) throw (Exception) failure;
     }
 
     @Test
@@ -834,6 +928,245 @@ class SanitationExecutionReviewIntegrationTest {
             statement.executeUpdate(action + " UPDATE ON sanitation_lab.sanitation_vehicle" + suffix);
             statement.execute("FLUSH PRIVILEGES");
         }
+    }
+
+    private static Map<String, Object> rv05CommandEvidence(Map<String, Object> request, JsonNode response) {
+        Map<String, Object> evidence = new LinkedHashMap<>();
+        evidence.put("request", request);
+        evidence.put("response", response);
+        return evidence;
+    }
+
+    private static Map<String, Object> rv05ReviewEvidence(Map<String, Object> request,
+                                                           JsonNode response, JsonNode persistedFacts) {
+        Map<String, Object> evidence = rv05CommandEvidence(request, response);
+        evidence.put("persistedFacts", persistedFacts);
+        return evidence;
+    }
+
+    private static void assertRv05Point(JsonNode point, String producerId,
+                                        String servicePointId, int sequenceNo) {
+        assertTrue(point.isObject(), point.toString());
+        assertTrue(point.path("producerId").isTextual(), point.toString());
+        assertTrue(point.path("servicePointId").isTextual(), point.toString());
+        assertTrue(point.path("sequenceNo").isIntegralNumber(), point.toString());
+        assertFalse(point.path("sequenceNo").isFloatingPointNumber(), point.toString());
+        assertEquals(producerId, point.path("producerId").asText());
+        assertEquals(servicePointId, point.path("servicePointId").asText());
+        assertEquals(sequenceNo, point.path("sequenceNo").intValue());
+    }
+
+    private static void assertRv05PointSequence(JsonNode points, Object... expected) {
+        assertTrue(points.isArray(), points.toString());
+        assertEquals(expected.length / 3, points.size(), points.toString());
+        for (int index = 0; index < expected.length / 3; index++) {
+            assertRv05Point(points.get(index), expected[index * 3].toString(),
+                    expected[index * 3 + 1].toString(), (Integer) expected[index * 3 + 2]);
+        }
+    }
+
+    private static void assertRv05Origin(JsonNode origin, long routeId, String routeVersionId,
+                                         String routeName, long scheduleId, String scheduleVersionId,
+                                         String scheduleName, long planId, long taskId) {
+        assertEquals("AVAILABLE", origin.path("state").asText(), origin.toString());
+        JsonNode generation = origin.path("generation");
+        assertTrue(generation.path("generationId").isTextual(), generation.toString());
+        assertFalse(generation.path("generationId").asText().isBlank());
+        assertEquals(Long.toString(planId), generation.path("planId").asText());
+        assertEquals(Long.toString(taskId), generation.path("taskId").asText());
+
+        JsonNode route = origin.path("route");
+        assertEquals(Long.toString(routeId), route.path("routeId").asText());
+        assertEquals(routeVersionId, route.path("routeVersionId").asText());
+        assertEquals(1, route.path("version").asInt());
+        assertEquals(routeName, route.path("name").asText());
+        assertRv05PointSequence(route.path("points"),
+                "27301", "27401", 1, "27302", "27402", 2);
+
+        JsonNode schedule = origin.path("schedule");
+        assertEquals(Long.toString(scheduleId), schedule.path("scheduleId").asText());
+        assertEquals(scheduleVersionId, schedule.path("scheduleVersionId").asText());
+        assertEquals(1, schedule.path("version").asInt());
+        assertEquals(scheduleName, schedule.path("name").asText());
+    }
+
+    private static Map<String, Object> rv05PersistedFacts(long planId, long taskId,
+                                                          long routeId, long scheduleId) throws Exception {
+        Map<String, Object> facts = new LinkedHashMap<>();
+        try (Connection connection = fixtureDatabase()) {
+            Map<String, Object> route = new LinkedHashMap<>();
+            try (PreparedStatement statement = connection.prepareStatement(
+                    "SELECT r.current_version,v.id,v.route_name FROM sanitation_collection_route r "
+                            + "JOIN sanitation_collection_route_version v ON v.tenant_id=r.tenant_id "
+                            + "AND v.project_id=r.project_id AND v.route_id=r.id AND v.version=r.current_version "
+                            + "WHERE r.tenant_id=2701 AND r.project_id=27101 AND r.id=?")) {
+                statement.setLong(1, routeId);
+                try (ResultSet row = statement.executeQuery()) {
+                    assertTrue(row.next(), "current route version missing");
+                    route.put("currentVersion", row.getInt(1));
+                    route.put("versionId", Long.toString(row.getLong(2)));
+                    route.put("name", row.getString(3));
+                }
+            }
+            List<Map<String, Object>> routePoints = new ArrayList<>();
+            try (PreparedStatement statement = connection.prepareStatement(
+                    "SELECT producer_id,service_point_id,sequence_no FROM sanitation_collection_route_point "
+                            + "WHERE tenant_id=2701 AND project_id=27101 AND route_id=? AND route_version_id=? "
+                            + "ORDER BY sequence_no,id")) {
+                statement.setLong(1, routeId);
+                statement.setLong(2, Long.parseLong(route.get("versionId").toString()));
+                try (ResultSet row = statement.executeQuery()) {
+                    while (row.next()) routePoints.add(rv05PointRow(row));
+                }
+            }
+            route.put("points", routePoints);
+            facts.put("route", route);
+
+            Map<String, Object> schedule = new LinkedHashMap<>();
+            try (PreparedStatement statement = connection.prepareStatement(
+                    "SELECT s.current_version,v.id,v.schedule_name,v.route_id,v.route_version_id "
+                            + "FROM sanitation_collection_schedule s JOIN sanitation_collection_schedule_version v "
+                            + "ON v.tenant_id=s.tenant_id AND v.project_id=s.project_id "
+                            + "AND v.schedule_id=s.id AND v.version=s.current_version "
+                            + "WHERE s.tenant_id=2701 AND s.project_id=27101 AND s.id=?")) {
+                statement.setLong(1, scheduleId);
+                try (ResultSet row = statement.executeQuery()) {
+                    assertTrue(row.next(), "current schedule version missing");
+                    schedule.put("currentVersion", row.getInt(1));
+                    schedule.put("versionId", Long.toString(row.getLong(2)));
+                    schedule.put("name", row.getString(3));
+                    schedule.put("routeId", Long.toString(row.getLong(4)));
+                    schedule.put("routeVersionId", Long.toString(row.getLong(5)));
+                }
+            }
+            facts.put("schedule", schedule);
+
+            Map<String, Object> task = new LinkedHashMap<>();
+            try (PreparedStatement statement = connection.prepareStatement(
+                    "SELECT version,task_name,plan_id,vehicle_id FROM sanitation_collection_task "
+                            + "WHERE tenant_id=2701 AND project_id=27101 AND id=?")) {
+                statement.setLong(1, taskId);
+                try (ResultSet row = statement.executeQuery()) {
+                    assertTrue(row.next(), "generated task missing");
+                    task.put("version", row.getInt(1));
+                    task.put("name", row.getString(2));
+                    task.put("planId", Long.toString(row.getLong(3)));
+                    task.put("vehicleId", Long.toString(row.getLong(4)));
+                }
+            }
+            List<Map<String, Object>> taskPoints = new ArrayList<>();
+            try (PreparedStatement statement = connection.prepareStatement(
+                    "SELECT producer_id,service_point_id,sequence_no FROM sanitation_collection_task_point "
+                            + "WHERE tenant_id=2701 AND project_id=27101 AND task_id=? AND active=1 "
+                            + "ORDER BY sequence_no,id")) {
+                statement.setLong(1, taskId);
+                try (ResultSet row = statement.executeQuery()) {
+                    while (row.next()) taskPoints.add(rv05PointRow(row));
+                }
+            }
+            task.put("points", taskPoints);
+            facts.put("task", task);
+
+            Map<String, Object> generation = new LinkedHashMap<>();
+            int generationRows = 0;
+            try (PreparedStatement statement = connection.prepareStatement(
+                    "SELECT id,plan_id,task_id,schedule_id,schedule_version_id,route_id,route_version_id "
+                            + "FROM sanitation_collection_generation WHERE tenant_id=2701 AND project_id=27101 "
+                            + "AND task_id=? ORDER BY id")) {
+                statement.setLong(1, taskId);
+                try (ResultSet row = statement.executeQuery()) {
+                    while (row.next()) {
+                        generationRows++;
+                        generation.put("generationId", Long.toString(row.getLong(1)));
+                        generation.put("planId", Long.toString(row.getLong(2)));
+                        generation.put("taskId", Long.toString(row.getLong(3)));
+                        generation.put("scheduleId", Long.toString(row.getLong(4)));
+                        generation.put("scheduleVersionId", Long.toString(row.getLong(5)));
+                        generation.put("routeId", Long.toString(row.getLong(6)));
+                        generation.put("routeVersionId", Long.toString(row.getLong(7)));
+                    }
+                }
+            }
+            assertEquals(1, generationRows, "generated task must have exactly one fixed source row");
+            assertEquals(Long.toString(planId), generation.get("planId"));
+            facts.put("generation", generation);
+        }
+        return facts;
+    }
+
+    private static Map<String, Object> rv05PointRow(ResultSet row) throws Exception {
+        Map<String, Object> point = new LinkedHashMap<>();
+        point.put("producerId", Long.toString(row.getLong(1)));
+        long servicePointId = row.getLong(2);
+        point.put("servicePointId", row.wasNull() ? null : Long.toString(servicePointId));
+        point.put("sequenceNo", row.getInt(3));
+        return point;
+    }
+
+    private static Map<String, Object> rv05FixtureCounts(long planId, long taskId,
+                                                          long routeId, long scheduleId) throws Exception {
+        Map<String, Object> counts = new LinkedHashMap<>();
+        try (Connection connection = fixtureDatabase()) {
+            counts.put("route", rv05Count(connection, "sanitation_collection_route", "id", routeId));
+            counts.put("routeVersion", rv05Count(connection, "sanitation_collection_route_version", "route_id", routeId));
+            counts.put("routePoint", rv05Count(connection, "sanitation_collection_route_point", "route_id", routeId));
+            counts.put("schedule", rv05Count(connection, "sanitation_collection_schedule", "id", scheduleId));
+            counts.put("scheduleVersion", rv05Count(connection, "sanitation_collection_schedule_version", "schedule_id", scheduleId));
+            counts.put("plan", rv05Count(connection, "sanitation_collection_plan", "id", planId));
+            counts.put("task", rv05Count(connection, "sanitation_collection_task", "id", taskId));
+            counts.put("taskPoint", rv05Count(connection, "sanitation_collection_task_point", "task_id", taskId));
+            counts.put("generation", rv05Count(connection, "sanitation_collection_generation", "task_id", taskId));
+            try (PreparedStatement statement = connection.prepareStatement(
+                    "SELECT COUNT(*) FROM sanitation_collection_task_log WHERE tenant_id=2701 "
+                            + "AND project_id=27101 AND target_id IN (?,?)")) {
+                statement.setLong(1, planId);
+                statement.setLong(2, taskId);
+                try (ResultSet row = statement.executeQuery()) {
+                    assertTrue(row.next());
+                    counts.put("taskLog", row.getLong(1));
+                }
+            }
+        }
+        boolean allZero = counts.values().stream().allMatch(value -> ((Number) value).longValue() == 0);
+        counts.put("allZero", allZero);
+        return counts;
+    }
+
+    private static long rv05Count(Connection connection, String table, String column, long id) throws Exception {
+        try (PreparedStatement statement = connection.prepareStatement(
+                "SELECT COUNT(*) FROM " + table + " WHERE " + column + "=?")) {
+            statement.setLong(1, id);
+            try (ResultSet row = statement.executeQuery()) {
+                assertTrue(row.next());
+                return row.getLong(1);
+            }
+        }
+    }
+
+    private static boolean collectionRuntimeWritesRevoked() throws Exception {
+        List<String> protectedTables = new ArrayList<>(COLLECTION_WRITE_TABLES);
+        protectedTables.add("sanitation_project");
+        protectedTables.add("sanitation_vehicle");
+        try (Connection connection = rootDatabase();
+             Statement statement = connection.createStatement();
+             ResultSet rows = statement.executeQuery("SHOW GRANTS FOR 'lab_web_run'@'%'")) {
+            while (rows.next()) {
+                String grant = rows.getString(1);
+                if (!grant.contains("UPDATE")) continue;
+                for (String table : protectedTables) {
+                    if (grant.contains("`" + table + "`") || grant.contains(table)) return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    private static void writeRv05Evidence(Map<String, Object> evidence) throws Exception {
+        String configured = System.getenv("ENG002G27_RV05_EVIDENCE_PATH");
+        if (configured == null || configured.isBlank()) return;
+        Path target = Path.of(configured).toAbsolutePath();
+        if (target.getParent() != null) Files.createDirectories(target.getParent());
+        JSON.writerWithDefaultPrettyPrinter().writeValue(target.toFile(), evidence);
     }
 
     private static Map<String, Object> routePoint(String producerId, String servicePointId, int sequenceNo) {
