@@ -7,6 +7,16 @@ export type ArchiveRow = Record<string, string | number | null | undefined> & {
 export type ArchiveFields = Record<string, string | number | undefined>
 type ArchivePage = { list: ArchiveRow[]; total: number }
 
+export interface VehicleSearchOption {
+  id: string | number
+  vehicleCode: string
+  plateNumber: string
+  projectId: string | number
+  projectName: string
+  wasteType: string
+  status: number
+}
+
 const prefix = '/sanitation/vehicle'
 
 export const ArchiveApi = {
@@ -14,6 +24,11 @@ export const ArchiveApi = {
     request.get<ArchivePage>({
       url: history ? prefix + '/history-page' : prefix + '/page',
       params
+    }),
+  search: (keyword: string, projectId?: string) =>
+    request.get<VehicleSearchOption[]>({
+      url: prefix + '/search',
+      params: { keyword, projectId: projectId || undefined }
     }),
   save: (command: Command, data: ArchiveFields) =>
     command === ('update' as Command)

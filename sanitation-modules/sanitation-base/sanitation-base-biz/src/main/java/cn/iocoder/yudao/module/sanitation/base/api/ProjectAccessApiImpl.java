@@ -10,9 +10,14 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
-import static cn.iocoder.yudao.framework.common.exception.util.ServiceExceptionUtil.exception;
-
+import java.util.Collection;
+import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+import static cn.iocoder.yudao.framework.common.exception.util.ServiceExceptionUtil.exception;
 
 @Service
 public class ProjectAccessApiImpl implements ProjectAccessApi {
@@ -50,6 +55,23 @@ public class ProjectAccessApiImpl implements ProjectAccessApi {
     public void lockProject(long projectId) {
         if (projects.lock(projectId, requireTenant()) == null) throw exception(GlobalErrorCodeConstants.FORBIDDEN);
         requireProject(projectId);
+    }
+
+    @Override
+    public Map<Long, String> projectNames(Collection<Long> projectIds) {
+        if (projectIds == null || projectIds.isEmpty()) {
+            return Map.of();
+        }
+        long tenant = requireTenant();
+        Set<Long> accessible = members.accessibleProjects();
+        Set<Long> authorizedIds = projectIds.stream().filter(Objects::nonNull)
+                .filter(accessible::contains).collect(Collectors.toSet());
+        if (authorizedIds.isEmpty()) {
+            return Map.of();
+        }
+        return projects.selectList(Wrappers.<ProjectDO>lambdaQuery()
+                        .eq(ProjectDO::getTenantId, tenant).in(ProjectDO::getId, authorizedIds))
+                .stream().collect(Collectors.toMap(ProjectDO::getId, ProjectDO::getProjectName));
     }
 
     @Override

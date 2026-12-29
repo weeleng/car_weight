@@ -7,11 +7,18 @@ export type ArchiveRow = Record<string, string | number | null | undefined> & {
 export type ArchiveFields = Record<string, string | number | undefined>
 type ArchivePage = { list: ArchiveRow[]; total: number }
 
+export interface ProjectSearchOption {
+  id: string | number
+  projectCode: string
+  projectName: string
+}
+
 const prefix = '/sanitation/project'
 
 export const ArchiveApi = {
-  page: (params: ArchiveFields) =>
-    request.get<ArchivePage>({ url: prefix + '/page', params }),
+  page: (params: ArchiveFields) => request.get<ArchivePage>({ url: prefix + '/page', params }),
+  search: (keyword: string) =>
+    request.get<ProjectSearchOption[]>({ url: prefix + '/search', params: { keyword } }),
   save: (command: Command, data: ArchiveFields) =>
     command === ('update' as Command)
       ? request.put({ url: prefix + '/' + command, data })

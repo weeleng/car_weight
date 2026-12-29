@@ -3,6 +3,7 @@ package cn.iocoder.yudao.module.sanitation.device.service.vehicle;
 import cn.iocoder.yudao.framework.common.exception.enums.GlobalErrorCodeConstants;
 import cn.iocoder.yudao.framework.common.pojo.PageResult;
 import cn.iocoder.yudao.module.sanitation.base.api.ProjectAccessApi;
+import cn.iocoder.yudao.module.sanitation.base.api.SanitationLookupRules;
 import cn.iocoder.yudao.module.sanitation.device.controller.admin.vehicle.vo.*;
 import cn.iocoder.yudao.module.sanitation.device.dal.dataobject.deviceinstallation.DeviceInstallationDO;
 import cn.iocoder.yudao.module.sanitation.device.dal.dataobject.vehicle.VehicleDO;
@@ -17,6 +18,7 @@ import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
@@ -24,6 +26,7 @@ import java.util.stream.Collectors;
 import java.util.stream.LongStream;
 
 import static cn.iocoder.yudao.framework.common.exception.util.ServiceExceptionUtil.exception;
+import static cn.iocoder.yudao.framework.common.exception.util.ServiceExceptionUtil.invalidParamException;
 
 @Service
 public class VehicleServiceImpl implements VehicleService {
@@ -51,6 +54,7 @@ public class VehicleServiceImpl implements VehicleService {
                 || Integer.valueOf(1).equals(req.status())) throw exception(GlobalErrorCodeConstants.BAD_REQUEST);
         access.lockProject(req.projectId());
         long tenant = access.requireTenant();
+        ensurePlateAvailable(tenant, req.plateNumber(), null);
         var vehicle = new VehicleDO();
         vehicle.setTenantId(tenant);
         vehicle.setVehicleCode(req.vehicleCode());
@@ -69,6 +73,10 @@ public class VehicleServiceImpl implements VehicleService {
         access.lockProject(current.getProjectId());
         var vehicle = vehicles.lock(current.getVehicleId(), tenant);
         requireUnchanged(current, tenant, vehicle);
+        if (req.plateNumber() != null) {
+            if (req.plateNumber().isBlank()) throw exception(GlobalErrorCodeConstants.BAD_REQUEST);
+            ensurePlateAvailable(tenant, req.plateNumber(), current.getVehicleId());
+        }
         if (!vehicle.getVehicleCode().equals(req.vehicleCode())
                 || Integer.valueOf(1).equals(req.status()) && hasDependencies(tenant, current, vehicles.databaseTime())) {
             throw exception(GlobalErrorCodeConstants.BAD_REQUEST);
@@ -87,6 +95,7 @@ public class VehicleServiceImpl implements VehicleService {
         LongStream.of(old.getProjectId(), req.projectId()).distinct().sorted().forEach(access::lockProject);
         var vehicle = vehicles.lock(old.getVehicleId(), tenant);
         requireUnchanged(old, tenant, vehicle);
+        ensurePlateAvailable(tenant, req.plateNumber(), old.getVehicleId());
         var now = vehicles.databaseTime();
         if (vehicle.getStatus() != 0 || req.expectedVersion() == null || !old.getVersion().equals(req.expectedVersion())
                 || !now.isAfter(old.getValidFrom())
@@ -141,12 +150,22 @@ public class VehicleServiceImpl implements VehicleService {
         row.setTenantId(tenant);
         row.setVehicleId(vehicle);
         row.setProjectId(req.projectId());
-        row.setPlateNumber(req.plateNumber());
+        row.setPlateNumber(normalizePlate(req.plateNumber()));
         row.setWasteType(req.wasteType());
         row.setRemark(req.remark());
         row.setVersion(version);
         row.setValidFrom(now);
         history.insert(row);
+    }
+
+    private void ensurePlateAvailable(long tenant, String plateNumber, Long excludeVehicleId) {
+        if (history.existsActivePlate(tenant, normalizePlate(plateNumber), excludeVehicleId)) {
+            throw invalidParamException("车牌号已存在");
+        }
+    }
+
+    private static String normalizePlate(String plateNumber) {
+        return plateNumber == null ? null : plateNumber.strip();
     }
 
     @Override
@@ -164,6 +183,53 @@ public class VehicleServiceImpl implements VehicleService {
         Map<Long, VehicleDO> rows = vehicles.selectList(Wrappers.<VehicleDO>lambdaQuery()
                 .eq(VehicleDO::getTenantId, scope.tenantId()).in(VehicleDO::getId, ids))
                 .stream().collect(Collectors.toMap(VehicleDO::getId, Function.identity()));
-        return new PageResult<>(page.getList().stream().map(h -> VehicleRespVO.from(rows.get(h.getVehicleId()), h)).toList(), page.getTotal());
+        Map<Long, String> projectNames = access.projectNames(page.getList().stream()
+                .map(VehicleHistoryDO::getProjectId).collect(Collectors.toSet()));
+        return new PageResult<>(page.getList().stream().map(h -> VehicleRespVO.from(rows.get(h.getVehicleId()), h,
+                projectNames.get(h.getProjectId()))).toList(), page.getTotal());
+    }
+
+    @Override
+    public List<VehicleSearchRespVO> search(String keyword, Long projectId) {
+        String normalized = SanitationLookupRules.normalize(keyword);
+        if (!SanitationLookupRules.valid(normalized)) {
+            throw invalidParamException(SanitationLookupRules.INVALID_MESSAGE);
+        }
+        if (projectId != null && projectId <= 0) {
+            throw invalidParamException("项目编号必须为正整数");
+        }
+        var scope = access.currentScope().orElseThrow(() -> exception(GlobalErrorCodeConstants.FORBIDDEN));
+        Set<Long> projects = scope.projects();
+        if (projectId != null) {
+            access.requireProject(projectId);
+            projects = Set.of(projectId);
+        }
+        if (projects.isEmpty()) {
+            return List.of();
+        }
+        List<VehicleHistoryDO> rows = history.selectList(Wrappers.<VehicleHistoryDO>lambdaQuery()
+                .eq(VehicleHistoryDO::getTenantId, scope.tenantId())
+                .in(VehicleHistoryDO::getProjectId, projects)
+                .isNull(VehicleHistoryDO::getValidTo)
+                .like(VehicleHistoryDO::getPlateNumber, normalized)
+                .orderByAsc(VehicleHistoryDO::getPlateNumber)
+                .orderByDesc(VehicleHistoryDO::getId)
+                .last("LIMIT " + SanitationLookupRules.MAX_RESULTS));
+        if (rows.isEmpty()) {
+            return List.of();
+        }
+        Map<Long, VehicleDO> vehiclesById = vehicles.selectList(Wrappers.<VehicleDO>lambdaQuery()
+                        .eq(VehicleDO::getTenantId, scope.tenantId())
+                        .in(VehicleDO::getId, rows.stream().map(VehicleHistoryDO::getVehicleId)
+                                .collect(Collectors.toSet())))
+                .stream().collect(Collectors.toMap(VehicleDO::getId, Function.identity()));
+        Map<Long, String> projectNames = access.projectNames(rows.stream()
+                .map(VehicleHistoryDO::getProjectId).collect(Collectors.toSet()));
+        return rows.stream().map(row -> {
+            var vehicle = vehiclesById.get(row.getVehicleId());
+            return new VehicleSearchRespVO(row.getVehicleId(), vehicle == null ? null : vehicle.getVehicleCode(),
+                    row.getPlateNumber(), row.getProjectId(), projectNames.get(row.getProjectId()),
+                    row.getWasteType(), vehicle == null ? null : vehicle.getStatus());
+        }).toList();
     }
 }

@@ -40,6 +40,15 @@ public interface AdminUserMapper extends BaseMapperX<AdminUserDO> {
         return selectList(new LambdaQueryWrapperX<AdminUserDO>().like(AdminUserDO::getNickname, nickname));
     }
 
+    default List<AdminUserDO> selectListByKeywordAndStatus(String keyword, Integer status, int limit) {
+        return selectList(new LambdaQueryWrapperX<AdminUserDO>()
+                .eq(AdminUserDO::getStatus, status)
+                .and(wrapper -> wrapper.like(AdminUserDO::getUsername, keyword)
+                        .or().like(AdminUserDO::getNickname, keyword))
+                .orderByAsc(AdminUserDO::getId)
+                .last("LIMIT " + limit));
+    }
+
     default List<AdminUserDO> selectListByStatus(Integer status) {
         return selectListByStatusAndDeptId(status, null);
     }

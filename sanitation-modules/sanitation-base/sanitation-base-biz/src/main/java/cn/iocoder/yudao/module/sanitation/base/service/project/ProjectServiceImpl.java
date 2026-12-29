@@ -2,6 +2,7 @@ package cn.iocoder.yudao.module.sanitation.base.service.project;
 
 import cn.iocoder.yudao.framework.common.exception.enums.GlobalErrorCodeConstants;
 import cn.iocoder.yudao.framework.common.pojo.PageResult;
+import cn.iocoder.yudao.module.sanitation.base.api.SanitationLookupRules;
 import cn.iocoder.yudao.module.sanitation.base.controller.admin.project.vo.ProjectPageReqVO;
 import cn.iocoder.yudao.module.sanitation.base.controller.admin.project.vo.ProjectSaveReqVO;
 import cn.iocoder.yudao.module.sanitation.base.dal.dataobject.project.ProjectDO;
@@ -12,7 +13,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+import java.util.Set;
+
 import static cn.iocoder.yudao.framework.common.exception.util.ServiceExceptionUtil.exception;
+import static cn.iocoder.yudao.framework.common.exception.util.ServiceExceptionUtil.invalidParamException;
 
 @Service
 public class ProjectServiceImpl implements ProjectService {
@@ -74,5 +79,27 @@ public class ProjectServiceImpl implements ProjectService {
         return projects.selectPage(filter, Wrappers.<ProjectDO>lambdaQuery().eq(ProjectDO::getTenantId, tenant)
                 .in(ProjectDO::getId, scopes).like(filter.getName() != null, ProjectDO::getProjectName, filter.getName())
                 .orderByDesc(ProjectDO::getId));
+    }
+
+    @Override
+    public List<ProjectDO> search(String keyword) {
+        long tenant = members.requireTenant();
+        String normalized = SanitationLookupRules.normalize(keyword);
+        if (!SanitationLookupRules.valid(normalized)) {
+            throw invalidParamException(SanitationLookupRules.INVALID_MESSAGE);
+        }
+        Set<Long> scopes = members.accessibleProjects();
+        if (scopes.isEmpty()) {
+            return List.of();
+        }
+        return projects.selectList(Wrappers.<ProjectDO>lambdaQuery()
+                .eq(ProjectDO::getTenantId, tenant)
+                .eq(ProjectDO::getStatus, 0)
+                .in(ProjectDO::getId, scopes)
+                .and(wrapper -> wrapper.like(ProjectDO::getProjectCode, normalized)
+                        .or().like(ProjectDO::getProjectName, normalized))
+                .orderByAsc(ProjectDO::getProjectCode)
+                .orderByDesc(ProjectDO::getId)
+                .last("LIMIT " + SanitationLookupRules.MAX_RESULTS));
     }
 }

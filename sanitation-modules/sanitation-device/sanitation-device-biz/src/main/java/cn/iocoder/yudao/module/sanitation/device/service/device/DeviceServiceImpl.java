@@ -18,6 +18,7 @@ import cn.iocoder.yudao.module.sanitation.device.dal.mysql.vehicle.VehicleMapper
 import cn.iocoder.yudao.module.sanitation.device.dal.mysql.vehiclehistory.VehicleHistoryMapper;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,10 +27,14 @@ import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
+import java.util.stream.Collectors;
 import java.util.stream.LongStream;
 
 import static cn.iocoder.yudao.framework.common.exception.util.ServiceExceptionUtil.exception;
+import static cn.iocoder.yudao.framework.common.exception.util.ServiceExceptionUtil.invalidParamException;
 
 @Service
 public class DeviceServiceImpl implements DeviceService {
@@ -60,9 +65,11 @@ public class DeviceServiceImpl implements DeviceService {
         if (input.id() != null || input.deviceCode() == null || input.deviceCode().isBlank()
                 || input.deviceName() == null || input.deviceName().isBlank() || input.issuer() == null
                 || input.deviceUid() == null) throw exception(GlobalErrorCodeConstants.BAD_REQUEST);
+        long tenant = access.requireTenant();
+        requireUniqueDevice(tenant, input.deviceCode(), input.issuer(), input.deviceUid(), null);
         var row = new DeviceDO();
-        row.setTenantId(access.requireTenant());
-        row.setDeviceCode(input.deviceCode());
+        row.setTenantId(tenant);
+        row.setDeviceCode(input.deviceCode().strip());
         row.setDeviceName(input.deviceName());
         row.setIssuer(input.issuer().getBytes(StandardCharsets.US_ASCII));
         row.setDeviceUid(input.deviceUid().getBytes(StandardCharsets.US_ASCII));
@@ -70,7 +77,11 @@ public class DeviceServiceImpl implements DeviceService {
         row.setModel(input.model());
         row.setRemark(input.remark());
         row.setStatus(input.status() == null ? 0 : input.status());
-        devices.insert(row);
+        try {
+            devices.insert(row);
+        } catch (DuplicateKeyException conflict) {
+            throw invalidParamException("设备编码或设备UID已存在");
+        }
         return row.getId();
     }
 
@@ -85,6 +96,7 @@ public class DeviceServiceImpl implements DeviceService {
         var row = devices.selectOne(device(tenant, input.id()).last("FOR UPDATE"));
         var latest = latest(tenant, input.id());
         requireStockOrProject(row, latest, input.projectId());
+        requireUniqueDevice(tenant, input.deviceCode(), input.issuer(), input.deviceUid(), input.id());
         if (Integer.valueOf(1).equals(input.status()) && latest != null && latest.getValidTo() == null) {
             throw exception(GlobalErrorCodeConstants.BAD_REQUEST);
         }
@@ -273,6 +285,22 @@ public class DeviceServiceImpl implements DeviceService {
                 .eq(SourceGrantDO::getIssuer, row.getIssuer()).eq(SourceGrantDO::getDeviceUid, row.getDeviceUid());
     }
 
+    private void requireUniqueDevice(long tenant, String deviceCode, String issuer, String deviceUid, Long excludeId) {
+        if (deviceCode != null && !deviceCode.isBlank() && devices.selectCount(Wrappers.<DeviceDO>lambdaQuery()
+                .eq(DeviceDO::getTenantId, tenant)
+                .eq(DeviceDO::getDeviceCode, deviceCode.strip())
+                .ne(excludeId != null, DeviceDO::getId, excludeId)) > 0) {
+            throw invalidParamException("设备编码已存在");
+        }
+        if (issuer != null && deviceUid != null && devices.selectCount(Wrappers.<DeviceDO>lambdaQuery()
+                .eq(DeviceDO::getTenantId, tenant)
+                .eq(DeviceDO::getIssuer, issuer.getBytes(StandardCharsets.US_ASCII))
+                .eq(DeviceDO::getDeviceUid, deviceUid.getBytes(StandardCharsets.US_ASCII))
+                .ne(excludeId != null, DeviceDO::getId, excludeId)) > 0) {
+            throw invalidParamException("设备UID已存在");
+        }
+    }
+
     @Override
     @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
     public PageResult<DeviceRespVO> page(DevicePageReqVO input, boolean history) {
@@ -285,8 +313,14 @@ public class DeviceServiceImpl implements DeviceService {
                     .eq(input.getProjectId() != null, DeviceInstallationDO::getProjectId, input.getProjectId())
                     .eq(input.getDeviceId() != null, DeviceInstallationDO::getDeviceId, input.getDeviceId())
                     .orderByDesc(DeviceInstallationDO::getId));
+            Map<Long, String> projectNames = access.projectNames(found.getList().stream()
+                    .map(DeviceInstallationDO::getProjectId).collect(Collectors.toSet()));
+            Map<Long, String> plateNumbers = currentPlateNumbers(scope.tenantId(), found.getList().stream()
+                    .map(DeviceInstallationDO::getVehicleId).collect(Collectors.toSet()));
             return new PageResult<>(found.getList().stream().map(i ->
-                    DeviceRespVO.from(devices.selectOne(device(scope.tenantId(), i.getDeviceId())), i)).toList(), found.getTotal());
+                    DeviceRespVO.from(devices.selectOne(device(scope.tenantId(), i.getDeviceId())), i,
+                            projectNames.get(i.getProjectId()), plateNumbers.get(i.getVehicleId()))).toList(),
+                    found.getTotal());
         }
         var query = Wrappers.<DeviceDO>lambdaQuery().eq(DeviceDO::getTenantId, scope.tenantId())
                 .eq(input.getDeviceId() != null, DeviceDO::getId, input.getDeviceId());
@@ -309,7 +343,32 @@ public class DeviceServiceImpl implements DeviceService {
                             + "WHERE i.tenant_id={0} AND i.device_id=sanitation_device.id)", scope.tenantId());
         });
         var result = devices.selectPage(input, query.orderByDesc(DeviceDO::getId));
-        List<DeviceRespVO> rows = result.getList().stream().map(row -> DeviceRespVO.from(row, latest(scope.tenantId(), row.getId()))).toList();
+        Map<Long, DeviceInstallationDO> latestByDevice = new LinkedHashMap<>();
+        result.getList().forEach(row -> latestByDevice.put(row.getId(), latest(scope.tenantId(), row.getId())));
+        Set<Long> projectIds = latestByDevice.values().stream().filter(Objects::nonNull)
+                .map(DeviceInstallationDO::getProjectId).collect(Collectors.toSet());
+        Set<Long> vehicleIds = latestByDevice.values().stream().filter(Objects::nonNull)
+                .map(DeviceInstallationDO::getVehicleId).collect(Collectors.toSet());
+        Map<Long, String> projectNames = projectIds.isEmpty() ? Map.of() : access.projectNames(projectIds);
+        Map<Long, String> plateNumbers = currentPlateNumbers(scope.tenantId(), vehicleIds);
+        List<DeviceRespVO> rows = result.getList().stream().map(row -> {
+            var install = latestByDevice.get(row.getId());
+            return DeviceRespVO.from(row, install,
+                    install == null ? null : projectNames.get(install.getProjectId()),
+                    install == null ? null : plateNumbers.get(install.getVehicleId()));
+        }).toList();
         return new PageResult<>(rows, result.getTotal());
+    }
+
+    private Map<Long, String> currentPlateNumbers(long tenant, Set<Long> vehicleIds) {
+        if (vehicleIds.isEmpty()) {
+            return Map.of();
+        }
+        return vehicleHistory.selectList(Wrappers.<VehicleHistoryDO>lambdaQuery()
+                        .eq(VehicleHistoryDO::getTenantId, tenant)
+                        .in(VehicleHistoryDO::getVehicleId, vehicleIds)
+                        .isNull(VehicleHistoryDO::getValidTo))
+                .stream().collect(Collectors.toMap(VehicleHistoryDO::getVehicleId, VehicleHistoryDO::getPlateNumber,
+                        (first, second) -> second));
     }
 }

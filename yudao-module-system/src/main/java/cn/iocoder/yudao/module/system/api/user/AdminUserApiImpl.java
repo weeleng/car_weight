@@ -94,6 +94,13 @@ public class AdminUserApiImpl implements AdminUserApi {
     }
 
     @Override
+    @DataPermission(enable = false) // 项目成员授权需要查询当前租户内跨部门的用户，租户隔离仍由多租户插件保证
+    public List<AdminUserRespDTO> searchEnabledUsers(String keyword, int limit) {
+        List<AdminUserDO> users = userService.searchEnabledUsers(keyword, limit);
+        return BeanUtils.toBean(users, AdminUserRespDTO.class);
+    }
+
+    @Override
     public List<AdminUserRespDTO> getUserListByStatus(Integer status) {
         List<AdminUserDO> users = userService.getUserListByStatus(status);
         return BeanUtils.toBean(users, AdminUserRespDTO.class);

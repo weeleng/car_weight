@@ -1,9 +1,15 @@
 <template>
   <Dialog v-model="visible" :title="titles[command]" width="640px">
     <el-form label-width="130px" @submit.prevent="save">
-      <el-form-item label="项目 ID"
-        ><el-input v-model="fields.projectId" inputmode="numeric"
-      /></el-form-item>
+      <el-form-item label="项目">
+        <RemoteEntitySelect
+          v-model="fields.projectId"
+          v-model:selected-label="projectLabel"
+          :remote-method="ProjectApi.search"
+          :label-formatter="projectLabelText"
+          placeholder="输入项目编号或名称搜索"
+        />
+      </el-form-item>
       <el-form-item v-if="command === 'create'" label="设备编码"
         ><el-input v-model="fields.deviceCode"
       /></el-form-item>
@@ -60,6 +66,8 @@ import {
   type ArchiveRow,
   type Command
 } from '@/api/sanitation/device'
+import { ArchiveApi as ProjectApi, type ProjectSearchOption } from '@/api/sanitation/project'
+import RemoteEntitySelect from '@/components/RemoteEntitySelect/index.vue'
 
 const emit = defineEmits<{ saved: [] }>()
 const message = useMessage()
@@ -70,6 +78,7 @@ const titles: Record<Command, string> = {
   uninstall: '卸载设备档案'
 }
 const fields = ref<ArchiveFields>({})
+const projectLabel = ref('')
 const visible = ref(false)
 const busy = ref(false)
 const command = ref<Command>('create')
@@ -82,12 +91,24 @@ function open(next: Command, source?: Partial<ArchiveRow>) {
   }
   fields.value = { ...{ status: 0 }, ...sourceFields, expectedVersion: source?.version ?? '0' }
   if (next === ('create' as Command)) delete fields.value.id
+  projectLabel.value = String(source?.projectName ?? '')
   visible.value = true
+}
+
+function projectLabelText(option: ProjectSearchOption) {
+  return option.projectName || option.projectCode || '—'
 }
 
 async function save() {
   const payload: ArchiveFields = { ...fields.value }
-  const numericFields = ['projectId', 'vehicleId', 'terminalId', 'expectedVersion', 'replaceDeviceId', 'replaceExpectedVersion']
+  const numericFields = [
+    'projectId',
+    'vehicleId',
+    'terminalId',
+    'expectedVersion',
+    'replaceDeviceId',
+    'replaceExpectedVersion'
+  ]
   for (const key of numericFields) {
     const value = payload[key]
     if (value === '' || value === undefined) {

@@ -44,4 +44,12 @@ public interface TenantMapper extends BaseMapperX<TenantDO> {
         return selectList(TenantDO::getStatus, status);
     }
 
+    default List<TenantDO> selectListByNameLikeAndStatus(String keyword, Integer status, int limit) {
+        return selectList(new LambdaQueryWrapperX<TenantDO>()
+                .like(TenantDO::getName, keyword)
+                .eq(TenantDO::getStatus, status)
+                .orderByAsc(TenantDO::getId)
+                .last("LIMIT " + limit));
+    }
+
 }

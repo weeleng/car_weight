@@ -8,6 +8,7 @@ import cn.iocoder.yudao.module.sanitation.base.api.RfidAttributionApi.Identifica
 import cn.iocoder.yudao.module.sanitation.base.controller.admin.rfidbinding.vo.RfidBindingPageReqVO;
 import cn.iocoder.yudao.module.sanitation.base.controller.admin.rfidbinding.vo.RfidBindingSaveReqVO;
 import cn.iocoder.yudao.module.sanitation.base.dal.dataobject.producer.ProducerDO;
+import cn.iocoder.yudao.module.sanitation.base.dal.dataobject.project.ProjectDO;
 import cn.iocoder.yudao.module.sanitation.base.dal.dataobject.rfidbinding.RfidBindingDO;
 import cn.iocoder.yudao.module.sanitation.base.dal.dataobject.servicepoint.ServicePointDO;
 import cn.iocoder.yudao.module.sanitation.base.dal.mysql.producer.ProducerMapper;
@@ -22,6 +23,12 @@ import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 import java.util.stream.LongStream;
 
 import static cn.iocoder.yudao.framework.common.exception.util.ServiceExceptionUtil.exception;
@@ -149,5 +156,34 @@ public class RfidBindingServiceImpl implements RfidBindingService {
                     .eq(RfidBindingDO::getIdentificationValue, key.value());
         }
         return bindings.selectPage(req, query.orderByDesc(RfidBindingDO::getValidFrom, RfidBindingDO::getId));
+    }
+
+    @Override
+    public PageResult<BindingView> pageView(RfidBindingPageReqVO req, Identification key, boolean current) {
+        var page = page(req, key, current);
+        if (page.getList().isEmpty()) {
+            return new PageResult<>(List.of(), page.getTotal());
+        }
+        long tenant = access.requireTenant();
+        Set<Long> projectIds = page.getList().stream().map(RfidBindingDO::getProjectId).collect(Collectors.toSet());
+        Set<Long> producerIds = page.getList().stream().map(RfidBindingDO::getProducerId).collect(Collectors.toSet());
+        Set<Long> pointIds = page.getList().stream().map(RfidBindingDO::getServicePointId)
+                .filter(Objects::nonNull).collect(Collectors.toSet());
+        Map<Long, ProjectDO> projectMap = projects.selectList(Wrappers.<ProjectDO>lambdaQuery()
+                        .eq(ProjectDO::getTenantId, tenant).in(ProjectDO::getId, projectIds))
+                .stream().collect(Collectors.toMap(ProjectDO::getId, Function.identity()));
+        Map<Long, ProducerDO> producerMap = producers.selectList(Wrappers.<ProducerDO>lambdaQuery()
+                        .eq(ProducerDO::getTenantId, tenant).in(ProducerDO::getId, producerIds))
+                .stream().collect(Collectors.toMap(ProducerDO::getId, Function.identity()));
+        Map<Long, ServicePointDO> pointMap = pointIds.isEmpty() ? Map.of() : points.selectList(
+                        Wrappers.<ServicePointDO>lambdaQuery().eq(ServicePointDO::getTenantId, tenant)
+                                .in(ServicePointDO::getId, pointIds))
+                .stream().collect(Collectors.toMap(ServicePointDO::getId, Function.identity()));
+        List<BindingView> list = page.getList().stream().map(row -> new BindingView(row,
+                projectMap.containsKey(row.getProjectId()) ? projectMap.get(row.getProjectId()).getProjectName() : null,
+                producerMap.containsKey(row.getProducerId()) ? producerMap.get(row.getProducerId()).getProducerName() : null,
+                row.getServicePointId() != null && pointMap.containsKey(row.getServicePointId())
+                        ? pointMap.get(row.getServicePointId()).getPointName() : null)).toList();
+        return new PageResult<>(list, page.getTotal());
     }
 }

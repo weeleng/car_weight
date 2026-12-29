@@ -35,6 +35,7 @@ import cn.iocoder.yudao.module.system.service.oauth2.OAuth2TokenService;
 import cn.iocoder.yudao.module.system.service.permission.PermissionService;
 import cn.iocoder.yudao.module.system.service.permission.RoleService;
 import cn.iocoder.yudao.module.system.service.tenant.TenantService;
+import cn.iocoder.yudao.module.system.util.SearchKeywordUtils;
 import com.google.common.annotations.VisibleForTesting;
 import com.mzt.logapi.context.LogRecordContext;
 import com.mzt.logapi.service.impl.DiffParseFunction;
@@ -438,6 +439,13 @@ public class AdminUserServiceImpl implements AdminUserService {
     @Override
     public List<AdminUserDO> getUserListByNickname(String nickname) {
         return userMapper.selectListByNickname(nickname);
+    }
+
+    @Override
+    public List<AdminUserDO> searchEnabledUsers(String keyword, int limit) {
+        String normalized = SearchKeywordUtils.requireKeyword(keyword);
+        return userMapper.selectListByKeywordAndStatus(normalized, CommonStatusEnum.ENABLE.getStatus(),
+                SearchKeywordUtils.boundedLimit(limit));
     }
 
     /**

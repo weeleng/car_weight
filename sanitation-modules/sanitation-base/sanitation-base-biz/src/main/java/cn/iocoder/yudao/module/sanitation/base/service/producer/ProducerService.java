@@ -5,9 +5,16 @@ import cn.iocoder.yudao.module.sanitation.base.controller.admin.producer.vo.Prod
 import cn.iocoder.yudao.module.sanitation.base.controller.admin.producer.vo.ProducerSaveReqVO;
 import cn.iocoder.yudao.module.sanitation.base.dal.dataobject.producer.ProducerDO;
 
+import java.util.List;
+
 public interface ProducerService {
+    record ProducerView(ProducerDO producer, String projectName) {
+    }
+
     long create(ProducerSaveReqVO input);
     void update(ProducerSaveReqVO input);
     ProducerDO get(long id);
     PageResult<ProducerDO> page(ProducerPageReqVO filter);
+    PageResult<ProducerView> pageView(ProducerPageReqVO filter);
+    List<ProducerView> search(String keyword, Long projectId);
 }

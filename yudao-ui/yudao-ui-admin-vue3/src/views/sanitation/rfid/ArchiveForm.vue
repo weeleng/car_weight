@@ -1,16 +1,40 @@
 <template>
   <Dialog v-model="visible" :title="titles[command]" width="640px">
     <el-form label-width="130px" @submit.prevent="save">
-      <el-form-item label="项目 ID"
-        ><el-input v-model="fields.projectId" inputmode="numeric"
-      /></el-form-item>
+      <el-form-item label="项目">
+        <RemoteEntitySelect
+          v-model="fields.projectId"
+          v-model:selected-label="projectLabel"
+          :remote-method="ProjectApi.search"
+          :label-formatter="projectLabelText"
+          :disabled="command === 'unbind'"
+          placeholder="输入项目编号或名称搜索"
+          @selected="handleProjectSelected"
+          @cleared="handleProjectSelected"
+        />
+      </el-form-item>
       <el-form-item label="UID"><el-input v-model="fields.identificationValue" /></el-form-item>
-      <el-form-item v-if="command !== 'unbind'" label="责任主体 ID"
-        ><el-input v-model="fields.producerId" inputmode="numeric"
-      /></el-form-item>
-      <el-form-item v-if="command !== 'unbind'" label="来源单元 ID"
-        ><el-input v-model="fields.servicePointId" inputmode="numeric"
-      /></el-form-item>
+      <el-form-item v-if="command !== 'unbind'" label="责任主体">
+        <RemoteEntitySelect
+          v-model="fields.producerId"
+          v-model:selected-label="producerLabel"
+          :remote-method="searchProducers"
+          :label-formatter="producerLabelText"
+          placeholder="输入责任主体编码或名称搜索"
+          @selected="handleProducerSelected"
+          @cleared="clearProducerDownstream"
+        />
+      </el-form-item>
+      <el-form-item v-if="command !== 'unbind'" label="来源单元">
+        <RemoteEntitySelect
+          v-model="fields.servicePointId"
+          v-model:selected-label="servicePointLabel"
+          :remote-method="searchServicePoints"
+          :label-formatter="servicePointLabelText"
+          placeholder="输入来源单元编码或名称搜索"
+          @selected="handleServicePointSelected"
+        />
+      </el-form-item>
       <el-form-item v-if="command !== 'unbind'" label="容量 (L)"
         ><el-input-number v-model="capacity" :min="1" :max="2147483647"
       /></el-form-item>
@@ -35,11 +59,21 @@ import {
   type ArchiveRow,
   type Command
 } from '@/api/sanitation/rfid'
+import { ArchiveApi as ProjectApi, type ProjectSearchOption } from '@/api/sanitation/project'
+import { ArchiveApi as ProducerApi, type ProducerSearchOption } from '@/api/sanitation/producer'
+import {
+  ArchiveApi as ServicePointApi,
+  type ServicePointSearchOption
+} from '@/api/sanitation/service-point'
+import RemoteEntitySelect from '@/components/RemoteEntitySelect/index.vue'
 
 const emit = defineEmits<{ saved: [] }>()
 const message = useMessage()
 const titles: Record<Command, string> = { bind: '绑定／换绑RFID 绑定', unbind: '解绑RFID 绑定' }
 const fields = ref<ArchiveFields>({})
+const projectLabel = ref('')
+const producerLabel = ref('')
+const servicePointLabel = ref('')
 const visible = ref(false)
 const busy = ref(false)
 const command = ref<Command>('bind')
@@ -67,7 +101,69 @@ function open(next: Command, source?: Partial<ArchiveRow>) {
     expectedVersion: source?.version ?? '0'
   }
   if (next === ('create' as Command)) delete fields.value.id
+  projectLabel.value = String(source?.projectName ?? '')
+  producerLabel.value = String(source?.producerName ?? '')
+  servicePointLabel.value = String(source?.servicePointName ?? '')
   visible.value = true
+}
+
+function projectLabelText(option: ProjectSearchOption) {
+  return option.projectName || option.projectCode || '—'
+}
+
+function producerLabelText(option: ProducerSearchOption) {
+  return option.producerName || option.producerCode || '—'
+}
+
+function servicePointLabelText(option: ServicePointSearchOption) {
+  return option.pointName || option.pointCode || '—'
+}
+
+function searchProducers(keyword: string) {
+  return ProducerApi.search(
+    keyword,
+    fields.value.projectId ? String(fields.value.projectId) : undefined
+  )
+}
+
+function searchServicePoints(keyword: string) {
+  return ServicePointApi.search(
+    keyword,
+    fields.value.projectId ? String(fields.value.projectId) : undefined,
+    fields.value.producerId ? String(fields.value.producerId) : undefined
+  )
+}
+
+function handleProjectSelected() {
+  fields.value.producerId = ''
+  fields.value.servicePointId = ''
+  producerLabel.value = ''
+  servicePointLabel.value = ''
+}
+
+function handleProducerSelected(option: ProducerSearchOption) {
+  if (!fields.value.projectId && option.projectId) {
+    fields.value.projectId = String(option.projectId)
+    projectLabel.value = option.projectName || ''
+  }
+  fields.value.servicePointId = ''
+  servicePointLabel.value = ''
+}
+
+function clearProducerDownstream() {
+  fields.value.servicePointId = ''
+  servicePointLabel.value = ''
+}
+
+function handleServicePointSelected(option: ServicePointSearchOption) {
+  if (!fields.value.projectId && option.projectId) {
+    fields.value.projectId = String(option.projectId)
+    projectLabel.value = option.projectName || ''
+  }
+  if (!fields.value.producerId && option.producerId) {
+    fields.value.producerId = String(option.producerId)
+    producerLabel.value = option.producerName || ''
+  }
 }
 
 async function save() {

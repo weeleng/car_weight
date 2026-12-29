@@ -53,7 +53,7 @@ public class RfidBindingController {
     private CommonResult<PageResult<RfidBindingRespVO>> page(RfidBindingPageReqVO req, boolean current) {
         boolean none = req.getIdentificationType() == null && req.getIdentificationNamespace() == null
                 && req.getIdentificationValue() == null;
-        var rows = service.page(req, none ? null : key(req.getIdentificationType(), req.getIdentificationNamespace(),
+        var rows = service.pageView(req, none ? null : key(req.getIdentificationType(), req.getIdentificationNamespace(),
                 req.getIdentificationValue()), current);
         return success(new PageResult<>(rows.getList().stream().map(RfidBindingRespVO::from).toList(), rows.getTotal()));
     }

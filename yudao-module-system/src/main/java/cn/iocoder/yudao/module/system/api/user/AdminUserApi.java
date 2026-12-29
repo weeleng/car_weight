@@ -73,6 +73,15 @@ public interface AdminUserApi {
     List<AdminUserRespDTO> getUserListByNickname(String nickname);
 
     /**
+     * 按账号或昵称模糊搜索当前租户的启用用户，最多返回指定数量。
+     *
+     * @param keyword 账号/昵称关键词，至少包含 2 个中文字符、英文字母或数字
+     * @param limit   最大返回数量，服务端最多限制为 10
+     * @return 用户列表
+     */
+    List<AdminUserRespDTO> searchEnabledUsers(String keyword, int limit);
+
+    /**
      * 获得指定状态的用户列表
      *
      * @param status 用户状态
