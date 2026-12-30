@@ -179,8 +179,11 @@ public class ProjectUserServiceImpl implements ProjectUserService {
     }
 
     @Override
-    public List<UserOption> searchUsers(String keyword) {
-        requireTenant();
+    public List<UserOption> searchUsers(Long projectId, String keyword) {
+        if (projectId == null || projectId <= 0) {
+            throw exception(GlobalErrorCodeConstants.BAD_REQUEST);
+        }
+        requireProject(projectId, true);
         String normalized = SanitationLookupRules.normalize(keyword);
         if (!SanitationLookupRules.valid(normalized)) {
             throw invalidParamException(SanitationLookupRules.INVALID_MESSAGE);

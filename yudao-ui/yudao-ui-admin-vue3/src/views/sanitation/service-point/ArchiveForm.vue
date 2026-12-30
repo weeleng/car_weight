@@ -7,6 +7,7 @@
           v-model:selected-label="projectLabel"
           :remote-method="ProjectApi.search"
           :label-formatter="projectLabelText"
+          :scope-key="projectScopeKey"
           placeholder="输入项目编号或名称搜索"
           @selected="handleProjectSelected"
           @cleared="handleProjectSelected"
@@ -18,6 +19,7 @@
           v-model:selected-label="producerLabel"
           :remote-method="searchProducers"
           :label-formatter="producerLabelText"
+          :scope-key="producerScopeKey"
           placeholder="输入责任主体编码或名称搜索"
           @selected="handleProducerSelected"
         />
@@ -67,8 +69,23 @@ const producerLabel = ref('')
 const visible = ref(false)
 const busy = ref(false)
 const command = ref<Command>('create')
+const formContext = ref(0)
+
+const projectScopeKey = computed(() => `project:${formContext.value}`)
+const producerScopeKey = computed(
+  () => `producer:${formContext.value}:${fields.value.projectId || 'none'}`
+)
+
+watch(
+  visible,
+  (open) => {
+    if (!open) formContext.value++
+  },
+  { flush: 'sync' }
+)
 
 function open(next: Command, source?: Partial<ArchiveRow>) {
+  formContext.value++
   command.value = next
   const sourceFields: ArchiveFields = {}
   for (const [name, value] of Object.entries(source || {})) {

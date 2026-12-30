@@ -40,6 +40,7 @@ const props = withDefaults(
     clearable?: boolean
     placeholder?: string
     maxResults?: number
+    scopeKey?: string | number | null
   }>(),
   {
     modelValue: '',
@@ -50,7 +51,8 @@ const props = withDefaults(
     disabled: false,
     clearable: true,
     placeholder: '输入至少2个字符搜索',
-    maxResults: 10
+    maxResults: 10,
+    scopeKey: ''
   }
 )
 
@@ -69,6 +71,32 @@ let requestSequence = 0
 const normalizedValue = computed(() =>
   props.modelValue === null || props.modelValue === undefined ? '' : String(props.modelValue)
 )
+
+watch(
+  () => props.scopeKey,
+  (next, previous) => {
+    if (String(next ?? '') !== String(previous ?? '')) invalidateQuery()
+  },
+  { flush: 'sync' }
+)
+
+watch(
+  () => normalizedValue.value,
+  (next, previous) => {
+    if (!next && previous) invalidateQuery()
+  },
+  { flush: 'sync' }
+)
+
+watch(
+  () => props.disabled,
+  (disabled) => {
+    if (disabled) invalidateQuery()
+  },
+  { flush: 'sync' }
+)
+
+onBeforeUnmount(invalidateQuery)
 
 const noDataText = computed(() =>
   lastQuery.value === 'valid'
@@ -120,6 +148,7 @@ function meaningfulCharacters(value: string) {
 async function remoteSearch(query: string) {
   const keyword = String(query ?? '').trim()
   const sequence = ++requestSequence
+  const scope = String(props.scopeKey ?? '')
   if (meaningfulCharacters(keyword) < 2) {
     lastQuery.value = 'short'
     options.value = []
@@ -127,30 +156,36 @@ async function remoteSearch(query: string) {
     return
   }
   lastQuery.value = 'valid'
+  options.value = []
   loading.value = true
   try {
     const rows = await props.remoteMethod(keyword)
-    if (sequence === requestSequence) {
+    if (sequence === requestSequence && scope === String(props.scopeKey ?? '')) {
       options.value = (rows || []).slice(0, props.maxResults)
     }
   } catch {
-    if (sequence === requestSequence) {
+    if (sequence === requestSequence && scope === String(props.scopeKey ?? '')) {
       options.value = []
     }
   } finally {
-    if (sequence === requestSequence) {
+    if (sequence === requestSequence && scope === String(props.scopeKey ?? '')) {
       loading.value = false
     }
   }
+}
+
+function invalidateQuery() {
+  requestSequence++
+  options.value = []
+  loading.value = false
+  lastQuery.value = 'short'
 }
 
 function handleChange(value: unknown) {
   const nextValue = value === null || value === undefined ? '' : String(value)
   emit('update:modelValue', nextValue)
   if (!nextValue) {
-    requestSequence++
-    options.value = []
-    loading.value = false
+    invalidateQuery()
     emit('update:selectedLabel', '')
     emit('cleared')
     return

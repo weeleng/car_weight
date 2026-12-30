@@ -8,6 +8,7 @@
           :remote-method="ProjectApi.search"
           :label-formatter="projectLabelText"
           :disabled="command === 'unbind'"
+          :scope-key="projectScopeKey"
           placeholder="输入项目编号或名称搜索"
           @selected="handleProjectSelected"
           @cleared="handleProjectSelected"
@@ -20,6 +21,7 @@
           v-model:selected-label="producerLabel"
           :remote-method="searchProducers"
           :label-formatter="producerLabelText"
+          :scope-key="producerScopeKey"
           placeholder="输入责任主体编码或名称搜索"
           @selected="handleProducerSelected"
           @cleared="clearProducerDownstream"
@@ -31,6 +33,7 @@
           v-model:selected-label="servicePointLabel"
           :remote-method="searchServicePoints"
           :label-formatter="servicePointLabelText"
+          :scope-key="servicePointScopeKey"
           placeholder="输入来源单元编码或名称搜索"
           @selected="handleServicePointSelected"
         />
@@ -77,6 +80,7 @@ const servicePointLabel = ref('')
 const visible = ref(false)
 const busy = ref(false)
 const command = ref<Command>('bind')
+const formContext = ref(0)
 const capacity = computed<number | undefined>({
   get: () =>
     typeof fields.value.capacityLiter === 'number' ? fields.value.capacityLiter : undefined,
@@ -85,7 +89,27 @@ const capacity = computed<number | undefined>({
   }
 })
 
+const projectScopeKey = computed(() => `project:${formContext.value}`)
+const producerScopeKey = computed(
+  () => `producer:${formContext.value}:${fields.value.projectId || 'none'}`
+)
+const servicePointScopeKey = computed(
+  () =>
+    `service-point:${formContext.value}:${fields.value.projectId || 'none'}:${
+      fields.value.producerId || 'none'
+    }`
+)
+
+watch(
+  visible,
+  (open) => {
+    if (!open) formContext.value++
+  },
+  { flush: 'sync' }
+)
+
 function open(next: Command, source?: Partial<ArchiveRow>) {
+  formContext.value++
   command.value = next
   const sourceFields: ArchiveFields = {}
   for (const [name, value] of Object.entries(source || {})) {

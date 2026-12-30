@@ -3,6 +3,7 @@ package cn.iocoder.yudao.module.sanitation.base.api;
 import cn.iocoder.yudao.module.sanitation.base.dal.dataobject.project.ProjectDO;
 import cn.iocoder.yudao.module.sanitation.base.dal.mysql.project.ProjectMapper;
 import cn.iocoder.yudao.module.sanitation.base.service.projectuser.ProjectUserService;
+import cn.iocoder.yudao.module.system.api.tenant.TenantRowLockApi;
 import com.baomidou.mybatisplus.core.MybatisConfiguration;
 import com.baomidou.mybatisplus.core.metadata.TableInfoHelper;
 import org.apache.ibatis.builder.MapperBuilderAssistant;
@@ -18,9 +19,11 @@ import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -30,6 +33,8 @@ class ProjectAccessApiImplTest {
     private ProjectUserService members;
     @Mock
     private ProjectMapper projects;
+    @Mock
+    private TenantRowLockApi tenantLocks;
 
     @BeforeAll
     static void initTableInfo() {
@@ -57,5 +62,19 @@ class ProjectAccessApiImplTest {
     void emptyProjectIdsDoNotQuery() {
         assertTrue(new ProjectAccessApiImpl(members, projects).projectNames(Set.of()).isEmpty());
         verifyNoInteractions(members, projects);
+    }
+
+    @Test
+    void lockCurrentTenantDelegatesToSystemContract() {
+        new ProjectAccessApiImpl(members, projects, tenantLocks).lockCurrentTenant();
+
+        verify(tenantLocks).lockCurrentTenant();
+    }
+
+    @Test
+    void missingTenantLockDependencyFailsClosed() {
+        assertThrows(UnsupportedOperationException.class,
+                () -> new ProjectAccessApiImpl(members, projects).lockCurrentTenant());
+        verifyNoInteractions(tenantLocks);
     }
 }

@@ -59,4 +59,11 @@ public class VehicleController {
                                                            @RequestParam(value = "projectId", required = false) Long projectId) {
         return success(service.search(keyword, projectId));
     }
+
+    @GetMapping("/history-search")
+    @PreAuthorize("@ss.hasPermission('sanitation:weighing:query')")
+    public CommonResult<List<VehicleSearchRespVO>> historySearch(@RequestParam("keyword") String keyword,
+                                                                  @RequestParam(value = "projectId", required = false) Long projectId) {
+        return success(service.searchHistory(keyword, projectId));
+    }
 }

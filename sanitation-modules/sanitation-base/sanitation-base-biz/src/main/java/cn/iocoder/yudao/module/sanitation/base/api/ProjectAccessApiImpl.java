@@ -5,7 +5,9 @@ import cn.iocoder.yudao.framework.common.exception.enums.GlobalErrorCodeConstant
 import cn.iocoder.yudao.framework.tenant.core.context.TenantContextHolder;
 import cn.iocoder.yudao.module.sanitation.base.dal.dataobject.project.ProjectDO;
 import cn.iocoder.yudao.module.sanitation.base.dal.mysql.project.ProjectMapper;
+import cn.iocoder.yudao.module.system.api.tenant.TenantRowLockApi;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,10 +25,17 @@ import static cn.iocoder.yudao.framework.common.exception.util.ServiceExceptionU
 public class ProjectAccessApiImpl implements ProjectAccessApi {
     private final ProjectUserService members;
     private final ProjectMapper projects;
+    private final TenantRowLockApi tenantLocks;
 
-    public ProjectAccessApiImpl(ProjectUserService members, ProjectMapper projects) {
+    @Autowired
+    public ProjectAccessApiImpl(ProjectUserService members, ProjectMapper projects, TenantRowLockApi tenantLocks) {
         this.members = members;
         this.projects = projects;
+        this.tenantLocks = tenantLocks;
+    }
+
+    public ProjectAccessApiImpl(ProjectUserService members, ProjectMapper projects) {
+        this(members, projects, null);
     }
 
     @Override
@@ -55,6 +64,15 @@ public class ProjectAccessApiImpl implements ProjectAccessApi {
     public void lockProject(long projectId) {
         if (projects.lock(projectId, requireTenant()) == null) throw exception(GlobalErrorCodeConstants.FORBIDDEN);
         requireProject(projectId);
+    }
+
+    @Override
+    @Transactional(propagation = Propagation.MANDATORY)
+    public void lockCurrentTenant() {
+        if (tenantLocks == null) {
+            throw new UnsupportedOperationException("Tenant locking is not implemented");
+        }
+        tenantLocks.lockCurrentTenant();
     }
 
     @Override

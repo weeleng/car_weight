@@ -17,8 +17,11 @@ const prefix = '/sanitation/project-user'
 
 export const ArchiveApi = {
   page: (params: ArchiveFields) => request.get<ArchivePage>({ url: prefix + '/page', params }),
-  userSearch: (keyword: string) =>
-    request.get<ProjectUserSearchOption[]>({ url: prefix + '/user-search', params: { keyword } }),
+  userSearch: (projectId: string | number, keyword: string) =>
+    request.get<ProjectUserSearchOption[]>({
+      url: prefix + '/user-search',
+      params: { projectId, keyword }
+    }),
   save: (command: Command, data: ArchiveFields) =>
     command === ('update' as Command)
       ? request.put({ url: prefix + '/' + command, data })

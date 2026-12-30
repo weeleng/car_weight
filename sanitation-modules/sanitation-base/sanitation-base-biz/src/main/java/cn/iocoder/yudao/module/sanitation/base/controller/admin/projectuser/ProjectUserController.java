@@ -34,9 +34,10 @@ public class ProjectUserController {
     }
 
     @GetMapping("/user-search")
-    @PreAuthorize("@ss.hasAnyPermissions('sanitation:project-user:query','sanitation:project-user:grant')")
-    public CommonResult<List<ProjectUserUserSearchRespVO>> searchUsers(@RequestParam("keyword") String keyword) {
-        return success(service.searchUsers(keyword).stream()
+    @PreAuthorize("@ss.hasPermission('sanitation:project-user:grant')")
+    public CommonResult<List<ProjectUserUserSearchRespVO>> searchUsers(@RequestParam("projectId") Long projectId,
+                                                                       @RequestParam("keyword") String keyword) {
+        return success(service.searchUsers(projectId, keyword).stream()
                 .map(user -> new ProjectUserUserSearchRespVO(user.id(), user.username(), user.nickname()))
                 .toList());
     }

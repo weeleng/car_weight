@@ -8,17 +8,21 @@
           :remote-method="ProjectApi.search"
           :label-formatter="projectLabelText"
           :disabled="command === 'revoke'"
+          :scope-key="projectScopeKey"
           placeholder="输入项目编号或名称搜索"
+          @selected="handleProjectSelected"
+          @cleared="handleProjectSelected"
         />
       </el-form-item>
       <el-form-item label="用户">
         <RemoteEntitySelect
           v-model="fields.userId"
           v-model:selected-label="userLabel"
-          :remote-method="ArchiveApi.userSearch"
+          :remote-method="searchUsers"
           :label-formatter="userLabelText"
-          :disabled="command === 'revoke'"
-          placeholder="输入用户姓名或账号搜索"
+          :disabled="command === 'revoke' || !fields.projectId"
+          :scope-key="userScopeKey"
+          :placeholder="userPlaceholder"
         />
       </el-form-item>
       <el-form-item v-if="command !== 'revoke'" label="成员角色"
@@ -57,8 +61,24 @@ const userLabel = ref('')
 const visible = ref(false)
 const busy = ref(false)
 const command = ref<Command>('grant')
+const formContext = ref(0)
+
+const projectScopeKey = computed(() => `project:${formContext.value}`)
+const userScopeKey = computed(() => `user:${formContext.value}:${fields.value.projectId || 'none'}`)
+const userPlaceholder = computed(() =>
+  fields.value.projectId ? '输入用户姓名或账号搜索' : '请先选择项目'
+)
+
+watch(
+  visible,
+  (open) => {
+    if (!open) formContext.value++
+  },
+  { flush: 'sync' }
+)
 
 function open(next: Command, source?: Partial<ArchiveRow>) {
+  formContext.value++
   command.value = next
   const sourceFields: ArchiveFields = {}
   for (const [name, value] of Object.entries(source || {})) {
@@ -77,6 +97,16 @@ function projectLabelText(option: ProjectSearchOption) {
 
 function userLabelText(option: ProjectUserSearchOption) {
   return option.nickname || option.username || '—'
+}
+
+function searchUsers(keyword: string) {
+  if (!fields.value.projectId) return Promise.resolve([])
+  return ArchiveApi.userSearch(String(fields.value.projectId), keyword)
+}
+
+function handleProjectSelected() {
+  fields.value.userId = ''
+  userLabel.value = ''
 }
 
 async function save() {

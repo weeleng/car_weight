@@ -11,4 +11,5 @@ public interface VehicleService {
     void assign(VehicleSaveReqVO req);
     PageResult<VehicleRespVO> page(VehiclePageReqVO req, boolean history);
     List<VehicleSearchRespVO> search(String keyword, Long projectId);
+    List<VehicleSearchRespVO> searchHistory(String keyword, Long projectId);
 }

@@ -22,5 +22,5 @@ public interface ProjectUserService {
     void changeMembership(long projectId, long userId, long expectedVersion, Integer accessRole);
     PageResult<ProjectUserDO> history(long projectId, Long userId, PageParam page);
     PageResult<MemberView> historyView(long projectId, Long userId, PageParam page);
-    List<UserOption> searchUsers(String keyword);
+    List<UserOption> searchUsers(Long projectId, String keyword);
 }

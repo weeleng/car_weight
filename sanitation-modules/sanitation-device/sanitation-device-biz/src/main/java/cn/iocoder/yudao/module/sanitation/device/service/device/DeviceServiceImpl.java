@@ -25,6 +25,10 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -315,11 +319,10 @@ public class DeviceServiceImpl implements DeviceService {
                     .orderByDesc(DeviceInstallationDO::getId));
             Map<Long, String> projectNames = access.projectNames(found.getList().stream()
                     .map(DeviceInstallationDO::getProjectId).collect(Collectors.toSet()));
-            Map<Long, String> plateNumbers = currentPlateNumbers(scope.tenantId(), found.getList().stream()
-                    .map(DeviceInstallationDO::getVehicleId).collect(Collectors.toSet()));
+            Map<Long, String> plateNumbers = plateNumbers(scope.tenantId(), scope.projects(), found.getList());
             return new PageResult<>(found.getList().stream().map(i ->
                     DeviceRespVO.from(devices.selectOne(device(scope.tenantId(), i.getDeviceId())), i,
-                            projectNames.get(i.getProjectId()), plateNumbers.get(i.getVehicleId()))).toList(),
+                            projectNames.get(i.getProjectId()), plateNumbers.get(i.getId()))).toList(),
                     found.getTotal());
         }
         var query = Wrappers.<DeviceDO>lambdaQuery().eq(DeviceDO::getTenantId, scope.tenantId())
@@ -345,30 +348,99 @@ public class DeviceServiceImpl implements DeviceService {
         var result = devices.selectPage(input, query.orderByDesc(DeviceDO::getId));
         Map<Long, DeviceInstallationDO> latestByDevice = new LinkedHashMap<>();
         result.getList().forEach(row -> latestByDevice.put(row.getId(), latest(scope.tenantId(), row.getId())));
-        Set<Long> projectIds = latestByDevice.values().stream().filter(Objects::nonNull)
+        List<DeviceInstallationDO> installed = latestByDevice.values().stream().filter(Objects::nonNull).toList();
+        Set<Long> projectIds = installed.stream()
                 .map(DeviceInstallationDO::getProjectId).collect(Collectors.toSet());
-        Set<Long> vehicleIds = latestByDevice.values().stream().filter(Objects::nonNull)
-                .map(DeviceInstallationDO::getVehicleId).collect(Collectors.toSet());
         Map<Long, String> projectNames = projectIds.isEmpty() ? Map.of() : access.projectNames(projectIds);
-        Map<Long, String> plateNumbers = currentPlateNumbers(scope.tenantId(), vehicleIds);
+        Map<Long, String> plateNumbers = plateNumbers(scope.tenantId(), Set.copyOf(authorized), installed);
         List<DeviceRespVO> rows = result.getList().stream().map(row -> {
             var install = latestByDevice.get(row.getId());
             return DeviceRespVO.from(row, install,
                     install == null ? null : projectNames.get(install.getProjectId()),
-                    install == null ? null : plateNumbers.get(install.getVehicleId()));
+                    install == null ? null : plateNumbers.get(install.getId()));
         }).toList();
         return new PageResult<>(rows, result.getTotal());
     }
 
-    private Map<Long, String> currentPlateNumbers(long tenant, Set<Long> vehicleIds) {
-        if (vehicleIds.isEmpty()) {
-            return Map.of();
+    private record VehicleKey(long projectId, long vehicleId) {
+    }
+
+    private Map<Long, String> plateNumbers(long tenant, Set<Long> authorizedProjects,
+                                           Collection<DeviceInstallationDO> source) {
+        if (source.isEmpty()) return Map.of();
+        Set<Long> currentVehicles = new HashSet<>();
+        Set<Long> currentProjects = new HashSet<>();
+        Set<Long> historicalVehicles = new HashSet<>();
+        Set<Long> historicalProjects = new HashSet<>();
+        LocalDateTime minTarget = null;
+        LocalDateTime maxTarget = null;
+        List<DeviceInstallationDO> eligible = new ArrayList<>();
+        for (DeviceInstallationDO install : source) {
+            if (install == null || install.getValidFrom() == null
+                    || !authorizedProjects.contains(install.getProjectId())) continue;
+            eligible.add(install);
+            if (install.getValidTo() == null) {
+                currentVehicles.add(install.getVehicleId());
+                currentProjects.add(install.getProjectId());
+            } else {
+                historicalVehicles.add(install.getVehicleId());
+                historicalProjects.add(install.getProjectId());
+                if (minTarget == null || install.getValidFrom().isBefore(minTarget)) {
+                    minTarget = install.getValidFrom();
+                }
+                if (maxTarget == null || install.getValidFrom().isAfter(maxTarget)) {
+                    maxTarget = install.getValidFrom();
+                }
+            }
         }
-        return vehicleHistory.selectList(Wrappers.<VehicleHistoryDO>lambdaQuery()
-                        .eq(VehicleHistoryDO::getTenantId, tenant)
-                        .in(VehicleHistoryDO::getVehicleId, vehicleIds)
-                        .isNull(VehicleHistoryDO::getValidTo))
-                .stream().collect(Collectors.toMap(VehicleHistoryDO::getVehicleId, VehicleHistoryDO::getPlateNumber,
-                        (first, second) -> second));
+        if (eligible.isEmpty()) return Map.of();
+
+        Map<VehicleKey, VehicleHistoryDO> current = new HashMap<>();
+        if (!currentVehicles.isEmpty()) {
+            Map<VehicleKey, List<VehicleHistoryDO>> grouped = new HashMap<>();
+            vehicleHistory.selectList(Wrappers.<VehicleHistoryDO>lambdaQuery()
+                            .eq(VehicleHistoryDO::getTenantId, tenant)
+                            .in(VehicleHistoryDO::getVehicleId, currentVehicles)
+                            .in(VehicleHistoryDO::getProjectId, currentProjects)
+                            .isNull(VehicleHistoryDO::getValidTo))
+                    .forEach(row -> grouped.computeIfAbsent(
+                            new VehicleKey(row.getProjectId(), row.getVehicleId()), key -> new ArrayList<>()).add(row));
+            grouped.forEach((key, rows) -> {
+                if (rows.size() == 1) current.put(key, rows.get(0));
+            });
+        }
+
+        Map<VehicleKey, List<VehicleHistoryDO>> historical = new HashMap<>();
+        if (!historicalVehicles.isEmpty()) {
+            LocalDateTime lowerTarget = minTarget;
+            LocalDateTime upperTarget = maxTarget;
+            vehicleHistory.selectList(Wrappers.<VehicleHistoryDO>lambdaQuery()
+                            .eq(VehicleHistoryDO::getTenantId, tenant)
+                            .in(VehicleHistoryDO::getVehicleId, historicalVehicles)
+                            .in(VehicleHistoryDO::getProjectId, historicalProjects)
+                            .le(VehicleHistoryDO::getValidFrom, upperTarget)
+                            .and(query -> query.isNull(VehicleHistoryDO::getValidTo)
+                                    .or().gt(VehicleHistoryDO::getValidTo, lowerTarget)))
+                    .forEach(row -> historical.computeIfAbsent(
+                            new VehicleKey(row.getProjectId(), row.getVehicleId()), key -> new ArrayList<>()).add(row));
+        }
+
+        Map<Long, String> result = new LinkedHashMap<>();
+        for (DeviceInstallationDO install : eligible) {
+            VehicleKey key = new VehicleKey(install.getProjectId(), install.getVehicleId());
+            String plate = null;
+            if (install.getValidTo() == null) {
+                var row = current.get(key);
+                if (row != null) plate = row.getPlateNumber();
+            } else {
+                List<VehicleHistoryDO> matches = historical.getOrDefault(key, List.of()).stream()
+                        .filter(row -> !install.getValidFrom().isBefore(row.getValidFrom())
+                                && (row.getValidTo() == null || install.getValidFrom().isBefore(row.getValidTo())))
+                        .toList();
+                if (matches.size() == 1) plate = matches.get(0).getPlateNumber();
+            }
+            if (plate != null) result.put(install.getId(), plate);
+        }
+        return result;
     }
 }

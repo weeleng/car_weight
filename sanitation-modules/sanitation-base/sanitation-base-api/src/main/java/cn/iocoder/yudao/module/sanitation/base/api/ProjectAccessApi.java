@@ -22,6 +22,10 @@ public interface ProjectAccessApi {
 
     void lockProject(long projectId);
 
+    default void lockCurrentTenant() {
+        throw new UnsupportedOperationException("Tenant locking is not implemented");
+    }
+
     default Map<Long, String> projectNames(Collection<Long> projectIds) {
         throw new UnsupportedOperationException("Project lookup is not implemented");
     }

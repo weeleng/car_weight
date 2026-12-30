@@ -37,6 +37,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -107,6 +108,7 @@ class DeviceServiceImplTest {
         DeviceInstallationDO install = installation();
         VehicleHistoryDO currentVehicle = new VehicleHistoryDO();
         currentVehicle.setTenantId(TENANT);
+        currentVehicle.setProjectId(PROJECT);
         currentVehicle.setVehicleId(12L);
         currentVehicle.setPlateNumber("苏A12345");
         currentVehicle.setValidFrom(LocalDateTime.now().minusDays(1));
@@ -124,6 +126,95 @@ class DeviceServiceImplTest {
         assertEquals("绿洁项目", page.getList().get(0).projectName());
         assertEquals(12L, page.getList().get(0).vehicleId());
         assertEquals("苏A12345", page.getList().get(0).vehiclePlateNumber());
+    }
+
+    @Test
+    void historyPageResolvesEndedInstallationPlateAtInstallStartWithinSameProject() {
+        DeviceInstallationDO oldInstall = installation();
+        oldInstall.setId(31L);
+        oldInstall.setValidTo(oldInstall.getValidFrom().plusHours(2));
+        DeviceInstallationDO noMatch = installation();
+        noMatch.setId(32L);
+        noMatch.setDeviceId(21L);
+        noMatch.setVehicleId(13L);
+        noMatch.setValidTo(noMatch.getValidFrom().plusHours(2));
+        DeviceDO firstDevice = device();
+        DeviceDO secondDevice = device();
+        secondDevice.setId(21L);
+        secondDevice.setDeviceCode("DEV-21");
+        var matched = historyRow(PROJECT, 12L, "苏AOLD", oldInstall.getValidFrom().minusHours(1),
+                oldInstall.getValidFrom().plusHours(1));
+        var moved = historyRow(12L, 12L, "苏BNEW", oldInstall.getValidFrom().plusHours(1), null);
+        when(access.currentScope()).thenReturn(Optional.of(new ProjectAccessApi.Scope(TENANT, Set.of(PROJECT))));
+        when(installations.selectPage(any(DevicePageReqVO.class), any()))
+                .thenReturn(new PageResult<>(List.of(oldInstall, noMatch), 2L));
+        when(devices.selectOne(any())).thenReturn(firstDevice, secondDevice);
+        when(access.projectNames(any())).thenReturn(Map.of(PROJECT, "绿洁项目"));
+        when(vehicleHistory.selectList(any())).thenReturn(List.of(matched, moved));
+
+        var page = service.page(new DevicePageReqVO(), true);
+
+        assertEquals(2, page.getList().size());
+        assertEquals("苏AOLD", page.getList().get(0).vehiclePlateNumber());
+        assertEquals(12L, page.getList().get(0).vehicleId());
+        assertNull(page.getList().get(1).vehiclePlateNumber());
+        assertEquals(13L, page.getList().get(1).vehicleId());
+        verify(vehicleHistory, times(1)).selectList(any());
+    }
+
+    @Test
+    void currentDeviceDoesNotUseVehiclePlateFromAnotherProject() {
+        DeviceDO device = device();
+        DeviceInstallationDO install = installation();
+        var otherProjectCurrent = historyRow(12L, 12L, "苏BNEW", LocalDateTime.now().minusDays(2), null);
+        when(access.currentScope()).thenReturn(Optional.of(new ProjectAccessApi.Scope(TENANT, Set.of(PROJECT))));
+        when(devices.selectPage(any(DevicePageReqVO.class), any()))
+                .thenReturn(new PageResult<>(List.of(device), 1L));
+        when(installations.selectOne(any())).thenReturn(install);
+        when(access.projectNames(any())).thenReturn(Map.of(PROJECT, "绿洁项目"));
+        when(vehicleHistory.selectList(any())).thenReturn(List.of(otherProjectCurrent));
+
+        var page = service.page(new DevicePageReqVO(), false);
+
+        assertEquals(12L, page.getList().get(0).vehicleId());
+        assertNull(page.getList().get(0).vehiclePlateNumber());
+    }
+
+    @Test
+    void historyPageReturnsNullWhenHistoricalVehicleMatchIsAmbiguous() {
+        DeviceInstallationDO install = installation();
+        install.setValidTo(install.getValidFrom().plusHours(2));
+        var first = historyRow(PROJECT, 12L, "苏A11111", install.getValidFrom().minusHours(1), null);
+        var second = historyRow(PROJECT, 12L, "苏A22222", install.getValidFrom().minusMinutes(1), null);
+        when(access.currentScope()).thenReturn(Optional.of(new ProjectAccessApi.Scope(TENANT, Set.of(PROJECT))));
+        when(installations.selectPage(any(DevicePageReqVO.class), any()))
+                .thenReturn(new PageResult<>(List.of(install), 1L));
+        when(devices.selectOne(any())).thenReturn(device());
+        when(access.projectNames(any())).thenReturn(Map.of(PROJECT, "绿洁项目"));
+        when(vehicleHistory.selectList(any())).thenReturn(List.of(first, second));
+
+        var page = service.page(new DevicePageReqVO(), true);
+
+        assertEquals(12L, page.getList().get(0).vehicleId());
+        assertNull(page.getList().get(0).vehiclePlateNumber());
+    }
+
+    @Test
+    void historyPageDoesNotUseVehicleHistoryFromAnotherProject() {
+        DeviceInstallationDO install = installation();
+        install.setValidTo(install.getValidFrom().plusHours(2));
+        var otherProject = historyRow(12L, 12L, "苏BOTHER", install.getValidFrom().minusHours(1), null);
+        when(access.currentScope()).thenReturn(Optional.of(new ProjectAccessApi.Scope(TENANT, Set.of(PROJECT))));
+        when(installations.selectPage(any(DevicePageReqVO.class), any()))
+                .thenReturn(new PageResult<>(List.of(install), 1L));
+        when(devices.selectOne(any())).thenReturn(device());
+        when(access.projectNames(any())).thenReturn(Map.of(PROJECT, "绿洁项目"));
+        when(vehicleHistory.selectList(any())).thenReturn(List.of(otherProject));
+
+        var page = service.page(new DevicePageReqVO(), true);
+
+        assertEquals(12L, page.getList().get(0).vehicleId());
+        assertNull(page.getList().get(0).vehiclePlateNumber());
     }
 
     @Test
@@ -171,6 +262,18 @@ class DeviceServiceImplTest {
         row.setVehicleId(12L);
         row.setVersion(1L);
         row.setValidFrom(LocalDateTime.now().minusDays(1));
+        return row;
+    }
+
+    private static VehicleHistoryDO historyRow(long project, long vehicle, String plate,
+                                               LocalDateTime from, LocalDateTime to) {
+        VehicleHistoryDO row = new VehicleHistoryDO();
+        row.setTenantId(TENANT);
+        row.setProjectId(project);
+        row.setVehicleId(vehicle);
+        row.setPlateNumber(plate);
+        row.setValidFrom(from);
+        row.setValidTo(to);
         return row;
     }
 }

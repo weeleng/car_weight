@@ -8,6 +8,7 @@
           v-model:selected-label="projectLabel"
           :remote-method="ProjectApi.search"
           :label-formatter="projectLabelText"
+          :scope-key="projectScopeKey"
           class="w-280px"
           placeholder="输入项目编号或名称搜索"
           @selected="clearVehicleAndBelow"
@@ -20,6 +21,7 @@
           v-model:selected-label="vehicleLabel"
           :remote-method="searchVehicles"
           :label-formatter="vehicleLabelText"
+          :scope-key="vehicleScopeKey"
           class="w-250px"
           placeholder="输入车牌号搜索"
         />
@@ -30,6 +32,7 @@
           v-model:selected-label="producerLabel"
           :remote-method="searchProducers"
           :label-formatter="producerLabelText"
+          :scope-key="producerScopeKey"
           class="w-280px"
           placeholder="输入责任主体编码或名称搜索"
           @selected="clearServicePoint"
@@ -42,6 +45,7 @@
           v-model:selected-label="servicePointLabel"
           :remote-method="searchServicePoints"
           :label-formatter="servicePointLabelText"
+          :scope-key="servicePointScopeKey"
           class="w-280px"
           placeholder="输入来源单元编码或名称搜索"
         />
@@ -166,6 +170,21 @@ const detail = ref<InstanceType<typeof WeighingDetail>>()
 const original = ref<InstanceType<typeof WeighingOriginal>>()
 let filters: Pick<WeighingQuery, 'projectId' | 'vehicleId' | 'producerId' | 'servicePointId'> = {}
 let requestNumber = 0
+const contextVersion = ref(0)
+
+const projectScopeKey = computed(() => `project:${contextVersion.value}`)
+const vehicleScopeKey = computed(
+  () => `vehicle:${contextVersion.value}:${projectId.value || 'none'}`
+)
+const producerScopeKey = computed(
+  () => `producer:${contextVersion.value}:${projectId.value || 'none'}`
+)
+const servicePointScopeKey = computed(
+  () =>
+    `service-point:${contextVersion.value}:${projectId.value || 'none'}:${
+      producerId.value || 'none'
+    }`
+)
 
 const dateText = (time: WeighingTime) => (time == null ? '—' : formatDate(time))
 const wasteTypes: Record<string, string> = {
@@ -184,7 +203,8 @@ const producerLabelText = (option: ProducerSearchOption) =>
 const servicePointLabelText = (option: ServicePointSearchOption) =>
   option.pointName || option.pointCode || '—'
 
-const searchVehicles = (keyword: string) => VehicleApi.search(keyword, projectId.value || undefined)
+const searchVehicles = (keyword: string) =>
+  VehicleApi.historySearch(keyword, projectId.value || undefined)
 const searchProducers = (keyword: string) =>
   ProducerApi.search(keyword, projectId.value || undefined)
 const searchServicePoints = (keyword: string) =>
@@ -234,6 +254,7 @@ function search() {
 }
 
 function reset() {
+  contextVersion.value++
   projectId.value = ''
   projectLabel.value = ''
   vehicleId.value = ''

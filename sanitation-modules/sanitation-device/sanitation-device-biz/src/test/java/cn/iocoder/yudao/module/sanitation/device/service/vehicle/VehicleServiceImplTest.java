@@ -19,6 +19,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InOrder;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
@@ -29,10 +30,17 @@ import java.util.Optional;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.isNull;
+import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -78,6 +86,11 @@ class VehicleServiceImplTest {
         assertEquals("车牌号已存在", exception.getMessage());
         verify(vehicles, never()).insert(any(VehicleDO.class));
         verify(history, never()).insert(any(VehicleHistoryDO.class));
+        InOrder order = inOrder(access, history);
+        order.verify(access).requireTenant();
+        order.verify(access).lockCurrentTenant();
+        order.verify(access).lockProject(PROJECT);
+        order.verify(history).existsActivePlate(TENANT, "苏A12345", null);
     }
 
     @Test
@@ -91,6 +104,11 @@ class VehicleServiceImplTest {
         verify(history).existsActivePlate(TENANT, "苏B22222", VEHICLE);
         verify(history, never()).update(any(VehicleHistoryDO.class), any());
         verify(history, never()).insert(any(VehicleHistoryDO.class));
+        InOrder order = inOrder(access, vehicles, history);
+        order.verify(access).lockCurrentTenant();
+        order.verify(access).lockProject(PROJECT);
+        order.verify(vehicles).lock(VEHICLE, TENANT);
+        order.verify(history).existsActivePlate(TENANT, "苏B22222", VEHICLE);
     }
 
     @Test
@@ -103,6 +121,22 @@ class VehicleServiceImplTest {
 
         verify(history).existsActivePlate(TENANT, "苏C33333", VEHICLE);
         verify(vehicles, never()).update(any(VehicleDO.class), any());
+        InOrder order = inOrder(access, vehicles, history);
+        order.verify(access).lockCurrentTenant();
+        order.verify(access).lockProject(PROJECT);
+        order.verify(vehicles).lock(VEHICLE, TENANT);
+        order.verify(history).existsActivePlate(TENANT, "苏C33333", VEHICLE);
+    }
+
+    @Test
+    void updatePassesWhenOnlyTheCurrentVehicleOwnsThePlate() {
+        stubCurrentVehicle();
+        when(history.existsActivePlate(TENANT, "苏A12345", VEHICLE)).thenReturn(false);
+
+        service.update(new VehicleSaveReqVO(VEHICLE, "V-10", PROJECT, "苏A12345", "KITCHEN", 1L, 0, null));
+
+        verify(history).existsActivePlate(TENANT, "苏A12345", VEHICLE);
+        verify(vehicles).update(isNull(), any());
     }
 
     @Test
@@ -144,6 +178,39 @@ class VehicleServiceImplTest {
         verify(history, never()).selectList(any());
         verify(vehicles, never()).selectList(any());
         verify(access, never()).currentScope();
+    }
+
+    @Test
+    void historySearchMapsMatchedHistoryWithoutReadingCurrentVehicleState() {
+        VehicleHistoryDO matched = history();
+        when(access.currentScope()).thenReturn(Optional.of(new ProjectAccessApi.Scope(TENANT, Set.of(PROJECT))));
+        when(history.searchDistinctHistory(TENANT, List.of(PROJECT), "苏A", 10)).thenReturn(List.of(matched));
+        when(access.projectNames(any())).thenReturn(Map.of(PROJECT, "绿洁项目"));
+
+        var result = service.searchHistory(" 苏A ", null);
+
+        assertEquals(1, result.size());
+        assertEquals(VEHICLE, result.get(0).id());
+        assertEquals("苏A12345", result.get(0).plateNumber());
+        assertEquals(PROJECT, result.get(0).projectId());
+        assertEquals("绿洁项目", result.get(0).projectName());
+        assertNull(result.get(0).vehicleCode());
+        assertNull(result.get(0).wasteType());
+        assertNull(result.get(0).status());
+        verify(vehicles, never()).selectList(any());
+    }
+
+    @Test
+    void historySearchRejectsUnauthorizedProjectAndShortKeyword() {
+        when(access.currentScope()).thenReturn(Optional.of(new ProjectAccessApi.Scope(TENANT, Set.of(PROJECT))));
+        ServiceException unauthorized = assertThrows(ServiceException.class,
+                () -> service.searchHistory("苏A", 99L));
+        assertEquals(GlobalErrorCodeConstants.FORBIDDEN.getCode(), unauthorized.getCode());
+        verifyNoInteractions(history, vehicles);
+
+        service = new VehicleServiceImpl(access, vehicles, history, installations, grants);
+        assertThrows(ServiceException.class, () -> service.searchHistory("A", null));
+        verify(history, never()).searchDistinctHistory(anyLong(), any(), anyString(), anyInt());
     }
 
     private void stubCurrentVehicle() {

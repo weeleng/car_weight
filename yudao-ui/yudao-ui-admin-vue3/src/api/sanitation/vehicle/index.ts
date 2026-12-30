@@ -9,12 +9,12 @@ type ArchivePage = { list: ArchiveRow[]; total: number }
 
 export interface VehicleSearchOption {
   id: string | number
-  vehicleCode: string
-  plateNumber: string
+  vehicleCode: string | null
+  plateNumber: string | null
   projectId: string | number
-  projectName: string
-  wasteType: string
-  status: number
+  projectName: string | null
+  wasteType: string | null
+  status: number | null
 }
 
 const prefix = '/sanitation/vehicle'
@@ -28,6 +28,11 @@ export const ArchiveApi = {
   search: (keyword: string, projectId?: string) =>
     request.get<VehicleSearchOption[]>({
       url: prefix + '/search',
+      params: { keyword, projectId: projectId || undefined }
+    }),
+  historySearch: (keyword: string, projectId?: string) =>
+    request.get<VehicleSearchOption[]>({
+      url: prefix + '/history-search',
       params: { keyword, projectId: projectId || undefined }
     }),
   save: (command: Command, data: ArchiveFields) =>
