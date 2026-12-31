@@ -81,6 +81,14 @@ public interface TenantService {
     TenantDO getTenantByName(String name);
 
     /**
+     * 按租户名模糊搜索启用租户，最多返回 10 条。
+     *
+     * @param keyword 租户名称关键词
+     * @return 启用租户列表
+     */
+    List<TenantDO> searchTenants(String keyword);
+
+    /**
      * 获得域名对应的租户
      *
      * @param website 域名

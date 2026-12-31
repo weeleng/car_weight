@@ -6,9 +6,12 @@ import cn.iocoder.yudao.module.sanitation.base.service.servicepoint.ServicePoint
 import cn.iocoder.yudao.module.sanitation.base.controller.admin.servicepoint.vo.ServicePointPageReqVO;
 import cn.iocoder.yudao.module.sanitation.base.controller.admin.servicepoint.vo.ServicePointRespVO;
 import cn.iocoder.yudao.module.sanitation.base.controller.admin.servicepoint.vo.ServicePointSaveReqVO;
+import cn.iocoder.yudao.module.sanitation.base.controller.admin.servicepoint.vo.ServicePointSearchRespVO;
 import jakarta.validation.Valid;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 import static cn.iocoder.yudao.framework.common.pojo.CommonResult.success;
 
@@ -43,7 +46,15 @@ public class ServicePointController {
     @GetMapping("/page")
     @PreAuthorize("@ss.hasPermission('sanitation:service-point:query')")
     public CommonResult<PageResult<ServicePointRespVO>> page(@Valid ServicePointPageReqVO filter) {
-        var page = service.page(filter);
+        var page = service.pageView(filter);
         return success(new PageResult<>(page.getList().stream().map(ServicePointRespVO::from).toList(), page.getTotal()));
+    }
+
+    @GetMapping("/search")
+    @PreAuthorize("@ss.hasAnyPermissions('sanitation:service-point:query','sanitation:service-point:create','sanitation:service-point:update','sanitation:rfid:query','sanitation:rfid:bind','sanitation:weighing:query')")
+    public CommonResult<List<ServicePointSearchRespVO>> search(@RequestParam("keyword") String keyword,
+                                                                @RequestParam(value = "projectId", required = false) Long projectId,
+                                                                @RequestParam(value = "producerId", required = false) Long producerId) {
+        return success(service.search(keyword, projectId, producerId).stream().map(ServicePointSearchRespVO::from).toList());
     }
 }

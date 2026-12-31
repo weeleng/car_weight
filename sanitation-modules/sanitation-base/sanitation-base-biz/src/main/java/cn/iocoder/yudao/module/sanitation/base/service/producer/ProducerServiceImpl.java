@@ -3,9 +3,11 @@ package cn.iocoder.yudao.module.sanitation.base.service.producer;
 import cn.iocoder.yudao.framework.common.exception.enums.GlobalErrorCodeConstants;
 import cn.iocoder.yudao.framework.common.pojo.PageResult;
 import cn.iocoder.yudao.module.sanitation.base.api.ProjectAccessApi;
+import cn.iocoder.yudao.module.sanitation.base.api.SanitationLookupRules;
 import cn.iocoder.yudao.module.sanitation.base.controller.admin.producer.vo.ProducerPageReqVO;
 import cn.iocoder.yudao.module.sanitation.base.controller.admin.producer.vo.ProducerSaveReqVO;
 import cn.iocoder.yudao.module.sanitation.base.dal.dataobject.producer.ProducerDO;
+import cn.iocoder.yudao.module.sanitation.base.dal.dataobject.project.ProjectDO;
 import cn.iocoder.yudao.module.sanitation.base.dal.mysql.producer.ProducerMapper;
 import cn.iocoder.yudao.module.sanitation.base.dal.mysql.project.ProjectMapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
@@ -13,9 +15,14 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 import static cn.iocoder.yudao.framework.common.exception.util.ServiceExceptionUtil.exception;
+import static cn.iocoder.yudao.framework.common.exception.util.ServiceExceptionUtil.invalidParamException;
 
 @Service
 public class ProducerServiceImpl implements ProducerService {
@@ -103,5 +110,58 @@ public class ProducerServiceImpl implements ProducerService {
                 .eq(filter.getProjectId() != null, ProducerDO::getProjectId, filter.getProjectId())
                 .like(filter.getName() != null, ProducerDO::getProducerName, filter.getName())
                 .orderByDesc(ProducerDO::getId));
+    }
+
+    @Override
+    public PageResult<ProducerView> pageView(ProducerPageReqVO filter) {
+        var page = page(filter);
+        if (page.getList().isEmpty()) {
+            return new PageResult<>(List.of(), page.getTotal());
+        }
+        long tenant = access.requireTenant();
+        Set<Long> projectIds = page.getList().stream().map(ProducerDO::getProjectId).collect(Collectors.toSet());
+        Map<Long, ProjectDO> projectMap = projects.selectList(Wrappers.<ProjectDO>lambdaQuery()
+                        .eq(ProjectDO::getTenantId, tenant).in(ProjectDO::getId, projectIds))
+                .stream().collect(Collectors.toMap(ProjectDO::getId, Function.identity()));
+        List<ProducerView> list = page.getList().stream().map(row -> new ProducerView(row,
+                projectMap.containsKey(row.getProjectId()) ? projectMap.get(row.getProjectId()).getProjectName() : null)).toList();
+        return new PageResult<>(list, page.getTotal());
+    }
+
+    @Override
+    public List<ProducerView> search(String keyword, Long projectId) {
+        String normalized = SanitationLookupRules.normalize(keyword);
+        if (!SanitationLookupRules.valid(normalized)) {
+            throw invalidParamException(SanitationLookupRules.INVALID_MESSAGE);
+        }
+        if (projectId != null && projectId <= 0) {
+            throw invalidParamException("项目编号必须为正整数");
+        }
+        var scope = access.currentScope().orElseThrow(() -> exception(GlobalErrorCodeConstants.FORBIDDEN));
+        Set<Long> projectIds = scope.projects();
+        if (projectId != null) {
+            access.requireProject(projectId);
+            projectIds = Set.of(projectId);
+        }
+        if (projectIds.isEmpty()) {
+            return List.of();
+        }
+        List<ProducerDO> rows = mapper.selectList(Wrappers.<ProducerDO>lambdaQuery()
+                .eq(ProducerDO::getTenantId, scope.tenantId())
+                .in(ProducerDO::getProjectId, projectIds)
+                .and(wrapper -> wrapper.like(ProducerDO::getProducerCode, normalized)
+                        .or().like(ProducerDO::getProducerName, normalized))
+                .orderByAsc(ProducerDO::getStatus)
+                .orderByDesc(ProducerDO::getId)
+                .last("LIMIT " + SanitationLookupRules.MAX_RESULTS));
+        if (rows.isEmpty()) {
+            return List.of();
+        }
+        Map<Long, ProjectDO> projectMap = projects.selectList(Wrappers.<ProjectDO>lambdaQuery()
+                        .eq(ProjectDO::getTenantId, scope.tenantId())
+                        .in(ProjectDO::getId, rows.stream().map(ProducerDO::getProjectId).collect(Collectors.toSet())))
+                .stream().collect(Collectors.toMap(ProjectDO::getId, Function.identity()));
+        return rows.stream().map(row -> new ProducerView(row,
+                projectMap.containsKey(row.getProjectId()) ? projectMap.get(row.getProjectId()).getProjectName() : null)).toList();
     }
 }

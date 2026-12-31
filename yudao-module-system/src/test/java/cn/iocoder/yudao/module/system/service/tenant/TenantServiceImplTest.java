@@ -2,6 +2,8 @@ package cn.iocoder.yudao.module.system.service.tenant;
 
 import cn.hutool.core.util.ReflectUtil;
 import cn.iocoder.yudao.framework.common.enums.CommonStatusEnum;
+import cn.iocoder.yudao.framework.common.exception.ServiceException;
+import cn.iocoder.yudao.framework.common.exception.enums.GlobalErrorCodeConstants;
 import cn.iocoder.yudao.framework.common.pojo.PageResult;
 import cn.iocoder.yudao.framework.tenant.config.TenantProperties;
 import cn.iocoder.yudao.framework.tenant.core.context.TenantContextHolder;
@@ -370,6 +372,29 @@ public class TenantServiceImplTest extends BaseDbUnitTest {
         // 调用
         Long count = tenantService.getTenantCountByPackageId(1L);
         assertEquals(1, count);
+    }
+
+    @Test
+    public void testSearchTenants_enabledOnlyTwoLettersAndLimitTen() {
+        for (int i = 0; i < 12; i++) {
+            int index = i;
+            TenantDO tenant = randomPojo(TenantDO.class, o -> o.setName("绿洁租户" + index)
+                    .setStatus(CommonStatusEnum.ENABLE.getStatus()).setPackageId(1L));
+            tenantMapper.insert(tenant);
+        }
+        tenantMapper.insert(randomPojo(TenantDO.class, o -> o.setName("绿洁停用租户")
+                .setStatus(CommonStatusEnum.DISABLE.getStatus()).setPackageId(1L)));
+
+        List<TenantDO> result = tenantService.searchTenants("绿洁");
+
+        assertEquals(10, result.size());
+        assertTrue(result.stream().allMatch(tenant ->
+                CommonStatusEnum.ENABLE.getStatus().equals(tenant.getStatus())
+                        && tenant.getName().contains("绿洁")));
+        ServiceException digits = assertThrows(ServiceException.class,
+                () -> tenantService.searchTenants("12"));
+        assertEquals(GlobalErrorCodeConstants.BAD_REQUEST.getCode(), digits.getCode());
+        assertThrows(ServiceException.class, () -> tenantService.searchTenants("绿"));
     }
 
     @Test

@@ -18,12 +18,14 @@
       </el-col>
       <el-col :span="24" class="px-10px">
         <el-form-item v-if="loginData.tenantEnable === 'true'" prop="tenantName">
-          <el-input
-            v-model="loginData.loginForm.tenantName"
-            :placeholder="t('login.tenantNamePlaceholder')"
-            :prefix-icon="iconHouse"
-            type="primary"
-            link
+          <RemoteEntitySelect
+            v-model="tenantId"
+            v-model:selected-label="loginData.loginForm.tenantName"
+            :remote-method="searchTenants"
+            :label-formatter="tenantLabelText"
+            :placeholder="tenantPlaceholder"
+            letters-only
+            @selected="handleTenantSelected"
           />
         </el-form-item>
       </el-col>
@@ -89,10 +91,17 @@
 import type { RouteLocationNormalizedLoaded } from 'vue-router'
 
 import { useIcon } from '@/hooks/web/useIcon'
+import RemoteEntitySelect from '@/components/RemoteEntitySelect/index.vue'
 
 import { setTenantId, setToken } from '@/utils/auth'
 import { usePermissionStore } from '@/store/modules/permission'
-import { getTenantIdByName, sendSmsCode, smsLogin } from '@/api/login'
+import {
+  getTenantIdByName,
+  searchTenants as searchTenantOptions,
+  sendSmsCode,
+  smsLogin
+} from '@/api/login'
+import type { TenantSearchOption } from '@/api/login'
 import LoginFormTitle from './LoginFormTitle.vue'
 import { LoginStateEnum, useFormValid, useLoginState } from './useLogin'
 import { ElLoading } from 'element-plus'
@@ -105,7 +114,7 @@ const permissionStore = usePermissionStore()
 const { currentRoute, push } = useRouter()
 const formSmsLogin = ref()
 const loginLoading = ref(false)
-const iconHouse = useIcon({ icon: 'ep:house' })
+const tenantId = ref('')
 const iconCellphone = useIcon({ icon: 'ep:cellphone' })
 const iconCircleCheck = useIcon({ icon: 'ep:circle-check' })
 const { validForm } = useFormValid(formSmsLogin)
@@ -126,7 +135,7 @@ const loginData = reactive({
   },
   loginForm: {
     uuid: '',
-    tenantName: '',
+    tenantName: import.meta.env.VITE_APP_DEFAULT_LOGIN_TENANT || '',
     mobileNumber: '',
     code: ''
   }
@@ -143,6 +152,21 @@ const smsVO = reactive({
 })
 const mobileCodeTimer = ref(0)
 const redirect = ref<string>('')
+const tenantPlaceholder = computed(() =>
+  !tenantId.value && loginData.loginForm.tenantName
+    ? loginData.loginForm.tenantName
+    : '输入至少2个中文字符或英文字母搜索租户'
+)
+const searchTenants = (keyword: string) => searchTenantOptions(keyword)
+const tenantLabelText = (option: TenantSearchOption) => option.name || '—'
+
+function handleTenantSelected(option: TenantSearchOption) {
+  const id = Number(option.id)
+  if (!Number.isSafeInteger(id) || id <= 0) return
+  tenantId.value = String(id)
+  setTenantId(id)
+}
+
 const getSmsCode = async () => {
   await getTenantId()
   smsVO.smsCode.mobile = loginData.loginForm.mobileNumber
@@ -169,16 +193,24 @@ watch(
 )
 // 获取租户 ID
 const getTenantId = async () => {
-  if (loginData.tenantEnable === 'true') {
-    const res = await getTenantIdByName(loginData.loginForm.tenantName)
-    setTenantId(res)
+  if (loginData.tenantEnable !== 'true') return
+  const selectedId = Number(tenantId.value)
+  if (Number.isSafeInteger(selectedId) && selectedId > 0) {
+    setTenantId(selectedId)
+    return
+  }
+  if (!loginData.loginForm.tenantName) return
+  const foundId = Number(await getTenantIdByName(loginData.loginForm.tenantName))
+  if (Number.isSafeInteger(foundId) && foundId > 0) {
+    tenantId.value = String(foundId)
+    setTenantId(foundId)
   }
 }
 // 登录
 const signIn = async () => {
-  await getTenantId()
   const data = await validForm()
   if (!data) return
+  await getTenantId()
   ElLoading.service({
     lock: true,
     text: '正在加载系统中...',

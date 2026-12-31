@@ -10,6 +10,7 @@ import cn.iocoder.yudao.framework.excel.core.util.ExcelUtils;
 import cn.iocoder.yudao.framework.tenant.core.aop.TenantIgnore;
 import cn.iocoder.yudao.module.system.controller.admin.tenant.vo.tenant.TenantPageReqVO;
 import cn.iocoder.yudao.module.system.controller.admin.tenant.vo.tenant.TenantRespVO;
+import cn.iocoder.yudao.module.system.controller.admin.tenant.vo.tenant.TenantSearchRespVO;
 import cn.iocoder.yudao.module.system.controller.admin.tenant.vo.tenant.TenantSaveReqVO;
 import cn.iocoder.yudao.module.system.dal.dataobject.tenant.TenantDO;
 import cn.iocoder.yudao.module.system.service.tenant.TenantService;
@@ -49,6 +50,17 @@ public class TenantController {
     public CommonResult<Long> getTenantIdByName(@RequestParam("name") String name) {
         TenantDO tenant = tenantService.getTenantByName(name);
         return success(tenant != null ? tenant.getId() : null);
+    }
+
+    @GetMapping("/search")
+    @PermitAll
+    @TenantIgnore
+    @Operation(summary = "按名称模糊搜索启用租户", description = "登录界面远程搜索租户，最多返回 10 条")
+    public CommonResult<List<TenantSearchRespVO>> searchTenants(@RequestParam("keyword") String keyword) {
+        List<TenantSearchRespVO> list = tenantService.searchTenants(keyword).stream()
+                .map(tenant -> new TenantSearchRespVO(tenant.getId(), tenant.getName()))
+                .toList();
+        return success(list);
     }
 
     @GetMapping({ "simple-list" })

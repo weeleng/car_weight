@@ -28,6 +28,11 @@ export interface SmsLoginVO {
   code: string
 }
 
+export interface TenantSearchOption {
+  id: number
+  name: string
+}
+
 // 登录
 export const login = (data: UserLoginVO) => {
   return request.post({
@@ -63,6 +68,11 @@ export const register = (data: RegisterVO) => {
 // 使用租户名，获得租户编号
 export const getTenantIdByName = (name: string) => {
   return request.get({ url: '/system/tenant/get-id-by-name?name=' + name })
+}
+
+// 按租户名称远程模糊查找启用租户，最多返回 10 条
+export const searchTenants = (keyword: string) => {
+  return request.get<TenantSearchOption[]>({ url: '/system/tenant/search', params: { keyword } })
 }
 
 // 使用租户域名，获得租户信息

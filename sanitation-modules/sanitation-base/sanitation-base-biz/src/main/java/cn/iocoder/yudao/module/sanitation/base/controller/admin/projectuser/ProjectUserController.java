@@ -6,10 +6,13 @@ import cn.iocoder.yudao.framework.common.pojo.PageResult;
 import cn.iocoder.yudao.module.sanitation.base.controller.admin.projectuser.vo.ProjectUserPageReqVO;
 import cn.iocoder.yudao.module.sanitation.base.controller.admin.projectuser.vo.ProjectUserRespVO;
 import cn.iocoder.yudao.module.sanitation.base.controller.admin.projectuser.vo.ProjectUserSaveReqVO;
+import cn.iocoder.yudao.module.sanitation.base.controller.admin.projectuser.vo.ProjectUserUserSearchRespVO;
 import cn.iocoder.yudao.module.sanitation.base.service.projectuser.ProjectUserService;
 import jakarta.validation.Valid;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 import static cn.iocoder.yudao.framework.common.exception.util.ServiceExceptionUtil.exception;
 import static cn.iocoder.yudao.framework.common.pojo.CommonResult.success;
@@ -26,8 +29,17 @@ public class ProjectUserController {
     @GetMapping("/page")
     @PreAuthorize("@ss.hasPermission('sanitation:project-user:query')")
     public CommonResult<PageResult<ProjectUserRespVO>> page(@Valid ProjectUserPageReqVO filter) {
-        var page = service.history(filter.getProjectId(), filter.getUserId(), filter);
+        var page = service.historyView(filter.getProjectId(), filter.getUserId(), filter);
         return success(new PageResult<>(page.getList().stream().map(ProjectUserRespVO::from).toList(), page.getTotal()));
+    }
+
+    @GetMapping("/user-search")
+    @PreAuthorize("@ss.hasPermission('sanitation:project-user:grant')")
+    public CommonResult<List<ProjectUserUserSearchRespVO>> searchUsers(@RequestParam("projectId") Long projectId,
+                                                                       @RequestParam("keyword") String keyword) {
+        return success(service.searchUsers(projectId, keyword).stream()
+                .map(user -> new ProjectUserUserSearchRespVO(user.id(), user.username(), user.nickname()))
+                .toList());
     }
 
     @PostMapping("/grant")

@@ -3,6 +3,7 @@ package cn.iocoder.yudao.module.sanitation.base.service.servicepoint;
 import cn.iocoder.yudao.framework.common.exception.enums.GlobalErrorCodeConstants;
 import cn.iocoder.yudao.framework.common.pojo.PageResult;
 import cn.iocoder.yudao.module.sanitation.base.api.ProjectAccessApi;
+import cn.iocoder.yudao.module.sanitation.base.api.SanitationLookupRules;
 import cn.iocoder.yudao.module.sanitation.base.controller.admin.servicepoint.vo.ServicePointPageReqVO;
 import cn.iocoder.yudao.module.sanitation.base.controller.admin.servicepoint.vo.ServicePointSaveReqVO;
 import cn.iocoder.yudao.module.sanitation.base.dal.dataobject.servicepoint.ServicePointDO;
@@ -10,14 +11,20 @@ import cn.iocoder.yudao.module.sanitation.base.dal.mysql.servicepoint.ServicePoi
 import cn.iocoder.yudao.module.sanitation.base.dal.mysql.project.ProjectMapper;
 import cn.iocoder.yudao.module.sanitation.base.dal.mysql.producer.ProducerMapper;
 import cn.iocoder.yudao.module.sanitation.base.dal.dataobject.producer.ProducerDO;
+import cn.iocoder.yudao.module.sanitation.base.dal.dataobject.project.ProjectDO;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Set;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 import static cn.iocoder.yudao.framework.common.exception.util.ServiceExceptionUtil.exception;
+import static cn.iocoder.yudao.framework.common.exception.util.ServiceExceptionUtil.invalidParamException;
 
 @Service
 public class ServicePointServiceImpl implements ServicePointService {
@@ -108,5 +115,72 @@ public class ServicePointServiceImpl implements ServicePointService {
                 .eq(filter.getProducerId() != null, ServicePointDO::getProducerId, filter.getProducerId())
                 .like(filter.getName() != null, ServicePointDO::getPointName, filter.getName())
                 .orderByDesc(ServicePointDO::getId));
+    }
+
+    @Override
+    public PageResult<ServicePointView> pageView(ServicePointPageReqVO filter) {
+        var page = page(filter);
+        if (page.getList().isEmpty()) {
+            return new PageResult<>(List.of(), page.getTotal());
+        }
+        long tenant = access.requireTenant();
+        Set<Long> projectIds = page.getList().stream().map(ServicePointDO::getProjectId).collect(Collectors.toSet());
+        Set<Long> producerIds = page.getList().stream().map(ServicePointDO::getProducerId).collect(Collectors.toSet());
+        Map<Long, ProjectDO> projectMap = projects.selectList(Wrappers.<ProjectDO>lambdaQuery()
+                        .eq(ProjectDO::getTenantId, tenant).in(ProjectDO::getId, projectIds))
+                .stream().collect(Collectors.toMap(ProjectDO::getId, Function.identity()));
+        Map<Long, ProducerDO> producerMap = producers.selectList(Wrappers.<ProducerDO>lambdaQuery()
+                        .eq(ProducerDO::getTenantId, tenant).in(ProducerDO::getId, producerIds))
+                .stream().collect(Collectors.toMap(ProducerDO::getId, Function.identity()));
+        List<ServicePointView> list = page.getList().stream().map(row -> new ServicePointView(row,
+                projectMap.containsKey(row.getProjectId()) ? projectMap.get(row.getProjectId()).getProjectName() : null,
+                producerMap.containsKey(row.getProducerId()) ? producerMap.get(row.getProducerId()).getProducerName() : null)).toList();
+        return new PageResult<>(list, page.getTotal());
+    }
+
+    @Override
+    public List<ServicePointView> search(String keyword, Long projectId, Long producerId) {
+        String normalized = SanitationLookupRules.normalize(keyword);
+        if (!SanitationLookupRules.valid(normalized)) {
+            throw invalidParamException(SanitationLookupRules.INVALID_MESSAGE);
+        }
+        if (projectId != null && projectId <= 0) {
+            throw invalidParamException("项目编号必须为正整数");
+        }
+        if (producerId != null && producerId <= 0) {
+            throw invalidParamException("责任主体编号必须为正整数");
+        }
+        var scope = access.currentScope().orElseThrow(() -> exception(GlobalErrorCodeConstants.FORBIDDEN));
+        Set<Long> projectIds = scope.projects();
+        if (projectId != null) {
+            access.requireProject(projectId);
+            projectIds = Set.of(projectId);
+        }
+        if (projectIds.isEmpty()) {
+            return List.of();
+        }
+        List<ServicePointDO> rows = mapper.selectList(Wrappers.<ServicePointDO>lambdaQuery()
+                .eq(ServicePointDO::getTenantId, scope.tenantId())
+                .in(ServicePointDO::getProjectId, projectIds)
+                .eq(producerId != null, ServicePointDO::getProducerId, producerId)
+                .and(wrapper -> wrapper.like(ServicePointDO::getPointCode, normalized)
+                        .or().like(ServicePointDO::getPointName, normalized))
+                .orderByAsc(ServicePointDO::getStatus)
+                .orderByDesc(ServicePointDO::getId)
+                .last("LIMIT " + SanitationLookupRules.MAX_RESULTS));
+        if (rows.isEmpty()) {
+            return List.of();
+        }
+        Map<Long, ProjectDO> projectMap = projects.selectList(Wrappers.<ProjectDO>lambdaQuery()
+                        .eq(ProjectDO::getTenantId, scope.tenantId())
+                        .in(ProjectDO::getId, rows.stream().map(ServicePointDO::getProjectId).collect(Collectors.toSet())))
+                .stream().collect(Collectors.toMap(ProjectDO::getId, Function.identity()));
+        Map<Long, ProducerDO> producerMap = producers.selectList(Wrappers.<ProducerDO>lambdaQuery()
+                        .eq(ProducerDO::getTenantId, scope.tenantId())
+                        .in(ProducerDO::getId, rows.stream().map(ServicePointDO::getProducerId).collect(Collectors.toSet())))
+                .stream().collect(Collectors.toMap(ProducerDO::getId, Function.identity()));
+        return rows.stream().map(row -> new ServicePointView(row,
+                projectMap.containsKey(row.getProjectId()) ? projectMap.get(row.getProjectId()).getProjectName() : null,
+                producerMap.containsKey(row.getProducerId()) ? producerMap.get(row.getProducerId()).getProducerName() : null)).toList();
     }
 }

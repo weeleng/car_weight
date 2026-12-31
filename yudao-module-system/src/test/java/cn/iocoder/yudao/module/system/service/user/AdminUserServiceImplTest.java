@@ -3,6 +3,7 @@ package cn.iocoder.yudao.module.system.service.user;
 import cn.hutool.core.util.RandomUtil;
 import cn.iocoder.yudao.framework.common.enums.CommonStatusEnum;
 import cn.iocoder.yudao.framework.common.exception.ServiceException;
+import cn.iocoder.yudao.framework.common.exception.enums.GlobalErrorCodeConstants;
 import cn.iocoder.yudao.framework.common.pojo.PageResult;
 import cn.iocoder.yudao.framework.common.util.collection.ArrayUtils;
 import cn.iocoder.yudao.framework.common.util.collection.CollectionUtils;
@@ -925,6 +926,32 @@ public class AdminUserServiceImplTest extends BaseDbUnitTest {
         // 调用, 并断言异常
         assertServiceException(() -> userService.validateUserList(ids), USER_IS_DISABLE,
                 userDO.getNickname());
+    }
+
+    @Test
+    public void testSearchEnabledUsers_usernameOrNicknameAndLimitTen() {
+        for (int i = 0; i < 12; i++) {
+            int index = i;
+            userMapper.insert(randomAdminUserDO(o -> o.setUsername("searchuser" + index)
+                    .setNickname("绿洁用户" + index).setStatus(CommonStatusEnum.ENABLE.getStatus())));
+        }
+        userMapper.insert(randomAdminUserDO(o -> o.setUsername("searchdisabled")
+                .setNickname("绿洁停用用户").setStatus(CommonStatusEnum.DISABLE.getStatus())));
+
+        List<AdminUserDO> byUsername = userService.searchEnabledUsers("searchuser", 99);
+        List<AdminUserDO> byNickname = userService.searchEnabledUsers("绿洁用户", 99);
+
+        assertEquals(10, byUsername.size());
+        assertEquals(10, byNickname.size());
+        assertTrue(byUsername.stream().allMatch(user ->
+                CommonStatusEnum.ENABLE.getStatus().equals(user.getStatus())
+                        && user.getUsername().startsWith("searchuser")));
+        assertTrue(byNickname.stream().allMatch(user ->
+                CommonStatusEnum.ENABLE.getStatus().equals(user.getStatus())
+                        && user.getNickname().startsWith("绿洁用户")));
+        ServiceException exception = assertThrows(ServiceException.class,
+                () -> userService.searchEnabledUsers("a", 10));
+        assertEquals(GlobalErrorCodeConstants.BAD_REQUEST.getCode(), exception.getCode());
     }
 
     // ========== 随机对象 ==========

@@ -29,6 +29,7 @@ import cn.iocoder.yudao.module.system.service.permission.RoleService;
 import cn.iocoder.yudao.module.system.service.tenant.handler.TenantInfoHandler;
 import cn.iocoder.yudao.module.system.service.tenant.handler.TenantMenuHandler;
 import cn.iocoder.yudao.module.system.service.user.AdminUserService;
+import cn.iocoder.yudao.module.system.util.SearchKeywordUtils;
 import com.baomidou.dynamic.datasource.annotation.DSTransactional;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
@@ -256,6 +257,12 @@ public class TenantServiceImpl implements TenantService {
     @Override
     public TenantDO getTenantByName(String name) {
         return tenantMapper.selectByName(name);
+    }
+
+    @Override
+    public List<TenantDO> searchTenants(String keyword) {
+        return tenantMapper.selectListByNameLikeAndStatus(SearchKeywordUtils.requireLettersKeyword(keyword),
+                CommonStatusEnum.ENABLE.getStatus(), SearchKeywordUtils.MAX_RESULTS);
     }
 
     @Override

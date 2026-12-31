@@ -5,6 +5,7 @@ import cn.iocoder.yudao.framework.common.pojo.PageParam;
 import cn.iocoder.yudao.framework.common.pojo.PageResult;
 import cn.iocoder.yudao.framework.security.core.util.SecurityFrameworkUtils;
 import cn.iocoder.yudao.framework.tenant.core.context.TenantContextHolder;
+import cn.iocoder.yudao.module.sanitation.base.api.SanitationLookupRules;
 import cn.iocoder.yudao.module.sanitation.base.dal.dataobject.project.ProjectDO;
 import cn.iocoder.yudao.module.sanitation.base.dal.dataobject.projectuser.ProjectUserDO;
 import cn.iocoder.yudao.module.sanitation.base.dal.mysql.project.ProjectMapper;
@@ -18,10 +19,12 @@ import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
 import static cn.iocoder.yudao.framework.common.exception.util.ServiceExceptionUtil.exception;
+import static cn.iocoder.yudao.framework.common.exception.util.ServiceExceptionUtil.invalidParamException;
 
 @Service
 public class ProjectUserServiceImpl implements ProjectUserService {
@@ -151,5 +154,42 @@ public class ProjectUserServiceImpl implements ProjectUserService {
                 .eq(ProjectUserDO::getTenantId, requireTenant()).eq(ProjectUserDO::getProjectId, projectId)
                 .eq(userId != null, ProjectUserDO::getUserId, userId)
                 .orderByDesc(ProjectUserDO::getId));
+    }
+
+    @Override
+    public PageResult<MemberView> historyView(long projectId, Long userId, PageParam page) {
+        var result = history(projectId, userId, page);
+        if (result.getList().isEmpty()) {
+            return new PageResult<>(List.of(), result.getTotal());
+        }
+        long tenant = requireTenant();
+        var project = projects.selectOne(Wrappers.<ProjectDO>lambdaQuery()
+                .eq(ProjectDO::getTenantId, tenant).eq(ProjectDO::getId, projectId));
+        if (project == null) {
+            throw exception(GlobalErrorCodeConstants.FORBIDDEN);
+        }
+        var userMap = users.getUserMap(result.getList().stream().map(ProjectUserDO::getUserId)
+                .collect(Collectors.toSet()));
+        List<MemberView> list = result.getList().stream().map(row -> {
+            var user = userMap.get(row.getUserId());
+            return new MemberView(row, project.getProjectCode(), project.getProjectName(),
+                    user == null ? null : user.getUsername(), user == null ? null : user.getNickname());
+        }).toList();
+        return new PageResult<>(list, result.getTotal());
+    }
+
+    @Override
+    public List<UserOption> searchUsers(Long projectId, String keyword) {
+        if (projectId == null || projectId <= 0) {
+            throw exception(GlobalErrorCodeConstants.BAD_REQUEST);
+        }
+        requireProject(projectId, true);
+        String normalized = SanitationLookupRules.normalize(keyword);
+        if (!SanitationLookupRules.valid(normalized)) {
+            throw invalidParamException(SanitationLookupRules.INVALID_MESSAGE);
+        }
+        return users.searchEnabledUsers(normalized, SanitationLookupRules.MAX_RESULTS).stream()
+                .map(user -> new UserOption(user.getId(), user.getUsername(), user.getNickname()))
+                .toList();
     }
 }

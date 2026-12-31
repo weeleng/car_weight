@@ -8,6 +8,8 @@ import jakarta.validation.Valid;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 import static cn.iocoder.yudao.framework.common.pojo.CommonResult.success;
 
 @RestController
@@ -49,5 +51,19 @@ public class VehicleController {
     @PreAuthorize("@ss.hasPermission('sanitation:vehicle:query')")
     public CommonResult<PageResult<VehicleRespVO>> history(@Valid VehiclePageReqVO req) {
         return success(service.page(req, true));
+    }
+
+    @GetMapping("/search")
+    @PreAuthorize("@ss.hasAnyPermissions('sanitation:vehicle:query','sanitation:vehicle:create','sanitation:vehicle:update','sanitation:vehicle:assign','sanitation:device:query','sanitation:device:create','sanitation:device:install','sanitation:weighing:query')")
+    public CommonResult<List<VehicleSearchRespVO>> search(@RequestParam("keyword") String keyword,
+                                                           @RequestParam(value = "projectId", required = false) Long projectId) {
+        return success(service.search(keyword, projectId));
+    }
+
+    @GetMapping("/history-search")
+    @PreAuthorize("@ss.hasPermission('sanitation:weighing:query')")
+    public CommonResult<List<VehicleSearchRespVO>> historySearch(@RequestParam("keyword") String keyword,
+                                                                  @RequestParam(value = "projectId", required = false) Long projectId) {
+        return success(service.searchHistory(keyword, projectId));
     }
 }

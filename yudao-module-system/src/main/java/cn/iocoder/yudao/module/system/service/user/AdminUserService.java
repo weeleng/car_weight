@@ -206,6 +206,15 @@ public interface AdminUserService {
     List<AdminUserDO> getUserListByNickname(String nickname);
 
     /**
+     * 按账号或昵称模糊搜索启用用户，最多返回指定数量。
+     *
+     * @param keyword 账号/昵称关键词
+     * @param limit   最大返回数量
+     * @return 用户列表
+     */
+    List<AdminUserDO> searchEnabledUsers(String keyword, int limit);
+
+    /**
      * 批量导入用户
      *
      * @param importUsers     导入用户列表
